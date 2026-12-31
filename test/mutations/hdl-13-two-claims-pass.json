@@ -1,0 +1,13 @@
+{
+  "id": "hdl-13-two-claims-pass",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "    name = \"\" if other_claim or cfg.env.get(\"CCT_SEND_ORIGIN\") else proven(cfg)\n    if not name:",
+  "new": "    name = proven(cfg)\n    if not name:",
+  "tests": [
+    "test/test_headless.py::test_hd_21_every_failed_proof_is_one_refusal"
+  ],
+  "note": "REMOVAL: two claims pass",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callmem-06-the-notes-file-is-world-readable",
+  "unit": "CALLMEM",
+  "kind": "removal",
+  "file": "plugins/calls/memory.py",
+  "old": "os.O_APPEND | os.O_CREAT, 0o600)",
+  "new": "os.O_APPEND | os.O_CREAT, 0o644)",
+  "tests": [
+    "test/test_calls_memory.py::test_a_note_is_stored_masked_private_and_gives_its_promises_ids"
+  ],
+  "note": "The notes file is 0600.",
+  "after": ""
+}

@@ -1,0 +1,15 @@
+{
+  "id": "dlg-01-numbered-yes-marker-dropped",
+  "unit": "GATE-RESTRUCTURE",
+  "kind": "removal",
+  "file": "cct/engines.py",
+  "old": "_DIALOG_MARKERS = (\"1. yes\", \"enter to confirm\")",
+  "new": "_DIALOG_MARKERS = (\"enter to confirm\",)",
+  "tests": [
+    "test/test_dlg.py::test_dlg_01_all_six_dialogs_classify_blocked[exitplan]",
+    "test/test_dlg.py::test_dlg_01_all_six_dialogs_classify_blocked[permission]",
+    "test/test_dlg.py::test_dlg_01_all_six_dialogs_classify_blocked[trust-folder]"
+  ],
+  "note": "the legacy numbered-choice dialogs stop classifying as blocked - cct would type into an open permission prompt.",
+  "after": ""
+}

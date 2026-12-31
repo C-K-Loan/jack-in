@@ -1,0 +1,3 @@
+cct restart <name> [--pty|--no-pty] [--fresh] [--dry-run]
+  resume the SAME conversation; PTY conversion requires a ready pane; --fresh stops an orphaned (pane-less) engine instead of reattaching it
+[exit 0]

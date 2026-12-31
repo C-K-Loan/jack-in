@@ -1,0 +1,13 @@
+{
+  "id": "egb-21-egressbroker-unit-and-egressunit-disabled-cfg-org-fle",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    if egressunit.disabled(cfg, org, fleet):\n        first = ",
+  "new": "    if (egressunit.disabled(cfg, org, fleet)) and False:\n        first = ",
+  "tests": [
+    "test/test_egressunit.py::test_egu_09_ensure_refuses_a_cell_disabled_on_purpose_even_with_a_live_socket"
+  ],
+  "note": "REMOVAL: the guard `egressunit.disabled(cfg, org, fleet)` never fires, so its refusal is skipped.",
+  "after": "\"\" if unit else f\"`{egressunit.hint(org, fleet, 'install')}`, then \""
+}

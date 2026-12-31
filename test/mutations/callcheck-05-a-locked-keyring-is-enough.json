@@ -1,0 +1,13 @@
+{
+  "id": "callcheck-05-a-locked-keyring-is-enough",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "plugins/calls/check.py",
+  "old": "if nothing and call == \"none\" and _keyring_locked():",
+  "new": "if _keyring_locked():",
+  "tests": [
+    "test/test_calls_check.py::test_a_locked_keyring_alone_says_nothing"
+  ],
+  "note": "An app that is signed in would be reported as signed out.",
+  "after": ""
+}

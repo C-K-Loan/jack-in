@@ -1,0 +1,13 @@
+{
+  "id": "ask-05-another-agent-changes-a-row",
+  "unit": "ASKLEDGER",
+  "kind": "widening",
+  "file": "cct/askledger.py",
+  "old": "        or not (who in (HUMAN, MASTER) or _is_owner(cfg, a, who))\n",
+  "new": "",
+  "tests": [
+    "test/test_askledger.py::test_only_the_owner_the_master_and_the_human_change_a_row"
+  ],
+  "note": "Any agent could answer, drop or hand over another's ask.",
+  "after": "        or not _may_read(cfg, a, who)"
+}

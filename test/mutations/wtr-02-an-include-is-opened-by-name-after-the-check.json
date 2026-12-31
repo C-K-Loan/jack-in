@@ -1,0 +1,13 @@
+{
+  "id": "wtr-02-an-include-is-opened-by-name-after-the-check",
+  "unit": "WTR",
+  "kind": "widening",
+  "file": "cct/worktree.py",
+  "old": "    return beneath.open_file(repo, rel, (st.st_dev, st.st_ino))",
+  "new": "    return open(os.path.join(repo, rel), \"rb\")",
+  "after": "",
+  "tests": [
+    "test/test_worktree.py::test_an_include_swapped_for_a_link_is_not_followed"
+  ],
+  "note": "a live agent swaps the listed file for a link before the open: any file of the user is copied into the worktree."
+}

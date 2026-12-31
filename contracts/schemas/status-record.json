@@ -1,0 +1,22 @@
+{
+  "$comment": "~/.cct/status/<identifier>.json as written by `cct agent-status` and `cct set-task` (cct/status.py _compose). identifier = the mapping uuid when the session has one, else the session name. The C5 prefix (session_name..updated_at) is frozen; every other key is additive and ABSENT when empty, never null. Readers: dash declared/inbox (local and over ssh), `cct inbox`.",
+  "type": "object",
+  "required": ["session_name", "identifier", "state", "reason", "updated_at"],
+  "properties": {
+    "session_name": {"type": "string"},
+    "identifier": {"type": "string"},
+    "state": {"type": "string", "enum": ["working", "waiting", "blocked", "idle", "done", ""]},
+    "reason": {"type": "string"},
+    "updated_at": {"type": "string", "pattern": "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z"},
+    "on": {"type": "string", "enum": ["human", "agent", "machine", "other"]},
+    "task": {"type": "string"},
+    "ref_type": {"type": "string"},
+    "ref": {"type": "string"},
+    "started_at": {"type": "string"},
+    "title_cache": {"type": "string"},
+    "title_cache_at": {"type": "string"},
+    "tasks": {"type": "array", "items": {"type": "object", "required": ["task"], "properties": {
+      "task": {"type": "string"}, "ref_type": {"type": "string"}, "ref": {"type": "string"},
+      "started_at": {"type": "string"}, "ended_at": {"type": "string"}, "outcome": {"type": "string"}}}}
+  }
+}

@@ -1,0 +1,16 @@
+# SYNTHETIC (opencode 1.19.6 source, packages/tui ui/dialog.tsx chrome): the 'Commands' overlay over an idle session; the box stays drawn behind it.
+
+     ▣  Build · Fake Model
+
+  ┃
+  ┃
+  ┃  Build · Fake Model
+  ╹▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+   /tmp/fake-proj                                       7.7K (6%) · $0.00  ctrl+p commands
+
+      Commands                                             esc
+
+      Search
+      
+      Session
+        Switch session                         ctrl+x l

@@ -1,0 +1,13 @@
+{
+  "id": "pgg-04-the-gate-is-not-asked",
+  "unit": "PGG",
+  "kind": "removal",
+  "file": "cct/transcriptpurge.py",
+  "old": "    if apply:  # before anything is planned or read\n",
+  "new": "    if False:\n",
+  "tests": [
+    "test/test_backupflag.py::test_bf_30_a_public_fleet_is_refused_even_for_the_human"
+  ],
+  "note": "The gate itself unhooked from --apply.",
+  "after": "        _gate_apply(cfg, org, fleet)"
+}

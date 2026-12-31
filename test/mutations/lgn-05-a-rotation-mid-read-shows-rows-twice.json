@@ -1,0 +1,13 @@
+{
+  "id": "lgn-05-a-rotation-mid-read-shows-rows-twice",
+  "unit": "LGN",
+  "kind": "removal",
+  "file": "cct/errlog.py",
+  "old": "st.st_ino in seen or st.st_mtime < since",
+  "new": "st.st_mtime < since",
+  "tests": [
+    "test/test_log_generations.py::test_lg_11_a_rotation_during_the_read_shows_every_row_once"
+  ],
+  "note": "The same inode under two names.",
+  "after": ":"
+}

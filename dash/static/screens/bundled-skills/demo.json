@@ -1,0 +1,10 @@
+{
+  "group": "Bundled skills",
+  "skills": [
+    {"name": "code-review", "about": "read a change and list what could break"},
+    {"name": "release-notes", "about": "turn merged changes into short notes"},
+    {"name": "test-writer", "about": "add small tests for a new rule"},
+    {"name": "doc-check", "about": "find help text that no longer matches"},
+    {"name": "handoff", "about": "summarise open work for the next agent"}
+  ]
+}

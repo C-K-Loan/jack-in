@@ -1,0 +1,17 @@
+{
+ "id": "cwm-18-the-refusal-repeats-itself-and-offers-a-command-nobody-can-fill-in",
+ "unit": "CWM",
+ "kind": "widening",
+ "file": "cct/lifecycle.py",
+ "hunks": [
+  {
+   "old": "    also_locked = \"\" if said_root else f\"{cfg.agent_root} is write-locked, and \"",
+   "new": "    also_locked = f\"{cfg.agent_root} is write-locked, and \"",
+   "after": ""
+  }
+ ],
+ "tests": [
+  "test/test_cwm.py::test_cwm_19_the_refusal_prints_the_command_that_ends_it"
+ ],
+ "note": "KIND=widening: the one message 190 refusing sessions read says each thing once -- `where` has already named the locked path, and the sentence repeated it (reviewer C5). THIS ARM LOST ITS OTHER HALF ON PURPOSE: C5's second decision (never offer a command with no name to fill in) was enforced here by an `if fleet` around the add-fleet line, and D1 moved the choice of command into `orgs.folder_gap`, where three failures get three different fixes. So that half is now armed at its new home, cwm-29, and arming it here would anchor on a line that no longer decides anything."
+}

@@ -1,0 +1,11 @@
+# Install in ~/.config/systemd/user/ (with cct-reaper.timer). Kill switch: CCT_REAP=off in
+# ~/.cct/config. Self-deallocate mode needs CCT_REAP_SELF=on; CCT_REAP=on makes the asks go out
+# (default dry = log only). Preview by hand: cct monitor --once --dry
+[Unit]
+Description=Ask long-idle cct agents to deallocate themselves (never kills)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/cct monitor --once
+Nice=10
+TimeoutStartSec=10min

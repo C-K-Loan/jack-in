@@ -1,0 +1,13 @@
+{
+  "id": "dbr-16-script-import-leaves-stale-mirror",
+  "unit": "DBR",
+  "kind": "removal",
+  "file": "cct/dbreports.py",
+  "old": "    _refresh_import_mirror(cfg, results)\n",
+  "new": "",
+  "tests": [
+    "test/test_dbreports.py::test_dbr_13_script_import_refreshes_mirror_past_inline_limit"
+  ],
+  "note": "A script can read measured.mail_ok from its just-imported mirror even above the inline snapshot cap.",
+  "after": "    print("
+}

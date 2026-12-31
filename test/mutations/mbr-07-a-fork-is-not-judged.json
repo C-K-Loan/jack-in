@@ -1,0 +1,13 @@
+{
+  "id": "mbr-07-a-fork-is-not-judged",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/branch.py",
+  "old": "    judge_newcomer(cfg, world, \"cct branch\", bname, fleet)",
+  "new": "    pass",
+  "tests": [
+    "test/test_membership.py::test_mbr_33_a_fork_of_a_private_agent_is_judged_before_the_clone"
+  ],
+  "note": "`cct branch --from <private agent>` hands an outsider a member that holds the whole conversation.",
+  "after": ""
+}

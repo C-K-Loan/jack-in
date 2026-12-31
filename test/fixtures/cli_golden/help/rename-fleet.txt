@@ -1,0 +1,3 @@
+cct rename-fleet <old-fleet> <new-fleet> [--dry-run]
+  rename every member of a fleet
+[exit 0]

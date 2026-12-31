@@ -1,0 +1,13 @@
+{
+  "id": "db-38-the-primary-file-is-not-0600",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "        _migrate(con, cfg.host_label, _now(cfg))\n    finally:\n        con.close()\n    os.chmod(p, 0o600)",
+  "new": "        _migrate(con, cfg.host_label, _now(cfg))\n    finally:\n        con.close()\n    pass  # mutant",
+  "tests": [
+    "test/test_db.py::test_db_01_init_creates_the_primary_and_is_idempotent_unless_wiped"
+  ],
+  "note": "SQLite creates the file under the umask (0644); init chmods the primary 0600.",
+  "after": ""
+}

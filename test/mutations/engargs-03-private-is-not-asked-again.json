@@ -1,0 +1,13 @@
+{
+ "id": "engargs-03-private-is-not-asked-again",
+ "unit": "ENGARGS",
+ "kind": "widening",
+ "file": "cct/engineargs.py",
+ "old": "if not why and _private(cfg, name, fleet) and rec.get(\"private\") is not True:",
+ "new": "if False:",
+ "tests": [
+  "test/test_engineargs.py::test_ea_06_what_a_launch_leaves_out_it_says"
+ ],
+ "note": "A fleet made private keeps its sessions open to the Claude service.",
+ "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callsadopt-06-the-environment-names-the-fleet",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/adopt.py",
+  "old": "    values = [config.profile_setting(cfg, key) for key in (PROJECT_KEY, FLEET_KEY)]",
+  "new": "    values = [cfg.env.get(key) or config.profile_setting(cfg, key) for key in (PROJECT_KEY, FLEET_KEY)]",
+  "tests": [
+    "test/test_calls_adopt.py::test_the_stand_ins_project_and_fleet_are_never_taken"
+  ],
+  "note": "The caller's environment would choose the fleet.",
+  "after": ""
+}

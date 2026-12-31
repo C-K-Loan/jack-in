@@ -1,0 +1,13 @@
+{
+  "id": "stk-17-one-limit-serves-both-verbs-again",
+  "unit": "STK",
+  "kind": "removal",
+  "file": "cct/status.py",
+  "old": "    if len(reason) > REASON_MAX:",
+  "new": "    if len(reason) > TEXT_MAX:",
+  "after": "",
+  "tests": [
+    "test/test_stk.py::test_voc_04_reason_over_limit_refused_with_the_number"
+  ],
+  "note": "KIND=removal: it deletes the DISTINCTION between the two limits, putting agent-status's reason back under set-task's 80 -- which is what the code did before, one constant serving two verbs with different jobs. The guard still exists and still refuses with a number, so nothing looks broken; what breaks is the INBOX. Field data decides it: home-project's real records carry up to five full-sentence segments at ~1200 chars, so at 80 (or at the 320 first proposed) live traffic is REFUSED and the only way to comply is telegraphic phrasing -- a question that cannot be answered without opening the agent. Killed by the PAIR assertion and by a realistic multi-segment reason, never by a boundary count, because a boundary-only test passes against any shared constant."
+}

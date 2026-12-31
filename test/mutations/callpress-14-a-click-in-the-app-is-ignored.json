@@ -1,0 +1,13 @@
+{
+  "id": "callpress-14-a-click-in-the-app-is-ignored",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "        return self.seen != self.mine\n",
+  "new": "        return False\n",
+  "tests": [
+    "test/test_call_press.py::test_any_input_is_seen_also_under_another_clients_grab"
+  ],
+  "note": "Somebody opens another chat, and it hears the caller.",
+  "after": ""
+}

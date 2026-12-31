@@ -1,0 +1,13 @@
+{
+  "id": "ckg-06-cd-is-not-followed",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "        if base in (\"cd\", \"pushd\", \"popd\"):",
+  "new": "        if base in ():",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "cd <checkout> && git merge is judged by the folder the session is in"
+}

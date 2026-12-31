@@ -1,0 +1,50 @@
+#!/bin/sh
+# cct-browser-guard [--own-capped-key] -- <command...>
+# The agent of a cell with a browser starts through this. A page can steer the agent, so the keys
+# that are REALLY in this box are checked here, at every start (a secret can be added after the
+# setting was made). A claude login is never allowed next to a browser; another key only when the
+# human said it is this cell's own and has a spend cap. The first process holds the box's own
+# environment; when it cannot be read, nothing starts. Names only are printed, never a value.
+# Login files of the engines in /state are refused too, whatever the human said about the key.
+set -eu
+own=0
+[ "${1:-}" = "--own-capped-key" ] && { own=1; shift; }
+[ "${1:-}" = "--" ] && [ "$#" -ge 2 ] || { echo "cct-browser-guard: usage" >&2; exit 64; }
+shift
+names=$( { tr '\0\n' '\n ' < /proc/1/environ; } 2>/dev/null | sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\)=..*/\1/p') || names=
+if [ -z "$names" ]; then
+  echo "cct-browser-guard: cannot read this box's environment: not starting" >&2
+  exit 78
+fi
+names="$names
+$(env | sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\)=..*/\1/p')"
+has() { printf '%s\n' "$names" | grep -qx "$1"; }
+for k in CLAUDE_CODE_OAUTH_TOKEN ANTHROPIC_API_KEY; do
+  if has "$k"; then
+    echo "cct-browser-guard: $k is in this cell: a cell with a browser never holds it." \
+      "Remove the secret and recreate the container, or set browser=off" >&2
+    exit 78
+  fi
+done
+# /state outlives the container, so a login can lie there as a file. Judged by name and size only,
+# never opened. opencode writes `{}` when it holds no login: 3 bytes or less is no login.
+home=${HOME:-/state}
+for f in .claude/.credentials.json .codex/auth.json .local/share/opencode/auth.json; do
+  [ -s "$home/$f" ] || continue
+  case $f in
+    *opencode*) [ "$(stat -L -c %s "$home/$f")" -gt 3 ] || continue ;;
+  esac
+  echo "cct-browser-guard: a login file is in this cell: $home/$f. A cell with a browser never" \
+    "holds one. The human moves the file out of the cell (do not delete it), or sets browser=off" >&2
+  exit 78
+done
+if [ "$own" = 0 ]; then
+  for k in OPENROUTER_API_KEY MISTRAL_API_KEY CCT_FETCH_TOKEN; do
+    if has "$k"; then
+      echo "cct-browser-guard: $k is in this cell and any page could get at it. Remove the" \
+        "secret and recreate the container, or the human sets browser_key=own-capped" >&2
+      exit 78
+    fi
+  done
+fi
+exec "$@"

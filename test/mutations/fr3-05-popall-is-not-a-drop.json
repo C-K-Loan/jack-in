@@ -1,0 +1,13 @@
+{
+  "id": "fr3-05-popall-is-not-a-drop",
+  "unit": "FR3",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "            held, verdict = False, \"popped\"  # the text moved into a human's input box",
+  "new": "            held, verdict = False, \"ran\"",
+  "tests": [
+    "test/test_fr3.py::test_fr3_03_fate_of_a_queued_payload"
+  ],
+  "note": "popAll while held is a drop.",
+  "after": ""
+}

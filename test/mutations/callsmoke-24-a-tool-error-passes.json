@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-24-a-tool-error-passes",
+  "unit": "CALLSMOKE",
+  "kind": "removal",
+  "file": "plugins/calls/smoke.py",
+  "old": "        if bad := smokeproof.tool_error(every, over=over):",
+  "new": "        if bad := None:",
+  "tests": [
+    "test/test_calls_smoke.py::test_a_tool_that_did_not_work_fails_also_when_the_reply_is_good"
+  ],
+  "note": "A tool error passes.",
+  "after": ""
+}

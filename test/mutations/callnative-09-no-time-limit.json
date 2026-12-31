@@ -1,0 +1,13 @@
+{
+  "id": "callnative-09-no-time-limit",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/native.py",
+  "old": "elif time.monotonic() >= stop:",
+  "new": "elif time.monotonic() >= stop + 40:",
+  "tests": [
+    "test/test_calls_native.py::test_a_command_that_takes_too_long_is_ended_with_its_children"
+  ],
+  "note": "A command may run far longer than its limit.",
+  "after": ""
+}

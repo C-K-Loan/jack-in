@@ -1,0 +1,13 @@
+{
+  "id": "wmic-02-transcribe-asks-no-mark",
+  "unit": "WIDGET",
+  "kind": "removal",
+  "file": "dash/srv/embed.py",
+  "old": "return _transcribe(h, A, app) if app.mic else _no(h, 404, \"not_found\", \"not found\")",
+  "new": "return _transcribe(h, A, app)",
+  "tests": [
+    "test/test_widget.py::test_only_a_marked_entry_opens_the_microphone"
+  ],
+  "note": "Any widget token could use the speech service.",
+  "after": ""
+}

@@ -1,0 +1,18 @@
+# SYNTHETIC 2026-12-21: claude's dangerous-removal permission dialog exactly as reported live on
+# the dash (P0: the auto-block countdown, the scrolled "↑ 9 more lines", the "tab to amend" footer,
+# options 1. Yes / 2. No with the cursor on Yes). Reconstructed from the report; the live pane was
+# never read, so the exact TUI glyphs may differ.
+Bash command
+
+   <command text, 9+ lines; the top is scrolled away>
+   ↑ 9 more lines
+
+ Claude Code can't be sure it read this command the way the shell will, so it can't rule out a dangerous removal...
+
+ ⚠ Claude Code will automatically block this request in 1:41
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ tab to amend · ctrl+x r to report unwanted prompt · esc to cancel

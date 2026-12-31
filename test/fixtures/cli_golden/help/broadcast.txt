@@ -1,0 +1,3 @@
+cct broadcast [--high] [--wake] [--on-wake] [--fleet f|--all|--tag t|<name>...] [--file f] [--dedup-key k] [--json] [--] <msg>
+  message every member of a fleet
+[exit 0]

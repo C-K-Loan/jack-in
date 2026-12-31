@@ -1,0 +1,13 @@
+{
+  "id": "callrecal-01-any-manifest-is-installed",
+  "unit": "CALLRECAL",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-recal",
+  "old": "sums is None or sha(sums) != want",
+  "new": "sums is None",
+  "tests": [
+    "test/test_call_recal.py::test_only_the_set_that_was_shown_is_installed"
+  ],
+  "note": "Root would install a set nobody looked at.",
+  "after": ":"
+}

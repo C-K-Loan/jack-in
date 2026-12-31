@@ -1,0 +1,13 @@
+{
+  "id": "callhost-13-no-end-after-a-refused-start",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-host",
+  "old": "        done = pressed(press(\"end\"))\n",
+  "new": "        done = {} if self.no_voice else pressed(press(\"end\"))\n",
+  "tests": [
+    "test/test_call_host.py::test_a_start_that_does_not_work_refuses_the_call"
+  ],
+  "note": "An older voice call would stay up in the app.",
+  "after": "        # after a start that clicked no voice button, finding no end button is no news"
+}

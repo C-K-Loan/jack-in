@@ -1,0 +1,26 @@
+{
+  "$comment": "<cct_dir>/inbox-items/<id>.json, one file per typed human-facing item (#61), written by `cct inbox post` (and `cct send-human`, kind fyi) and closed by `cct inbox done`. `kind` q = a question for the human, review = look at this (non-blocking), hard = a blocker (the poster's state is set to blocked too), fyi = heads-up. `artifacts` are absolute local paths the dash renders inline. Readers: the dash Inbox, `cct inbox`, `cct mcp` inbox_items. A record whose `status` is not `open` is history.",
+  "type": "object",
+  "required": ["v", "id", "kind", "from", "identifier", "fleet", "host", "text", "artifacts", "on", "status", "answer", "ts", "closed_ts"],
+  "properties": {
+    "v": {"type": "integer", "enum": [1]},
+    "id": {"type": "string", "pattern": "(q|review|hard|fyi)-[0-9a-f]{6,32}"},
+    "kind": {"type": "string", "enum": ["q", "review", "hard", "fyi"]},
+    "from": {"type": "string"},
+    "identifier": {"type": "string"},
+    "fleet": {"type": "string"},
+    "host": {"type": "string"},
+    "hostname": {"type": "string"},
+    "text": {"type": "string"},
+    "artifacts": {"type": "array", "items": {"type": "string", "pattern": "/.*"}},
+    "on": {"type": "string", "enum": ["human", "agent", "machine", "other"]},
+    "status": {"type": "string", "enum": ["open", "answered", "done"]},
+    "answer": {"type": "string"},
+    "ts": {"type": "string"},
+    "closed_ts": {"type": "string"},
+    "high": {"type": "boolean"},
+    "closed_by": {"type": "string"},
+    "note": {"type": "string"},
+    "claimed": {"type": "string"}
+  }
+}

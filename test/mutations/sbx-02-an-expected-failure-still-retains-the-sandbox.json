@@ -1,0 +1,13 @@
+{
+  "id": "sbx-02-an-expected-failure-still-retains-the-sandbox",
+  "unit": "SBX",
+  "kind": "removal",
+  "file": "test/conftest.py",
+  "old": "    failed = exitstatus != 0 and os.environ.get(\"CCT_SANDBOX_EXPECT_FAILURE\") != \"1\"",
+  "new": "    failed = exitstatus != 0",
+  "after": "",
+  "tests": [
+    "test/test_cov_harness.py::test_retire_sandbox_decides_from_exitstatus_hard_and_the_callers_expectation"
+  ],
+  "note": "THE SHOULD-FIX AS FOUND, reverted. Deciding retention from the exit code ALONE retains the sandbox of every SUCCESSFUL mutation kill, because a killed arm IS a non-zero exit -- so the retention exempts `mutate`, the very volume driver it was written for. cct-rev-lastact measured it on a real lane: 23 survivors, 21 of them inside LEG 3's 65s window against exactly 21 killed arms, one-to-one, and `mutate --all` would still have left ~233. Net as shipped was 67 of 90 retired. The caller declares the expectation (mutate sets CCT_SANDBOX_EXPECT_FAILURE) because only the caller knows a failure was the CORRECT outcome; the harness cannot tell a kill from a break by rc."
+}

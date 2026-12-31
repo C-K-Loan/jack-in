@@ -1,0 +1,13 @@
+{
+  "id": "clonepurge-05-removed-without-a-second-look",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "cct/transcriptpurge.py",
+  "old": "        if not goes:\n",
+  "new": "        if False:\n",
+  "tests": [
+    "test/test_backupflag.py::test_bf_39_the_folder_is_judged_again_at_the_removal"
+  ],
+  "note": "A line written after the plan would be deleted unread.",
+  "after": "            return why or \"it changed; not removed\""
+}

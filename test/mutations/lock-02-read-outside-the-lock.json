@@ -1,0 +1,13 @@
+{
+  "id": "lock-02-read-outside-the-lock",
+  "kind": "widening",
+  "file": "cct/status.py",
+  "old": "    with lock:\n        prev = record(cfg, name, identifier)\n        if closing and not (prev.get(\"task\") or prev.get(\"ref\")):",
+  "new": "    prev = record(cfg, name, identifier)\n    with lock:\n        if closing and not (prev.get(\"task\") or prev.get(\"ref\")):",
+  "tests": [
+    "test/test_stk.py::test_stk_16_both_verbs_read_and_write_inside_one_exclusive_lock"
+  ],
+  "note": "THE SUBTLER HALF, also reviewer-found and also surviving: the flock is still taken, so the code LOOKS correct, but the snapshot is read before it. Two writers then both read the old record and the second write silently discards the first's half. This is the shape a reader checking 'is there a lock?' cannot distinguish from the correct one, which is why the pin asserts the ORDER rather than the presence.",
+  "unit": "LOCK-PIN",
+  "after": ""
+}

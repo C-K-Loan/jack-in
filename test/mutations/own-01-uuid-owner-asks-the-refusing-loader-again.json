@@ -1,0 +1,13 @@
+{
+  "id": "own-01-uuid-owner-asks-the-refusing-loader-again",
+  "unit": "OWN",
+  "kind": "widening",
+  "file": "cct/mapping.py",
+  "old": "        m = read_json(path(cfg, n))  # raw: a newer schema is a record too, never a refusal\n",
+  "new": "        m = load(cfg, n)  # mutant: the forward-refusing loader is back\n",
+  "tests": [
+    "test/test_cov_unit.py::test_own_01_uuid_owner_never_refuses_a_newer_record_and_still_finds_the_owner"
+  ],
+  "note": "load() raises VER-03 on a record from a newer cct; one such record then fails every upsert that carries a uuid. OWN-01 plants one and expects the bystander spawn to succeed.",
+  "after": "        if isinstance(m, dict) and m.get(\"uuid\") == uuid:"
+}

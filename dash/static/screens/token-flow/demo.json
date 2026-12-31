@@ -1,0 +1,10 @@
+{"week_left": 61, "orgs": [
+  {"name": "Studio", "fleets": [
+    {"name": "atlas", "agents": [["atlas-lead", 0.42], ["atlas-api", 0.31], ["atlas-tests", 0.18]]},
+    {"name": "harbor", "agents": [["harbor-lead", 0.22], ["harbor-docs", 0.12]]}]},
+  {"name": "Research", "fleets": [
+    {"name": "quill", "agents": [["quill-lead", 0.35], ["quill-bench", 0.27], ["quill-data", 0.09]]}]},
+  {"name": "Home", "fleets": [
+    {"name": "orchard", "agents": [["orchard-lead", 0.14], ["orchard-ui", 0.11]]},
+    {"name": "lantern", "agents": [["lantern-build", 0.08]]}]}
+]}

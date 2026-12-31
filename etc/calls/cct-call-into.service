@@ -1,0 +1,21 @@
+# The sound of a call into the Claude app on this computer's own desktop (docs/CALLS-BRIDGE.md, "A call into a session").
+# A user unit, nothing of root's: ~/.config/systemd/user/cct-call-into.service. The program lies in ~/.local/libexec with
+# cct-call-host beside it.
+[Unit]
+Description=cct calls: the sound of a call into the Claude app here
+After=pipewire-pulse.service wireplumber.service
+
+[Service]
+ExecStart=%h/.local/libexec/cct-call-into
+Restart=always
+RestartSec=1
+RuntimeDirectory=cct-call-into
+RuntimeDirectoryMode=0700
+# A stop: only the service gets the signal, since it still has to press the end button. Whatever is left then, or after a
+# crash, is killed with the unit; the ways to the human's own microphone also end by themselves with the service.
+KillMode=mixed
+TimeoutStopSec=45
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,13 @@
+{
+  "id": "clu-08-a-name-this-host-knows-is-routed-away",
+  "unit": "CLU",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "    if world.mapping(local) or world.has_live(local):\n        return target, False\n    host = None if where.already_routed(cfg) else cluster.route(cfg, local)",
+  "new": "    host = None if where.already_routed(cfg) else cluster.route(cfg, local)",
+  "after": "",
+  "tests": [
+    "test/test_clu.py::test_clu_12_a_name_this_host_knows_is_never_routed_away"
+  ],
+  "note": "Locality is the only tiebreak U1 has, and it is structural: the hook sits BEHIND the local authority. Remove the check and a peer's stale row beats this host's own live session, which is both a misroute and the exact inversion of the design's prefer-live intent. Note what the arm does NOT do: it keeps cluster.route, so the mutant still looks like 'ask the cluster first', the plausible reading of universal names."
+}

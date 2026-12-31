@@ -1,0 +1,13 @@
+{
+  "id": "cbr-31-a-desktop-is-no-loosening",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/cellbrowser.py",
+  "old": "    \"browser\": (\"off\", \"headless\", \"desktop\"),",
+  "new": "    \"browser\": (\"off\", \"desktop\", \"headless\"),",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_30_a_desktop_is_one_step_looser_with_the_same_refusals"
+  ],
+  "note": "Each step up is the human's.",
+  "after": ""
+}

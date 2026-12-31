@@ -1,0 +1,13 @@
+{
+  "id": "db-14-the-test-store-ships-in-production",
+  "unit": "DB-122",
+  "kind": "widening",
+  "file": "cct/db.py",
+  "old": "    if cfg.test_mode:\n        vocab[TEST_STORE] = {\"set\": _op_test_set}",
+  "new": "    if True:\n        vocab[TEST_STORE] = {\"set\": _op_test_set}",
+  "tests": [
+    "test/test_db.py::test_db_24_a_class_b_store_upserts_last_in_file_order_wins"
+  ],
+  "note": "The `_test` class-B store exists under CCT_TEST_MODE only; a production primary must refuse its ops as unknown.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "sorg-01-spawn-does-not-export-the-origin",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    env_pass[\"CCT_SEND_ORIGIN\"] = name\n",
+  "new": "",
+  "tests": [
+    "test/test_snd.py::test_snd_47_spawn_exports_the_origin_and_a_rename_moves_it"
+  ],
+  "note": "The LAUNCH env half deleted: the process started now never learns its own identity, so a helper it launches inherits nothing and falls back to the process-tree walk - which is the exact path that reads a detached helper as the bare human. Pinned from /proc, because new-session -e is invisible to tmux show-environment.",
+  "unit": "SEND-ORIGIN",
+  "after": "    launched_at = time.time()"
+}

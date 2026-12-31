@@ -1,0 +1,4 @@
+#!/bin/sh
+# cct clipboard shim (#83): Ctrl+V in a remote pane reads the attached workstation's clipboard.
+# Only on PATH for panes cct spawns; see cct/clip.py. Anything it does not own goes to the real wl-paste.
+exec "$(dirname "$(readlink -f "$0")")/../../bin/cct" _clip-shim wl-paste "$@"

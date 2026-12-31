@@ -1,0 +1,13 @@
+{
+  "id": "callswitch-16-a-caller-who-left-in-the-looks-is-taken",
+  "unit": "CALLSWITCH",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-into",
+  "old": "        if left(conn):  # or during the looks",
+  "new": "        if False:  # or during the looks",
+  "after": ": nothing was pressed yet",
+  "tests": [
+    "test/test_call_into.py::test_a_caller_who_left_during_the_looks_starts_no_call"
+  ],
+  "note": "the button on the desktop is pressed for nobody."
+}

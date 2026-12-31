@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PR review</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div id="where"></div>
+  <h1 id="title"></h1>
+  <div id="meta"></div>
+  <p id="summary"></p>
+</header>
+<main>
+  <nav id="files" aria-label="Changed files"></nav>
+  <section id="diff">
+    <div id="filebar"><div id="path"></div><div id="note"></div></div>
+    <div id="code"></div>
+  </section>
+</main>
+<footer>Up and down arrows: previous and next file</footer>
+<script src="app.js"></script>
+</body>
+</html>

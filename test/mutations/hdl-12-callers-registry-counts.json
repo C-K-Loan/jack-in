@@ -1,0 +1,13 @@
+{
+  "id": "hdl-12-callers-registry-counts",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "is_headless_name(Cfg.from_env(own), name)",
+  "new": "is_headless_name(cfg, name)",
+  "tests": [
+    "test/test_headless.py::test_hd_23_not_under_an_agent_and_only_the_accounts_own_registry"
+  ],
+  "note": "REMOVAL: callers registry counts",
+  "after": ":"
+}

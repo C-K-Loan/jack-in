@@ -1,0 +1,13 @@
+{
+  "id": "calltwin-10-the-check-runs-before-the-limit",
+  "unit": "CALLTWIN",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "        elif self._too_many():  # before the check",
+  "new": "        elif False:  # before the check",
+  "tests": [
+    "test/test_calls_toolsock.py::test_a_clone_is_checked_no_more_often_than_it_is_answered"
+  ],
+  "note": "The check is limited.",
+  "after": ": each one runs cct and holds this thread"
+}

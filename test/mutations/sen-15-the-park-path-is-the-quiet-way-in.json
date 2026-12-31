@@ -1,0 +1,13 @@
+{
+  "id": "sen-15-the-park-path-is-the-quiet-way-in",
+  "unit": "SEN",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    alerts.note_unknown_sender(\n        cfg,\n        world,\n        target=target,\n        text=msg,\n        sender=sender_now,\n        provenance=prov_now,\n        kind=kind,\n    )\n",
+  "new": "",
+  "tests": [
+    "test/test_sen.py::test_sen_11_every_delivery_site_alarms"
+  ],
+  "note": "KIND=removal: `cct send --on-wake` parks mail that is drained on wake -- an accepted delivery -- so leaving the hook out makes --on-wake the silent route for an unidentified sender.",
+  "after": "    base = _attrib_base(cfg, from_override, sender_now)"
+}

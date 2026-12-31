@@ -1,0 +1,13 @@
+{
+  "id": "cfs-02-the-kill-switch-is-refused-for-a-store-name",
+  "kind": "removal",
+  "file": "cct/config.py",
+  "old": "    if db_on and unknown:",
+  "new": "    if unknown:",
+  "tests": [
+    "test/test_cfg.py::test_cfg_21_a_store_that_does_not_exist_is_refused_with_the_db_on"
+  ],
+  "note": "CCT_DB=off must work whatever CCT_DB_STORES says: no store is read then.",
+  "unit": "CFS",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "sen-11-a-multi-match-peer-is-picked-not-refused",
+  "unit": "SEN",
+  "kind": "widening",
+  "file": "cct/provenance.py",
+  "old": "        return self.candidates[0] if len(self.candidates) == 1 else \"\"",
+  "new": "        return self.candidates[0] if self.candidates else \"\"",
+  "tests": [
+    "test/test_sen.py::test_sen_10_a_multi_match_peer_stays_bare_but_is_recorded"
+  ],
+  "note": "KIND=widening: two matching aliases resolve to whichever sorted first, re-importing _bridge_host's original line-order nondeterminism (a ACME hop reading as `mac`) into the one label that propagates into bus rows. Zero matches and several matches both mean 'cannot say'.",
+  "after": ""
+}

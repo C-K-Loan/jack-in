@@ -1,0 +1,13 @@
+{
+  "id": "dbsm-07-receipt-uses-stale-replica",
+  "unit": "DBSM",
+  "kind": "removal",
+  "file": "cct/dbsmall.py",
+  "old": "        if int(db.replica_meta(cfg).get(\"seq\") or 0) < seq:",
+  "new": "        if False:",
+  "tests": [
+    "test/test_dbsmall.py::test_dbsm_06_remote_receipt_after_no_inline_snapshot_and_outage"
+  ],
+  "note": "A committed write needs its exact receipt even when the inline snapshot was absent.",
+  "after": ""
+}

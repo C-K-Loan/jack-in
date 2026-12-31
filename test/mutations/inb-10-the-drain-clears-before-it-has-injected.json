@@ -1,0 +1,13 @@
+{
+  "id": "inb-10-the-drain-clears-before-it-has-injected",
+  "kind": "removal",
+  "file": "cct/inbox.py",
+  "old": "            injected = 0\n            gone: set[int] = set()  # indexes in `parked` that were typed\n            for idx, rec in enumerate(parked):\n",
+  "new": "            clear(cfg, name)  # mutant: the file is gone before a single row is typed\n            injected = 0\n            gone: set[int] = set()  # indexes in `parked` that were typed\n            for idx, rec in enumerate(parked):\n",
+  "tests": [
+    "test/test_inb.py::test_inb_12_a_crash_mid_drain_leaves_every_row_on_disk"
+  ],
+  "note": "READ-THEN-CLEAR is the whole ordering guarantee, and USER's rule is 'duplicates preferred over loss'. This mutant clears FIRST, which is the LOSS direction: a crash part-way through the loop takes every row that had not been injected yet, and the evidence deletes itself, so nobody ever finds out. The cost of the real ordering is duplicates of the rows that did land, which the architect accepted (pop-per-message WITHDRAWN as not worth a rebuild to bound duplication to one message). I had earlier declared this property UNARMABLE for want of a crash to simulate; the architect's requirement for a mid-drain kill test is exactly what made it armable, so the declaration was wrong and this arm replaces it. The killing test injects the crash at row TWO and ASSERTS that depth, so an early-clearing mutant cannot pass by accident on an empty or single-row queue. ANCHOR RE-AIMED when the drain body moved under `with throttle(cfg):`: the lock fix re-indented this whole block by four spaces, so the old anchor matched zero times and the runner reported ANCHOR_STALE rather than scoring a verdict on an arm that never applied. Third displaced anchor in two units (cdx-01, rev-03, this one) -- an anchor is a dependency on surrounding text, and re-indentation displaces every one inside the block it wraps. ANCHOR RE-AIMED AGAIN at the fix sha: the F4 injected-counter added lines inside the very loop this anchor covers. FOURTH displaced anchor in three units (cdx-01, rev-03, this one twice) -- an anchor is a dependency on surrounding text, so it is displaced by a re-indent AND by any edit inside the block it spans. RE-ANCHORED 2026-11-03: the loop now sits one level deeper (inside the inbox-file lock) and the mutant inserts an EARLY clear ahead of it rather than moving the late one, so the anchor is the two-line loop head and stays valid whatever else the loop body grows. RE-ANCHORED 2026-12-07 (B7): the loop head gained the `gone` set and enumerate.",
+  "unit": "ON-WAKE-INBOX",
+  "after": "                sender = str(rec.get(\"from\") or \"unknown\")"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbs-18-acknowledged-alias-marker-never-retired",
+  "unit": "DBS",
+  "kind": "removal",
+  "file": "cct/dbstatus.py",
+  "old": "                elif outcome:\n                    os.unlink(path)",
+  "new": "                elif outcome:\n                    pass  # mutant",
+  "tests": [
+    "test/test_dbstatus.py::test_dbs_20_acknowledged_alias_marker_never_masks_a_newer_row"
+  ],
+  "note": "Acknowledged alias markers must be retired even after their original row disappears.",
+  "after": ""
+}

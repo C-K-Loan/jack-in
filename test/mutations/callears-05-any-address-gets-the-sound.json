@@ -1,0 +1,13 @@
+{
+  "id": "callears-05-any-address-gets-the-sound",
+  "unit": "CALLEARS",
+  "kind": "widening",
+  "file": "plugins/calls/dash.py",
+  "old": "if not all(map(_tailnet_or_loopback, found)):",
+  "new": "if False:",
+  "tests": [
+    "test/test_calls_ears.py::test_the_sound_goes_only_to_this_computer_or_the_tailnet"
+  ],
+  "note": "The call's sound goes to any address.",
+  "after": ""
+}

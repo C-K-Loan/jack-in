@@ -1,0 +1,13 @@
+{
+  "id": "inx-90-the-refusal-wording-drifts",
+  "unit": "INX",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "                f\"cct inbox done: poster host '{host}' is not configured in \"\n",
+  "new": "                f\"cct inbox done: host {host} unknown in \"  # mutant: reworded refusal\n",
+  "tests": [
+    "test/test_inx_host.py::test_remote_done_refusal_wording_is_pinned_for_the_dash_regex"
+  ],
+  "note": "The dash's #89 regex matches 'poster host ... is not configured'; the engine wording is pinned by a test so a reword cannot silently re-enable retry-forever.",
+  "after": "                f\"{remote.hosts_file(cfg)}; item remains open\","
+}

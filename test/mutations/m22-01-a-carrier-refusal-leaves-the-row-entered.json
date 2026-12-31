@@ -1,0 +1,13 @@
+{
+  "id": "m22-01-a-carrier-refusal-leaves-the-row-entered",
+  "unit": "M22",
+  "kind": "removal",
+  "file": "cct/outbox.py",
+  "old": "            unenter(cfg, name, msg_id)\n",
+  "new": "            pass\n",
+  "tests": [
+    "test/test_m22.py::test_m22a_a_guard_refusal_in_the_carrier_leaves_the_row_open_not_entered"
+  ],
+  "note": "a refused replay kept the row ENTERED, so each later send waited out the verify window (M22 A, ~7 s per send).",
+  "after": "        raise"
+}

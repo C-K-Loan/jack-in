@@ -1,0 +1,13 @@
+{
+  "id": "callnative-19-a-private-need-is-shown",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/tools.py",
+  "old": "if not _sender_hidden(cfg, who):\n                text",
+  "new": "if True:\n                text",
+  "tests": [
+    "test/test_calls_tools.py::test_what_waits_for_the_human_blockers_first"
+  ],
+  "note": "A decision a private agent asks for is read out.",
+  "after": " = \": \".join(str(need[k]) for k in (\"item\", \"why\") if need.get(k))"
+}

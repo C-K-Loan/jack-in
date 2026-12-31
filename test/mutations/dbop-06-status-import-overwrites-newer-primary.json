@@ -1,0 +1,13 @@
+{
+  "id": "dbop-06-status-import-overwrites-newer-primary",
+  "unit": "DBOP",
+  "kind": "removal",
+  "file": "cct/dbstatus.py",
+  "old": "        return _stamp(body[\"updated_at\"]) <= _stamp(latest[\"updated_at\"])",
+  "new": "        return False",
+  "tests": [
+    "test/test_dbops.py::test_dbop_06_status_import_cannot_clobber_newer_primary_or_tombstone"
+  ],
+  "note": "The primary rechecks import freshness after preview; equal and older records cannot win.",
+  "after": ""
+}

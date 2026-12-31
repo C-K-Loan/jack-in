@@ -1,0 +1,13 @@
+{
+  "id": "crto-10-only-cct-errors-are-caught",
+  "unit": "CRTO",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "except Exception as exc:  # noqa: BLE001",
+  "new": "except CctError as exc:  # noqa: BLE001",
+  "tests": [
+    "test/test_cellreport.py::test_cr_32_a_failed_lookup_means_nothing_is_sent"
+  ],
+  "note": "SecretError is no CctError: the thread would die without a log line.",
+  "after": " -- SecretError, sqlite, a damaged store: all \"no\""
+}

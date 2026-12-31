@@ -1,0 +1,13 @@
+{
+  "id": "tru-09-a-switch-does-not-pre-trust-the-new-account",
+  "unit": "TRU",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    _pretrust_cwd(cfg, eng, env_prefix, scwd)",
+  "new": "",
+  "after": "",
+  "tests": [
+    "test/test_tru.py::test_tru_13_a_switch_pre_trusts_in_the_new_accounts_config"
+  ],
+  "note": "KIND=removal: a switch moves the session to a DIFFERENT config home, so the cwd trusted under the old account is unknown to the new one and the respawn parks exactly like a fresh spawn. This is the case the whole account-aware requirement exists for, and the default-account entry still being present makes the mutant look fine. RE-AIMED (RLK, 2026-11-09): the call now takes the gated `scwd` instead of `m.get(\"cwd\") or cfg.agent_root`, so the anchor moved; the payload is unchanged, this arm still deletes the pre-trust and TRU-13 still has to catch it."
+}

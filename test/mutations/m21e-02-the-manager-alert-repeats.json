@@ -1,0 +1,13 @@
+{
+  "id": "m21e-02-the-manager-alert-repeats",
+  "unit": "M21e",
+  "kind": "widening",
+  "file": "cct/boxstuck.py",
+  "old": "        rec[\"alerted\"] = True  # claimed BEFORE the send: an alert never repeats\n",
+  "new": "        rec[\"alerted\"] = False  # claimed BEFORE the send: an alert never repeats\n",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_boxstuck_flags_when_the_text_spans_the_threshold_and_alerts_the_manager_once"
+  ],
+  "note": "the manager is alerted ONCE per stuck episode.",
+  "after": "        _write(cfg, name, rec)"
+}

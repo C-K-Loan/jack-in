@@ -1,0 +1,13 @@
+{
+ "id": "callpage-02-a-bad-list-is-none",
+ "unit": "CALLINTO",
+ "kind": "removal",
+ "file": "plugins/calls/dash.py",
+ "old": "        return {\"into_bad\": True}",
+ "new": "        return {}",
+ "after": "",
+ "tests": [
+  "test/test_calls_into.py::test_the_page_is_told_the_names_only_and_a_bad_list_is_not_none"
+ ],
+ "note": "an unusable list is said, not shown as no list."
+}

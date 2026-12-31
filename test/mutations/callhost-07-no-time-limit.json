@@ -1,0 +1,13 @@
+{
+  "id": "callhost-07-no-time-limit",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-host",
+  "old": "if now - self.t0 > LIMIT_S:",
+  "new": "if now < self.t0:",
+  "tests": [
+    "test/test_call_host.py::test_the_time_limit"
+  ],
+  "note": "A forgotten call would run for ever.",
+  "after": ""
+}

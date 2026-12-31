@@ -1,0 +1,13 @@
+{
+  "id": "sen-19-the-name-anchor-matches-before-a-trailing-newline",
+  "unit": "SEN",
+  "kind": "widening",
+  "file": "cct/names.py",
+  "old": "_NAME_RE = re.compile(r\"^[a-z0-9][a-z0-9-]*\\Z\")",
+  "new": "_NAME_RE = re.compile(r\"^[a-z0-9][a-z0-9-]*$\")",
+  "after": "",
+  "tests": [
+    "test/test_sen.py::test_sen_20_no_spelling_can_normalise_onto_a_reserved_name"
+  ],
+  "note": "KIND=widening: restores `$`, which in Python matches at end-of-string OR JUST BEFORE A TRAILING NEWLINE, so the single RES-23 choke point accepts one illegal character in one position again. Measured blast radius at cad4a9a by cct-rev-lastact: 43 of 46 RESERVED_NAMES become spawnable via their newline spelling, worst of them `user` -- the HUMAN's identity, which an agent could then occupy and resolve by ancestry under, the ladder's own stated worst case. The 3 survivors resist only because validate_name rejects a leading underscore, so the reservation mechanism protects zero names on its own. tmux STRIPS the trailing newline when storing a session name, so the created session is EXACTLY the reserved identity: the validator judged a spelling the system does not keep. Killed by a test quantified over RESERVED_NAMES itself, so a future reservation inherits the pin rather than the hole."
+}

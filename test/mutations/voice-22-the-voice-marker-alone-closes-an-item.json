@@ -1,0 +1,13 @@
+{
+  "id": "voice-22-the-voice-marker-alone-closes-an-item",
+  "unit": "VOICE",
+  "kind": "widening",
+  "file": "cct/items.py",
+  "old": "        if not strict and display.voice_via_ok(cfg):\n",
+  "new": "        if not strict and cfg.env.get(display.VOICE_VIA_ENV):\n",
+  "tests": [
+    "test/test_voice.py::test_voice_21_only_the_token_outside_any_session_closes_an_item"
+  ],
+  "note": "Any process can set an environment variable; the secret token is the proof.",
+  "after": "            return HUMAN"
+}

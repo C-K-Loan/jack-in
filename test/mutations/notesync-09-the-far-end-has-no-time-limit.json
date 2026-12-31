@@ -1,0 +1,13 @@
+{
+  "id": "notesync-09-the-far-end-has-no-time-limit",
+  "unit": "NOTESYNC",
+  "kind": "removal",
+  "file": "etc/notes-sync/receive.py",
+  "old": "    signal.alarm(LIMIT)\n",
+  "new": "",
+  "tests": [
+    "test/test_notes_sync.py::test_the_other_side_has_its_own_time_limit"
+  ],
+  "note": "A hung receiver would keep the lock.",
+  "after": "    try:"
+}

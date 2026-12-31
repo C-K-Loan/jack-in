@@ -1,0 +1,13 @@
+{
+  "id": "tele-15-interrupt-leaves-agent-down",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "    except BaseException:  # Ctrl-C and OS errors too: the agent must not stay down",
+  "new": "    except CctError:",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_any_failure_after_the_kill_resumes_the_source"
+  ],
+  "note": "a killed agent stays down after Ctrl-C"
+}

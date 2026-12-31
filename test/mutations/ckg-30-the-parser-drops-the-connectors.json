@@ -1,0 +1,13 @@
+{
+  "id": "ckg-30-the-parser-drops-the-connectors",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/killguard.py",
+  "old": "cur = _Seg(producer=list(producer), seps=seps, array=in_array)",
+  "new": "cur = _Seg(producer=list(producer), array=in_array)",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_allowed"
+  ],
+  "note": "without them && and ; look the same"
+}

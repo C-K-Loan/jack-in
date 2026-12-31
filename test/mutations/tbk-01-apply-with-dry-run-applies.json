@@ -1,0 +1,13 @@
+{
+  "id": "tbk-01-apply-with-dry-run-applies",
+  "unit": "TBK",
+  "kind": "removal",
+  "file": "cct/transcriptbackup.py",
+  "old": "if \"--apply\" in argv and \"--dry-run\" in argv:",
+  "new": "if False:",
+  "tests": [
+    "test/test_transcriptbackup.py::test_apply_with_dry_run_refuses_and_reaches_no_verb"
+  ],
+  "note": "--apply with --dry-run must refuse, never apply",
+  "after": "  # purge deletes: never pick one of the two"
+}

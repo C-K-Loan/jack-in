@@ -1,0 +1,13 @@
+{
+  "id": "hpr-01-humanproof-not-root-owned-os-lstat-proof-dir",
+  "unit": "HPR",
+  "kind": "removal",
+  "file": "cct/humanproof.py",
+  "old": "        if not _root_owned(os.lstat(PROOF_DIR))",
+  "new": "        if (not _root_owned(os.lstat(PROOF_DIR))) and False",
+  "tests": [
+    "test/test_humanproof.py::test_hp_06_a_dir_that_is_not_roots_is_refused"
+  ],
+  "note": "REMOVAL: the guard `not _root_owned(os.lstat(PROOF_DIR))` never fires, so `return False` is skipped.",
+  "after": ":"
+}

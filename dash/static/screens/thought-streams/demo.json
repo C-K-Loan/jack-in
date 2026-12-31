@@ -1,0 +1,43 @@
+{"schema": 1, "demo": true,
+ "taxonomy": [
+  {"id": "s0", "name": "Atlas docs"},
+  {"id": "s1", "name": "Harbor backup"},
+  {"id": "s2", "name": "Quill review"},
+  {"id": "s3", "name": "Orchard data"},
+  {"id": "s4", "name": "Lantern mobile"}
+ ],
+ "days": [
+  {"date": "2030-03-04", "entries": [
+   {"t": 1898843400, "streams": ["s0", "s2"], "kind": "request", "key": true, "title": "Draft the release notes"},
+   {"t": 1898845140, "streams": ["s3"], "kind": "update", "key": false, "title": "Move the nightly backup to the second disk"},
+   {"t": 1898846880, "streams": ["s1"], "kind": "shaping prompt", "key": false, "title": "Review the migration guide before it ships"},
+   {"t": 1898848020, "streams": ["s4"], "kind": "decision", "key": false, "title": "Plot the weekly yield chart"},
+   {"t": 1898849760, "streams": ["s2"], "kind": "request", "key": true, "title": "Make the empty state say what to do next"},
+   {"t": 1898850900, "streams": ["s0"], "kind": "update", "key": false, "title": "Trim the sidebar to six clear groups"},
+   {"t": 1898852640, "streams": ["s3", "s0"], "kind": "shaping prompt", "key": false, "title": "Rerun the restore drill and time it"},
+   {"t": 1898854380, "streams": ["s1"], "kind": "decision", "key": false, "title": "Compare both caching strategies on sample data"},
+   {"t": 1898855520, "streams": ["s4"], "kind": "request", "key": true, "title": "Fix the flaky login test"},
+   {"t": 1898857260, "streams": ["s2"], "kind": "update", "key": false, "title": "Add an export to the invoice page"},
+   {"t": 1898858400, "streams": ["s0"], "kind": "shaping prompt", "key": false, "title": "Keep the old link working after the rename"},
+   {"t": 1898860140, "streams": ["s3"], "kind": "decision", "key": false, "title": "Decide: formal or friendly tone?"},
+   {"t": 1898861880, "streams": ["s1", "s3"], "kind": "request", "key": true, "title": "Cache the thumbnails so the gallery opens at once"},
+   {"t": 1898863020, "streams": ["s4"], "kind": "update", "key": false, "title": "Split the importer into a parser and a writer"}
+  ]},
+  {"date": "2030-03-05", "entries": [
+   {"t": 1898929800, "streams": ["s1", "s3"], "kind": "update", "key": true, "title": "Plot the weekly yield chart"},
+   {"t": 1898931540, "streams": ["s4"], "kind": "shaping prompt", "key": false, "title": "Make the empty state say what to do next"},
+   {"t": 1898933280, "streams": ["s2"], "kind": "decision", "key": false, "title": "Trim the sidebar to six clear groups"},
+   {"t": 1898934420, "streams": ["s0"], "kind": "request", "key": false, "title": "Rerun the restore drill and time it"},
+   {"t": 1898936160, "streams": ["s3"], "kind": "update", "key": true, "title": "Compare both caching strategies on sample data"},
+   {"t": 1898937300, "streams": ["s1"], "kind": "shaping prompt", "key": false, "title": "Fix the flaky login test"},
+   {"t": 1898939040, "streams": ["s4", "s1"], "kind": "decision", "key": false, "title": "Add an export to the invoice page"},
+   {"t": 1898940780, "streams": ["s2"], "kind": "request", "key": false, "title": "Keep the old link working after the rename"},
+   {"t": 1898941920, "streams": ["s0"], "kind": "update", "key": true, "title": "Decide: formal or friendly tone?"},
+   {"t": 1898943660, "streams": ["s3"], "kind": "shaping prompt", "key": false, "title": "Cache the thumbnails so the gallery opens at once"},
+   {"t": 1898944800, "streams": ["s1"], "kind": "decision", "key": false, "title": "Split the importer into a parser and a writer"},
+   {"t": 1898946540, "streams": ["s4"], "kind": "request", "key": false, "title": "Draft the release notes"},
+   {"t": 1898948280, "streams": ["s2", "s4"], "kind": "update", "key": true, "title": "Move the nightly backup to the second disk"},
+   {"t": 1898949420, "streams": ["s0"], "kind": "shaping prompt", "key": false, "title": "Review the migration guide before it ships"}
+  ]}
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cap-12-no-judgement-is-accepted",
+  "unit": "CAP",
+  "kind": "removal",
+  "file": "cct/dbsmall.py",
+  "old": "    if not isinstance(seen, dict) or any(",
+  "new": "    if isinstance(seen, dict) and any(",
+  "tests": [
+    "test/test_settings_cell_gate.py::test_scg_16_a_cell_key_without_a_judgement_is_refused"
+  ],
+  "note": "An older sender, or a hand-made op, says nothing about what it judged.",
+  "after": "seen.get(k) != v for k, v in own.items()):"
+}

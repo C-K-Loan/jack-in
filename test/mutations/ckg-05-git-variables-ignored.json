@@ -1,0 +1,14 @@
+{
+  "id": "ckg-05-git-variables-ignored",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "        for name in _GIT_ENV:",
+  "new": "        for name in ():",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused",
+    "test/test_checkoutguard.py::test_ckg_git_variables_of_the_session_count"
+  ],
+  "note": "GIT_DIR/GIT_WORK_TREE naming the checkout, set in the command or in the session"
+}

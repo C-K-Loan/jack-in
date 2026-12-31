@@ -1,0 +1,15 @@
+# SYNTHETIC (P0 2026-12-15): AskUserQuestion, Other row focused and typed in: no cursor glyph, footer 'Enter to submit'
+────────────────────────────────────────────────────────────────────────
+ ☐ Library
+
+Which library should we use?
+
+  1. React
+     A UI library
+  2. Vue
+     Another one
+  3. my own answer▌
+────────────────────────────────────────────────────────────────────────
+  4. Chat about this
+
+Enter to submit · Esc to cancel

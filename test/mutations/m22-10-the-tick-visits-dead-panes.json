@@ -1,0 +1,13 @@
+{
+  "id": "m22-10-the-tick-visits-dead-panes",
+  "unit": "M22",
+  "kind": "widening",
+  "file": "cct/monitor.py",
+  "old": "        if name not in live:\n            continue\n",
+  "new": "",
+  "tests": [
+    "test/test_m22_tick.py::test_m22a_the_tick_skips_dead_panes_and_costs_nothing_when_nothing_is_parked"
+  ],
+  "note": "a journal file for a session that is gone was classified (M22 A).",
+  "after": "        visited += 1"
+}

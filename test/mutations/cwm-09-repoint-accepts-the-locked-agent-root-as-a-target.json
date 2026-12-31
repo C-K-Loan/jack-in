@@ -1,0 +1,13 @@
+{
+  "id": "cwm-09-repoint-accepts-the-locked-agent-root-as-a-target",
+  "unit": "CWM",
+  "kind": "removal",
+  "file": "cct/cwdmig.py",
+  "old": "    if _is_root(cfg, t):",
+  "new": "    if False:",
+  "tests": [
+    "test/test_cwm.py::test_cwm_18_repoint_refuses_a_target_a_session_could_not_work_in"
+  ],
+  "note": "KIND=removal: the verb that exists to repair a bare-root cwd will now write one, so the repair records the very value it was invoked to remove.",
+  "after": ""
+}

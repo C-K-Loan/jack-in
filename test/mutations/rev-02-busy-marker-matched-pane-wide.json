@@ -1,0 +1,13 @@
+{
+  "id": "rev-02-busy-marker-matched-pane-wide",
+  "unit": "REVIVE-WAIT",
+  "kind": "widening",
+  "file": "cct/engines.py",
+  "old": "        if any(m in ln for m in busy_marks):\n            return \"cooking\"",
+  "new": "        if any(m in low for m in busy_marks):\n            return \"cooking\"",
+  "tests": [
+    "test/test_rev.py::test_rev_01b_prose_about_compaction_is_not_a_busy_state"
+  ],
+  "note": "WIDENING from PER-ROW to pane-wide: prose ABOUT compaction - a transcript, this source in an editor, cct's own scrollback - makes a live idle session read busy. The AR2 lookalike lesson; the ladder scans rows for exactly this reason.",
+  "after": ""
+}

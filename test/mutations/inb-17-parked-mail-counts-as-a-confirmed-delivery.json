@@ -1,0 +1,13 @@
+{
+  "id": "inb-17-parked-mail-counts-as-a-confirmed-delivery",
+  "kind": "removal",
+  "file": "_scripts/bus_unconfirmed_rate.py",
+  "old": "        elif status == \"parked-on-wake\":\n            # INB/F3: a parked row is ACCEPTED, NOT DELIVERED, and it used to fall into the\n            # `confirmed` remainder below -- so the metric that exists to count undelivered\n            # messages reported the one status meaning \"never delivered\" as delivered\n            # (measured: 2 of 5 synthetic rows parked -> \"confirmed 3 = 60.0%\").\n            # Counted in its own bucket and subtracted from confirmed, rather than dropped\n            # from `total`: the send happened and the operator asked for it, so hiding it\n            # would understate how much of the fleet's traffic is still in flight.\n            parked += 1\n",
+  "new": "",
+  "tests": [
+    "test/test_inb.py::test_inb_26_parked_mail_is_not_counted_as_a_confirmed_delivery"
+  ],
+  "note": "The metric that exists to measure UNDELIVERED messages reported the one status meaning 'accepted, never delivered' as delivered: parked rows fell into the confirmed = total - unconfirmed - queued remainder (measured on 5 synthetic rows, 2 parked: 'confirmed 3 = 60.0%'). A NEW BUS STATUS HAS ITS OWN CONSUMER LIST, which is a FIFTH place beyond the four a new STORE must register -- and that list has exactly one entry today, which is what made it cheap to miss and cheap to fix. RE-AIMED 2026-10-20: the follow-up sha moved this bucketing out of `main` into `_counts` (ruff C901, main hit 13 > 12 once the send-kind filter was added), which DEDENTED the block from 12 spaces to 8 and made the anchor match 0x. The block is otherwise verbatim and the property is unchanged.",
+  "unit": "ON-WAKE-INBOX",
+  "after": "        elif status == \"held-by-inbound-gate\":"
+}

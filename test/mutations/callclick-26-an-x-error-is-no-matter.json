@@ -1,0 +1,13 @@
+{
+  "id": "callclick-26-an-x-error-is-no-matter",
+  "unit": "CALLCLICK",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into-press",
+  "old": "        if self.unsure():\n            raise Torn(\"a window changed just before the click\")\n",
+  "new": "",
+  "after": "        self.dog.tell(b\"d\")",
+  "tests": [
+    "test/test_call_into_press.py::test_an_x_error_just_before_the_click_is_no_click"
+  ],
+  "note": "a click after an error."
+}

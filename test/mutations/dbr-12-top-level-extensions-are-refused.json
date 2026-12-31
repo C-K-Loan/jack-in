@@ -1,0 +1,13 @@
+{
+  "id": "dbr-12-top-level-extensions-are-refused",
+  "unit": "DBR",
+  "kind": "removal",
+  "file": "cct/dbreports.py",
+  "old": "    unknown = _check_rows(rep)",
+  "new": "    unknown = [str(k) for k in rep.keys() - _HEAD] + _check_rows(rep)",
+  "tests": [
+    "test/test_dbreports.py::test_dbr_12_top_level_extensions_survive_script_import_merge_and_mirrors"
+  ],
+  "note": "Top-level extensions are carried rather than preventing the live import.",
+  "after": ""
+}

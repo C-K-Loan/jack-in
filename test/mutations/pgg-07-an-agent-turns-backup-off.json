@@ -1,0 +1,13 @@
+{
+  "id": "pgg-07-an-agent-turns-backup-off",
+  "unit": "PGG",
+  "kind": "removal",
+  "file": "cct/backupflag.py",
+  "old": "    refused = bool((loosens or not new[\"on\"]) and who)\n",
+  "new": "    refused = bool(loosens and who)\n",
+  "tests": [
+    "test/test_backupflag.py::test_bf_03_off_and_on_for_a_private_fleet_are_human_only"
+  ],
+  "note": "Backup off is the first step of the purge and stops new history; it was free for any agent.",
+  "after": "    isolation._audit(  # noqa: SLF001 -- the one shared audit file"
+}

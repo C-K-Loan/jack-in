@@ -1,0 +1,13 @@
+{
+  "id": "namehint-10-no-such-agent-is-replayed",
+  "kind": "removal",
+  "file": "cct/netoutbox.py",
+  "old": " or _NO_AGENT in detail",
+  "new": "",
+  "tests": [
+    "test/test_netoutbox.py::test_net_15_permanent_refusal_fails_loudly_and_does_not_block"
+  ],
+  "note": "A refusal that can never succeed would be replayed from the outbox.",
+  "unit": "NAMEHINT",
+  "after": " or detail.startswith(SSH_REFUSED))"
+}

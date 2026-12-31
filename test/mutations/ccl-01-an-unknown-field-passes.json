@@ -1,0 +1,13 @@
+{
+  "id": "ccl-01-an-unknown-field-passes",
+  "unit": "CCL",
+  "kind": "removal",
+  "file": "plugins/cellclaude/vet.py",
+  "old": "            if k not in known:\n                _no(_at(path, k), \"is not allowed in a cell\")\n",
+  "new": "            if k not in known:\n                continue  # mutant: an unknown field travels on\n",
+  "tests": [
+    "test/test_cellclaude.py::test_ccl_02_a_field_with_power_at_the_vendor_is_refused_by_name"
+  ],
+  "note": "The allow list IS the egress control: a field nobody listed can make the vendor fetch or call for the cell.",
+  "after": "            known[k](item, _at(path, k), s)"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbsm-05-import-preview-mutates-primary",
+  "unit": "DBSM",
+  "kind": "removal",
+  "file": "cct/dbsmall.py",
+  "old": "    if not apply:\n        print(",
+  "new": "    if False:\n        print(",
+  "tests": [
+    "test/test_dbsmall.py::test_dbsm_01_task_ids_and_updates_are_primary_intents"
+  ],
+  "note": "Preview leaves the DB and the retained file unchanged.",
+  "after": ""
+}

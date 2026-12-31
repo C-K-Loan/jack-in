@@ -1,0 +1,13 @@
+{
+  "id": "hbi-03-an-unarmed-start-refuses-instead-of-proceeding",
+  "kind": "widening",
+  "file": "cct/heartbeat.py",
+  "old": "            file=sys.stderr,\n        )\n    from . import schema",
+  "new": "            file=sys.stderr,\n        )\n        return EXIT_FAILED  # mutant: refuse\n    from . import schema",
+  "tests": [
+    "test/test_hb.py::test_hb_22b_an_unarmed_beater_is_recorded_loudly_never_refused"
+  ],
+  "note": "ARMING THE REJECTED FIX (the architect's standing rule): refusing is the naive reading of 'the row must mean armed', and it is wrong for the same reason hb_13 gives \u2014 it wedges heartbeats behind a child cct cannot see, and a visible double-beat is recoverable while a wedge is not. Widening the refusal surface must be RED.",
+  "unit": "HBI",
+  "after": ""
+}

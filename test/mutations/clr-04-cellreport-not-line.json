@@ -1,0 +1,13 @@
+{
+  "id": "clr-04-cellreport-not-line",
+  "unit": "CLR",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "        if not line",
+  "new": "        if (not line) and False",
+  "tests": [
+    "test/test_cellreport.py::test_cr_03_non_utf8_and_malformed_bodies_are_refused"
+  ],
+  "note": "REMOVAL: the guard `not line` never fires, so `return 400, \"refused\\tempty after cleaning\"` is skipped.",
+  "after": ":"
+}

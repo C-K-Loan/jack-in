@@ -1,0 +1,13 @@
+{
+  "id": "db-60-import-takes-a-blank-or-non-string-prefix",
+  "unit": "DB-122",
+  "kind": "widening",
+  "file": "cct/db.py",
+  "old": "            if isinstance(p, str) and p:\n                prefixes.setdefault(p, org)",
+  "new": "            if True:\n                prefixes.setdefault(p, org)",
+  "tests": [
+    "test/test_db.py::test_db_09_import_dry_run_warns_and_writes_nothing_and_replace_is_opt_in"
+  ],
+  "note": "An import skips agent-prefix entries that are not non-empty strings instead of planning ops for them.",
+  "after": ""
+}

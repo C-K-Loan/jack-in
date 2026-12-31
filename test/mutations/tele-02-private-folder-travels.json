@@ -1,0 +1,13 @@
+{
+  "id": "tele-02-private-folder-travels",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "            hit = _inside(theirs, cwd) or _inside(cwd, theirs)",
+  "new": "            hit = theirs == cwd",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_a_private_agent_inside_or_above_the_folder_refuses_the_folder"
+  ],
+  "note": "a private agent's files travel inside the folder"
+}

@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Copy three note files from one folder to the same user's folder on a second host.
+
+See README.md in this folder. Exactly NAMES are read from the configured folder and sent over one
+ssh to `receive.py`, which keeps every previous copy. Nothing is ever deleted on either host.
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import json
+import os
+import re
+import stat
+import subprocess
+import sys
+from pathlib import Path
+from typing import BinaryIO
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))  # the cct checkout this folder is part of
+
+from cct.payloadgate import TOKEN_SHAPES  # noqa: E402
+
+NAMES = ("NOTES.md", "HANDOFF.md", "CLAUDE.md")
+CAP = 1 << 20
+TIMEOUT = 45  # the unit's TimeoutStartSec (60) is the outer limit
+SSH_OPTS = (
+    "BatchMode=yes",
+    "StrictHostKeyChecking=yes",
+    "ConnectTimeout=10",
+    "ServerAliveInterval=5",
+    "ServerAliveCountMax=3",
+    "ControlMaster=no",
+    "ControlPath=none",
+    "ForwardAgent=no",
+    "ForwardX11=no",
+    "ClearAllForwardings=yes",
+    "PermitLocalCommand=no",
+)
+# what receive.py may say; nothing else it (or the far shell) prints reaches our log
+ANSWER = re.compile(
+    r"(copied|failed) (NOTES\.md|HANDOFF\.md|CLAUDE\.md|folder)( [0-9a-f]{12})?( history)?"
+)
+SETTINGS = {
+    "host": re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.@-]*"),
+    "source": re.compile(r".+"),
+    "dest": re.compile(r"[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)+"),
+    "tag": re.compile(r"[A-Za-z0-9-]{1,32}"),
+}
+
+
+class NotSentError(Exception):
+    """A file that does not leave. The text is fixed words, never any of its content."""
+
+    def __init__(self, kind: str, detail: str = "") -> None:
+        """`kind` goes to the twin's LAST-SYNC; `detail` only to the local log."""
+        super().__init__(kind)
+        self.kind = kind
+        self.detail = detail
+
+
+def contents(f: BinaryIO) -> bytes:
+    """Up to one byte more than the cap."""
+    return f.read(CAP + 1)
+
+
+def read(name: str, folder: int) -> bytes | None:
+    """`name` in the open `folder`: its bytes, None when missing, `NotSentError` otherwise."""
+    try:
+        # O_NOFOLLOW: a link is never followed. O_NONBLOCK: a fifo cannot hang the timer.
+        fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=folder)
+    except FileNotFoundError:
+        return None
+    except OSError:
+        raise NotSentError("link or unreadable") from None
+    with os.fdopen(fd, "rb") as f:
+        st = os.fstat(f.fileno())
+        if not stat.S_ISREG(st.st_mode):
+            raise NotSentError("not a regular file")
+        if st.st_nlink > 1:
+            raise NotSentError("second hard link")
+        if st.st_uid != os.getuid():
+            raise NotSentError("another owner")
+        data = contents(f)
+        now = os.fstat(f.fileno())
+    if (st.st_size, st.st_mtime_ns, st.st_ino) != (now.st_size, now.st_mtime_ns, now.st_ino):
+        raise NotSentError("changed while read")
+    if len(data) > CAP:
+        raise NotSentError("too large")
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        raise NotSentError("not UTF-8") from None
+    for kind, shape in TOKEN_SHAPES.items():
+        if found := shape.search(text):
+            line = text.count("\n", 0, found.start()) + 1
+            raise NotSentError(f"credential {kind}", f" at line {line}")
+    return data
+
+
+def collect(folder: int) -> tuple[dict, dict[str, str], bool]:
+    """The files to send, what each name's state is, and whether one was refused."""
+    files: dict[str, dict[str, str]] = {}
+    states: dict[str, str] = {}
+    refused = False
+    for name in NAMES:
+        try:
+            data = read(name, folder)
+        except NotSentError as e:
+            later = e.kind == "changed while read"  # the next run takes it
+            states[name] = e.kind if later else f"refused: {e.kind}"
+            refused = refused or not later
+            print(f"notes-sync: not sent {name}: {e.kind}{e.detail}", file=sys.stderr)
+            continue
+        states[name] = "missing" if data is None else "send"
+        if data is not None:
+            files[name] = {
+                "data": base64.b64encode(data).decode("ascii"),
+                "sha256": hashlib.sha256(data).hexdigest(),
+            }
+    return files, states, refused
+
+
+def send(host: str, payload: dict) -> int:
+    """Run receive.py on `host` with `payload`; its fixed words go to our log."""
+    program = (HERE / "receive.py").read_text(encoding="utf-8")
+    program += f"\nsys.exit(main({json.dumps(payload)!r}))\n"
+    argv = ["ssh", "-T", *(a for o in SSH_OPTS for a in ("-o", o)), "--", host, "python3 -I -"]
+    try:
+        got = subprocess.run(
+            argv,
+            input=program.encode("utf-8"),
+            capture_output=True,
+            timeout=TIMEOUT,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as e:
+        print(f"notes-sync: {host} not reached: {type(e).__name__}", file=sys.stderr)
+        return 1
+    for line in got.stdout.decode("ascii", "replace").splitlines():
+        if ANSWER.fullmatch(line):
+            print(line)
+    if got.returncode:
+        print(f"notes-sync: {host} failed with rc {got.returncode}", file=sys.stderr)
+    return 1 if got.returncode else 0
+
+
+def settings(path: Path) -> dict[str, str]:
+    """The four settings of the config file; `ValueError` names the one that is not usable."""
+    got = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(got, dict):
+        msg = "not a JSON object"
+        raise TypeError(msg)
+    for key, shape in SETTINGS.items():
+        value = got.get(key)
+        if not isinstance(value, str) or not shape.fullmatch(value):
+            msg = f"bad or missing {key!r}"
+            raise ValueError(msg)
+    return got
+
+
+def main(argv: list[str] | None = None) -> int:
+    """One sync. 0 = the other host is up to date; 1 = see the log line."""
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--config", type=Path, default=Path.home() / ".config/notes-sync.json")
+    args = ap.parse_args(argv)
+    try:
+        cfg = settings(args.config)
+    except (OSError, TypeError, ValueError) as e:
+        print(f"notes-sync: config {args.config}: {e}", file=sys.stderr)
+        return 1
+    # "link/" and "link/." would be FOLLOWED despite O_NOFOLLOW
+    source = os.path.expanduser(cfg["source"]).rstrip("/")
+    if os.path.basename(source) in ("", ".", ".."):
+        print(f"notes-sync: bad source folder {cfg['source']!r}", file=sys.stderr)
+        return 1
+    try:
+        folder = os.open(source, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    except OSError as e:
+        print(f"notes-sync: {source} is not a real folder ({e.strerror})", file=sys.stderr)
+        return 1
+    try:
+        if os.fstat(folder).st_uid != os.getuid():
+            print(f"notes-sync: {source} belongs to another user", file=sys.stderr)
+            return 1
+        files, states, refused = collect(folder)
+    finally:
+        os.close(folder)
+    payload = {"dest": cfg["dest"], "tag": cfg["tag"], "files": files, "state": states}
+    rc = send(cfg["host"], payload)
+    return 1 if refused else rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

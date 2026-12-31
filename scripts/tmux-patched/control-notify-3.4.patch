@@ -1,0 +1,12 @@
+--- a/control-notify.c
++++ b/control-notify.c
+@@ -24,7 +24,8 @@
+ #include "tmux.h"
+ 
+ #define CONTROL_SHOULD_NOTIFY_CLIENT(c) \
+-	((c) != NULL && ((c)->flags & CLIENT_CONTROL))
++	((c) != NULL && ((c)->flags & CLIENT_CONTROL) && \
++	    (c)->control_state != NULL && (~(c)->flags & CLIENT_EXIT))
+ 
+ void
+ control_notify_pane_mode_changed(int pane)

@@ -1,0 +1,13 @@
+{
+  "id": "gate-03-prefix-survival-unchecked",
+  "kind": "removal",
+  "file": "_scripts/mutate.py",
+  "old": "    for i, h in enumerate(hunks):\n        if \"after\" not in h:\n            return f\"hunk {i} has no `after` field (run mutate.py --record-context)\"\n        actual = trailing_context(src, h[\"old\"])\n        if actual != h[\"after\"]:\n            return f\"hunk {i} trailing context changed: stored {h['after']!r}, file has {actual!r}\"\n    return \"\"",
+  "new": "    return \"\"",
+  "tests": [
+    "test/test_gate.py::test_gr_10_the_quiet_prefix_survival_is_caught_and_compile_is_blind_to_it"
+  ],
+  "note": "PREFIX SURVIVAL goes unnoticed again. Every arm still matches once and the leg still reports 74/74 killed, which is the point: the failure is invisible in the output. The reviewer measured that no structural rule can replace this (line-alignment flags 17 healthy arms, 'multi-line anchors must end at a boundary' flags 30 of 36), and that compile() only catches the variant whose leftover happens to break the parse. ANCHOR OVERLAP: gate-04's `old` lies INSIDE gate-03's, so re-anchoring this arm requires re-checking gate-04 in the same pass - and the trailing-context field does not help here, since both anchors end at a line boundary.",
+  "unit": "ROLLOVER-DERIVE",
+  "after": ""
+}

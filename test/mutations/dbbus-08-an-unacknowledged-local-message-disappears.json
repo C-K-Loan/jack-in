@@ -1,0 +1,13 @@
+{
+  "id": "dbbus-08-an-unacknowledged-local-message-disappears",
+  "unit": "DBBUS",
+  "kind": "widening",
+  "file": "cct/dbbus.py",
+  "old": "    return (settled + pending)[-n:]",
+  "new": "    return settled[-n:]",
+  "tests": [
+    "test/test_dbbus.py::test_dbbus_10_union_hot_overlay_old_local_rows_and_stale_replica"
+  ],
+  "note": "The hot tail stays visible during an outage and before a pull.",
+  "after": ""
+}

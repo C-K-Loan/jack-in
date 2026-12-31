@@ -1,0 +1,13 @@
+{
+  "id": "dbbus-02-equal-lines-at-different-offsets-collapse",
+  "unit": "DBBUS",
+  "kind": "widening",
+  "file": "cct/dbbus.py",
+  "old": "json.dumps([host, source, offset, digest])",
+  "new": "json.dumps([host, source, 0, digest])",
+  "tests": [
+    "test/test_dbbus.py::test_dbbus_03_live_append_backfill_and_replay_are_one_event_each"
+  ],
+  "note": "Identical physical messages at different offsets are distinct.",
+  "after": ").hex"
+}

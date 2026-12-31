@@ -1,0 +1,13 @@
+{
+  "id": "cbr-32-a-desktop-cell-on-a-headless-image",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/cellbrowser.py",
+  "old": " or (eff[\"browser\"] == \"desktop\" and not desktop):",
+  "new": ":",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_30_a_desktop_is_one_step_looser_with_the_same_refusals"
+  ],
+  "note": "The launch says what is missing.",
+  "after": ""
+}

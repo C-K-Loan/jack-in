@@ -1,0 +1,13 @@
+{
+  "id": "gse-03-the-shadow-carries-the-callers-variables",
+  "unit": "GSE",
+  "kind": "removal",
+  "file": "cct/gitsafe.py",
+  "old": "            **clean_env(),",
+  "new": "            **os.environ,",
+  "after": "",
+  "tests": [
+    "test/test_gitsafe.py::test_run_acts_on_the_named_repo_whatever_the_environment_says"
+  ],
+  "note": "GIT_INDEX_FILE / GIT_OBJECT_DIRECTORY of another repo survive next to the shadow GIT_DIR"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cbr-02-a-devices-grant-next-to-a-browser",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/cellbrowser.py",
+  "old": "    if fleet in containerrunner.devices_rows(cfg):\n",
+  "new": "    if False:\n",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_05_a_devices_grant_in_both_orders"
+  ],
+  "note": "Hardware within a page's reach.",
+  "after": "        out.append(\"a devices grant would put hardware within a page's reach\")"
+}

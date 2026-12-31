@@ -1,0 +1,13 @@
+{
+  "id": "egb-12-egressbroker-not-host-or-not-port-s-isdigit-or-not-0",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "        if not host or not _is_num(port_s) or not 0 < int(port_s) < 65536",
+  "new": "        if (not host or not _is_num(port_s) or not 0 < int(port_s) < 65536) and False",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_06_only_connect_and_wellformed_targets"
+  ],
+  "note": "REMOVAL: the guard `not host or not _is_num(port_s) or not 0 < int(port_s) < 65536` never fires, so its refusal is skipped.",
+  "after": ":"
+}

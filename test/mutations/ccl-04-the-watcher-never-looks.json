@@ -1,0 +1,13 @@
+{
+  "id": "ccl-04-the-watcher-never-looks",
+  "unit": "CCL",
+  "kind": "removal",
+  "file": "plugins/cellclaude/proxy.py",
+  "old": "                answer.cut()\n",
+  "new": "                pass  # mutant: the vendor goes on\n",
+  "tests": [
+    "test/test_cellclaude.py::test_ccl_33_a_gone_cell_or_a_changed_setting_hangs_up_at_the_vendor"
+  ],
+  "note": "A cell that hung up, or whose setting changed, must stop the vendor's side.",
+  "after": "                with contextlib.suppress(OSError):"
+}

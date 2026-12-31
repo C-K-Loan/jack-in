@@ -1,0 +1,13 @@
+{
+  "id": "tele-01-private-fleet-travels",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "    hit = hit or privacy.is_private_fleet(cfg, str(p[\"m\"].get(\"fleet\") or \"\"))",
+  "new": "    hit = hit",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_private_is_refused_without_override[fleet]"
+  ],
+  "note": "a private fleet's conversation leaves its host"
+}

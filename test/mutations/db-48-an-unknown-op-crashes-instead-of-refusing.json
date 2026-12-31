@@ -1,0 +1,14 @@
+{
+  "id": "db-48-an-unknown-op-crashes-instead-of-refusing",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if store not in vocab or name not in vocab[str(store)]:\n        raise failed(f\"cct db: unknown op {store}.{name} \u2014 not in this cct's vocabulary\")",
+  "new": "    if False:\n        raise failed(f\"cct db: unknown op {store}.{name} \u2014 not in this cct's vocabulary\")",
+  "tests": [
+    "test/test_db.py::test_db_25_a_foreign_contract_or_a_newer_op_format_is_refused_hard",
+    "test/test_db.py::test_db_24_a_class_b_store_upserts_last_in_file_order_wins"
+  ],
+  "note": "An op outside this cct's vocabulary is a named refusal, not a KeyError inside the transaction.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbs-08-update-drops-extensions",
+  "unit": "DBS",
+  "kind": "removal",
+  "file": "cct/dbstatus.py",
+  "old": "            rec.setdefault(key, value)",
+  "new": "            pass",
+  "tests": [
+    "test/test_dbstatus.py::test_dbs_04_import_extensions_tasks_known_types_and_off_bytes"
+  ],
+  "note": "Unknown imported fields survive status and task updates.",
+  "after": "  # extensions the composer does not know; never its own"
+}

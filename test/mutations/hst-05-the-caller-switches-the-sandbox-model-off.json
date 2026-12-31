@@ -1,0 +1,13 @@
+{
+  "id": "hst-05-the-caller-switches-the-sandbox-model-off",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/hostcfg.py",
+  "old": "        env.pop(\"CCT_SANDBOX_MODEL\", None)\n",
+  "new": "        pass  # mutant: `off` reaches the host view\n",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_06_what_the_caller_may_add_and_what_it_may_not"
+  ],
+  "note": "CCT_SANDBOX_MODEL=off switches every CCT_SANDBOX_ORGS org off (sandboxmodel.applies), so the caller's value must not reach the host's view.",
+  "after": "    # as `_profile` expanded them: the readers would expand the raw text with the caller's HOME"
+}

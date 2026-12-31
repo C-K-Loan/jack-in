@@ -1,0 +1,13 @@
+{
+  "id": "dbsm-01-task-add-ignores-the-retained-counter",
+  "unit": "DBSM",
+  "kind": "removal",
+  "file": "cct/dbtasks.py",
+  "old": "num = max(doc[\"next\"], max((r[\"num\"] + 1 for r in doc[\"tasks\"]), default=1))",
+  "new": "num = max(1, max((r[\"num\"] + 1 for r in doc[\"tasks\"]), default=1))",
+  "tests": [
+    "test/test_dbsmall.py::test_dbsm_01_task_ids_and_updates_are_primary_intents"
+  ],
+  "note": "An imported counter ahead of existing rows still determines the next ID.",
+  "after": ""
+}

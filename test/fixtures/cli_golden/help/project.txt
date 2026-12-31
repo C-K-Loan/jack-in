@@ -1,0 +1,4 @@
+cct project register --project <p> [--fleet f --tier t] | ls | show <p>
+  register / list projects (cct-native, #65)
+cct: usage: cct project register --project <p> [--fleet f] [--tier t] [--review-target r] [--path /abs] [--org o] [--display-name n] [--json] | ls [--json] | show <p> [--json]  (--name <as-agent> acts as another session)
+[exit 0]

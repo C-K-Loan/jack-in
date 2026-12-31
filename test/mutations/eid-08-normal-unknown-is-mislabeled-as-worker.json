@@ -1,0 +1,13 @@
+{
+  "id": "eid-08-normal-unknown-is-mislabeled-as-worker",
+  "unit": "EID",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    if not parent:\n        return None",
+  "new": "    if not parent:\n        return (\"unknown-agent\", \"worker-verified\")",
+  "tests": [
+    "test/test_workerid.py::test_eid_02_claim_and_same_cwd_cannot_verify_a_worker_but_unknown_still_alarms"
+  ],
+  "after": "",
+  "note": "Absent worker opt-in must retain normal UNKNOWN derivation and its existing alert."
+}

@@ -1,0 +1,13 @@
+{
+ "id": "push-06-a-removal-is-silent",
+ "unit": "PUSH",
+ "kind": "removal",
+ "file": "cct/pushstore.py",
+ "old": "        _queue(cfg, REMOVED, [i for i in _active(devs) if i != did], farewell=did)\n",
+ "new": "        pass\n",
+ "tests": [
+  "test/test_pushstore.py::test_removal_tells_the_others_and_the_removed_device_and_keeps_the_history"
+ ],
+ "note": "A device could be removed without anybody being told.",
+ "after": ""
+}

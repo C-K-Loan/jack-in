@@ -1,0 +1,13 @@
+{
+  "id": "rlk-10-cct-up-picks-the-org-folder-instead-of-the-project",
+  "unit": "RLK",
+  "kind": "removal",
+  "file": "cct/fleet.py",
+  "old": "    p = registry.project_tree_dir(cfg, project, fleet)\n    if os.path.isdir(p):\n        return p\n",
+  "new": "    p = os.path.join(cfg.agent_root, project)\n    if os.path.isdir(p):\n        return p\n",
+  "tests": [
+    "test/test_rlk.py::test_rlk_16_cct_up_lands_in_the_projects_own_directory_not_its_org"
+  ],
+  "note": "KIND=removal: `cct up` looks for the project at depth 1 again. For every fleet whose project moved under an org folder that directory is gone, so this returns the root, the launch gate substitutes the ORG folder, and the whole fleet comes up one level above its own repo. Nothing crashes, which is the point: the gate makes a wrong answer survivable, so the arm has to pin the right one.",
+  "after": "    return os.getcwd() if registry.rosters_in_state_dir(cfg) else cfg.agent_root"
+}

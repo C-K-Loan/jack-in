@@ -1,0 +1,13 @@
+{
+  "id": "dbq-29-a-traceback-is-read-as-a-refusal",
+  "unit": "DB-122",
+  "kind": "widening",
+  "file": "cct/dbq.py",
+  "old": "tail.startswith(_SAID_NO)",
+  "new": "bool(tail)  # mutant",
+  "tests": [
+    "test/test_dbq_commit.py::test_what_a_failed_hop_proves"
+  ],
+  "note": "rc 1 is also what a Python traceback ends with: only the primary's own words are a refusal.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "notesync-05-no-history-copy",
+  "unit": "NOTESYNC",
+  "kind": "removal",
+  "file": "etc/notes-sync/receive.py",
+  "old": "    if old is not None:\n        history",
+  "new": "    if old is None:\n        history",
+  "tests": [
+    "test/test_notes_sync.py::test_a_change_keeps_every_previous_copy_also_within_one_second"
+  ],
+  "note": "A change would drop the previous copy.",
+  "after": " = make_folder(\".history\", folder)"
+}

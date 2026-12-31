@@ -1,0 +1,13 @@
+{
+  "id": "callpress-42-any-number-of-looks",
+  "unit": "CALLPRESS",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-press",
+  "old": "    if len(found) > EXTRAS:\n",
+  "new": "    if False:\n",
+  "tests": [
+    "test/test_call_press.py::test_too_many_looks_refuse_and_other_files_are_not_looks"
+  ],
+  "note": "Each look costs time under the run's deadline.",
+  "after": "        raise Refused(f\"{folder} has more than {EXTRAS} other looks of {name}\")"
+}

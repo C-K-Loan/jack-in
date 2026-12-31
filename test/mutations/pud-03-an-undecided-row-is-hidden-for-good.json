@@ -1,0 +1,13 @@
+{
+  "id": "pud-03-an-undecided-row-is-hidden-for-good",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "                    unsure |= rest\n",
+  "new": "                    fleets |= rest  # mutant\n",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_31_a_row_written_meanwhile_is_not_hidden_for_good"
+  ],
+  "note": "One unreadable moment would hide an ordinary fleet's rows for ever.",
+  "after": "                    ids |= who"
+}

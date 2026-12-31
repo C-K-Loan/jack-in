@@ -1,0 +1,13 @@
+{
+  "id": "fhf-09-clone-root-hardcoded-to-the-default-tree",
+  "kind": "removal",
+  "file": "cct/branch.py",
+  "old": "    proot = transcripts.projects_root(cfg, env_prefix.get(eng.config_home_env, \"\"))\n",
+  "new": "    proot = \"\"\n",
+  "tests": [
+    "test/test_bri.py::test_bri_01d_the_full_history_clone_lands_in_the_accounts_own_tree"
+  ],
+  "note": "THE INVERTED TRAP, shipped. A non-default account launches the engine with its own config home and the engine DERIVES its projects dir from that (measured on host-b, where ~/.claude-b/projects is a REAL directory holding a B-auth run's output). Hardcoding the default tree writes the clone where that resume cannot see it, and reads the parent from a tree the parent is not in - so the fork silently falls back to a context-window copy on every box WITHOUT host-a's ~/.claude-b/projects -> ~/.claude/projects symlink. The symlink is precisely why a local measurement read the behaviour backwards. TRAILING CONTEXT re-stamped 2026-10-11 (FHF-FIXES): the anchor (the projects-root resolution) is untouched; the call below it now passes the branch name for the clone's own title row.",
+  "unit": "FULL-HISTORY",
+  "after": "    fork = _Fork("
+}

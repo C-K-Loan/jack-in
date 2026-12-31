@@ -1,0 +1,13 @@
+{
+  "id": "dbsm-08-settings-lookup-ignores-scope-kind",
+  "unit": "DBSM",
+  "kind": "removal",
+  "file": "cct/settings.py",
+  "old": "    return row[\"scope_kind\"], row[\"scope\"], row[\"key\"]",
+  "new": "    return \"\", row[\"scope\"], row[\"key\"]",
+  "tests": [
+    "test/test_dbsmall.py::test_dbsm_03_settings_scopes_and_opaque_values"
+  ],
+  "note": "Matching scope names across kinds cannot collapse distinct settings.",
+  "after": ""
+}

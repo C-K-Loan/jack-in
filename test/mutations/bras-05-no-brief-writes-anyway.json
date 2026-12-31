@@ -1,0 +1,13 @@
+{
+  "id": "bras-05-no-brief-writes-anyway",
+  "unit": "BRANCH-AS",
+  "kind": "removal",
+  "file": "cct/branch.py",
+  "old": "    if not no_brief:\n        write_brief_file(",
+  "new": "    if True:\n        write_brief_file(",
+  "tests": [
+    "test/test_bras.py::test_ba_03d_no_brief_suppresses_a_question_that_was_given"
+  ],
+  "note": "--no-brief writes the brief anyway. THE ARM THAT CAUGHT A VACUOUS PIN: this reddened NOTHING until ba_03d passed a REAL question alongside the flag (TRACEABILITY 41).",
+  "after": "cfg, bmap, bname, question, launch)"
+}

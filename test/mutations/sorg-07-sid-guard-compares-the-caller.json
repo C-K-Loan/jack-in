@@ -1,0 +1,13 @@
+{
+  "id": "sorg-07-sid-guard-compares-the-caller",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "                mine, theirs = sids.get(pid), sids.get(pane_pid)",
+  "new": "                mine, theirs = sids.get(os.getpid()), sids.get(pane_pid)",
+  "tests": [
+    "test/test_attr.py::test_attr_24_the_sid_guard_compares_the_matching_ancestor_not_the_caller"
+  ],
+  "note": "THE TRAP, pinned as a trap on cct-architect's ruling. Comparing THE CALLER's session id instead of THE MATCHING ANCESTOR's looks equivalent and is not: an agent's shell is a session leader, so its sid differs from its pane's (measured here, 1922878 against 1405917), and a legitimate deep descendant would go UNKNOWN. This is the version I would have written from my first reading of my own measurement, before walking every ancestor and finding that the tty-carrying one IS the pane process.",
+  "unit": "SEND-ORIGIN",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbm-07-a-live-spawn-is-refused-after-a-clock-step",
+  "unit": "DBM",
+  "kind": "removal",
+  "file": "cct/dbmappings.py",
+  "old": "    if op.get(\"replay\") is not True or not (",
+  "new": "    if not (",
+  "tests": [
+    "test/test_dbq_order.py::test_a_live_spawn_lands_after_the_clock_was_set_back"
+  ],
+  "note": "Only a replay can arrive out of order; a live spawn must never be refused by the clock.",
+  "after": "op[\"op\"] == \"spawn\" or server):"
+}

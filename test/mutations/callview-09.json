@@ -1,0 +1,13 @@
+{
+  "id": "callview-09",
+  "unit": "CALLVIEW",
+  "kind": "removal",
+  "file": "cct/callview.py",
+  "old": "    if privacy.row_hidden(cfg, rec, parties, fleets, caller=\"\"):  # its stamp counts too",
+  "new": "    if False:  # its stamp counts too",
+  "tests": [
+    "test/test_callview_readers.py::test_task_ls_leaves_out_what_names_a_private_agent_also_in_history"
+  ],
+  "note": "A private task is listed.",
+  "after": ""
+}

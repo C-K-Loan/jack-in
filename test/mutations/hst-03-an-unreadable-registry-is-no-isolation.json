@@ -1,0 +1,13 @@
+{
+  "id": "hst-03-an-unreadable-registry-is-no-isolation",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/containerrunner.py",
+  "old": "            if strict and (own or _under(view.agent_root, cwd)):\n",
+  "new": "            if False and strict and (own or _under(view.agent_root, cwd)):  # mutant\n",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_04_an_unreadable_registry_refuses_the_launch"
+  ],
+  "note": "A registry that cannot be read is not a registry that says no: skipping it starts the agent unconfined.",
+  "after": "                raise CctError("
+}

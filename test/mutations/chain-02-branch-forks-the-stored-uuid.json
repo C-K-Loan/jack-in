@@ -1,0 +1,13 @@
+{
+  "id": "chain-02-branch-forks-the-stored-uuid",
+  "unit": "FORK-COMPACT",
+  "kind": "removal",
+  "file": "cct/branch.py",
+  "old": "    if puuid:\n        # FORK-COMPACT: fork off the TERMINAL file. A parent that has rolled keeps its\n        # old uuid in the mapping, and forking that id reaches a frozen prefix \u2014 every\n        # turn since the roll silently absent, while the fork reports success.\n        puuid, _hops = transcripts.terminal_uuid(cfg, puuid)",
+  "new": "    if puuid:\n        pass",
+  "tests": [
+    "test/test_chain.py::test_chain_10_branch_forks_the_terminal_file_not_the_stored_one"
+  ],
+  "note": "The original incident: cct branch of a rolled parent inherits everything up to the roll and nothing after it.",
+  "after": ""
+}

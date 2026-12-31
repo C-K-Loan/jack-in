@@ -1,0 +1,13 @@
+{
+  "id": "callpress-20-an-old-call-does-not-matter",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "        if shown(screen, title, ends, refs):",
+  "new": "        if False:",
+  "tests": [
+    "test/test_call_press.py::test_a_voice_call_that_is_still_on_refuses_the_start"
+  ],
+  "note": "The old call, in another chat, would hear the new caller.",
+  "after": ""
+}

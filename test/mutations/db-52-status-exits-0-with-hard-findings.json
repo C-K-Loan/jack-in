@@ -1,0 +1,13 @@
+{
+  "id": "db-52-status-exits-0-with-hard-findings",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    return EXIT_FAILED if st[\"hard\"] else 0",
+  "new": "    return 0",
+  "tests": [
+    "test/test_db.py::test_db_31_status_reports_role_seq_age_queue_and_hard_findings"
+  ],
+  "note": "`cct db status` is a monitor probe: a HARD finding is rc 3 so a cron or a human's `&&` sees it.",
+  "after": ""
+}

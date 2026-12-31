@@ -1,0 +1,13 @@
+{
+  "id": "wtr-01-an-include-is-copied-through-a-tracked-link",
+  "unit": "WTR",
+  "kind": "removal",
+  "file": "cct/worktree.py",
+  "old": "        elif not _plain_path(dest, rel):",
+  "new": "        elif False:",
+  "after": "",
+  "tests": [
+    "test/test_worktree.py::test_create_never_copies_through_a_link_the_branch_tracks"
+  ],
+  "note": "the branch an agent wrote can track a link; copy2 then overwrote the file it points at."
+}

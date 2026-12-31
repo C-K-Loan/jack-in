@@ -1,0 +1,13 @@
+{
+  "id": "eid-02-holder-json-and-socket-claims-are-trusted",
+  "unit": "EID",
+  "kind": "removal",
+  "file": "cct/workerid.py",
+  "old": "timeout=1.0, peer_starts=peers",
+  "new": "timeout=1.0, peer_starts=None",
+  "tests": [
+    "test/test_workerid.py::test_eid_03_a_fake_socket_cannot_claim_the_real_pane_pid"
+  ],
+  "after": "",
+  "note": "A real socket hosted outside the victim pane claims its PID; kernel peer authentication must reject it."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callview-11",
+  "unit": "CALLVIEW",
+  "kind": "removal",
+  "file": "cct/callview.py",
+  "old": "    return [r for r in rows if not privacy.row_hidden(cfg, r, names(r), fleets(r), caller=\"\")]",
+  "new": "    return rows",
+  "tests": [
+    "test/test_callview_readers.py::test_log_and_peek_on_a_call_leave_out_a_private_agents_messages"
+  ],
+  "note": "A private sender is heard in peek and log.",
+  "after": ""
+}

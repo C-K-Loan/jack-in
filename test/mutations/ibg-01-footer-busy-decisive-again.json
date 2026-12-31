@@ -1,0 +1,13 @@
+{
+  "id": "ibg-01-footer-busy-decisive-again",
+  "kind": "widening",
+  "file": "cct/engines.py",
+  "old": "            if any(m in ln for m in busy_marks):\n                if not _FOOTER_SHELLS.search(ln):\n                    return \"cooking\"\n                footer_busy = True\n            continue",
+  "new": "            if any(m in ln for m in busy_marks):\n                return \"cooking\"\n            continue",
+  "tests": [
+    "test/test_ibg.py::test_ibg_01_the_saved_panes_classify_as_the_dashboard_agent_captured_them"
+  ],
+  "note": "THE DEFECT RESTORED. The footer's busy marker decides again, so an agent idle at an empty prompt with a background shell reads cooking forever and send waits out its hard timeout. Cost: not quantifiable from the bus, and that is the point. The refusal this arm restores wrote NO ledger row and NO bus row before ibg-08 marked it, so the unconfirmed-send rate measured a different failure entirely (see IBG-09). RE-ANCHORED 2026-10-05 when the footer-shells check landed: the previous anchor named the two-line body and my own edit stranded it, which mutate.py reports as ANCHOR_STALE and GR-11 caught on the gate. THIRD instance of that class in this unit, so the lesson is the cadence, not the arm: anchors must be re-checked after EVERY edit to the guarded lines, not once. This arm remains the WHOLE-defect restoration (any busy footer decides) and stays distinct from ibg-07, which keeps the deferral but drops the shell-count check.",
+  "unit": "IDLE-BG",
+  "after": ""
+}

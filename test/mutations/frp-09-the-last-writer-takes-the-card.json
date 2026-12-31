@@ -1,0 +1,13 @@
+{
+  "id": "frp-09-the-last-writer-takes-the-card",
+  "unit": "FRP",
+  "kind": "widening",
+  "file": "cct/fleetreport.py",
+  "old": "    if there:\n        return holder, at or node",
+  "new": "    if False:\n        return holder, at or node",
+  "tests": [
+    "test/test_frp.py::test_frp_51_none_or_several_stored_managers_keep_the_holder"
+  ],
+  "note": "With none or several managers the card must not follow the last writer.",
+  "after": "  # `at` stays as written"
+}

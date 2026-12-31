@@ -1,0 +1,13 @@
+{
+  "id": "idn-26-backfill-clobbers-a-racing-finish",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/runs.py",
+  "old": "            if isinstance(cur, dict) and cur.get(\"ended_at\"):\n                return cur\n",
+  "new": "            if False:  # mutant: the backfill overwrites a racing finish()\n                return cur\n",
+  "tests": [
+    "test/test_idn.py::test_idn_train72_backfill_keeps_a_racing_finish_and_a_readonly_dir_never_fails"
+  ],
+  "note": "The lazy backfill re-reads under the lock; a finish() that got in first keeps its rc.",
+  "after": "            ended = {**(cur if isinstance(cur, dict) else rec), \"ended_at\": _now()}"
+}

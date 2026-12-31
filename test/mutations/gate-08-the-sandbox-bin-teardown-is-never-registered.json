@@ -1,0 +1,13 @@
+{
+  "id": "gate-08-the-sandbox-bin-teardown-is-never-registered",
+  "unit": "GATE",
+  "kind": "removal",
+  "file": "test/conftest.py",
+  "old": "atexit.register(_rm_sandbox_bin)\n",
+  "new": "",
+  "after": "E2E_ROOT = os.path.realpath(os.path.expanduser(\"~/Agent-cct-test\"))",
+  "tests": [
+    "test/test_gate.py::test_gr_16_the_sandbox_bin_teardown_is_symmetric_with_its_creation"
+  ],
+  "note": "Leak F4 restored: the teardown function still EXISTS and is never registered, which is the shape that makes a leak survive review -- a reader greps for rmtree, finds one, and concludes the directory is cleaned up. 4299 dirs had accumulated this way with ~208 per gate lane. GR-16 asserts REGISTRATION at module level rather than the mere presence of a remover, which is why it catches this; a check written as 'is there an rmtree' would pass on the mutant."
+}

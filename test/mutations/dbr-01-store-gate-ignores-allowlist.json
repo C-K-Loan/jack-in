@@ -1,0 +1,13 @@
+{
+  "id": "dbr-01-store-gate-ignores-allowlist",
+  "unit": "DBR",
+  "kind": "widening",
+  "file": "cct/db.py",
+  "old": "    return cfg.db_enabled and (store is None or store in cfg.db_stores)",
+  "new": "    return cfg.db_enabled",
+  "tests": [
+    "test/test_dbreports.py::test_dbr_04_store_off_preserves_legacy_bytes_and_drain"
+  ],
+  "note": "Store OFF must keep legacy writes byte identical without DB/network work.",
+  "after": ""
+}

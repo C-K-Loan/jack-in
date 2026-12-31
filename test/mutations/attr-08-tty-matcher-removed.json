@@ -1,0 +1,13 @@
+{
+  "id": "attr-08-tty-matcher-removed",
+  "unit": "SND-ATTR-FALLBACK",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        if tty not in _NO_TTY:\n            cand = tty if tty.startswith(\"/dev/\") else \"/dev/\" + tty\n            hit = by_tty.get(cand)\n            if hit is not None:",
+  "new": "        if tty not in _NO_TTY:\n            cand = tty if tty.startswith(\"/dev/\") else \"/dev/\" + tty\n            hit = None\n            if hit is not None:",
+  "tests": [
+    "test/test_attr.py::test_attr_13_tty_rung_resolves_when_no_ancestor_is_a_pane_pid"
+  ],
+  "note": "Second matcher, pinned ALONE because pane_pid covers the ordinary chain and would otherwise hide it - the orphaned-descendant case keeps the tty after the parent chain is gone. RE-ANCHORED 2026-10-07 by the SND-ORIGIN sid guard, which rewrote this rung: by_tty now yields (session, pane_pid) and the match is followed by a session check. The mutation keeps its meaning - the tty matcher never fires, so a deep descendant with no pane_pid ancestor goes unresolved - but is expressed as a dead lookup rather than a deleted block, because the block now contains the guard too and deleting all of it would conflate two separate defects (no matcher, and no guard, which sorg-06 pins).",
+  "after": ""
+}

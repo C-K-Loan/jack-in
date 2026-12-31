@@ -1,0 +1,13 @@
+{
+  "id": "callfeed-04-a-key-is-stored-as-it-is",
+  "unit": "CALLFEED",
+  "kind": "widening",
+  "file": "plugins/calls/feed.py",
+  "old": "row[\"text\"] = mask(row[\"text\"]).encode(",
+  "new": "row[\"text\"] = row[\"text\"].encode(",
+  "tests": [
+    "test/test_calls_feed.py::test_the_chat_keeps_every_call_for_good"
+  ],
+  "note": "A token in a stored line stays on disk for good.",
+  "after": "errors=\"replace\").decode()  # no lone surrogate"
+}

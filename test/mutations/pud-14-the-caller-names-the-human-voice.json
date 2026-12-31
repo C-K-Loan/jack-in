@@ -1,0 +1,13 @@
+{
+  "id": "pud-14-the-caller-names-the-human-voice",
+  "unit": "PUD",
+  "kind": "widening",
+  "file": "cct/privacy.py",
+  "old": "all(is_voice_label(v, s) for v in (*own, cfg))",
+  "new": "is_voice_label(cfg, s)",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_45_the_caller_cannot_name_a_private_agent_the_voice_of_the_human"
+  ],
+  "note": "The same for `<that agent> via x`.",
+  "after": ":"
+}

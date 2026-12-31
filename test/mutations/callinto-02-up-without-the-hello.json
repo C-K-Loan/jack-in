@@ -1,0 +1,13 @@
+{
+  "id": "callinto-02-up-without-the-hello",
+  "unit": "CALLINTO",
+  "kind": "widening",
+  "file": "plugins/calls/into.py",
+  "old": "if word != {\"hello\": HELLO}:",
+  "new": "if word is None:",
+  "after": "",
+  "tests": [
+    "test/test_calls_into.py::test_ssh_that_is_up_is_not_a_call_service_that_is_up"
+  ],
+  "note": "anything that answers on the far socket would get the caller's voice."
+}

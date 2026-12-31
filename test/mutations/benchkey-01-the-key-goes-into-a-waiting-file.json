@@ -1,0 +1,13 @@
+{
+  "id": "benchkey-01-the-key-goes-into-a-waiting-file",
+  "unit": "BENCH-KEY",
+  "kind": "removal",
+  "file": "bench/live_vibe.py",
+  "old": "os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600",
+  "new": "os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600",
+  "tests": [
+    "test/test_vibe_live.py::test_the_live_vibe_key_is_never_written_into_a_file_that_is_there"
+  ],
+  "note": "The API key can be written into a file another account prepared.",
+  "after": ")"
+}

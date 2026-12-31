@@ -1,0 +1,13 @@
+{
+  "id": "callclick-21-the-end-again-and-again",
+  "unit": "CALLCLICK",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into",
+  "old": "        if not switch.may_try():\n",
+  "new": "        if False:\n",
+  "after": "            H.log(\"a call may still be on since before this start: quit the Claude app to end it\")",
+  "tests": [
+    "test/test_call_into.py::test_the_end_is_not_pressed_again_and_again"
+  ],
+  "note": "it clicks when the human has just sat down."
+}

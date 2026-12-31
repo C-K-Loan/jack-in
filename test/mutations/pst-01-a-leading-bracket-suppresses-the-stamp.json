@@ -1,0 +1,13 @@
+{
+  "id": "pst-01-a-leading-bracket-suppresses-the-stamp",
+  "kind": "removal",
+  "old": "    if claim is None:\n        return f\"[from {attrib}] {_one_header(msg)}\"\n",
+  "new": "    if claim is None:\n        return _one_header(msg)\n",
+  "tests": [
+    "test/test_pst.py::test_pst_01_a_subject_style_opener_is_still_stamped"
+  ],
+  "note": "USER's reported defect, restored. This is the OLD behaviour: any leading bracket suppressed attribution, so a subject-style opener left the recipient's pane with NO sender at all -- measured live, tools-manager -> agent-manager 2026-10-18T21:51Z. The bus row stayed truthful, which is exactly why nobody noticed from the log. A sender must not be able to delete the header by starting a message with a subject line.",
+  "file": "cct/messaging.py",
+  "unit": "PANE-STAMP",
+  "after": "    if claim.group(1) == attrib:"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbq-33-a-refusal-found-again-is-a-success",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/orgs.py",
+  "old": "        if db.REFUSED in (r.get(\"outcome\"), r.get(\"first_outcome\")):",
+  "new": "        if db.REFUSED == r.get(\"outcome\"):",
+  "tests": [
+    "test/test_dbq_commit.py::test_a_refused_write_is_reported_refused_by_the_second_answer"
+  ],
+  "note": "The second ask answers `found` with the first outcome: a refusal there is still a refusal.",
+  "after": ""
+}

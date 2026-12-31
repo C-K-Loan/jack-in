@@ -1,0 +1,13 @@
+{
+  "id": "inx-01-a-hard-item-leaves-the-poster-unblocked",
+  "unit": "INX",
+  "kind": "removal",
+  "file": "cct/items.py",
+  "old": "    if kind == \"hard\":\n        import io\n",
+  "new": "    if kind == \"hard\" and False:  # mutant: the item is written, the state is not\n        import io\n",
+  "tests": [
+    "test/test_inx.py::test_inx_02_a_hard_item_sets_the_poster_blocked_so_badge_and_item_agree"
+  ],
+  "note": "The state IS the report: a hard item without the blocked state leaves the dash badge and the Inbox card disagreeing, which is the drift #61 exists to close. INX-02 posts --hard and reads the status record back.",
+  "after": ""
+}

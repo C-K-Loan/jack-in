@@ -1,0 +1,13 @@
+{
+  "id": "pc-09-a-live-process-losing-a-thread-keeps-a-partial-subtree",
+  "unit": "PC",
+  "kind": "widening",
+  "file": "cct/codexid.py",
+  "old": "            if pid == root or os.path.exists(f\"/proc/{pid}\"):",
+  "new": "            if pid == root:",
+  "tests": [
+    "test/test_proc_chain.py::test_a_live_process_that_loses_a_thread_mid_walk_asks_ps_whole"
+  ],
+  "note": "Skipping one dead thread drops children already reparented to a sibling thread; a LIVE process must send the whole walk to ps.",
+  "after": ""
+}

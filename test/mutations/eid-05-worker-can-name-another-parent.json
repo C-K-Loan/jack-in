@@ -1,0 +1,13 @@
+{
+  "id": "eid-05-worker-can-name-another-parent",
+  "unit": "EID",
+  "kind": "removal",
+  "file": "cct/workerid.py",
+  "old": "        actual != parent\n        or grade != provenance.ESTABLISHED",
+  "new": "        grade != provenance.ESTABLISHED",
+  "tests": [
+    "test/test_workerid.py::test_eid_07_worker_parent_must_be_mapped_live_and_structurally_established"
+  ],
+  "after": "",
+  "note": "A structurally identified worker cannot claim a different live mapped parent."
+}

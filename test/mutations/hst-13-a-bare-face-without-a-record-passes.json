@@ -1,0 +1,13 @@
+{
+  "id": "hst-13-a-bare-face-without-a-record-passes",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "bool(pane) and (bool(told) or not bare)\n",
+  "new": "bool(pane)  # mutant\n",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_21_a_bare_face_is_judged_by_its_holders_record_or_refused"
+  ],
+  "note": "A recovered agent whose record is gone or damaged then loses its limits without a word.",
+  "after": ""
+}

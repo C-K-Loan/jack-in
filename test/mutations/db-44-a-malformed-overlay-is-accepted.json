@@ -1,0 +1,13 @@
+{
+  "id": "db-44-a-malformed-overlay-is-accepted",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if not isinstance(doc, dict) or doc.get(\"v\") != 1 or not isinstance(doc.get(\"assign\"), dict):\n        raise usage(\n            'cct org import --overlay: not a dash assignment file",
+  "new": "    if False:\n        raise usage(\n            'cct org import --overlay: not a dash assignment file",
+  "tests": [
+    "test/test_db.py::test_db_09_import_dry_run_warns_and_writes_nothing_and_replace_is_opt_in"
+  ],
+  "note": "The overlay must be the dash's {v: 1, assign: {...}} file; anything else is refused by name.",
+  "after": " ({\"v\": 1, \"assign\": {...}})'"
+}

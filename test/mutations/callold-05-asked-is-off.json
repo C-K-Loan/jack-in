@@ -1,0 +1,13 @@
+{
+  "id": "callold-05-asked-is-off",
+  "unit": "CALLOLD",
+  "kind": "widening",
+  "file": "plugins/calls/switch.py",
+  "old": "    if oldhost.there() and not _held_soon():",
+  "new": "    if False:",
+  "tests": [
+    "test/test_calls_switch.py::test_off_on_an_old_host_waits_for_the_service"
+  ],
+  "note": "`cct calls off` says off though the old service holds nothing.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbs-14-acknowledged-marker-masks-latest",
+  "unit": "DBS",
+  "kind": "removal",
+  "file": "cct/dbstatus.py",
+  "old": "if local and not _outcome(con, local[\"op\"]):",
+  "new": "if local:",
+  "tests": [
+    "test/test_dbstatus.py::test_dbs_20_acknowledged_alias_marker_never_masks_a_newer_row"
+  ],
+  "note": "An acknowledged alias marker cannot override the newer authoritative row.",
+  "after": ""
+}

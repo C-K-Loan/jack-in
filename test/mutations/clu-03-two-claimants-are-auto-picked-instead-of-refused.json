@@ -1,0 +1,13 @@
+{
+  "id": "clu-03-two-claimants-are-auto-picked-instead-of-refused",
+  "unit": "CLU",
+  "kind": "removal",
+  "file": "cct/cluster.py",
+  "old": "        if len(cached) > 1:\n            _refuse_ambiguous(name, cached)\n        return cached[0].host",
+  "new": "        return cached[0].host",
+  "after": "",
+  "tests": [
+    "test/test_clu.py::test_clu_07_two_claimants_refuse_and_name_both_hosts"
+  ],
+  "note": "THE ONE GENUINELY NEW LOSS CLASS, armed. Picking the freshest-looking claimant is the plausible shortcut and it reads as harmless -- the slice with the newer fetched_at feels like better evidence. It is not evidence about LIVENESS at all: a names-only slice cannot tell a live session from a dead row, so the pick decides WHICH SESSION gets the message on the strength of which host was polled more recently. The design forbids auto-picking between claimants for exactly this reason, and host:name already exists as the disambiguator."
+}

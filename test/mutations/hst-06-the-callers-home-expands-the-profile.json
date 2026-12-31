@@ -1,0 +1,13 @@
+{
+  "id": "hst-06-the-callers-home-expands-the-profile",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/hostcfg.py",
+  "old": "    said = {k: _expand(v, home) for k, v in _load_profile(path).items()}\n",
+  "new": "    said = _load_profile(path)  # mutant: the readers expand it with the caller's HOME\n",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_10_a_home_path_in_the_profile_is_the_accounts_not_the_callers"
+  ],
+  "note": "A `~` path in the host's profile then names a folder of the caller's HOME: an empty DB planted there starts a contained org's agent on the host.",
+  "after": "    loose = [k for k in _LOOKUP_KEYS if _VAR.search(said.get(k, \"\"))]"
+}

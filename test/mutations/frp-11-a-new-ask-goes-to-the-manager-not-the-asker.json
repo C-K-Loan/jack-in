@@ -1,0 +1,13 @@
+{
+  "id": "frp-11-a-new-ask-goes-to-the-manager-not-the-asker",
+  "unit": "FRP",
+  "kind": "widening",
+  "file": "cct/fleetreport.py",
+  "old": "e.setdefault(\"agent\", asker or who)",
+  "new": "e.setdefault(\"agent\", who)",
+  "tests": [
+    "test/test_frp.py::test_frp_55_a_new_ask_is_the_askers_and_an_old_one_keeps_its_owner"
+  ],
+  "note": "The human's answer must reach the agent that asked.",
+  "after": "  # who asked owns an ask nobody else was given"
+}

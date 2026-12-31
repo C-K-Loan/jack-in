@@ -1,0 +1,13 @@
+{
+  "id": "ckg-35-grep-may-open-a-pager",
+  "unit": "CKG",
+  "kind": "widening",
+  "file": "cct/checkoutguard.py",
+  "old": " and not any(map(_PAGER.fullmatch, args))",
+  "new": "",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_every_other_verb_or_form_is_a_write"
+  ],
+  "note": "git grep -O runs a program on the files"
+}

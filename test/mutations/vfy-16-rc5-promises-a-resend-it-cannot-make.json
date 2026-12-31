@@ -1,0 +1,19 @@
+{
+  "id": "vfy-16-rc5-promises-a-resend-it-cannot-make",
+  "unit": "VFY",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "hunks": [
+    {
+      "old": "            f\"cct send: DELIVERED-QUEUED to '{target}' — the target's queue holds the \"\n            f\"message RIGHT NOW (it arrived mid-turn) and will run it when the current \"\n            f\"turn ends. DO NOT RETRY BLIND: while the queue holds it, re-sending would \"\n            f\"duplicate it. If the target DISCARDS it instead, cct re-sends only while \"\n            f\"this command is still running and can prove the discard; once this command \"\n            f\"has exited, NOTHING re-sends and a later discard goes unnoticed. So confirm \"\n            f\"a critical send: cct peek {target} --full — and if it never ran, re-sending is \"\n            f\"correct.\",",
+      "new": "            f\"cct send: DELIVERED-QUEUED to '{target}' — the target's queue holds \"\n            f\"the message (it was mid-turn) and will run it when the current turn \"\n            f\"ends. DO NOT RETRY: re-sending would duplicate it. If it never runs, \"\n            f\"the target discarded it — cct re-sends automatically when it can prove \"\n            f\"that. Check: cct peek {target} --full\",",
+      "after": ""
+    }
+  ],
+  "old": "",
+  "new": "",
+  "tests": [
+    "test/test_vfy.py::test_vfy_04_queued_is_reported_from_the_targets_own_record"
+  ],
+  "note": "THE PROMISE AS SHIPPED, reverted verbatim. The rc-5 line ended 'cct re-sends automatically when it can prove that' with no boundary, which reads as a STANDING guarantee and therefore instructs the operator NOT to check - for a message that may already be gone. `cct send` keeps no resident process, so it can only act on a discard it proves BEFORE exiting; after exit nothing re-sends. Architect's ruling (2026-10-20) was that the TEXT bends to the mechanism rather than a keeper being added, because a process that outlived the command would be a new design smuggled in as a bug fix. Killed by vfy-04's POSITIVE assertions ('has exited', 'NOTHING re-sends', the peek) rather than by the absence of the old phrase, because an absent phrase alone is also satisfied by a reworded promise - absence of the symptom is not presence of the property. Sibling of vfy-15: that arm is the lost message, this one is the line that told the operator it could not happen."
+}

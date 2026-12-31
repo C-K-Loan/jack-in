@@ -1,0 +1,13 @@
+{
+  "id": "cbr-35-an-old-publish-script-stays-in-use",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/runnerplan.py",
+  "old": "    if all(have.values()) and not _builder_script_current(env):\n",
+  "new": "    if False:\n",
+  "tests": [
+    "test/test_runnerplan.py::test_rpl_40_the_img_builder_probe_gates_the_publish_half_and_the_report_notes_it"
+  ],
+  "note": "It would publish an image without the browser under the right key.",
+  "after": "        why = f\"{IMG_BUILDER_SCRIPT} is outdated: reinstall; cells build locally\""
+}

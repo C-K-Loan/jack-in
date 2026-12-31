@@ -1,0 +1,13 @@
+{
+  "id": "dbq-18-a-torn-journal-line-is-fatal",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "                except ValueError:\n                    continue  # a torn line is skipped, never fatal",
+  "new": "                except ValueError:\n                    raise  # mutant",
+  "tests": [
+    "test/test_db.py::test_db_19_queue_rows_open_before_the_hop_sent_before_it_closed_after"
+  ],
+  "note": "A torn line (a crash mid-append) is skipped; a journal that refuses to parse would strand every other row in it.",
+  "after": ""
+}

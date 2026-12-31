@@ -1,0 +1,13 @@
+{
+  "id": "callpress-30-the-configured-user-is-ignored",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "user = cp[\"press\"][\"user\"]",
+  "new": "user = \"cct-voice\"",
+  "tests": [
+    "test/test_call_press.py::test_the_config_names_the_user"
+  ],
+  "note": "The app could be pressed by a user the config does not name.",
+  "after": ""
+}

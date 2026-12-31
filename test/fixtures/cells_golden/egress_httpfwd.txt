@@ -1,0 +1,20 @@
+example.com:80 GET upgrade=False b'GET /a?b=1 HTTP/1.1\r\nHost: example.com\r\nAccept: */*\r\nConnection: close\r\n\r\n'
+example.com:8080 GET upgrade=False b'GET / HTTP/1.0\r\nHost: example.com:8080\r\nConnection: close\r\n\r\n'
+example.com:80 GET upgrade=False b'GET /?q=1 HTTP/1.1\r\nHost: example.com\r\nConnection: close\r\n\r\n'
+example.com:80 POST upgrade=False b'POST / HTTP/1.1\r\nHost: example.com\r\nContent-Length: 3\r\nConnection: close\r\n\r\n'
+example.com:80 GET upgrade=True b'GET / HTTP/1.1\r\nHost: example.com\r\nUpgrade: ws\r\nConnection: Upgrade\r\n\r\n'
+400 https goes by CONNECT; this broker forwards plain http here []
+400 a proxy request needs the absolute-form target http://host/path []
+400 bad request target (no userinfo, a host is required) []
+400 bad request target port []
+400 bad request line []
+400 bad request target []
+400 more than one Host header [example.com:80]
+400 malformed header line [example.com:80]
+400 control character in a header [example.com:80]
+431 header line too long [example.com:80]
+400 Content-Length and Transfer-Encoding together [example.com:80]
+400 Transfer-Encoding must be exactly chunked [example.com:80]
+400 bad Content-Length [example.com:80]
+431 request line too long
+[False, False, None, True, False]

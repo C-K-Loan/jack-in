@@ -1,0 +1,13 @@
+{
+  "id": "dbbus-10-malformed-backfill-is-skipped-without-acknowledgment",
+  "unit": "DBBUS",
+  "kind": "widening",
+  "file": "cct/dbbus.py",
+  "old": "            if skip_invalid:",
+  "new": "            if True:",
+  "tests": [
+    "test/test_dbbus.py::test_dbbus_06_import_validates_all_before_queueing"
+  ],
+  "note": "A complete malformed line requires explicit operator acknowledgment.",
+  "after": ""
+}

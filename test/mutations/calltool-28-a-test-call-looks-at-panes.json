@@ -1,0 +1,13 @@
+{
+  "id": "calltool-28-a-test-call-looks-at-panes",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/tools.py",
+  "old": "    return fleet_overview(cfg, args, panes=False)",
+  "new": "    return fleet_overview(cfg, args)",
+  "tests": [
+    "test/test_calls_tools.py::test_no_pane_of_a_private_or_stopped_agent_is_looked_at"
+  ],
+  "note": "A test call captures the panes of agents.",
+  "after": ""
+}

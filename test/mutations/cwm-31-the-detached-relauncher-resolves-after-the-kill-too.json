@@ -1,0 +1,17 @@
+{
+  "id": "cwm-31-the-detached-relauncher-resolves-after-the-kill-too",
+  "unit": "CWM",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "hunks": [
+    {
+      "old": "    res = _resume_res(cfg, m, name)  # shared cwd preflight from #157\n    from . import dbmappings\n\n    db_mapping = dbmappings.enabled(cfg)\n    launch = prepare_session(\n        cfg,\n        world,\n        res,\n        SpawnArgs(account=account, detach=True, pty=pty),\n        before_pane=functools.partial(_stop_after_mapping, world, name) if db_mapping else None,\n    )\n    if not db_mapping and not _kill_and_wait(world, name):\n        return 3\n    _launch_confirmed(cfg, world, name, m, launch, \"switch\" if account else \"restart\")",
+      "new": "    if not _kill_and_wait(world, name):\n        return 3\n    create_session(\n        cfg, world, _resume_res(cfg, m, name), SpawnArgs(account=account, detach=True, pty=pty)\n    )",
+      "after": ""
+    }
+  ],
+  "tests": [
+    "test/test_cwm.py::test_cwm_35_a_restart_asks_the_cwd_questions_before_it_kills_anything"
+  ],
+  "note": "KIND=removal: the same inversion on the SELF path, and the worse half of #154. This body runs in a detached child, so its refusal is written where no human is reading and the operator sees only that their agent never came back."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pts-09-a-detached-remnant-is-not-cleared",
+  "unit": "HTY",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "        if pending or world.tmux.has_human_client(name):\n",
+  "new": "        if world.tmux.has_human_client(name):  # mutant: a detached draft is typed over\n",
+  "tests": [
+    "test/test_pts.py::test_pts_07_pty_inject_keeps_r1_s_discriminator_and_maps_the_pen_s_refusals",
+    "test/test_pts.py::test_pts_13_a_detached_draft_is_stashed_and_restored_not_cleared_blind"
+  ],
+  "note": "cct-36 O1: a pending draft in a DETACHED pane goes through the verified stash, never a blind C-u that merges a mid-line remainder into the message.",
+  "after": "            from .ptydraft import send_stashed"
+}

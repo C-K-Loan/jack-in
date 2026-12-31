@@ -1,0 +1,13 @@
+{
+  "id": "hgl-10-yolo-forever-is-open",
+  "unit": "HGL",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "        isolation.gate(cfg, \"this host\", \"yolo\", \"forever\", lowers, cmd=\"cct yolo forever\")\n",
+  "new": "",
+  "tests": [
+    "test/test_w2core.py::test_spn_13c_yolo_forever_is_human_only"
+  ],
+  "note": "An agent could drop the prompts of every new spawn.",
+  "after": "        cfg.ensure_dirs()"
+}

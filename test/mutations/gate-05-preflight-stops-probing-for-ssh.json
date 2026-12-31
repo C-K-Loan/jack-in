@@ -1,0 +1,13 @@
+{
+  "id": "gate-05-preflight-stops-probing-for-ssh",
+  "unit": "GATE",
+  "kind": "removal",
+  "file": "_scripts/gate.sh",
+  "old": "  command -v ssh >/dev/null 2>&1 \\\n    || { echo \"PREFLIGHT FAIL: no ssh client on PATH — IDN-08/IDN-17 invoke 'ssh -G' for real\"; return 1; }",
+  "new": "  : # arm: the ssh-client probe removed from preflight",
+  "tests": [
+    "test/test_gate.py::test_gr_14_the_gate_preflight_probes_for_the_ssh_client"
+  ],
+  "note": "ARMS A FILE NOTHING ELSE ENFORCES, and that is the point rather than the probe. _scripts/gate.sh is outside all three content mechanisms: the 100% floor skips it by allowlist, no GR rule read its text until GR-14, and NO ARM ANCHORED IN IT -- while non-Python files are armable here (gate-01 and gate-02 both anchor in the Makefile). So the gate RUNNER, whose defects make every future leg LIE rather than fail, was the one file a deletion could pass through silently. Found by cct-rev-lastact while chasing why this unit's mutate leg selected ZERO arms: the answer was that neither changed file was armed, and one of them was the runner.  RENUMBERED from gate-04, which was already taken by gate-04-missing-after-reads-as-empty (GR-10, anchored in _scripts/mutate.py). Nothing broke mechanically -- the full ids differ, so GR-03 and the selector were both fine -- but the LEG LINE reads 'gate-04 KILLED' and cannot say WHICH. That is a provenance bug with a delay fuse, the same class as the lane stamp read as a leg stamp this morning: an ambiguous identifier in gate output resolves today only by knowing which files the diff touched, and not at all next week (cct-rev-lastact).",
+  "after": ""
+}

@@ -1,0 +1,16 @@
+{
+  "name": "diffreview",
+  "version": "1",
+  "description": "Review an agent's worktree diff in the dash and send the line comments to it as one message.",
+  "dash": {
+    "get_routes": ["/api/diff"],
+    "panel": "diff"
+  },
+  "requires": {
+    "python": {"stdlib": true},
+    "host": {"os": ["linux", "macos"]},
+    "binaries": [
+      {"name": "git", "hard": false, "what": "2.31 or newer reads the diff; without it the tab shows an error"}
+    ]
+  }
+}

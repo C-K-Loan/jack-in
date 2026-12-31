@@ -1,0 +1,13 @@
+{
+  "id": "exg-03-exitguard-status-200",
+  "unit": "EXG",
+  "kind": "removal",
+  "file": "cct/exitguard.py",
+  "old": "    if status != 200",
+  "new": "    if (status != 200) and False",
+  "tests": [
+    "test/test_exitguard.py::test_exg_02_an_error_answer_freezes_and_a_later_verified_pass_unfreezes"
+  ],
+  "note": "REMOVAL: the guard `status != 200` never fires, so `return \"\", \"\", f\"control server answered {status}\"` is skipped.",
+  "after": ":"
+}

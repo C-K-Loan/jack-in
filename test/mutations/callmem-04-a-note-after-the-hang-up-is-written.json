@@ -1,0 +1,13 @@
+{
+  "id": "callmem-04-a-note-after-the-hang-up-is-written",
+  "unit": "CALLMEM",
+  "kind": "removal",
+  "file": "plugins/calls/toolsock.py",
+  "old": "            answer: dict[str, Any] = {\"error\": why}\n        elif self._over():\n            answer = {\"error\": \"no call is up\"}\n        elif self._too_many():\n            answer = {\"error\": \"too many questions in a minute, wait a little\"}\n        else:\n            try:",
+  "new": "            answer: dict[str, Any] = {\"error\": why}\n        elif self._too_many():\n            answer = {\"error\": \"too many questions in a minute, wait a little\"}\n        else:\n            try:",
+  "tests": [
+    "test/test_calls_memory.py::test_a_note_is_written_before_the_hang_up_and_refused_after_it"
+  ],
+  "note": "After the hang-up the memory tools answer nothing.",
+  "after": ""
+}

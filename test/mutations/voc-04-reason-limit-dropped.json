@@ -1,0 +1,13 @@
+{
+  "id": "voc-04-reason-limit-dropped",
+  "kind": "removal",
+  "file": "cct/status.py",
+  "old": "    if len(reason) > REASON_MAX:\n        raise usage(\n            f\"cct agent-status: reason is {len(reason)} chars, limit {REASON_MAX} \u2014 shorten it\"\n            \" (a status line is never truncated silently)\"\n        )\n",
+  "new": "",
+  "tests": [
+    "test/test_stk.py::test_voc_04_reason_over_limit_refused_with_the_number"
+  ],
+  "note": "Same rule as the task text (refuse, never truncate). 13 of 53 live records carry a reason over 80 today, so this limit is the one behaviour change in the unit that existing callers will actually hit - it is pinned so it cannot be quietly dropped later either. RE-AIMED 2026-10-23 when the reason limit moved to its own constant (REASON_MAX, build order D): the anchor named TEXT_MAX and went stale the moment the two verbs stopped sharing one limit. GR-03 caught it, which is the second time this lane that splitting a shared constant drifted an arm nobody had touched.",
+  "after": "    if on and on not in ON_TARGETS:",
+  "unit": "SET-TASK"
+}

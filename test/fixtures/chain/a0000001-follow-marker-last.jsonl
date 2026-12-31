@@ -1,0 +1,5 @@
+{"type": "system", "timestamp": "2026-10-04T05:00:01.000Z", "isSidechain": false, "sessionId": "a0000001-0000-4000-8000-000000000001", "subtype": "turn_duration"}
+{"type": "user", "timestamp": "2026-10-04T05:00:02.000Z", "isSidechain": false, "sessionId": "a0000001-0000-4000-8000-000000000001"}
+{"type": "attachment", "timestamp": "2026-10-04T05:00:03.000Z", "isSidechain": false, "sessionId": "a0000001-0000-4000-8000-000000000001"}
+{"type": "cost-state", "sessionId": "a0000001-0000-4000-8000-000000000001"}
+{"type": "continued-in", "timestamp": "2026-10-04T05:10:00.000Z", "sessionId": "a0000001-0000-4000-8000-000000000001", "continuedInSessionId": "a0000002-0000-4000-8000-000000000001"}

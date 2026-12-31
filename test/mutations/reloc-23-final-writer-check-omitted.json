@@ -1,0 +1,13 @@
+{
+  "id": "reloc-23-final-writer-check-omitted",
+  "unit": "RELOC",
+  "kind": "removal",
+  "file": "cct/relocate.py",
+  "old": "    _recent_writers(src, stopped, recent_seconds)\n    actions = _files(src, dst)",
+  "new": "    actions = _files(src, dst)",
+  "tests": [
+    "test/test_relocate.py::test_reloc_34_final_move_boundary_rechecks_unmapped_writers"
+  ],
+  "note": "The final mutation boundary must recheck writer mtimes independently of an earlier plan.",
+  "after": "  # recheck AFTER stopping writers, before touching any file"
+}

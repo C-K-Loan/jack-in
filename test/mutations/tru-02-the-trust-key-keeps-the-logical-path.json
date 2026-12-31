@@ -1,0 +1,13 @@
+{
+  "id": "tru-02-the-trust-key-keeps-the-logical-path",
+  "unit": "TRU",
+  "kind": "widening",
+  "file": "cct/trust.py",
+  "old": "    return os.path.realpath(cwd)",
+  "new": "    return cwd",
+  "after": "",
+  "tests": [
+    "test/test_tru.py::test_tru_02_the_key_is_the_physical_path"
+  ],
+  "note": "KIND=widening: the entry is keyed by the caller's spelling instead of the physical path. claude is Node and process.cwd() goes through getcwd(), which RESOLVES symlinks (measured directly; tmux's pane_current_path agrees), so a spawn whose cwd is reached through a link gets an entry under a key the engine never looks up. Invisible until someone spawns through a symlink, which is why it is armed rather than argued."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "sbfm-09-element-type",
+  "unit": "SBM",
+  "kind": "widening",
+  "file": "plugins/sbie/sbieui.py",
+  "old": "_TYPE.fullmatch(kind)",
+  "new": "_TYPE.match(kind)",
+  "tests": [
+    "test/test_sbie_fullmatch.py::test_an_element_type_with_a_last_newline_is_unknown"
+  ],
+  "note": "An element type keeps a newline.",
+  "after": " else \"Unknown\","
+}

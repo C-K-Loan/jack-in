@@ -1,0 +1,13 @@
+{
+  "id": "reloc-10-lossy-alias-stranded",
+  "unit": "RELOC",
+  "kind": "widening",
+  "file": "cct/relocate.py",
+  "old": "if cwd != g.cwd and transcripts.encode(cwd) == transcripts.encode(g.cwd):",
+  "new": "if False:",
+  "tests": [
+    "test/test_relocate.py::test_reloc_04_lossy_encoding_alias_refused"
+  ],
+  "note": "Moving a directory shared by a different mapped cwd must refuse rather than strand it.",
+  "after": ""
+}

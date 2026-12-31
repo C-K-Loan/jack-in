@@ -1,0 +1,13 @@
+{
+  "id": "callpress-39-other-looks-are-not-read",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "    for path in extras(IMAGES, name):\n",
+  "new": "    for path in []:\n",
+  "tests": [
+    "test/test_call_press.py::test_each_known_look_of_new_chat_starts_a_call"
+  ],
+  "note": "A second seen state of the app would refuse every call again.",
+  "after": "        ew, eh, other = image(path, trusted(path))"
+}

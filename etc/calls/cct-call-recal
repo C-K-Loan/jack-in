@@ -1,0 +1,448 @@
+#!/usr/bin/python3 -I
+"""Take new reference images for the press helper: `cct-call-recal grab`, then, as root, `install`.
+Or add one more look of a button that a refused call or hang-up kept: as root, `add`.
+
+After an update of the desktop app the helper's pictures no longer match and every call is refused
+(docs/CALLS-BRIDGE.md, "New pictures"). A person opens the page that shows a button and runs, as the
+user the calls run as:
+
+  cct-call-recal grab --to DIR [--at NAME=X,Y] [--size NAME=WxH] NAME...
+
+A DIR that somebody else owns or can write is refused.
+It looks at the app as the press helper does, with the helper's own code, and clicks nothing. For
+each NAME it writes into DIR, which is nobody's but the caller's: NAME.ppm, the proposed picture, and
+NAME.compare.png, the installed picture (left) beside the proposed one (right). Pictures not named
+are taken over from DIR or from the installed set, so DIR always has a whole set, with press.conf
+(the installed config with the new positions) and SHA256SUMS. A place that moves is refused: the
+empty page's picture must be still to the pixel, the others within what the helper lets differ.
+Where nobody says --at, the most similar place up to 40 pixels above or below the old one is taken;
+look at the PNG before you believe it.
+
+grab never becomes root. It prints the one command that installs the set:
+
+  sudo /usr/local/libexec/cct-call-recal install DIR SHA256
+
+  sudo /usr/local/libexec/cct-call-recal add SHA256 [NAME]
+
+The press helper prints this when it did not know a button: "New chat" at a call's start, or an end
+button at its end (NAME end, end_bar or end_empty; without one it is newchat). LOOK at the picture
+it names first. It is the MOST SIMILAR piece within 40 pixels, so it can be something else, such as
+a chat's title in the side bar, and after add every local user can read it: add it only when it
+shows that button and nothing else. For an end name: add only when it shows the END button of a
+running call, not the voice or send button; such a picture can hold a piece of a chat. add refuses
+one that looks like the voice button or "New chat". A wrong one is taken back by root moving
+<name>-<digits>.ppm out of the pictures' folder. add takes that one file, only with these first 16
+or more digits of its sha256, only a picture the helper accepts and of the size of NAME.ppm, and
+puts it next to NAME.ppm as NAME-<digits>.ppm. The old looks still count; no tolerance changes.
+
+SHA256 is that of DIR/SHA256SUMS. install reads every file once and takes only what these sums name,
+only pictures the helper itself accepts, and a config that differs from the installed one in
+positions alone. The old pictures and config are moved aside with the date in their name. The other
+looks of a picture that did not change go into the new set. Nothing is ever deleted or overwritten,
+in DIR neither.
+
+Exit: 0 done, 1 refused (the reason is on stderr), 2 wrong usage.
+"""
+
+import argparse
+import configparser
+import hashlib
+import importlib.machinery
+import importlib.util
+import os
+import pwd
+import re
+import signal
+import stat
+import struct
+import sys
+import time
+import zlib
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+INSTALLED = "/usr/local/libexec/cct-call-recal"  # what the printed command names
+FRAMES, FRAME_GAP_S = 20, 0.3  # a place is watched this long; a blinking cursor shows in it
+ROOT = 0
+CONF, SUMS = "press.conf", "SHA256SUMS"
+SCALE = 3  # the PNG is for eyes
+
+
+def helper():
+    """The press helper beside this file, as a module: its rules, not a copy of them."""
+    sys.dont_write_bytecode = True
+    loader = importlib.machinery.SourceFileLoader("cct_call_press", f"{HERE}/cct-call-press")
+    mod = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+    loader.exec_module(mod)
+    return mod
+
+
+P = helper()
+Refused = P.Refused
+
+
+# ---- files
+def aside(path):
+    """Move `path` out of the way under a new name with the date -> that name, or None."""
+    if not os.path.lexists(path):
+        return None
+    base, n = f"{path}.{time.strftime('%Y%m%dT%H%M%S')}", 0
+    while os.path.lexists(new := f"{base}.{n}"):
+        n += 1
+    os.rename(path, new)
+    return new
+
+
+def own(folder):
+    """Make the folder, or take one that is this user's and that nobody else can write: what lies in
+    it already goes into the set."""
+    os.umask(0o022)
+    os.makedirs(folder, exist_ok=True)
+    st = os.lstat(folder)
+    if not stat.S_ISDIR(st.st_mode) or st.st_uid != os.getuid() or st.st_mode & 0o022:
+        raise Refused("DIR must be a folder of yours that nobody else can write")
+
+
+def put(path, data):
+    """A new file; what had the name is moved aside."""
+    aside(path)
+    with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644), "wb") as f:
+        f.write(data)
+
+
+def read(path):
+    """The bytes of a plain file, a link refused; None when there is none."""
+    try:
+        with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as f:
+            if not stat.S_ISREG(os.fstat(f.fileno()).st_mode):
+                raise Refused(f"{path} is not a plain file")
+            return f.read(1 << 20)
+    except FileNotFoundError:
+        return None
+    except OSError as e:
+        raise Refused(f"cannot read {path}: {e.strerror}") from None
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def ppm(w, h, rgb):
+    return b"P6\n%d %d\n255\n" % (w, h) + rgb
+
+
+def png(left, right):
+    """Two (w, h, RGB) pictures side by side, enlarged, as a PNG. `left` may be None."""
+    both = [p for p in (left, right) if p]
+    high, rows = max(h for _, h, _ in both), []
+    for y in range(high):
+        row = b""
+        for w, h, rgb in both:
+            line = rgb[y * w * 3 : (y + 1) * w * 3] if y < h else b"\xff\x00\xff" * w
+            row += b"".join(line[i : i + 3] * SCALE for i in range(0, w * 3, 3))
+            row += b"\xff\x00\xff" * 4 * SCALE  # the gap
+        rows += [b"\0" + row] * SCALE
+    wide = (len(rows[0]) - 1) // 3
+
+    def chunk(kind, data):
+        return (
+            struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+        )
+
+    head = struct.pack(">IIBBBBB", wide, len(rows), 8, 2, 0, 0, 0)
+    body = chunk(b"IHDR", head) + chunk(b"IDAT", zlib.compress(b"".join(rows)))
+    return b"\x89PNG\r\n\x1a\n" + body + chunk(b"IEND", b"")
+
+
+# ---- the config: only positions may change
+def spot_line(name):
+    return re.compile(rf"^{name}[ \t]*=.*$", re.MULTILINE)
+
+
+def moved(text, name, at):
+    """The config `text` with the position of `name`."""
+    line = f"{name} = {at[0]},{at[1]}"
+    new, n = spot_line(name).subn(line, text)
+    return new if n else text.rstrip("\n") + f"\n{line}\n"
+
+
+def fixed(data):
+    """What the helper's parser reads in a config, without the positions in [press]."""
+    cp = configparser.ConfigParser(interpolation=None)
+    try:
+        cp.read_string(data.decode())
+    except (configparser.Error, ValueError) as e:
+        raise Refused(f"a config cannot be read ({type(e).__name__})") from None
+    read = {name: dict(section) for name, section in cp.items()}
+    for name in P.POINTS["check"]:
+        read.get("press", {}).pop(name, None)
+    return read
+
+
+# ---- grab
+def nearest(screen, title, at, ref):
+    """-> the place up to NEWCHAT_REACH above or below `at` that differs least from `ref`."""
+    best = None
+    for dy in sorted(range(-P.NEWCHAT_REACH, P.NEWCHAT_REACH + 1), key=abs):
+        place = at[0], at[1] + dy
+        try:
+            with P.grabbed(screen):
+                seen = P.sight(screen, title, place, ref[0], ref[1])[2]
+        except Refused:  # outside the window there
+            continue
+        off = P.differing(seen, ref[2])
+        if best is None or off < best[0]:
+            best = off, place
+    return best[1] if best else at
+
+
+def still(screen, title, name, at, w, h):
+    """The picture at `at`, when it stays as it is over all frames."""
+    first, most = None, 0
+    for n in range(FRAMES):
+        if n:
+            time.sleep(FRAME_GAP_S)
+        with P.grabbed(screen):
+            seen = P.sight(screen, title, at, w, h)[2]
+        first = first or seen
+        most = max(
+            most, P.differing(first, seen, 0) if name == "empty" else P.differing(first, seen)
+        )
+    if most > (0 if name == "empty" else P.MAX_DIFF):
+        raise Refused(
+            f"{name}: {most:.2%} of the pixels at {at[0]},{at[1]} moved while it was watched:"
+            " choose a still part with --at and --size"
+        )
+    return first
+
+
+def installed(name):
+    """The installed picture of `name`, or None when there is no usable one."""
+    try:
+        return P.reference(name)
+    except Refused:
+        return None
+
+
+def grab_one(screen, title, name, args, points, folder):
+    """Propose one picture and say how it compares -> its position."""
+    old = installed(name)
+    if name not in args.size and old is None:
+        raise Refused(f"{name}: there is no installed picture: give --size {name}=WxH")
+    if name not in args.at and name not in points:
+        raise Refused(f"{name}: the config has no position: give --at {name}=X,Y")
+    w, h = args.size.get(name) or old[:2]
+    signal.alarm(P.DEADLINE_S)  # each grab counts against it; X drops the grab when it ends us
+    at = args.at.get(name) or points[name]
+    if name not in args.at and old and (w, h) == old[:2]:
+        at = nearest(screen, title, at, old)
+    signal.alarm(P.DEADLINE_S)
+    new = ppm(w, h, still(screen, title, name, at, w, h))
+    picture = P.image(f"the new {name}.ppm", new)
+    put(f"{folder}/{name}.ppm", new)
+    put(f"{folder}/{name}.compare.png", png(old, picture))
+    if old:
+        x, y = points.get(name, ("?", "?"))
+        print(f"{name}  installed: {old[0]}x{old[1]} at {x},{y}  sha256 {sha(ppm(*old))}")
+    else:
+        print(f"{name}  installed: none")
+    print(f"{name}  proposed:  {w}x{h} at {at[0]},{at[1]}  sha256 {sha(new)}")
+    if old and (w, h) == old[:2]:
+        print(f"{name}  {P.differing(old[2], picture[2]):.2%} of the pixels differ")
+    print(f"{name}  look at:   {folder}/{name}.compare.png  (left: installed, right: proposed)")
+    return at
+
+
+def grab(args):
+    user, title, points = P.config("check")
+    me = pwd.getpwuid(os.getuid())
+    if os.getuid() == ROOT or me.pw_name != user:
+        raise Refused(f"grab runs only as {user}")
+    os.environ.clear()
+    os.environ["XAUTHORITY"] = P.cookie(me.pw_dir)
+    folder = os.path.abspath(args.to)
+    own(folder)
+    text = (read(f"{folder}/{CONF}") or P.trusted(P.CONF)).decode()
+    signal.alarm(P.DEADLINE_S)
+    screen = P.Screen(P.DISPLAY)
+    try:
+        P.rest(screen)
+        screen.tst = None  # the pointer is out of the way: from here on no move and no click
+        for name in args.names:
+            text = moved(text, name, grab_one(screen, title, name, args, points, folder))
+    finally:
+        screen.close()
+        signal.alarm(0)
+    put(f"{folder}/{CONF}", text.encode())
+    now = P.trusted(P.CONF)
+    files, missing = {CONF: text.encode()}, []
+    said = [f"{CONF}: {'same as installed' if text.encode() == now else 'new'}"]
+    for name in P.POINTS["check"]:
+        file = f"{name}.ppm"
+        if name in P.OPTIONAL and not spot_line(name).search(text):
+            continue
+        data, old = read(f"{folder}/{file}"), installed(name)
+        if data is None and old:
+            data = ppm(*old)
+            put(f"{folder}/{file}", data)
+        if data is None:
+            missing.append(name)
+        else:
+            files[file] = data
+            if old and data == ppm(*old):
+                said.append(f"{file}: same as installed")
+            elif name in args.names:
+                said.append(f"{file}: new")
+            else:
+                said.append(f"{file}: taken over from {folder}, differs from installed")
+    sums = "".join(f"{sha(data)}  {file}\n" for file, data in sorted(files.items())).encode()
+    put(f"{folder}/{SUMS}", sums)
+    print("\nThe set:", *said, sep="\n  ")
+    if missing:
+        print(f"\nnot a whole set yet, also grab: {' '.join(missing)}")
+    else:
+        print("\nWhen the pictures are right, root installs them with:")
+        print(f"  sudo {INSTALLED} install {folder} {sha(sums)}")
+
+
+# ---- install
+def staged(folder, want):
+    """-> {file: bytes} of the set in `folder`, each file read once and as its sum says."""
+    sums = read(f"{folder}/{SUMS}")
+    if sums is None or sha(sums) != want:
+        raise Refused(f"{folder}/{SUMS} is not the one with this sha256: nothing was installed")
+    files = {}
+    for line in sums.decode("ascii", "replace").splitlines():
+        got = re.fullmatch(r"([0-9a-f]{64})  (press\.conf|[a-z_]+\.ppm)", line)
+        data = read(f"{folder}/{got[2]}") if got else None
+        if data is None or sha(data) != got[1]:
+            raise Refused(
+                f"{got[2] if got else SUMS} is not what {SUMS} says: nothing was installed"
+            )
+        files[got[2]] = data
+    return files
+
+
+def install(args):
+    if os.getuid() != ROOT:
+        raise Refused("install is root's step; this never becomes root by itself")
+    files = staged(os.path.abspath(args.folder), args.sha256)
+    conf, now = files.pop(CONF, b""), P.trusted(P.CONF)
+    if fixed(conf) != fixed(now):
+        raise Refused("the new config differs from the installed one in more than positions")
+    os.umask(0o022)
+    home, where = P.IMAGES, P.CONF
+    stamp = f"new-{time.strftime('%Y%m%dT%H%M%S')}-{os.getpid()}"
+    P.IMAGES, P.CONF = f"{home}.{stamp}", f"{where}.{stamp}"
+    os.mkdir(P.IMAGES, 0o755)
+    put(P.CONF, conf)
+    for file, data in files.items():
+        put(f"{P.IMAGES}/{file}", data)
+    try:  # the helper's own checks, on what the helper will read
+        points = P.config("check")[2]
+        if {f"{name}.ppm" for name in points} != set(files):
+            raise Refused("the pictures and the positions in the config are not the same ones")
+        left = []
+        for name in points:
+            same = read(f"{home}/{name}.ppm") == files[f"{name}.ppm"]
+            for path in P.extras(home, name):
+                if same:
+                    put(f"{P.IMAGES}/{os.path.basename(path)}", P.trusted(path))
+                else:  # looks of the old picture: they stay with it
+                    left.append(os.path.basename(path))
+            P.looks(name)
+    except Refused as e:
+        raise Refused(f"{e}. Nothing was installed; the refused set is in {P.IMAGES}") from None
+    # Between these renames the helper finds a half set and refuses: never a wrong click.
+    old_images, old_conf = aside(home), aside(where)
+    os.rename(P.IMAGES, home)
+    os.rename(P.CONF, where)
+    print(f"installed {len(files)} pictures in {home} and the positions in {where}")
+    print(f"the old ones are in {old_images} and {old_conf}")
+    if left:
+        print(f"not taken over, as their picture changed: {' '.join(left)}")
+    print("now run: cct calls check")
+
+
+def add(args):
+    if os.getuid() != ROOT:
+        raise Refused("add is root's step; this never becomes root by itself")
+    name = args.name
+    path = f"{pwd.getpwnam(P.config('check')[0]).pw_dir}/{P.SEEN.format(name)}"
+    data = read(path)
+    if data is None:
+        raise Refused(f"there is no {path}")
+    if not re.fullmatch(r"[0-9a-f]{16,64}", args.sha256) or not sha(data).startswith(args.sha256):
+        raise Refused(f"{path} is not the one with this sha256: nothing was added")
+    w, h, known = P.looks(name)
+    nw, nh, rgb = P.image(path, data)
+    if (nw, nh) != (w, h):
+        raise Refused(f"{path} is not the size of {name}.ppm")
+    if name in P.ENDS and P.no_end((nw, nh, rgb)):
+        raise Refused(f"{path} looks like the voice button or New chat: it is no end button")
+    if rgb in known:
+        print("this look is known already: nothing was added")
+        return
+    if len(known) > P.EXTRAS:
+        raise Refused(f"{name} has {P.EXTRAS} other looks already: take new pictures with grab")
+    os.umask(0o022)
+    new = f"{P.IMAGES}/{name}-{sha(data)[:16]}.ppm"
+    put(new, data)
+    print(f"added {new}")
+    print(
+        f"{min(P.differing(old, rgb) for old in known):.2%} of its pixels differ from the nearest"
+    )
+    print("now run: cct calls check")
+
+
+def pair(pattern, what):
+    """An argparse type: NAME=<two numbers>."""
+
+    def parse(text):
+        got = re.fullmatch(pattern, text)
+        if not got or got[1] not in P.POINTS["check"]:
+            raise argparse.ArgumentTypeError(f"need {what}")
+        return got[1], (int(got[2]), int(got[3]))
+
+    return parse
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="cct-call-recal", description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="word", required=True)
+    g = sub.add_parser("grab", help="propose new pictures (as the user the calls run as)")
+    g.add_argument("--to", required=True, metavar="DIR", help="the folder the set goes into")
+    at = pair(r"(\w+)=(\d{1,4}),(\d{1,4})", "NAME=X,Y")
+    g.add_argument("--at", action="append", default=[], type=at, metavar="NAME=X,Y")
+    size = pair(r"(\w+)=(\d{1,3})x(\d{1,3})", "NAME=WxH")
+    g.add_argument("--size", action="append", default=[], type=size, metavar="NAME=WxH")
+    g.add_argument("names", nargs="+", choices=P.POINTS["check"], metavar="NAME")
+    i = sub.add_parser("install", help="install a set (as root)")
+    i.add_argument("folder", metavar="DIR")
+    i.add_argument("sha256", metavar="SHA256")
+    a = sub.add_parser("add", help="add the look a refused call kept (as root)")
+    a.add_argument("sha256", metavar="SHA256")
+    a.add_argument(
+        "name", nargs="?", default="newchat", choices=("newchat", *P.ENDS), metavar="NAME"
+    )
+    args = ap.parse_args(argv)
+    # as in the press helper: a stopped process would keep the screen, and miss its deadline
+    for stop in (signal.SIGTSTP, signal.SIGTTIN, signal.SIGTTOU):
+        signal.signal(stop, signal.SIG_IGN)
+    signal.signal(signal.SIGALRM, signal.SIG_DFL)
+    signal.pthread_sigmask(signal.SIG_UNBLOCK, [signal.SIGALRM])
+    try:
+        if args.word == "install":
+            install(args)
+        elif args.word == "add":
+            add(args)
+        else:
+            args.at, args.size = dict(args.at), dict(args.size)
+            grab(args)
+    except (Refused, OSError) as e:
+        print(f"cct-call-recal: refused: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

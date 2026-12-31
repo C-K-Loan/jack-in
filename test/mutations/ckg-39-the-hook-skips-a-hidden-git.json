@@ -1,0 +1,13 @@
+{
+  "id": "ckg-39-the-hook-skips-a-hidden-git",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/killguard.py",
+  "old": "|[$`]\")",
+  "new": "\")",
+  "after": "  # `${VCS:-x} merge` need not spell it",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_hook_refuses_in_the_checkout_it_loads_from"
+  ],
+  "note": "the prefilter must not skip ${VCS:-x} merge"
+}

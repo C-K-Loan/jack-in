@@ -1,0 +1,13 @@
+{
+  "id": "sbm-18-the-hop-is-believed-unproven",
+  "unit": "SBM",
+  "kind": "removal",
+  "file": "cct/isolation.py",
+  "old": "    if modelswitch._human_gate(routed, None)[0]:  # noqa: SLF001 -- the one shared check\n        return \"\"\n",
+  "new": "",
+  "tests": [
+    "test/test_settings_cell_gate.py::test_scg_11_only_a_hop_from_another_host_is_the_relay"
+  ],
+  "note": "The relay rule needs root's sshd above the caller and no pane.",
+  "after": "    return \"self\" if ours else \"relay\""
+}

@@ -1,0 +1,41 @@
+# REAL capture: goose 1.60.2 on a test host, tmux pane, loopback fake model, 2026-12-08 (GOOSE_MODE=approve: the tool approval question). Paths anonymised.
+
+    __( O)>  ● new session · openai fake-model
+   \____)    20261208_1 · /SCRATCH/ws
+     L L     goose is ready
+  ⏳ loading extensions in background...
+  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 0% 0/128k
+> RUNTOOL please
+  ✓ extensions ready
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: touch cct-dialog-probe.txt
+
+
+  Tool approval request
+    {
+      "tool_name": "shell",
+      "arguments": {
+        "command": "touch cct-dialog-probe.txt"
+      }
+    }
+
+◆  Goose would like to call the above tool, do you allow?
+│  ● Allow (Allow the tool call once)
+│  ○ Always Allow
+│  ○ Deny
+│  ○ Cancel
+└
+
+
+
+
+
+
+
+
+
+
+

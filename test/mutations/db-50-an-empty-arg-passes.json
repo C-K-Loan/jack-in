@@ -1,0 +1,14 @@
+{
+  "id": "db-50-an-empty-arg-passes",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if not isinstance(v, str) or not v.strip():\n        raise RefusedError(f\"op needs a non-empty string {key!r}\")",
+  "new": "    if False:\n        raise RefusedError(f\"op needs a non-empty string {key!r}\")",
+  "tests": [
+    "test/test_db.py::test_db_04_org_names_are_case_insensitive_and_keep_their_authored_spelling",
+    "test/test_db.py::test_db_24_a_class_b_store_upserts_last_in_file_order_wins"
+  ],
+  "note": "Every string argument is non-empty after strip; the refusal names the key.",
+  "after": ""
+}

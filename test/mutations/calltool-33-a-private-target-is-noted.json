@@ -1,0 +1,13 @@
+{
+  "id": "calltool-33-a-private-target-is-noted",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/tools.py",
+  "old": "ident = str(_visible(cfg).get(name, {}).get(\"cct_uuid\") or \"\")",
+  "new": "ident = str(_mapped(cfg).get(name, {}).get(\"cct_uuid\") or \"\")",
+  "tests": [
+    "test/test_calls_tools.py::test_an_order_to_a_private_agent_is_like_one_to_nobody"
+  ],
+  "note": "The answer to an order tells a private agent from an unknown one.",
+  "after": ""
+}

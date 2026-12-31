@@ -1,0 +1,13 @@
+{
+  "id": "gse-07-gh-outside-a-repo-keeps-the-variables",
+  "unit": "GSE",
+  "kind": "removal",
+  "file": "cct/prverb.py",
+  "old": "{**gitsafe.clean_env(), \"GIT_DIR\"",
+  "new": "{**os.environ, \"GIT_DIR\"",
+  "after": ": os.devnull}), **self.env}",
+  "tests": [
+    "test/test_gitsafe.py::test_gh_gets_no_git_variable_but_the_repos_own"
+  ],
+  "note": "gh starts git itself"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-11-the-apps-call-may-still-be-on",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/smoke.py",
+  "old": "            (\"app_error\", \"the app's own call may still be on\"),\n",
+  "new": "",
+  "tests": [
+    "test/test_calls_smoke.py::test_a_hang_up_that_did_not_work"
+  ],
+  "note": "PASS while the app may still be in its call.",
+  "after": "            (\"held\", \"the call was held\"),"
+}

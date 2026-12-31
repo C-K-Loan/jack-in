@@ -1,0 +1,14 @@
+{
+  "id": "attr-07-pane-pid-matcher-removed",
+  "unit": "SND-ATTR-FALLBACK",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        if pid in by_pid:\n            return by_pid[pid], SELF_RESOLVED\n",
+  "new": "",
+  "tests": [
+    "test/test_attr.py::test_attr_01_resolved_by_ancestry_without_any_env",
+    "test/test_attr.py::test_attr_09_agent_with_real_ancestry_never_stamps_as_the_human"
+  ],
+  "note": "First of the two matchers. Per-hunk: the tty matcher alone must not be able to carry these.",
+  "after": "        ppid, tty = parents.get(pid, (0, \"\"))"
+}

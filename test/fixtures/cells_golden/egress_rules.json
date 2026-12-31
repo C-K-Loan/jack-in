@@ -1,0 +1,383 @@
+{
+ "allowlist": [
+  [
+   "api.example.com",
+   443,
+   [
+    "93.184.216.34"
+   ],
+   ""
+  ],
+  [
+   "API.example.com.",
+   443,
+   [
+    "93.184.216.34"
+   ],
+   ""
+  ],
+  [
+   "api.example.com",
+   80,
+   [],
+   "api.example.com:80 is not on the allowlist"
+  ],
+  [
+   "api.example.com",
+   443,
+   [],
+   "api.example.com resolves to a non-public address (loopback/LAN/tailnet are refused)"
+  ],
+  [
+   "api.example.com",
+   443,
+   [],
+   "api.example.com does not resolve"
+  ],
+  [
+   "a.wild.example.com",
+   443,
+   [
+    "93.184.216.34"
+   ],
+   ""
+  ],
+  [
+   "wild.example.com",
+   443,
+   [],
+   "wild.example.com:443 is not on the allowlist"
+  ],
+  [
+   "192.0.2.5",
+   80,
+   [
+    "192.0.2.5"
+   ],
+   ""
+  ],
+  [
+   "127.0.0.1",
+   9000,
+   [
+    "127.0.0.1"
+   ],
+   ""
+  ],
+  [
+   "127.0.0.1",
+   9001,
+   [],
+   "127.0.0.1:9001 is not on the allowlist"
+  ],
+  [
+   "other.example.org",
+   443,
+   [],
+   "other.example.org:443 is not on the allowlist"
+  ],
+  [
+   "169.254.1.1",
+   80,
+   [],
+   "169.254.1.1:80 is not on the allowlist"
+  ]
+ ],
+ "allowlist_exceptions": [
+  "192.0.2.5:80",
+  "127.0.0.1:9000"
+ ],
+ "bogus": [
+  [
+   "api.example.com",
+   443,
+   [],
+   "unknown egress mode"
+  ],
+  [
+   "API.example.com.",
+   443,
+   [],
+   "unknown egress mode"
+  ],
+  [
+   "api.example.com",
+   80,
+   [],
+   "unknown egress mode"
+  ],
+  [
+   "api.example.com",
+   443,
+   [],
+   "unknown egress mode"
+  ],
+  [
+   "api.example.com",
+   443,
+   [],
+   "unknown egress mode"
+  ],
+  [
+   "a.wild.example.com",
+   443,
+   [],
+   "unknown egress mode"
+  ],
+  [
+   "wild.example.com",
+   443,
+   [],
+   "unknown egress mode"
+  ],
+  [
+   "192.0.2.5",
+   80,
+   [],
+   "unknown egress mode"
+  ],
+  [
+   "127.0.0.1",
+   9000,
+   [],
+   "unknown egress mode"
+  ],
+  [
+   "127.0.0.1",
+   9001,
+   [],
+   "unknown egress mode"
+  ],
+  [
+   "other.example.org",
+   443,
+   [],
+   "unknown egress mode"
+  ],
+  [
+   "169.254.1.1",
+   80,
+   [],
+   "unknown egress mode"
+  ]
+ ],
+ "bogus_exceptions": [
+  "192.0.2.5:80",
+  "127.0.0.1:9000"
+ ],
+ "effective_junk": {
+  "allow": [
+   "a.example:1"
+  ],
+  "mode": "none"
+ },
+ "effective_unset": {
+  "allow": [],
+  "mode": "none"
+ },
+ "effective_web_vpn": {
+  "allow": [
+   "a.example:1"
+  ],
+  "mode": "web-vpn",
+  "ports": [
+   80,
+   443
+  ]
+ },
+ "full": [
+  [
+   "api.example.com",
+   443,
+   [
+    "93.184.216.34"
+   ],
+   ""
+  ],
+  [
+   "API.example.com.",
+   443,
+   [
+    "93.184.216.34"
+   ],
+   ""
+  ],
+  [
+   "api.example.com",
+   80,
+   [
+    "93.184.216.34"
+   ],
+   ""
+  ],
+  [
+   "api.example.com",
+   443,
+   [],
+   "api.example.com resolves to a non-public address (loopback/LAN/tailnet are refused)"
+  ],
+  [
+   "api.example.com",
+   443,
+   [],
+   "api.example.com does not resolve"
+  ],
+  [
+   "a.wild.example.com",
+   443,
+   [
+    "93.184.216.34"
+   ],
+   ""
+  ],
+  [
+   "wild.example.com",
+   443,
+   [
+    "93.184.216.34"
+   ],
+   ""
+  ],
+  [
+   "192.0.2.5",
+   80,
+   [
+    "192.0.2.5"
+   ],
+   ""
+  ],
+  [
+   "127.0.0.1",
+   9000,
+   [
+    "127.0.0.1"
+   ],
+   ""
+  ],
+  [
+   "127.0.0.1",
+   9001,
+   [],
+   "127.0.0.1 resolves to a non-public address (loopback/LAN/tailnet are refused)"
+  ],
+  [
+   "other.example.org",
+   443,
+   [
+    "93.184.216.34"
+   ],
+   ""
+  ],
+  [
+   "169.254.1.1",
+   80,
+   [],
+   "169.254.1.1 resolves to a non-public address (loopback/LAN/tailnet are refused)"
+  ]
+ ],
+ "full_exceptions": [
+  "192.0.2.5:80",
+  "127.0.0.1:9000"
+ ],
+ "idle": [
+  5460.0,
+  300.0,
+  300.0
+ ],
+ "idle_default": 5460.0,
+ "none": [
+  [
+   "api.example.com",
+   443,
+   [],
+   "egress is off for this org (cct org set-net)"
+  ],
+  [
+   "API.example.com.",
+   443,
+   [],
+   "egress is off for this org (cct org set-net)"
+  ],
+  [
+   "api.example.com",
+   80,
+   [],
+   "egress is off for this org (cct org set-net)"
+  ],
+  [
+   "api.example.com",
+   443,
+   [],
+   "egress is off for this org (cct org set-net)"
+  ],
+  [
+   "api.example.com",
+   443,
+   [],
+   "egress is off for this org (cct org set-net)"
+  ],
+  [
+   "a.wild.example.com",
+   443,
+   [],
+   "egress is off for this org (cct org set-net)"
+  ],
+  [
+   "wild.example.com",
+   443,
+   [],
+   "egress is off for this org (cct org set-net)"
+  ],
+  [
+   "192.0.2.5",
+   80,
+   [],
+   "egress is off for this org (cct org set-net)"
+  ],
+  [
+   "127.0.0.1",
+   9000,
+   [],
+   "egress is off for this org (cct org set-net)"
+  ],
+  [
+   "127.0.0.1",
+   9001,
+   [],
+   "egress is off for this org (cct org set-net)"
+  ],
+  [
+   "other.example.org",
+   443,
+   [],
+   "egress is off for this org (cct org set-net)"
+  ],
+  [
+   "169.254.1.1",
+   80,
+   [],
+   "egress is off for this org (cct org set-net)"
+  ]
+ ],
+ "none_exceptions": [
+  "192.0.2.5:80",
+  "127.0.0.1:9000"
+ ],
+ "parse_allow": [
+  [
+   "api.example.com",
+   443
+  ],
+  "error 1: cct org set-net: 'nohost' is not host:port (api.mistral.ai:443)",
+  "error 1: cct org set-net: 'a:0' is not host:port (api.mistral.ai:443)",
+  "error 1: cct org set-net: 'a b:1' is not host:port (api.mistral.ai:443)",
+  "error 1: cct org set-net: ':1' is not host:port (api.mistral.ai:443)"
+ ],
+ "parse_literal": [
+  [
+   "192.0.2.1",
+   8
+  ],
+  "error 1: cct org set-net: in full mode allow= takes an exact IPv4 literal and port (127.0.0.1:18793), not 'a.example:8': no names, CIDR ranges or wildcards"
+ ]
+}

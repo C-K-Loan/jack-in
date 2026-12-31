@@ -1,0 +1,13 @@
+{
+  "id": "voice-05-adoptable-titles-are-shown",
+  "unit": "VOICE",
+  "kind": "widening",
+  "file": "cct/mcp.py",
+  "old": "\"ls\": (\"live\", \"dormant\", \"broken\", \"paneless\", \"runs\"),",
+  "new": "\"ls\": (\"live\", \"dormant\", \"adoptable\", \"broken\", \"paneless\", \"runs\"),",
+  "tests": [
+    "test/test_voice.py::test_voice_10_ls_shows_no_private_row_in_any_section"
+  ],
+  "note": "Adoptable rows carry conversation titles of transcripts nobody has placed.",
+  "after": ""
+}

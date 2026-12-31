@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-18-a-test-call-has-no-limit",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/dash.py",
+  "old": "elif self.smoke and self.t_up is not None and time.monotonic() - self.t_up >= SMOKE_S:",
+  "new": "elif False:",
+  "tests": [
+    "test/test_calls_smoke.py::test_a_test_call_ends_whatever_pings_come"
+  ],
+  "note": "A test call lasts as long as pings come.",
+  "after": ""
+}

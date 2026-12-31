@@ -1,0 +1,13 @@
+{
+  "id": "hdl-03-headless-who",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "    if who:",
+  "new": "    if (who) and False:",
+  "tests": [
+    "test/test_headless.py::test_hd_02b_only_a_human_may_register"
+  ],
+  "note": "REMOVAL: the guard `who` never fires, so its refusal is skipped.",
+  "after": ""
+}

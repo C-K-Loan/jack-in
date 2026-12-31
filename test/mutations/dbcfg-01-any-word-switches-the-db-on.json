@@ -1,0 +1,13 @@
+{
+  "id": "dbcfg-01-any-word-switches-the-db-on",
+  "unit": "DB-122",
+  "kind": "widening",
+  "file": "cct/config.py",
+  "old": "        db_enabled = (get(\"CCT_DB\", \"\") or \"\").strip().lower() == \"on\"",
+  "new": "        db_enabled = bool((get(\"CCT_DB\", \"\") or \"\").strip())",
+  "tests": [
+    "test/test_db.py::test_db_17_off_is_byte_identical_to_the_file_store_and_db_verbs_refuse"
+  ],
+  "note": "CCT_DB is on for exactly the word `on` (case/space-insensitive); `yes`, `1` or a typo keep the host dark rather than pointing it at a primary by accident.",
+  "after": ""
+}

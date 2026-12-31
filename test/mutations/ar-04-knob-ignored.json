@@ -1,0 +1,13 @@
+{
+  "id": "ar-04-knob-ignored",
+  "unit": "AUTO-RESUME",
+  "kind": "widening",
+  "file": "cct/autoresume.py",
+  "old": "    want = ANSWER_TARGETS.get(cfg.auto_resume, \"\")\n    if not want:\n        return \"off\"",
+  "new": "    want = ANSWER_TARGETS.get(cfg.auto_resume, \"\") or \"resume full session as-is\"\n    if not want:\n        return \"off\"",
+  "tests": [
+    "test/test_ar.py::test_ar_04_the_knob_off_touches_nothing"
+  ],
+  "note": "WIDENING: `off` stops meaning off and cct types into a dialog the operator asked it to leave alone.",
+  "after": ""
+}

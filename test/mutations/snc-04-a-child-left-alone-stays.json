@@ -1,0 +1,13 @@
+{
+  "id": "snc-04-a-child-left-alone-stays",
+  "unit": "SNC",
+  "kind": "removal",
+  "file": "cct/transcriptbackup.py",
+  "old": "signal.setitimer(signal.ITIMER_REAL, int(argv[5]) + 5)",
+  "new": "signal.setitimer(signal.ITIMER_REAL, 0)",
+  "tests": [
+    "test/test_cell_snapshot.py::test_snc_07_a_child_left_alone_ends_itself"
+  ],
+  "note": "a killed backup leaves a hung child for ever",
+  "after": ""
+}

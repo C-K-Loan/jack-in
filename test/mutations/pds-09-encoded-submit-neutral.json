@@ -1,0 +1,13 @@
+{
+  "id": "pds-09-encoded-submit-neutral",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/ptyhost.py",
+  "old": "        if event is not None:\n            self._key(*event)\n",
+  "new": "        if event is not None:\n            pass  # mutant: encoded Enter is neutral\n",
+  "after": "        elif final in b\"ABCDHF~\" or seq[1] not in (0x5B, 0x4F):",
+  "tests": [
+    "test/test_pds.py::test_pds_14_real_attached_kitty_enter_resets_the_tracker"
+  ],
+  "note": "The attached-client capture proves CSI 13u really crosses the face and resets the draft count."
+}

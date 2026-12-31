@@ -1,0 +1,13 @@
+{
+  "id": "dbf-01-migration-column-omitted",
+  "unit": "DBF",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "            con.execute(\"ALTER TABLE orgs ADD COLUMN folder TEXT\")\n",
+  "new": "            pass\n",
+  "tests": [
+    "test/test_db_folder.py::test_dbf_01_live_v1_primary_migration_preserves_seq_and_readers"
+  ],
+  "note": "Version 1 must gain a real folder column while preserving the existing seq 109 history.",
+  "after": "        have = {row[\"name\"] for row in con.execute(\"PRAGMA table_info(org_fleets)\")}"
+}

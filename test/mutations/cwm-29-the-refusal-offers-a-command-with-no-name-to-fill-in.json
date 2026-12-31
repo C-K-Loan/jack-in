@@ -1,0 +1,14 @@
+{
+  "id": "cwm-29-the-refusal-offers-a-command-with-no-name-to-fill-in",
+  "unit": "CWM",
+  "kind": "removal",
+  "file": "cct/orgs.py",
+  "old": "    if not fleet and not project:\n        return \"nothing names an org folder for this session\", \"\"\n",
+  "new": "",
+  "tests": [
+    "test/test_cwm.py::test_cwm_34_the_refusal_names_the_command_that_ends_this_failure",
+    "test/test_cwm.py::test_cwm_19_the_refusal_prints_the_command_that_ends_it"
+  ],
+  "note": "KIND=removal: reviewer C5's invariant, whose enforcement MOVED here when the gate stopped building its own line. With no fleet and no project -- which is every row on the undecidable decision list, and the only way to reach this refusal with no org at all -- the fallthrough prints `cct org add-fleet <Org> ` with nothing after it and a subject that quotes an empty project name.",
+  "after": "    if not fleet:"
+}

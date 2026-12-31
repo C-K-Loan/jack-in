@@ -1,0 +1,13 @@
+{
+  "id": "secstore-02-the-callers-environment-names-the-command",
+  "unit": "SECSTORE",
+  "kind": "removal",
+  "file": "cct/payloadgate.py",
+  "old": "    own = secretprov.own_env()\n    for key",
+  "new": "    own = {**secretprov.own_env(), **os.environ}\n    for key",
+  "tests": [
+    "test/test_payloadgate.py::test_pgt_06_an_unset_command_refuses_whatever_the_callers_environment_says"
+  ],
+  "note": "The caller could name a command that lists nothing.",
+  "after": " in (\"CCT_SECRET_CMD\", \"CCT_SECRET_LIST_CMD\"):"
+}

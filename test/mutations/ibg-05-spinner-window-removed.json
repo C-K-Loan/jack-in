@@ -1,0 +1,13 @@
+{
+  "id": "ibg-05-spinner-window-removed",
+  "kind": "widening",
+  "file": "cct/engines.py",
+  "old": "            window = rows[max(0, i - _SPINNER_WINDOW) : i]\n            if footer_busy and any(_is_active_spinner(r) for r in window):",
+  "new": "            window = rows[:i]\n            if footer_busy and any(_is_active_spinner(r) for r in window):",
+  "tests": [
+    "test/test_ibg.py::test_ibg_07_the_spinner_is_looked_for_only_just_above_the_input_box"
+  ],
+  "note": "POSITION DELETED, shape kept: any spinner-shaped row anywhere above the prompt decides, so SCROLLBACK becomes the current turn. Measured on a real pane: cct-rev-lastact held the finished tool row 'echo \"### no… (6m 7s · 6 lines)' well above its input box, and claude ends width-truncated rows with an ellipsis too. The pane then reads cooking while idle, which is this unit's own defect restored by the other half. The window is what lets the shape stay loose enough to catch a two-word spinner name and a timer-less frame.",
+  "unit": "IDLE-BG",
+  "after": ""
+}

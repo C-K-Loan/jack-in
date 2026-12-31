@@ -1,0 +1,9 @@
+# A USER unit (see README.md; @CCT_ROOT@ = the cct checkout). No Restart=: the timer is the retry.
+[Unit]
+Description=cct notes sync: copy note files to a second host
+
+[Service]
+Type=oneshot
+ExecStart=@CCT_ROOT@/etc/notes-sync/notes-sync
+TimeoutStartSec=60
+Nice=10

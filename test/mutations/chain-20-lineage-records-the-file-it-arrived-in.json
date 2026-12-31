@@ -1,0 +1,13 @@
+{
+  "id": "chain-20-lineage-records-the-file-it-arrived-in",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "        hops.append(rec)\n        cur = nxt",
+  "new": "        rec[\"uuid\"] = nxt\n        hops.append(rec)\n        cur = nxt",
+  "tests": [
+    "test/test_chain.py::test_chain_26_a_followed_hop_is_recorded_oldest_first"
+  ],
+  "note": "Off by one file. Recording the arrival instead of the departure duplicates the stored uuid in the lineage and loses the first file entirely - the one the operator is actually looking for - while still producing a same-length plausible list.",
+  "unit": "FORK-COMPACT-ROLLOVER",
+  "after": ""
+}

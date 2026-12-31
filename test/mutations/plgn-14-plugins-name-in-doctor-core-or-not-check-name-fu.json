@@ -1,0 +1,13 @@
+{
+  "id": "plgn-14-plugins-name-in-doctor-core-or-not-check-name-fu",
+  "unit": "PLGN",
+  "kind": "removal",
+  "file": "cct/plugins.py",
+  "old": "        if name in _DOCTOR_CORE or not _CHECK_NAME.fullmatch(name)",
+  "new": "        if (name in _DOCTOR_CORE or not _CHECK_NAME.fullmatch(name)) and False",
+  "tests": [
+    "test/test_plg.py::test_plg_27_add_doctor_check_refuses_shadow_and_double_names"
+  ],
+  "note": "REMOVAL: the guard `name in _DOCTOR_CORE or not _CHECK_NAME.fullmatch(name)` never fires, so `raise CctError( f\"cct: plugin '{self.plugin}' doctor check '{name}' is not a free plain\" f\" lowercase name (tmux-cgroup ` is skipped.",
+  "after": ":"
+}

@@ -1,0 +1,155 @@
+; RENDER (docs/SBIE-ROOTS.md): python -m plugins.sbie.sbieiso render plugins\sbie\etc\Cell.ini.template [--stage P --apps P --box P --count 48]
+; NOTE: Sandboxie rejects a ';' line INSIDE a box section (SBIE1405 syntax error, seen 2026-12-17), so the render drops every
+; comment line below the first [section]; comments live only here above it.
+; Placeholders: @NETEXC@ the `AllowNetworkAccess=<exe>,y` lines of config.json network_exceptions for THIS box only (dropped for every other box); @SERVICE_KEYS@ the ClosedKeyPath lines of the remote-access services (CurrentControlSet + ControlSet001); @NN@ box number; @STAGE@ @APPS@ @BOXROOT@ the roots of boxd's config.json `roots` (default: the D: layout);
+; @DRIVE_NAMES@ @DRIVE_CLOSURES@ the Closed lines of the other drives, generated from the same roots.
+; @DATA@ @PIPE@ @CLOSED_ROOT_FILES@ @CLOSED_PROGRAM_DATA@ the folder, pipe and extra closed names of sbienames.py; @USERSID@ the desk user's SID (--sid).
+; Sandboxie-Plus 1.18.8, NO supporter certificate: the classic hardening list only. No certificate-only keys
+; (security/privacy mode, rule specificity, per-box proxy). Written by the W0 deploy for Cell_01..Cell_08 with
+; @NN@ replaced; never by boxd, never at runtime. An Open* entry is a hole through the box: there are none.
+; boxd (plugins/sbie/sbieiso.py) refuses to start unless every Closed*/Write* line below is in each Cell_nn section.
+; READ ACCESS (docs/SBIE-READ-ACCESS.md): Sandboxie lets a box READ everything not closed. Classic order is
+; Closed > Write > Read > Open > Normal, so a Closed parent also closes a Read child: never close C:\ or a drive that holds @STAGE@ / @APPS@ whole.
+[Cell_@NN@]
+Enabled=y
+ConfigLevel=7
+BoxNameTitle=Cell_@NN@
+FileRootPath=@BOXROOT@\Cell_@NN@
+DropAdminRights=y
+FakeAdminRights=y
+OpenClipboard=n
+BlockNetworkFiles=y
+ClosePrintSpooler=y
+AllowNetworkAccess=*,n
+@NETEXC@
+ForceFolder=@APPS@
+; readable on purpose (everything else under C:\Windows, C:\Program Files*, system ProgramData stays default-readable)
+ReadFilePath=@STAGE@
+ReadFilePath=C:\CellTools\7zip
+; files, the user's profile + HKCU\Software: HIDDEN from the box (Write = box-only), the box keeps its own sandbox copy
+WriteFilePath=C:\Users\
+WriteKeyPath=HKEY_CURRENT_USER\Software
+; files: closed outright
+ClosedFilePath=@DATA@\
+ClosedFilePath=C:\ProgramData\Tailscale
+ClosedFilePath=C:\ProgramData\ssh
+ClosedFilePath=C:\ProgramData\Sunshine
+ClosedFilePath=C:\ProgramData\Playnite
+ClosedFilePath=C:\ProgramData\Sandboxie-Plus
+ClosedFilePath=C:\Program Files\Sunshine
+ClosedFilePath=C:\Program Files\Steam
+ClosedFilePath=C:\Program Files\Playnite
+ClosedFilePath=C:\Program Files (x86)\Steam
+ClosedFilePath=C:\Windows\Sandboxie.ini
+ClosedFilePath=C:\Windows.old
+ClosedFilePath=C:\Sandbox
+ClosedFilePath=@BOXROOT@\
+@DRIVE_NAMES@
+ClosedFilePath=\Device\ViGEmBus
+ClosedFilePath=\\.\ViGEmBus
+@DRIVE_CLOSURES@
+; --- iso3 (2026-12-18): C:\ root files, ProgramData default-closed, Environment/_Classes hidden, remote-access keys ---
+; C:\ root FILES: C:\ itself cannot be Closed (it would close Windows, Program Files, the Read children), and `*`
+; crosses backslashes (`C:\*.ps1` would also hit C:\Windows\...), so root files are closed by NAME (+ implicit star).
+; Not listed on purpose: pagefile.sys, swapfile.sys (locked by the kernel, unreadable anyway), $WINRE_BACKUP_PARTITION.MARKER
+; (empty), appverifUI.dll, vfcompat.dll (Windows App Verifier, no secrets). A NEW root file stays readable until listed.
+@CLOSED_ROOT_FILES@
+; ProgramData is HIDDEN by FIRST CHARACTER like D:\ but with WriteFilePath, not Closed (2026-12-18): host content is
+; invisible in the box, yet the box can create its OWN C:\ProgramData\<vendor>\ (every Inno setup writes ProgramData\<vendor>\
+; supportInstaller\uninstall.dll; Closed gave 'Access is denied -> Rolling back'). Same read protection, installs work.
+; A Closed parent would also hide the needed C:\ProgramData\Microsoft, so every first character except `m` (Microsoft: Start Menu,
+; Network) and `p` (Package Cache: MSI sources) is Write. Closed beats Write when both match (no rule specificity), so the
+; NAMED Closed dirs below stay closed under a Write wildcard (Sandboxie-Plus WriteFilePath/ClosedFilePath docs).
+; Secrets in the m*/p* gap and under letters are Closed by name: Mozilla, a VPN client, Claude, and the app data dir named in the Closed list below, and the Microsoft
+; secret stores Crypto (machine keys), Vault, Wlansvc (Wi-Fi keys), Credentials.
+ClosedFilePath=C:\ProgramData\Mozilla
+ClosedFilePath=C:\ProgramData\NordVPN
+@CLOSED_PROGRAM_DATA@
+ClosedFilePath=C:\ProgramData\Claude
+ClosedFilePath=C:\ProgramData\Microsoft\Crypto
+ClosedFilePath=C:\ProgramData\Microsoft\Vault
+ClosedFilePath=C:\ProgramData\Microsoft\Wlansvc
+ClosedFilePath=C:\ProgramData\Microsoft\Credentials
+WriteFilePath=C:\ProgramData\a*
+WriteFilePath=C:\ProgramData\b*
+WriteFilePath=C:\ProgramData\c*
+WriteFilePath=C:\ProgramData\d*
+WriteFilePath=C:\ProgramData\e*
+WriteFilePath=C:\ProgramData\f*
+WriteFilePath=C:\ProgramData\g*
+WriteFilePath=C:\ProgramData\h*
+WriteFilePath=C:\ProgramData\i*
+WriteFilePath=C:\ProgramData\j*
+WriteFilePath=C:\ProgramData\k*
+WriteFilePath=C:\ProgramData\l*
+WriteFilePath=C:\ProgramData\n*
+WriteFilePath=C:\ProgramData\o*
+WriteFilePath=C:\ProgramData\q*
+WriteFilePath=C:\ProgramData\r*
+WriteFilePath=C:\ProgramData\s*
+WriteFilePath=C:\ProgramData\t*
+WriteFilePath=C:\ProgramData\u*
+WriteFilePath=C:\ProgramData\v*
+WriteFilePath=C:\ProgramData\w*
+WriteFilePath=C:\ProgramData\x*
+WriteFilePath=C:\ProgramData\y*
+WriteFilePath=C:\ProgramData\z*
+WriteFilePath=C:\ProgramData\0*
+WriteFilePath=C:\ProgramData\1*
+WriteFilePath=C:\ProgramData\2*
+WriteFilePath=C:\ProgramData\3*
+WriteFilePath=C:\ProgramData\4*
+WriteFilePath=C:\ProgramData\5*
+WriteFilePath=C:\ProgramData\6*
+WriteFilePath=C:\ProgramData\7*
+WriteFilePath=C:\ProgramData\8*
+WriteFilePath=C:\ProgramData\9*
+WriteFilePath=C:\ProgramData\$*
+WriteFilePath=C:\ProgramData\_*
+WriteFilePath=C:\ProgramData\.*
+WriteFilePath=C:\ProgramData\-*
+WriteFilePath=C:\ProgramData\~*
+WriteFilePath=C:\ProgramData\#*
+WriteFilePath=C:\ProgramData\@*
+WriteFilePath=C:\ProgramData\(*
+WriteFilePath=C:\ProgramData\!*
+; secrets in any user profile (closed, not just hidden)
+ClosedFilePath=C:\Users\*\.ssh\*
+ClosedFilePath=C:\Users\*\.aws\*
+ClosedFilePath=C:\Users\*\.config\*
+ClosedFilePath=C:\Users\*\AppData\Local\Google\*
+ClosedFilePath=C:\Users\*\AppData\Local\Mozilla\*
+ClosedFilePath=C:\Users\*\AppData\Local\Microsoft\Edge\*
+ClosedFilePath=C:\Users\*\AppData\Local\BraveSoftware\*
+ClosedFilePath=C:\Users\*\AppData\Local\Steam\*
+ClosedFilePath=C:\Users\*\AppData\Local\Playnite\*
+ClosedFilePath=C:\Users\*\AppData\Local\Tailscale\*
+ClosedFilePath=C:\Users\*\AppData\Roaming\Mozilla\*
+ClosedFilePath=C:\Users\*\AppData\Roaming\discord\*
+ClosedFilePath=C:\Users\*\AppData\Roaming\Playnite\*
+ClosedFilePath=C:\Users\*\AppData\Roaming\Tailscale\*
+; registry: secrets and tokens
+ClosedKeyPath=HKEY_CURRENT_USER\Software\Valve
+ClosedKeyPath=HKEY_LOCAL_MACHINE\SOFTWARE\Tailscale IPN
+ClosedKeyPath=HKEY_LOCAL_MACHINE\SOFTWARE\Valve
+ClosedKeyPath=HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Valve
+ClosedKeyPath=HKEY_LOCAL_MACHINE\SOFTWARE\Playnite
+ClosedKeyPath=HKEY_LOCAL_MACHINE\SOFTWARE\Google
+ClosedKeyPath=HKEY_LOCAL_MACHINE\SOFTWARE\Mozilla
+; iso3 registry: HKCU\Environment + the per-user Classes hive hidden like HKCU\Software (box-local copy); remote-access keys closed
+WriteKeyPath=HKEY_CURRENT_USER\Environment
+; @USERSID@ = the user's SID (first line of boxd.sid), filled by the render step like @NN@
+; the Classes hive by its kernel name, WRITE (host keys invisible, box writes go to the box copy): the HKEY_USERS\ form has no
+; effect and a Closed rule on it also blocks the box-local HKCU\Software\Classes (same hive), so installers could not register classes
+WriteKeyPath=\REGISTRY\USER\@USERSID@_Classes
+WriteKeyPath=HKEY_CURRENT_USER\Software\Classes
+ClosedKeyPath=HKEY_LOCAL_MACHINE\SOFTWARE\RealVNC
+ClosedKeyPath=HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\RealVNC
+ClosedKeyPath=HKEY_LOCAL_MACHINE\SOFTWARE\OpenSSH
+@SERVICE_KEYS@
+; ipc: no talking to or squatting boxd, no ssh agent, no virtual pads (ViGEm), no Tailscale or Playnite pipes
+ClosedIpcPath=\Device\NamedPipe\@PIPE@*
+ClosedIpcPath=\Device\NamedPipe\openssh-ssh-agent
+ClosedIpcPath=\Device\NamedPipe\Tailscale*
+ClosedIpcPath=\Device\NamedPipe\Playnite*
+ClosedIpcPath=\Device\ViGEmBus

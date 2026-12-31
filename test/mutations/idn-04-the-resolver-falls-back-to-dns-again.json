@@ -1,0 +1,13 @@
+{
+  "id": "idn-04-the-resolver-falls-back-to-dns-again",
+  "unit": "IDENTITY",
+  "kind": "widening",
+  "file": "cct/provenance.py",
+  "old": "    try:\n        return {str(ipaddress.ip_address(host))}\n    except ValueError:\n        # FAIL CLOSED, AND THERE IS NO DNS FALLBACK ON PURPOSE (the reviewer's shape, taken over\n        # my own guarded version). `ssh -G` yields a LITERAL ADDRESS for every registered alias on\n        # all three fleet hosts, measured in both directions -- including `host-a -> 100.64.0.14`\n        # from mac, which is exactly the peer a genuine hop from host-a presents. A getaddrinfo\n        # fallback would therefore be DEAD IN PRODUCTION: a branch nothing exercises, whose\n        # correctness only a test asserts, and whose test the coverage floor would force me to\n        # write synthetically. That is precisely where the wildcard resolver got in the first time.\n        #\n        # Dropping it makes \"DNS is never consulted\" STRUCTURAL rather than asserted -- there is no\n        # call left to prove unreached -- and converts the regression class (an alias given a\n        # ProxyCommand, or a name-valued HostName) from A WRONG ANSWER into A FEATURE THAT SILENTLY\n        # STOPS WORKING: no address, no bridge proven, the claim lands CLAIMED. Visibly\n        # uncorroborated rather than wrongly vouched for, which is this unit's whole direction.\n        return set()",
+  "new": "    try:\n        return {str(ipaddress.ip_address(host))}\n    except ValueError:\n        # arm: the DNS fallback restored -- a non-address hostname is resolved anyway\n        try:\n            infos = socket.getaddrinfo(host, None)\n            return {i[4][0] for i in infos if i[4] and isinstance(i[4][0], str)}\n        except (OSError, UnicodeError):\n            return set()",
+  "tests": [
+    "test/test_idn.py::test_idn_19_the_resolver_fails_closed_on_every_shape_ssh_can_answer"
+  ],
+  "note": "ARMS THE BLOCKER'S FIX. The shipped first version resolved ssh CONFIG aliases with getaddrinfo, and this box's resolv.conf carries `search lab` with a resolver that answers EVERY name: both registered aliases returned 192.0.2.84, so BRIDGED was unreachable for a genuine Tailscale peer while a foreign hop matched every alias and was stamped BRIDGED naming whichever came first in registry order. The fix asks `ssh -G` and FAILS CLOSED on any non-address answer, with NO fallback -- which is what makes 'DNS is never consulted' structural rather than asserted. This arm restores the fallback. Killed by the `hostname localhost` case, chosen because localhost resolves on ANY box: with the fallback it returns {127.0.0.1}, without it an empty set.",
+  "after": ""
+}

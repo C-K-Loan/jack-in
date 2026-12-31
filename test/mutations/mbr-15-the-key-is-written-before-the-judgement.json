@@ -1,0 +1,13 @@
+{
+  "id": "mbr-15-the-key-is-written-before-the-judgement",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if settled:\n        settled(fleet, provider, key_file)\n",
+  "new": "",
+  "after": "    if own:",
+  "tests": [
+    "test/test_membership.py::test_mbr_37_an_outsider_never_gets_a_private_fleets_key"
+  ],
+  "note": "The judgement stands before auth.json is written: a refused launch must leave no copy of the key."
+}

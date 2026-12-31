@@ -1,0 +1,13 @@
+{
+  "id": "prv-05-self-switch-forgets-the-selected-mode",
+  "unit": "PRV",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        mapping.set_fields(cfg, name, account=record, pty=supervised)",
+  "new": "        mapping.set_fields(cfg, name, account=record)",
+  "tests": [
+    "test/test_prv.py::test_prv_04_in_place_switch_uses_default_and_persists_mode"
+  ],
+  "note": "The wrapper is launched but its mode must also be durable before self-respawn.",
+  "after": ""
+}

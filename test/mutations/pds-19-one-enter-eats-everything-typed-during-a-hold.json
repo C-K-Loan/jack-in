@@ -1,0 +1,13 @@
+{
+  "id": "pds-19-one-enter-eats-everything-typed-during-a-hold",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/ptydraft.py",
+  "old": "    return held[: m.start()], held[m.start() :]\n",
+  "new": "    return b\"\", held  # mutant: an Enter anywhere discards the whole hold\n",
+  "tests": [
+    "test/test_pds.py::test_pds_21_failure_releases_keyboard_and_never_replays_an_enter"
+  ],
+  "note": "A failed send ate a whole sentence because it ended in Enter.",
+  "after": ""
+}

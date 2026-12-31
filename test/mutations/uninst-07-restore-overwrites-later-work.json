@@ -1,0 +1,13 @@
+{
+  "id": "uninst-07-restore-overwrites-later-work",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "cct/uninstall.py",
+  "old": "    cp -p \"$2\" \"$to\"\n",
+  "new": "    :\n",
+  "after": "    echo \"$2 was changed after the uninstall; that version is kept in $to\"",
+  "tests": [
+    "test/test_uninstall.py::test_restore_keeps_a_file_that_was_changed_after_the_uninstall"
+  ],
+  "note": "later work in an edited file is lost"
+}

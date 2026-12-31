@@ -1,0 +1,13 @@
+{
+  "id": "callstyle-14-a-yes-gates-nothing",
+  "unit": "CALLSTYLE",
+  "kind": "widening",
+  "file": "plugins/calls/style.default.md",
+  "old": ", except for a deploy, spending, a public post or a deletion: those need the user's explicit confirmation.",
+  "new": ".",
+  "tests": [
+    "test/test_calls_style.py::test_the_default_rules_do_not_reach_past_style"
+  ],
+  "note": "A plain yes deploys or deletes.",
+  "after": ""
+}

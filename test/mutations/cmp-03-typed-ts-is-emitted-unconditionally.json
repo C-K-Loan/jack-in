@@ -1,0 +1,13 @@
+{
+  "id": "cmp-03-typed-ts-is-emitted-unconditionally",
+  "unit": "CMP",
+  "kind": "widening",
+  "file": "cct/bus.py",
+  "old": "    if typed_ts:\n        rec[\"typed_ts\"] = typed_ts\n",
+  "new": "    rec[\"typed_ts\"] = typed_ts\n",
+  "after": "    # #112 PR-3: the pty-host RECEIPT (`written=N echo=observed|placeholder|none echo_ms=M",
+  "tests": [
+    "test/test_cmp.py::test_cmp_01_shadow_mark_additive_only_when_set"
+  ],
+  "note": "KIND=widening: the field is emitted for EVERY row instead of only when set, so an ordinary record stops being byte-identical to the frozen C1 golden and CMP-01's vendored-writer comparison breaks -- the key LIST is asserted, not just the dict, so an empty-string field is still a new key. This is the exact shape rev flagged before the field was written: an unconditional typed_ts fails CMP-01. Armed because the mutant is invisible in normal use -- every send still works, every reader still finds typed_ts, and only the frozen-shape comparison notices. AFTER RE-DERIVED on the ff006bf respin: the emission MOVED to last in the additive tail (after provenance) because test_snd.py pins that tail by name AND position, so the trailing context changed with it. The arm's meaning is unchanged -- it still drops the truthiness guard -- and it still cannot be caught by CMP-01's own row, which carries no additive fields at all; CMP-01 catches it via the key-LIST assertion on a row where the field is set."
+}

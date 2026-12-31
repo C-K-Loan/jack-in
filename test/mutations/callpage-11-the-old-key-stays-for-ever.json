@@ -1,0 +1,13 @@
+{
+  "id": "callpage-11-the-old-key-stays-for-ever",
+  "unit": "CALLINTO",
+  "kind": "removal",
+  "file": "plugins/calls/dash.py",
+  "old": "    c.before = \"\"  # the page has the new key\n",
+  "new": "",
+  "after": "    c.ping()",
+  "tests": [
+    "test/test_calls_into.py::test_the_key_the_page_holds_stays_good_until_the_new_one_was_heard_of"
+  ],
+  "note": "one key once the page has it."
+}

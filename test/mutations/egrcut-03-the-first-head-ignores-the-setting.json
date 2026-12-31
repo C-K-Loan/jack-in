@@ -1,0 +1,14 @@
+{
+  "id": "egrcut-03-the-first-head-ignores-the-setting",
+  "unit": "EGR",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "                ended = self._judge(tk, target, still)\n                # asked",
+  "new": "                ended = self._judge(tk, target, None)\n                # asked",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_cut_10_the_first_head_of_a_plain_request_is_judged_too",
+    "test/test_egressbroker.py::test_egr_cut_12_no_head_leaves_when_the_setting_changed_during_the_dial"
+  ],
+  "note": "The rewritten head of a plain web-vpn request goes out before the pipe and must follow the same rule.",
+  "after": " before the first byte: the setting may have changed while we dialled"
+}

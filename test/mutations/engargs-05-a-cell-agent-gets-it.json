@@ -1,0 +1,13 @@
+{
+ "id": "engargs-05-a-cell-agent-gets-it",
+ "unit": "ENGARGS",
+ "kind": "widening",
+ "file": "cct/engineargs.py",
+ "old": "if _in_cell(cfg, fleet, cwd):",
+ "new": "if False:",
+ "tests": [
+  "test/test_engineargs.py::test_ea_06_what_a_launch_leaves_out_it_says"
+ ],
+ "note": "A contained agent gets input from outside its wall.",
+ "after": ""
+}

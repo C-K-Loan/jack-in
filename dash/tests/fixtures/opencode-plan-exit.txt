@@ -1,0 +1,41 @@
+# REAL capture: opencode 1.19.6, tmux 120x40, installed binary vs the loopback fake model (test/oc_live_harness.py), 2026-12-16. Paths are fake.
+
+  ┃
+  ┃  PLAN
+  ┃
+
+     ⚙ plan_exit
+
+     ▣  Plan · fake-m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  ┃
+  ┃  Plan at tmp/fake-root/data/opencode/plans/1797459168695-playful-eagle.md is complete. Would you like to
+  ┃  switch to the build agent and start implementing?
+  ┃
+  ┃  1. Yes
+  ┃     Switch to build agent and start implementing the plan
+  ┃  2. No
+  ┃     Stay with plan agent to continue refining the plan
+  ┃
+  ┃  ↑↓ select  enter submit  esc dismiss
+  ┃
+

@@ -1,0 +1,13 @@
+{
+  "id": "callmem-09-a-text-with-u2028-is-never-read-again",
+  "unit": "CALLMEM",
+  "kind": "removal",
+  "file": "plugins/calls/memory.py",
+  "old": "data.split(\"\\n\")",
+  "new": "data.splitlines()",
+  "tests": [
+    "test/test_calls_memory.py::test_a_note_with_line_separators_is_stored_and_read_again"
+  ],
+  "note": "A row is split at newline only.",
+  "after": ":  # not splitlines: a text may hold U+2028"
+}

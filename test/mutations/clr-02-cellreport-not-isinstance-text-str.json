@@ -1,0 +1,13 @@
+{
+  "id": "clr-02-cellreport-not-isinstance-text-str",
+  "unit": "CLR",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "        if not isinstance(text, str)",
+  "new": "        if (not isinstance(text, str)) and False",
+  "tests": [
+    "test/test_cellreport.py::test_cr_03_non_utf8_and_malformed_bodies_are_refused"
+  ],
+  "note": "REMOVAL: the guard `not isinstance(text, str)` never fires, so `return 400, \"refused\\tno text field\"` is skipped.",
+  "after": ":"
+}

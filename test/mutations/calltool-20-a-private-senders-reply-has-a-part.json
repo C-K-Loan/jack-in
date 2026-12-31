@@ -1,0 +1,13 @@
+{
+  "id": "calltool-20-a-private-senders-reply-has-a-part",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/tools.py",
+  "old": "r[\"seq\"] == args[\"id\"] and not _sender_hidden(cfg, r[\"from\"])",
+  "new": "r[\"seq\"] == args[\"id\"]",
+  "tests": [
+    "test/test_calls_tools.py::test_an_unknown_or_hidden_reply_has_no_part"
+  ],
+  "note": "The rest of a reply from an agent that is private now enters the chat history of the app.",
+  "after": "), None"
+}

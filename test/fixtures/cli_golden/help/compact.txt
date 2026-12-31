@@ -1,0 +1,3 @@
+cct compact [--timeout s] <name|host:name> ["keep text"]
+  type /compact into an IDLE claude session (refused while busy or a draft is open)
+[exit 0]

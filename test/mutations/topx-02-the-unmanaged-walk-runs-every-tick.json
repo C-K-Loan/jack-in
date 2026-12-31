@@ -1,0 +1,13 @@
+{
+  "id": "topx-02-the-unmanaged-walk-runs-every-tick",
+  "unit": "TOPX",
+  "kind": "removal",
+  "file": "cct/top.py",
+  "old": "                if now >= next_unmanaged:  # the 36k-file walk, on its own slower clock",
+  "new": "                if True:  # mutant: the 36k-file walk on every tick",
+  "tests": [
+    "test/test_topx.py::test_topx_03_keystrokes_redraw_and_only_the_timer_re_snapshots"
+  ],
+  "note": "The unowned-transcript scan is the expensive half of a roster build and nothing in it changes between two ticks. TOPX-03 runs three elapsed ticks and expects one walk.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callpress-22-any-title-may-change-once",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "if self.title != BARE or not",
+  "new": "if not",
+  "tests": [
+    "test/test_call_press.py::test_only_the_bare_title_is_a_chat_without_a_name"
+  ],
+  "note": "Only the bare title is a chat that has no name yet.",
+  "after": " self.pattern.fullmatch(title):"
+}

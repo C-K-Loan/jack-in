@@ -1,0 +1,13 @@
+{
+  "id": "db-45-an-op-on-another-contract-is-applied",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if op.get(\"contract\", CONTRACT) != CONTRACT:\n        raise failed(",
+  "new": "    if False:\n        raise failed(",
+  "tests": [
+    "test/test_db.py::test_db_25_a_foreign_contract_or_a_newer_op_format_is_refused_hard"
+  ],
+  "note": "VER-05: a cross-contract exchange can corrupt state; the op's contract tag must equal ours or the primary hard-stops (rc 3).",
+  "after": ""
+}

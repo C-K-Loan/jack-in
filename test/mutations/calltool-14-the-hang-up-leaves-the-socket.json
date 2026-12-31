@@ -1,0 +1,13 @@
+{
+  "id": "calltool-14-the-hang-up-leaves-the-socket",
+  "unit": "CALLTOOL",
+  "kind": "removal",
+  "file": "plugins/calls/dash.py",
+  "old": "if self.tools:\n            self.tools.close()\n        try:",
+  "new": "if False:\n            self.tools.close()\n        try:",
+  "tests": [
+    "test/test_calls_toolsock.py::test_the_hang_up_closes_the_socket"
+  ],
+  "note": "The tools stay up after the hang-up.",
+  "after": ""
+}

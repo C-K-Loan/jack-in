@@ -1,0 +1,13 @@
+{
+  "id": "sbn-03-the-proxy-starts-without-its-names",
+  "unit": "SBN",
+  "kind": "removal",
+  "file": "plugins/sbie/boxproxy.py",
+  "old": "    if missing:\n        raise CctError(\n            f\"cct sandbox-model",
+  "new": "    if False:\n        raise CctError(\n            f\"cct sandbox-model",
+  "tests": [
+    "test/test_sbie_names.py::test_the_proxy_needs_the_file_where_cct_has_its_own"
+  ],
+  "note": "Cells built before would not stop on the neutral codes.",
+  "after": " box-proxy: plugins/sbie/{sbienames.FILE} is missing, and this \""
+}

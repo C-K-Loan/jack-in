@@ -1,0 +1,13 @@
+{
+  "id": "cbr-17-the-grant-ignores-the-browser",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "plugins/devices/grant.py",
+  "old": "[\"browser\"] != \"off\":\n",
+  "new": "[\"browser\"] == \"never\":\n",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_05_a_devices_grant_in_both_orders"
+  ],
+  "note": "The other order of arm 02.",
+  "after": "                raise CctError("
+}

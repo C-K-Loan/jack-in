@@ -1,0 +1,13 @@
+{
+  "id": "legn-05-an-update-drops-the-question",
+  "unit": "LEGN",
+  "kind": "removal",
+  "file": "cct/dbreports.py",
+  "old": "            legacy.read_report(json.loads(row[\"body\"])) if row else {},\n",
+  "new": "            json.loads(row[\"body\"]) if row else {},\n",
+  "tests": [
+    "test/test_dbreports.py::test_dbr_a_report_with_the_new_field_name_loses_nothing"
+  ],
+  "note": "The next update of a new-style report would lose its open questions.",
+  "after": "            args[\"fleet\"],"
+}

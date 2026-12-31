@@ -1,0 +1,3 @@
+cct account ls | add <x> [--engine e] | set-fleet <fleet> <x> | keep-history
+  manage engine accounts (`set-fleet` here sets a FLEET's account; an agent's fleet: `cct set-fleet`)
+[exit 0]

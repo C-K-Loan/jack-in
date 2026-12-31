@@ -1,0 +1,13 @@
+{
+  "id": "cfs-03-a-space-list-of-stores-is-one-name",
+  "kind": "removal",
+  "file": "cct/config.py",
+  "old": "raw.replace(\",\", \" \").split()",
+  "new": "[s.strip() for s in raw.split(\",\") if s.strip()]",
+  "tests": [
+    "test/test_cfg.py::test_cfg_20_db_stores_takes_commas_and_spaces"
+  ],
+  "note": "CCT_DB_STORES=\"orgs settings\" was ONE store of that name, so every store was off.",
+  "unit": "CFS",
+  "after": ""
+}

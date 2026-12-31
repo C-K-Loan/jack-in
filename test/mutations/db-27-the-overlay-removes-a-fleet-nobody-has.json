@@ -1,0 +1,13 @@
+{
+  "id": "db-27-the-overlay-removes-a-fleet-nobody-has",
+  "unit": "DB-122",
+  "kind": "widening",
+  "file": "cct/db.py",
+  "old": "                if have is not None:\n                    self.op(\"remove-fleet\", fleet=fleet)",
+  "new": "                if True:\n                    self.op(\"remove-fleet\", fleet=fleet)",
+  "tests": [
+    "test/test_db.py::test_db_09_import_dry_run_warns_and_writes_nothing_and_replace_is_opt_in"
+  ],
+  "note": "An `@orgless` assignment for a fleet the file never placed emits nothing (the dry run shows exactly the ops that would change state).",
+  "after": ""
+}

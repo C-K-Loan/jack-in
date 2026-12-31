@@ -1,0 +1,13 @@
+{
+  "id": "wmic-01-every-entry-opens-the-microphone",
+  "unit": "WIDGET",
+  "kind": "removal",
+  "file": "dash/srv/embed.py",
+  "old": "microphone=({'self' if app.mic else ''})",
+  "new": "microphone=({'self'})",
+  "tests": [
+    "test/test_widget.py::test_only_a_marked_entry_opens_the_microphone"
+  ],
+  "note": "An app without --mic would let the chat record.",
+  "after": ", geolocation=()\",  # the wall: no mark, no microphone"
+}

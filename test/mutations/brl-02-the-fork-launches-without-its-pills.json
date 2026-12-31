@@ -1,0 +1,13 @@
+{
+  "id": "brl-02-the-fork-launches-without-its-pills",
+  "unit": "BRL",
+  "kind": "removal",
+  "file": "cct/branch.py",
+  "old": "        f.auth_env,\n        f.fleet,\n        f.acct_label,\n        mapping_mod.session_ident(bmap, f.name)",
+  "new": "        f.auth_env,\n        \"\",\n        \"\",\n        mapping_mod.session_ident(bmap, f.name)",
+  "tests": [
+    "test/test_brl.py::test_brl_02_a_fork_carries_its_own_send_origin_and_the_pills"
+  ],
+  "note": "The mapping says fleet, the pane says nothing: the @fleet/@acct pills are what every tmux-side reader (status line, picker) shows. BRL-02 forks a fleet member and reads the fork's @fleet option.",
+  "after": " if f.pty else \"\","
+}

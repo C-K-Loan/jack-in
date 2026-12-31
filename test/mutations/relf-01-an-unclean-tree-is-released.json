@@ -1,0 +1,13 @@
+{
+  "id": "relf-01-an-unclean-tree-is-released",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "scripts/release_file.py",
+  "old": "    if changed:",
+  "new": "    if False:",
+  "after": "",
+  "tests": [
+    "test/test_release_file.py::test_a_tree_that_is_not_the_commit_is_refused"
+  ],
+  "note": "a release is built beside uncommitted changes"
+}

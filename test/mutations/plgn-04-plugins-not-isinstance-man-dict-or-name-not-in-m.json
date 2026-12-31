@@ -1,0 +1,13 @@
+{
+  "id": "plgn-04-plugins-not-isinstance-man-dict-or-name-not-in-m",
+  "unit": "PLGN",
+  "kind": "removal",
+  "file": "cct/plugins.py",
+  "old": "            if not isinstance(man, dict) or \"name\" not in man or \"version\" not in man",
+  "new": "            if (not isinstance(man, dict) or \"name\" not in man or \"version\" not in man) and False",
+  "tests": [
+    "test/test_plg.py::test_plg_13_a_non_dict_or_non_literal_manifest_is_refused"
+  ],
+  "note": "REMOVAL: the guard `not isinstance(man, dict) or \"name\" not in man or \"version\" not in man` never fires, so `raise CctError( f\"cct: plugin at '{plugin_dir.name}': the PLUGIN manifest must be a \" f\"dict with at least 'name' and 'v` is skipped.",
+  "after": ":"
+}

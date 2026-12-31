@@ -1,0 +1,13 @@
+{
+  "id": "tru-07-the-configs-own-permissions-are-overwritten",
+  "unit": "TRU",
+  "kind": "widening",
+  "file": "cct/trust.py",
+  "old": "    mode = before[3] if before is not None else 0o600",
+  "new": "    mode = 0o600",
+  "after": "",
+  "tests": [
+    "test/test_tru.py::test_tru_14_an_existing_config_keeps_its_own_permissions"
+  ],
+  "note": "KIND=widening: os.replace carries the TMP's mode, not the destination's, so forcing 0600 silently re-permissions the engine's config on every pre-trust. cct does not own this file and must not decide its mode; only a file cct CREATES gets 0600. ANCHOR RE-DERIVED after the mode moved INTO the fingerprint (same unit, 2026-10-24): the first version read the mode with its own os.stat plus an `except OSError` fallback, and that fallback arc is reachable only if the config is DELETED between the two stats -- a window tmp+rename does not have, so the floor could only have been satisfied by a contrived patch. Carrying the mode in the fingerprint removed the branch instead of covering it (75 statements where there were 80), and the arm still mutates the same guard: forcing 0600 re-permissions a file cct does not own."
+}

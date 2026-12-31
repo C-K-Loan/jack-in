@@ -1,0 +1,13 @@
+{
+  "id": "fr4-07-the-sweep-never-runs-after-the-send",
+  "unit": "FR4",
+  "kind": "widening",
+  "file": "cct/cli.py",
+  "old": "        with errlog.swallow(cfg, \"cli\", \"queued-send sweep after a send failed\"):\n            queuewatch.sweep(cfg)\n",
+  "new": "        with errlog.swallow(cfg, \"cli\", \"queued-send sweep after a send failed\"):\n            pass\n",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_the_queue_sweep_runs_after_the_callers_own_send"
+  ],
+  "note": "the post-send sweep (Fable 4 #9) must still run, also when the send raised.",
+  "after": ""
+}

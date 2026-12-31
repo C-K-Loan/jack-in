@@ -1,0 +1,13 @@
+{
+  "id": "callmem-12-an-unsound-row-is-read",
+  "unit": "CALLMEM",
+  "kind": "removal",
+  "file": "plugins/calls/memory.py",
+  "old": "and type(r.get(\"ts\")) is int",
+  "new": "and True",
+  "tests": [
+    "test/test_calls_memory.py::test_a_damaged_notes_file_is_read_as_far_as_it_goes"
+  ],
+  "note": "A row that is not a note as note writes it is skipped.",
+  "after": ""
+}

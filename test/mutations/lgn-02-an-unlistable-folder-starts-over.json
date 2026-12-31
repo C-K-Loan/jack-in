@@ -1,0 +1,14 @@
+{
+  "id": "lgn-02-an-unlistable-folder-starts-over",
+  "unit": "LGN",
+  "kind": "widening",
+  "file": "cct/errlog.py",
+  "old": "    try:\n        n = max(_numbers(p), default=0) + 1\n",
+  "new": "    try:\n        n = 1\n",
+  "tests": [
+    "test/test_log_generations.py::test_lg_02_only_six_digits_or_more_are_a_number",
+    "test/test_log_generations.py::test_lg_03_a_folder_that_cannot_be_listed_means_no_rotation"
+  ],
+  "note": "The number must come from the disk, or no rotation.",
+  "after": "        while True:"
+}

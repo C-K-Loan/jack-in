@@ -1,0 +1,13 @@
+{
+  "id": "callsadopt-05-an-archived-identity-comes-back",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/adopt.py",
+  "old": "    if gone := [n for n in both if headless.is_headless(mapping_mod.load_archived(cfg, n))]:",
+  "new": "    if False:",
+  "tests": [
+    "test/test_calls_adopt.py::test_a_press_after_the_human_archived_it_registers_nothing"
+  ],
+  "note": "A press would undo the human's archive.",
+  "after": ""
+}

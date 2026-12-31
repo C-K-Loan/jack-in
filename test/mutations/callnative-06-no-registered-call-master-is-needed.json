@@ -1,0 +1,13 @@
+{
+  "id": "callnative-06-no-registered-call-master-is-needed",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "if not self.known:",
+  "new": "if False:",
+  "tests": [
+    "test/test_calls_native.py::test_without_the_registered_call_master_nothing_runs"
+  ],
+  "note": "cct's rules for the call identity do not hold for a name nobody registered.",
+  "after": ""
+}

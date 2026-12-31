@@ -1,0 +1,13 @@
+{
+  "id": "hist-09-the-archive-is-copied-in-any-order",
+  "kind": "removal",
+  "file": "cct/backup.py",
+  "old": "sorted(names, key=\"archive\".__eq__)",
+  "new": "names",
+  "tests": [
+    "test/test_bkp.py::test_bkp_08c_what_is_archived_during_the_snapshot_is_in_it"
+  ],
+  "note": "Archive first, live later: a row that moves in between is in neither copy.",
+  "unit": "BUS-HISTORY",
+  "after": ":"
+}

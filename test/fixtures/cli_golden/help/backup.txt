@@ -1,0 +1,3 @@
+cct backup [--dest <path>]
+  snapshot the cct store
+[exit 0]

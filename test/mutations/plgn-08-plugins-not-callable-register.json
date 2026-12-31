@@ -1,0 +1,13 @@
+{
+  "id": "plgn-08-plugins-not-callable-register",
+  "unit": "PLGN",
+  "kind": "removal",
+  "file": "cct/plugins.py",
+  "old": "    if not callable(register)",
+  "new": "    if (not callable(register)) and False",
+  "tests": [
+    "test/test_plg.py::test_plg_14_a_plugin_without_register_is_refused"
+  ],
+  "note": "REMOVAL: the guard `not callable(register)` never fires, so `raise CctError( f\"cct: plugin '{name}' defines no register(api) function \u2014 there is nothing to \" f\"load (see docs/PLUGIN` is skipped.",
+  "after": ":"
+}

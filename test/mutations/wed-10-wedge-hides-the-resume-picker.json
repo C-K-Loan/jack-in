@@ -1,0 +1,13 @@
+{
+  "id": "wed-10-wedge-hides-the-resume-picker",
+  "unit": "WED",
+  "kind": "removal",
+  "file": "cct/monitor.py",
+  "old": "        if state in (\"blocked\", \"wedged\"):",
+  "new": "        if state == \"blocked\":",
+  "tests": [
+    "test/test_ar.py::test_wed_07_stale_on_wake_mail_preserves_resume_picker_handling"
+  ],
+  "note": "Stale parked mail must not suppress the existing MON-11 resume-picker answerer.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "voc-06-reader-rewrites-an-unknown-state",
+  "kind": "removal",
+  "file": "cct/status.py",
+  "old": "            rec = read_json(_path(cfg, ident))\n            if isinstance(rec, dict):\n                return rec\n",
+  "new": "            rec = read_json(_path(cfg, ident))\n            if isinstance(rec, dict):\n                if rec.get(\"state\") and rec[\"state\"] not in STATES:\n                    rec[\"state\"] = \"\"\n                return rec\n",
+  "tests": [
+    "test/test_stk.py::test_voc_06_out_of_vocabulary_state_on_disk_is_read_unchanged"
+  ],
+  "note": "TOLERATE ON READ, the other half of the ruling. Two live agents publish words that predate the enum; a reader that blanks them deletes fleet signal that is correct and current, and the agents cannot tell because their own writes still succeed.",
+  "after": "    return {}",
+  "unit": "SET-TASK"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "pud-36-an-unplaced-sender-is-no-agent",
+  "unit": "PUD",
+  "kind": "widening",
+  "file": "cct/privacy.py",
+  "old": "    return not _norm(cfg, name)\n",
+  "new": "    return _norm(cfg, name) in (\"\", UNPLACED)\n",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_47_the_human_still_writes_to_a_pane_less_inbox_while_the_list_is_lost"
+  ],
+  "note": "An agent of another host would write there while nobody can say who is private.",
+  "after": ""
+}

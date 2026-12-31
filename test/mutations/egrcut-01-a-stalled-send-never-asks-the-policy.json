@@ -1,0 +1,14 @@
+{
+  "id": "egrcut-01-a-stalled-send-never-asks-the-policy",
+  "unit": "EGR",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "            if ended():\n                return False\n",
+  "new": "",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_cut_06_a_stalled_peer_cannot_hold_a_forbidden_tunnel_open",
+    "test/test_egressbroker.py::test_egr_cut_08_a_stalled_send_hears_the_end_of_the_hour"
+  ],
+  "note": "One send could wait `idle` (300 s) without asking the live setting: a tunnel set-net forbade stayed open that long.",
+  "after": "        why = f\"stalled: peer took no data for {idle:g} s\""
+}

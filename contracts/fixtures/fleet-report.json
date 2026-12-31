@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "fleet": "demo-app",
+  "manager": "demo-master",
+  "host": "host-a",
+  "ts": "2026-11-03T20:40:00Z",
+  "cooking": "Codex: last-10 posts per platform for the demo brand; dash wall polishing",
+  "roadmap": [
+    {"item": "per-platform last-10 import", "state": "active", "note": "IG done, the example site next", "why": "the example site needs a logged-in session", "task": "import the last 10 the example site posts"},
+    {"item": "profile wall v2", "state": "queued", "eta": "2026-11-05", "agent": "demo-master", "answer_type": ""}
+  ],
+  "lanes": [
+    {"lane": "scrape", "agents": ["demo-codex"], "doing": "importers", "since": "2026-11-03T12:00:00Z"},
+    {"lane": "dash", "agents": ["demo-dash"], "doing": "wall UI"}
+  ],
+  "needs_human": [
+    {"item": "approve the example site logged-in session", "why": "only the human can log in", "recommendation": "approve: log in once, the import needs no other access", "since": "2026-11-03T18:00:00Z", "blocks": "the example site import for the the demo brand wall", "task": "log in to the example site once on host-a", "answer_type": "yn", "agent": "demo-master"}
+  ]
+}

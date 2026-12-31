@@ -1,0 +1,13 @@
+{
+  "id": "callhost-20-an-ok-nobody-asked-for",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-host",
+  "old": "        if said != \"ok\" or self.asked is None:",
+  "new": "        if said != \"ok\":",
+  "tests": [
+    "test/test_call_host.py::test_sound_moves_on_only_after_an_ok_asked_after_it_came"
+  ],
+  "note": "An old ok would let new sound through.",
+  "after": ""
+}

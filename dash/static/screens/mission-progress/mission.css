@@ -1,0 +1,15 @@
+body { margin: 0; padding: 4vh 6vw; background: #05010d; color: #e8f7ff; font: 2.2vh "Courier New", monospace; }
+h1 { margin: 0; font-size: 9vh; letter-spacing: .15em; color: #fff; text-shadow: 4px 0 #00f0ff, -4px 0 #ff2bd6; }
+#sub { color: #00f0ff; letter-spacing: .3em; }
+main { display: flex; gap: 4vw; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 2vh; }
+.row { display: flex; justify-content: space-between; border-bottom: 1px solid #ff2bd655; padding: .6vh 0; }
+.row b { color: #ff2bd6; font-size: 3.2vh; }
+#legend { color: #9fe8b0; }
+.top { display: flex; gap: 1vw; }
+.rank { flex: 0 0 40%; border: 2px solid #00f0ff; box-shadow: 0 0 30px #00f0ff66 inset; text-align: center; padding: 2vh; }
+#grade { font-size: 14vh; line-height: 1; color: #ffe600; text-shadow: 0 0 30px #ffe600; }
+.box { flex: 1; border: 2px solid #ffe600; padding: 1.4vh 1.2vw; }
+h2 { margin: 0; font-size: 2.2vh; letter-spacing: .2em; color: #ffe600; }
+li.warn { color: #ff5a5a; }
+footer { margin-top: 3vh; color: #888; letter-spacing: .3em; }

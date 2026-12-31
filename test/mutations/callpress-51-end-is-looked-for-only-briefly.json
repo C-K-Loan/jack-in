@@ -1,0 +1,13 @@
+{
+  "id": "callpress-51-end-is-looked-for-only-briefly",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "END_WAIT_S = 8 ",
+  "new": "END_WAIT_S = 3 ",
+  "tests": [
+    "test/test_call_press.py::test_an_end_button_that_looks_another_way_for_some_seconds_is_waited_for"
+  ],
+  "note": "A button drawn another way while the app talks would leave the call on.",
+  "after": " # an end button is looked for this long: the app may redraw it while it talks"
+}

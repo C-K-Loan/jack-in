@@ -1,0 +1,14 @@
+{
+  "id": "ckg-28-a-comment-opens-the-rule",
+  "unit": "CKG",
+  "kind": "widening",
+  "file": "cct/checkoutguard.py",
+  "old": "        segs = parsed",
+  "new": "        segs = parsed\n        if \"cct-allow-kill\" in text:\n            return same",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused",
+    "test/test_checkoutguard.py::test_ckg_hook_refuses_in_the_checkout_it_loads_from"
+  ],
+  "note": "an agent can write the kill guard's comment itself: it must not open this rule"
+}

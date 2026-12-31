@@ -1,0 +1,13 @@
+{
+  "id": "prc-03-the-fast-path-guesses-at-a-repeated-key",
+  "unit": "PRC",
+  "kind": "removal",
+  "file": "bin/cct",
+  "old": "            if key in seen or not full:\n",
+  "new": "            if not full:\n",
+  "tests": [
+    "test/test_profile_closed.py::test_prc_10_the_fast_path_reads_the_directory_the_real_parser_reads"
+  ],
+  "note": "The real parser takes the last line; the first one names another outbox.",
+  "after": "                return None  # repeated (the last one wins) or malformed (the real parser warns)"
+}

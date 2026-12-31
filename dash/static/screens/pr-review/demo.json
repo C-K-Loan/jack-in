@@ -1,0 +1,99 @@
+{
+ "repo": "example-repo",
+ "number": 42,
+ "title": "Retry payments safely: one idempotency key for every attempt",
+ "base": "main",
+ "head": "safe-retry",
+ "author": "Ada",
+ "state": "open",
+ "summary": "A payment that timed out was retried without a key and could charge twice.",
+ "checks": [
+  {
+   "name": "tests",
+   "ok": true
+  },
+  {
+   "name": "lint",
+   "ok": true
+  }
+ ],
+ "files": [
+  {
+   "path": "checkout/payment_client.py",
+   "note": "Every attempt for one order now carries the same key.",
+   "added": 6,
+   "removed": 1,
+   "hunks": [
+    {
+     "header": "class PaymentClient:",
+     "old": 18,
+     "new": 18,
+     "lines": [
+      " def charge(self, order, amount):",
+      "-    return self.http.post(\"/charges\", json={\"amount\": amount})",
+      "+    key = \"order-\" + str(order.id)",
+      "+    for attempt in backoff(tries=3):",
+      "+        reply = self.http.post(\"/charges\", json={\"amount\": amount}, key=key)",
+      "+        if reply.status != 503:",
+      "+            return reply",
+      "+    raise PaymentUnavailable(order.id)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "checkout/retry.py",
+   "note": "Backoff with three tries.",
+   "added": 2,
+   "removed": 1,
+   "hunks": [
+    {
+     "header": "def backoff",
+     "old": 1,
+     "new": 1,
+     "lines": [
+      " def backoff(tries):",
+      "-    yield 0",
+      "+    for n in range(tries):",
+      "+        yield 2 ** n"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "tests/test_retry.py",
+   "note": "Covers the timeout case and the double charge case.",
+   "added": 3,
+   "removed": 0,
+   "hunks": [
+    {
+     "header": "new tests",
+     "old": 1,
+     "new": 1,
+     "lines": [
+      "+def test_one_charge_per_order(client):",
+      "+    client.charge(ORDER, 10)",
+      "+    assert len(client.charges) == 1"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "docs/payments.md",
+   "note": "Explains when a charge is retried.",
+   "added": 1,
+   "removed": 0,
+   "hunks": [
+    {
+     "header": "# Payments",
+     "old": 1,
+     "new": 1,
+     "lines": [
+      " # Payments",
+      "+A charge is retried only when the provider is unavailable."
+     ]
+    }
+   ]
+  }
+ ]
+}

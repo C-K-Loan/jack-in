@@ -1,0 +1,13 @@
+{
+  "id": "db-11-add-fleet-noop-is-a-refusal",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if have == org:\n        return NOOP\n    if have is not None:",
+  "new": "    if False:\n        return NOOP\n    if have is not None:",
+  "tests": [
+    "test/test_db.py::test_db_03_add_fleet_noop_refused_and_move_fleet_is_one_row_in_one_org_always"
+  ],
+  "note": "Idempotency: re-adding a fleet to the org it is in is a noop (a replayed queue row must never fail).",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "relb-04-commit-takes-a-hand-edit",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "scripts/changelog_assemble.py",
+  "old": "    if args.commit and (dirty := edits_not_ours(root, args.release)):",
+  "new": "    if args.commit and (dirty := \"\"):",
+  "after": "",
+  "tests": [
+    "test/test_release_build.py::test_commit_refuses_edits_it_did_not_write"
+  ],
+  "note": "an uncommitted hand edit travels under the trailer the guard trusts"
+}

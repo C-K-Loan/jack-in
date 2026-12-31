@@ -1,0 +1,13 @@
+{
+  "id": "covh-01-the-source-split-is-tidied-back-into-one-list",
+  "unit": "COVH",
+  "kind": "widening",
+  "file": "pyproject.toml",
+  "old": "source_pkgs = [\"cct\"]\nsource = [\"${COV_PLUGINS_ROOT-.}/test\", \"${COV_PLUGINS_ROOT-.}/scripts\", \"${COV_PLUGINS_ROOT-.}/plugins\"]",
+  "new": "source = [\"cct\", \"${COV_PLUGINS_ROOT-.}/test\", \"${COV_PLUGINS_ROOT-.}/scripts\", \"${COV_PLUGINS_ROOT-.}/plugins\"]  # arm: back to one relative list",
+  "tests": [
+    "test/test_qa.py::test_coverage_config_cannot_silently_exclude_files"
+  ],
+  "note": "THE SHAPE THIS REVERTS TO IS THE ONE THAT SHIPPED, so this arm is a fix-revert and not a hypothetical. `cct` as a relative `source` name is resolved against the PROCESS'S CWD as a directory first, and every bin/cct child runs from a sandbox agent root that test_cwm and test_rlk fill with an org folder called `cct` (44 occurrences). Measured 2026-11-10: in that shape 10 of 10 child data files held ZERO measured files. It is pinned by a CONFIG-TEXT test rather than by a coverage measurement on purpose -- coverage cannot measure its own measurement from inside a run it is measuring -- and the MECHANISM is driven separately and falsifiably by test_a_cwd_directory_shadows_a_relative_coverage_source_name, which fails for a coverage upgrade that changes the resolution order even if this text survives.",
+  "after": ""
+}

@@ -1,0 +1,14 @@
+{
+  "id": "hst-21-an-empty-home-entry-is-the-callers-folder",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/secretprov.py",
+  "old": "    if not os.path.isabs(home):\n",
+  "new": "    if False:\n",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_30_a_home_that_is_no_absolute_path_is_none",
+    "test/test_voice.py::test_voice_35_a_home_that_is_no_absolute_path_raises"
+  ],
+  "note": "The host's settings and the voice secret would be read from the folder the caller stands in.",
+  "after": "        raise KeyError(\"the home of this account is not an absolute path\")"
+}

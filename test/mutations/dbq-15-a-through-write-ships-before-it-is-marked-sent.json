@@ -1,0 +1,13 @@
+{
+  "id": "dbq-15-a-through-write-ships-before-it-is-marked-sent",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "    for store in {op[\"store\"] for op in ops}:\n        _sent(cfg, store, [op[\"op_id\"] for op in ops if op[\"store\"] == store])\n    try:\n        results = _ship_or_ask(",
+  "new": "    try:\n        results = _ship_or_ask(",
+  "tests": [
+    "test/test_db.py::test_db_19_queue_rows_open_before_the_hop_sent_before_it_closed_after"
+  ],
+  "note": "`sent` is written BEFORE the hop: a process killed during the hop leaves a row that says the primary may hold the op, so the resend expects `found`.",
+  "after": "cfg, ops, atomic=atomic, out=out)"
+}

@@ -1,0 +1,16 @@
+{
+  "items": [
+    {"kind": "POST", "source": "invented feed", "who": "Ada", "handle": "@example_ada",
+     "title": "Small steps beat big rewrites",
+     "excerpt": "I split one large change into five small ones. Each was reviewed the same morning."},
+    {"kind": "NOTE", "source": "invented notebook", "who": "Lin", "handle": "@example_lin",
+     "title": "Write the failing test first",
+     "excerpt": "The bug was easy to fix once a test could show it. Finding that test took most of the time."},
+    {"kind": "POST", "source": "invented feed", "who": "Ada", "handle": "@example_ada",
+     "title": "Name things for the next reader",
+     "excerpt": "Renaming three functions removed the need for a page of comments."},
+    {"kind": "QUESTION", "source": "invented forum", "who": "Lin", "handle": "@example_lin",
+     "title": "How often do you practise a restore?",
+     "excerpt": "A backup that was never restored is only a hope. We try one every other week."}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callnative-01-runs-without-a-call",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "elif self.gone():\n            why",
+  "new": "elif False:\n            why",
+  "tests": [
+    "test/test_calls_native.py::test_calls_off_ends_a_running_command_and_refuses_the_next"
+  ],
+  "note": "A command starts after calls were switched off.",
+  "after": " = \"no call is up\""
+}

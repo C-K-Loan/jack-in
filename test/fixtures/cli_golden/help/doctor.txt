@@ -1,0 +1,3 @@
+cct doctor [tmux-cgroup | --json]
+  read-only host checks; tmux-cgroup: rc 1 if tmux sits in a service cgroup
+[exit 0]

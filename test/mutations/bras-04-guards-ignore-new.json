@@ -1,0 +1,13 @@
+{
+  "id": "bras-04-guards-ignore-new",
+  "unit": "BRANCH-AS",
+  "kind": "widening",
+  "file": "cct/branch.py",
+  "old": "        guard_new_name(cfg, world, bname, SpawnArgs(force_new=force_new))\n",
+  "new": "        guard_new_name(cfg, world, bname, SpawnArgs(force_new=False))\n",
+  "tests": [
+    "test/test_bras.py::test_ba_02c_new_overrides_both_guards"
+  ],
+  "note": "WIDENING: the guards fire even when --new overrode them - proves the arm is two-sided, not merely present.",
+  "after": "    return bname"
+}

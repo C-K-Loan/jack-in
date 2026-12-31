@@ -1,0 +1,13 @@
+{
+  "id": "inb-16-the-revive-drain-leaves-no-trace",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if drained:\n        log_message(\n            cfg,\n            \"cct\",\n            name,\n            project,\n            \"normal\",\n            \"inbox-drain\",\n            f\"delivered {drained} parked on-wake message(s) to '{name}'\",\n            status=\"drain-delivered\",\n        )\n",
+  "new": "",
+  "tests": [
+    "test/test_inb.py::test_inb_25_a_revive_drain_leaves_a_bus_row_the_titler_cannot_swallow"
+  ],
+  "note": "The titler is spawned with stdout=stderr=DEVNULL, so the stderr print this replaced could never reach anyone, and a drain that REFUSED was equally invisible -- _inject raises on a human draft in the input line, on a tmux failure and on a refused Enter, and rows() raises on a forward-refused generation, any of which killed the detached titler before /rename with no output anywhere. That is USER's acceptance case 2 (`cct <name>`), the headline path, and it was the one of two drain call sites with NO observable while the send path printed for the operator. The bus row also closes the parked->delivered story the bus never told.",
+  "unit": "ON-WAKE-INBOX",
+  "after": "        print(f\"cct: delivered {drained} parked on-wake message(s) to '{name}'\", file=sys.stderr)"
+}

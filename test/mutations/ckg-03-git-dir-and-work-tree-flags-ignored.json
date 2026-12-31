@@ -1,0 +1,13 @@
+{
+  "id": "ckg-03-git-dir-and-work-tree-flags-ignored",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "                places.append(value)",
+  "new": "                pass",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "--git-dir/--work-tree naming the checkout are not looked at"
+}

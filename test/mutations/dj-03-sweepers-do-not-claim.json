@@ -1,0 +1,13 @@
+{
+  "id": "dj-03-sweepers-do-not-claim",
+  "unit": "DJ",
+  "kind": "widening",
+  "file": "cct/queuewatch.py",
+  "old": "        elif verdict in (\"dropped\", \"popped\") and _claim(cfg, fname):",
+  "new": "        elif verdict in (\"dropped\", \"popped\") and (_claim(cfg, fname) or True):",
+  "tests": [
+    "test/test_fr3.py::test_fr3_06c_concurrent_senders_never_overwrite_each_other_and_one_sweeper_reports"
+  ],
+  "note": "one sweeper reports.",
+  "after": ""
+}

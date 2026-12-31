@@ -1,0 +1,13 @@
+{
+  "id": "ckg-16-wrapped-git-is-not-found",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "            self.run(args[i:], seg, cwds)",
+  "new": "            pass",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "timeout/env/sudo/xargs/find in front of git"
+}

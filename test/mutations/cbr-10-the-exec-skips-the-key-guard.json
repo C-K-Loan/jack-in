@@ -1,0 +1,13 @@
+{
+  "id": "cbr-10-the-exec-skips-the-key-guard",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/containerrunner.py",
+  "old": "        argv = cellbrowser.guard(self.cfg, org, fleet, argv)\n",
+  "new": "",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_13_the_exec_goes_through_the_key_guard_with_the_browser_registered"
+  ],
+  "note": "A key added after the setting.",
+  "after": "        return enter_argv(user, ident, _in_box(orgdir, cwd), argv)"
+}

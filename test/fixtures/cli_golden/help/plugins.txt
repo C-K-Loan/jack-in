@@ -1,0 +1,3 @@
+cct plugins [check <name> [--json]]
+  list plugins, or check one's declared requirements
+[exit 0]

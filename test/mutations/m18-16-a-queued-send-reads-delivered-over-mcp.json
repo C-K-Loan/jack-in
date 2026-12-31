@@ -1,0 +1,13 @@
+{
+  "id": "m18-16-a-queued-send-reads-delivered-over-mcp",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/mcp.py",
+  "old": "        status, delivered = next(\n            ((word, got) for mark, word, got in sendkeys.OUTCOMES if mark in err),\n            (\"delivered\", True),\n        )\n",
+  "new": "        status = \"delivered\"\n",
+  "tests": [
+    "test/test_mcp.py::test_mcp_20b_a_proven_queued_send_is_status_queued_not_delivered"
+  ],
+  "note": "Without the marker an agent calling MCP send cannot tell a queued message from a started turn.",
+  "after": "    data: dict[str, Any] = {"
+}

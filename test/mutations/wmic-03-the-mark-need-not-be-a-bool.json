@@ -1,0 +1,13 @@
+{
+  "id": "wmic-03-the-mark-need-not-be-a-bool",
+  "unit": "WIDGET",
+  "kind": "removal",
+  "file": "cct/widget.py",
+  "old": "\n        or type(mic) is not bool\n",
+  "new": "\n",
+  "tests": [
+    "test/test_widget.py::test_the_mic_mark_is_a_real_bool"
+  ],
+  "note": "A hand-edited \"false\" string would count as yes.",
+  "after": "    ):"
+}

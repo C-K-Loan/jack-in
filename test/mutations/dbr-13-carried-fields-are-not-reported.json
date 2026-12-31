@@ -1,0 +1,13 @@
+{
+  "id": "dbr-13-carried-fields-are-not-reported",
+  "unit": "DBR",
+  "kind": "removal",
+  "file": "cct/dbreports.py",
+  "old": "        for key in sorted(rep.keys() - _HEAD):",
+  "new": "        for key in ():",
+  "tests": [
+    "test/test_dbreports.py::test_dbr_12_top_level_extensions_survive_script_import_merge_and_mirrors"
+  ],
+  "note": "Dry-run names carried top-level fields without claiming they are discarded.",
+  "after": ""
+}

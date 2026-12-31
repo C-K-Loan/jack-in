@@ -1,0 +1,13 @@
+{
+  "id": "callcode-06-the-stop-is-never-to-be-followed",
+  "unit": "CALLCODE",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "        return answer[\"error\"], True\n",
+  "new": "        return DATA + answer[\"error\"], True\n",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_20_a_refusal_by_the_code_is_no_data_that_is_never_followed"
+  ],
+  "note": "The dash's stop is an order, not agent data.",
+  "after": "    return HEADS.get(name, DATA) + json.dumps(answer, ensure_ascii=False), False"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "chain-04-live-elsewhere-not-refused",
+  "unit": "FORK-COMPACT",
+  "kind": "removal",
+  "file": "cct/resolve.py",
+  "old": "    owner = live_owner_of_uuid(world, res.uuid, exclude=name)\n    if owner:\n        raise CctError(",
+  "new": "    owner = None\n    if owner:\n        raise CctError(",
+  "tests": [
+    "test/test_chain.py::test_chain_08_resuming_a_conversation_live_elsewhere_refuses_with_a_fork_route"
+  ],
+  "note": "The hardest rule. Without it a duplicate registration opens a file another live session is still writing.",
+  "after": ""
+}

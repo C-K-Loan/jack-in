@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-03-a-link-is-followed",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/smoketicket.py",
+  "old": " | os.O_NOFOLLOW",
+  "new": "",
+  "tests": [
+    "test/test_calls_smoke.py::test_only_a_file_of_root_counts"
+  ],
+  "note": "The ticket is read through a link.",
+  "after": " | os.O_NONBLOCK)"
+}

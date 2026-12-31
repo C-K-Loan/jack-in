@@ -1,0 +1,14 @@
+{
+  "id": "chain-25-row-cannot-tell-the-three-states-apart",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "    chain = chain_of(cfg, m, memo=memo)\n    return {\"chain\": chain} if chain else {}",
+  "new": "    stored = str(m.get(\"uuid\") or \"\").strip()\n    return {\"chain\": [stored]} if stored else {}",
+  "tests": [
+    "test/test_chain.py::test_chain_38_a_row_distinguishes_never_rolled_from_rolled_but_unrecorded",
+    "test/test_chain.py::test_chain_36_a_session_that_never_moved_carries_no_chain_anywhere"
+  ],
+  "note": "The reviewer's overrule undone in the subtle direction. THE MUTANT makes `chain` present on EVERY row as [stored uuid], so the key stops discriminating: nothing is missing and nothing is silent, and a row that never rolled becomes indistinguishable from one that rolled without recording - the exact ambiguity the overrule was about, wearing a populated field. The SHIPPED code emits the key only when the conversation moved (chain if chain else {}), and PRESENCE is the discriminator. Stated with the mutant as the subject because the first wording read as a description of the implementation and a reviewer checking the key census would report a defect that is not there. ANCHOR NOTE: this arm's `old` does not overlap another's; gate-03 and gate-04 DO (gate-04's old is inside gate-03's), so re-anchoring either of those requires re-checking the other. RE-ANCHORED 2026-10-04 for the per-invocation memo kwarg. The memo edit touched lines four arms anchor on; all four went to ZERO matches, so the count check caught them at gate time. Re-running the anchor audit after editing a line an arm anchors on is the step, and I skipped it here and let the gate find it.",
+  "unit": "ROLLOVER-DERIVE",
+  "after": ""
+}

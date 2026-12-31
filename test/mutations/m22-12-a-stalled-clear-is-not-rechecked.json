@@ -1,0 +1,13 @@
+{
+  "id": "m22-12-a-stalled-clear-is-not-rechecked",
+  "unit": "M22",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "            return False  # STALL: unmeasurable, or a press that did not shrink it",
+  "new": "            return True  # STALL: unmeasurable, or a press that did not shrink it",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_text_that_appears_during_the_clear_stalls_it_and_is_still_refused"
+  ],
+  "note": "a stalled clear reported itself as empty, so the guard skipped its re-check and typed onto survivors (M22 C).",
+  "after": ""
+}

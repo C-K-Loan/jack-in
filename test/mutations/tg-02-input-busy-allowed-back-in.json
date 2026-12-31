@@ -1,0 +1,13 @@
+{
+  "id": "tg-02-input-busy-allowed-back-in",
+  "unit": "TITLER-GUARD",
+  "kind": "widening",
+  "file": "cct/rename.py",
+  "old": "    return engines.on_screen(eng.name, pane, state, empty) == \"idle\"",
+  "new": "    return engines.on_screen(eng.name, pane, state, empty) in (\"idle\", \"input_busy\")",
+  "tests": [
+    "test/test_tg.py::test_tg_02_a_human_draft_is_refused_because_our_enter_would_submit_it"
+  ],
+  "note": "WIDENING the allowlist by one state: a HUMAN DRAFT on the prompt row and our send_enter SUBMITS IT. The data-destroying case, independent of any dialog.",
+  "after": ""
+}

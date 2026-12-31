@@ -1,0 +1,3 @@
+cct journal reconcile [--apply] | compact | rotate | prune [--keep N]
+  identity-journal maintenance (FED-E)
+[exit 0]

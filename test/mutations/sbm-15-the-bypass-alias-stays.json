@@ -1,0 +1,13 @@
+{
+  "id": "sbm-15-the-bypass-alias-stays",
+  "unit": "SBM",
+  "kind": "removal",
+  "file": "cct/sandbox.py",
+  "old": "_CODEX_BYPASS = (\"--dangerously-bypass-approvals-and-sandbox\", \"--yolo\")\n",
+  "new": "_CODEX_BYPASS = (\"--dangerously-bypass-approvals-and-sandbox\",)\n",
+  "tests": [
+    "test/test_sandbox.py::test_sbx_22_a_confined_mode_and_other_flags_are_free"
+  ],
+  "note": "codex takes --yolo for the long flag.",
+  "after": "_CODEX_CONFINED = (\"read-only\", \"workspace-write\")"
+}

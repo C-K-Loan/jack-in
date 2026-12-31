@@ -1,0 +1,13 @@
+{
+  "id": "dbmon-01-the-sweep-refreshes-a-fresh-replica",
+  "unit": "DB-122",
+  "kind": "widening",
+  "file": "cct/monitor.py",
+  "old": "        if not db.is_primary(cfg) and (age is None or age > cfg.db_ttl):",
+  "new": "        if not db.is_primary(cfg):",
+  "tests": [
+    "test/test_db.py::test_db_31b_the_monitor_sweep_drains_the_queue_and_refreshes_a_stale_replica"
+  ],
+  "note": "The monitor pulls only when the replica is older than CCT_DB_TTL; a fresh one is left alone (no hop per sweep).",
+  "after": ""
+}

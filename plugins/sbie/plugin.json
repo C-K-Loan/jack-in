@@ -1,0 +1,146 @@
+{
+  "name": "sbie",
+  "version": "1",
+  "description": "A Windows sandbox (Sandboxie): boxproxy on the cct host, boxd on the Windows host.",
+  "requires": {
+    "python": {
+      "stdlib": true
+    },
+    "host": {
+      "os": [
+        "linux"
+      ],
+      "note": "The cct host side. boxd (sbie*.py) runs on Windows from its own copy and does not use CCT_PLUGINS."
+    },
+    "binaries": [
+      {
+        "name": "ssh",
+        "hard": false,
+        "what": "box-proxy reaches boxd over ssh"
+      },
+      {
+        "name": "systemctl",
+        "hard": false,
+        "what": "box-proxy-unit install"
+      }
+    ],
+    "credentials": [
+      {
+        "name": "boxrpc_ssh_key",
+        "from": "secret-provider",
+        "config": "CCT_BOXPROXY_KEY",
+        "hard": false,
+        "what": "ssh key for boxd's forced command"
+      }
+    ],
+    "units": [
+      {
+        "name": "cct-boxproxy.service",
+        "scope": "user",
+        "fix": "cct sandbox-model box-proxy-unit install",
+        "hard": false,
+        "what": "runs `cct sandbox-model box-proxy`; restart after a change"
+      }
+    ],
+    "config": [
+      {
+        "key": "CCT_BOXPROXY_ADDR",
+        "default": "127.0.0.1:18796",
+        "what": "loopback host:port"
+      },
+      {
+        "key": "CCT_BOXPROXY_SSH",
+        "default": null,
+        "required": true,
+        "what": "user@host[:port] of the Windows box host"
+      },
+      {
+        "key": "CCT_BOXPROXY_GPU_URL",
+        "default": null,
+        "required": true,
+        "what": "GPU state endpoint; box calls are refused without it"
+      },
+      {
+        "key": "CCT_BOXPROXY_KEY",
+        "default": "boxrpc_ssh_key",
+        "what": "secret NAME of the ssh key"
+      },
+      {
+        "key": "CCT_BOXPROXY_KEY_ALIAS",
+        "default": null,
+        "what": "known_hosts alias; unset = the ssh target's host"
+      },
+      {
+        "key": "CCT_BOXPROXY_KNOWN_HOSTS",
+        "default": null,
+        "what": "pinned host key file; unset = <CCT_DIR>/boxproxy/known_hosts"
+      },
+      {
+        "key": "CCT_BOXPROXY_LIMIT_",
+        "default": null,
+        "what": "family: CCT_BOXPROXY_LIMIT_<VERB>=calls/seconds"
+      },
+      {
+        "key": "CCT_BOXPROXY_SESSION_IDLE_S",
+        "default": "1800",
+        "what": "idle seconds before a session is dropped"
+      },
+      {
+        "key": "CCT_SANDBOX_PROXY",
+        "default": "127.0.0.1:18793",
+        "what": "look() calls a loopback OpenAI-compatible server here"
+      },
+      {
+        "key": "CCT_SANDBOX_VISION_MODEL",
+        "default": "local-vision-model",
+        "what": "look()'s vision model"
+      },
+      {
+        "key": "CCT_HUMAN_NAME",
+        "default": null,
+        "what": "boxd side: the human's name in messages"
+      }
+    ],
+    "network": [
+      {
+        "kind": "listen",
+        "address": "127.0.0.1:18796",
+        "scope": "loopback",
+        "config": "CCT_BOXPROXY_ADDR"
+      },
+      {
+        "kind": "outbound",
+        "address": "CCT_BOXPROXY_SSH",
+        "scope": "lan",
+        "config": "CCT_BOXPROXY_SSH",
+        "what": "ssh to boxd"
+      },
+      {
+        "kind": "outbound",
+        "address": "CCT_BOXPROXY_GPU_URL",
+        "scope": "lan",
+        "config": "CCT_BOXPROXY_GPU_URL",
+        "what": "read-only GET"
+      },
+      {
+        "kind": "outbound",
+        "address": "127.0.0.1:18793",
+        "scope": "loopback",
+        "what": "look() only, needs that server running"
+      }
+    ],
+    "privileges": [
+      {
+        "who": "human",
+        "step": "cct org set-net: add the boxproxy row to a cell (see `cct sandbox-model box-allow`)"
+      },
+      {
+        "who": "human",
+        "step": "install boxd, its sshd forced command and firewall on the Windows host (plugins/sbie/etc)"
+      }
+    ]
+  },
+  "unverified": [
+    "The Windows host side (Sandboxie-Plus, 7-Zip, scheduled tasks, pinned known_hosts) is not checked from here."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbm-05-an-older-spawn-replays-over-a-newer-one",
+  "unit": "DBM",
+  "kind": "removal",
+  "file": "cct/dbmappings.py",
+  "old": "    if newer is not None:\n        raise db.RefusedError(\n            f\"superseded",
+  "new": "    if False:  # mutant\n        raise db.RefusedError(\n            f\"superseded",
+  "tests": [
+    "test/test_dbq_order.py::test_an_older_spawn_never_replays_over_a_newer_one"
+  ],
+  "note": "The old tmux server would be the identity proof again.",
+  "after": ": {op['args']['name']!r} ({cid}) was spawned again (op {newer[0][:8]}) \""
+}

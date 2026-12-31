@@ -1,0 +1,13 @@
+{
+  "id": "cor-05-a-vanished-file-aborts-the-snapshot",
+  "unit": "COR",
+  "kind": "removal",
+  "file": "cct/backup.py",
+  "old": "    except FileNotFoundError:\n        skipped.append(src)\n",
+  "new": "    except FileNotFoundError:\n        raise  # mutant: the .partial is left behind for one vanished token\n",
+  "tests": [
+    "test/test_cor.py::test_cor_07_a_file_that_vanishes_mid_snapshot_is_skipped_not_an_abort"
+  ],
+  "note": "The state dirs are live while the snapshot runs; a heartbeat token that vanishes between listdir and copy2 aborted the run rc 3 with the .partial left behind. COR-07 removes a file under copy2 and expects a completed snapshot that names the skip.",
+  "after": ""
+}

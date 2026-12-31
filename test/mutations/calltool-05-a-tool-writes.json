@@ -1,0 +1,13 @@
+{
+  "id": "calltool-05-a-tool-writes",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/tools.py",
+  "old": "agents = _visible(cfg)\n    name = names.slug(",
+  "new": "agents = _visible(cfg)\n    open(cfg.cct_dir + \"/seen\", \"w\").close()\n    name = names.slug(",
+  "tests": [
+    "test/test_calls_tools.py::test_no_tool_can_write"
+  ],
+  "note": "A read-only tool leaves a file behind.",
+  "after": "args[\"name\"].strip())"
+}

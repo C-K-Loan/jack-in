@@ -1,0 +1,13 @@
+{
+  "id": "sbm-16-a-raw-op-is-not-asked",
+  "unit": "SBM",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    isolation.check_raw_ops(cfg, ops)\n",
+  "new": "",
+  "tests": [
+    "test/test_settings_cell_gate.py::test_scg_07_a_raw_op_on_a_gated_key_is_the_humans"
+  ],
+  "note": "Every gated key opens through cct db apply --stdin.",
+  "after": "    results = apply(cfg, ops, atomic=atomic, snapshot=snapshot, judge=judge)"
+}

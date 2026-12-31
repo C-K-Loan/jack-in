@@ -1,0 +1,13 @@
+{
+  "id": "needsrec-01-a-row-without-a-recommendation-is-not-named",
+  "unit": "FRP",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "    for hint in fleetreport.missing_recommendations(rep):\n",
+  "new": "    for hint in []:\n",
+  "after": "        print(f\"cct fleet-report: {hint}\", file=sys.stderr)",
+  "tests": [
+    "test/test_frp.py::test_frp_a_needs_row_without_a_recommendation_is_flagged_not_refused"
+  ],
+  "note": "a manager is never told its ask lacks a recommendation"
+}

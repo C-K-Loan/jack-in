@@ -1,0 +1,8 @@
+# live (1) 🐧
+  ● {P}alpha-dev         claude  fleet=alpha
+# dormant (1) — resume: cct <name>
+  ○ {P}bravo-dev             3d  {ROOT}
+# adoptable (1) — most recent first
+  ○ {P}delta-adopt           4d  {ROOT}  {UUID8}
+# broken (1) — mapping but no transcript; cannot resume
+  ✗ {P}charlie-dev        {ROOT}  !transcript missing

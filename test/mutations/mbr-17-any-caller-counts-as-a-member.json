@@ -1,0 +1,13 @@
+{
+  "id": "mbr-17-any-caller-counts-as-a-member",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/membership.py",
+  "old": "    if caller == owner or not privacy.is_private_fleet(cfg, owner):",
+  "new": "    if caller != owner or not privacy.is_private_fleet(cfg, owner):",
+  "after": "",
+  "tests": [
+    "test/test_membership.py::test_mbr_37_an_outsider_never_gets_a_private_fleets_key"
+  ],
+  "note": "Only a proven agent of the key's own fleet, or the human, may use a private fleet's key."
+}

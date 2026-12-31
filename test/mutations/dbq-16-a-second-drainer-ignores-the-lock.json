@@ -1,0 +1,13 @@
+{
+  "id": "dbq-16-a-second-drainer-ignores-the-lock",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "    lock = _drain_lock(cfg)\n    if lock is None:\n        return 0",
+  "new": "    lock = _drain_lock(cfg)\n    if False:\n        return 0",
+  "tests": [
+    "test/test_db.py::test_db_20_through_unreachable_is_rc3_and_queue_returns_at_once"
+  ],
+  "note": "One drainer per host: a second one finds the flock held and returns 0 at once, or two drainers ship the same rows.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "voc-02-blocked-defaults-its-target-too",
+  "kind": "widening",
+  "file": "cct/status.py",
+  "old": "    if state == \"waiting\" and not on:\n",
+  "new": "    if state in (\"waiting\", \"blocked\") and not on:\n",
+  "tests": [
+    "test/test_stk.py::test_voc_02_waiting_defaults_to_other_blocked_stays_blank"
+  ],
+  "note": "The ruling names `waiting` ALONE as the one that defaults. Filing a target-less `blocked` as `other` invents a target on the single signal that means SOMEONE MUST ACT, and `other` is precisely the value that sorts away from `human` - a needs-human row made to look like it needs nobody.",
+  "after": "        on = \"other\"",
+  "unit": "SET-TASK"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "lost-19-the-on-wake-park-does-not-check-in",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    sendledger.depart(cfg, target, kind)\n    sendkeys.handed()\n    inbox.park(",
+  "new": "    sendkeys.handed()\n    inbox.park(",
+  "tests": [
+    "test/test_lost_send.py::test_lost_40_an_async_message_checks_in_before_it_leaves_without_a_row"
+  ],
+  "note": "A parked message whose sender died would read as never sent.",
+  "unit": "LOST-SEND",
+  "after": "cfg, target, base, msg, from_display=label if label != base else \"\", party=real)"
+}

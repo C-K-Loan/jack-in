@@ -1,0 +1,13 @@
+# SYNTHETIC (P0 2026-12-15): preview layout, Other row typed in, notes footer
+────────────────────────────────────────────────────────────────────────
+ ☐ Layout
+
+Which layout?
+
+  1. Grid   ┌────────┐
+  2. List   │ preview│
+  3. xyz▌   └────────┘
+────────────────────────────────────────────────────────────────────────
+  4. Chat about this
+
+n to add notes · Esc to cancel

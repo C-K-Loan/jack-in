@@ -1,0 +1,14 @@
+{
+  "id": "callhost-03-a-silent-client-keeps-the-call",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-host",
+  "old": "if now - min(self.heard, self.taken) > STALL_S:",
+  "new": "if now - max(self.heard, self.taken) > STALL_S:",
+  "tests": [
+    "test/test_call_host.py::test_a_client_that_sends_nothing_is_gone",
+    "test/test_call_host.py::test_a_client_that_takes_nothing_is_gone"
+  ],
+  "note": "A client that is dead in one direction would hold the slot and the app's microphone.",
+  "after": ""
+}

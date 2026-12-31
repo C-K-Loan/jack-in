@@ -1,0 +1,16 @@
+{
+  "$comment": "One op line of the cct DB write path (#122, DESIGN-DB.md s3.2): what a client journals, ships to the primary over `cct db apply --stdin`, and the primary records in `ops`. `dbq` is the line format (schema.KNOWN['dbq']); `contract` is the integration contract both sides must share (a mismatch is a hard stop, rc 3); `op_id` is minted once by the writer and makes the op idempotent (a replay answers `found`). `store`/`op` are the primary's closed vocabulary (Phase 1: store `orgs`); `args` are per-op. Consumer: any cct peer that ships ops; the dash reads the mirror (orgs), not this.",
+  "type": "object",
+  "required": ["dbq", "contract", "op_id", "store", "op", "args", "writer", "host", "t"],
+  "properties": {
+    "dbq": {"type": "integer", "enum": [1]},
+    "contract": {"type": "string", "pattern": "^v[0-9]+$"},
+    "op_id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "store": {"type": "string", "pattern": "^[a-z_][a-z0-9_-]*$"},
+    "op": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+    "args": {"type": "object"},
+    "writer": {"type": "string"},
+    "host": {"type": "string"},
+    "t": {"type": "number", "minimum": 0}
+  }
+}

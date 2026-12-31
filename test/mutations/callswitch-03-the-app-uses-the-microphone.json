@@ -1,0 +1,13 @@
+{
+  "id": "callswitch-03-the-app-uses-the-microphone",
+  "unit": "CALLSWITCH",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into",
+  "old": "        if recording(before, app[1]):\n            return \"the Claude app is using the microphone\"\n",
+  "new": "",
+  "after": "        if strays(before, app[1]):  # the human chose that device: it is not ours to change now",
+  "tests": [
+    "test/test_call_into.py::test_a_call_that_may_not_begin_presses_nothing"
+  ],
+  "note": "a dictation or a call of the human's own goes to the caller."
+}

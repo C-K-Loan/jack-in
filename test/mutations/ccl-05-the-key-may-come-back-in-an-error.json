@@ -1,0 +1,13 @@
+{
+  "id": "ccl-05-the-key-may-come-back-in-an-error",
+  "unit": "CCL",
+  "kind": "removal",
+  "file": "plugins/cellclaude/proxy.py",
+  "old": "            if self.server.key not in text.decode(\"latin-1\") and self.server.key not in why:\n",
+  "new": "            if True:  # mutant: the vendor's text is not checked\n",
+  "tests": [
+    "test/test_cellclaude.py::test_ccl_30_a_400_keeps_its_text_but_never_the_key"
+  ],
+  "note": "The vendor's 400 text reaches the cell; it must never hold the key.",
+  "after": "                raise Deny(400, why)"
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "inbound-worker",
+    "kind": "live",
+    "state": "idle",
+    "engine": "claude",
+    "account": "b",
+    "fleet": "demo-app",
+    "tags": [
+      "master"
+    ],
+    "age": "3m",
+    "last_activity_epoch": 1793912345.5,
+    "cwd": "/home/user/Agent/demo-app",
+    "pid": 240311,
+    "rss_kb": 184320,
+    "host": "",
+    "uuid": "d1da210a-9fde-42df-9b0d-bf30b4a1c2d3",
+    "warnings": [
+      "WARN INBOUND POLICY: bypass Claude has crossSessionInbound=hold; operator review required; settings unchanged."
+    ],
+    "inbound_policy": {
+      "value": "hold",
+      "source": "/home/example/.claude-b/settings.json",
+      "config_home": "/home/example/.claude-b",
+      "errors": [],
+      "invalid": []
+    }
+  }
+]

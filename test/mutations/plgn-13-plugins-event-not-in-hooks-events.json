@@ -1,0 +1,13 @@
+{
+  "id": "plgn-13-plugins-event-not-in-hooks-events",
+  "unit": "PLGN",
+  "kind": "removal",
+  "file": "cct/plugins.py",
+  "old": "        if event not in hooks.EVENTS",
+  "new": "        if (event not in hooks.EVENTS) and False",
+  "tests": [
+    "test/test_plg.py::test_plg_15_register_time_misuse_is_refused"
+  ],
+  "note": "REMOVAL: the guard `event not in hooks.EVENTS` never fires, so `raise CctError( f\"cct: plugin '{self.plugin}' hooks unknown event '{event}' \u2014 one of: \" f\"{', '.join(hooks.EVENTS)} (a t` is skipped.",
+  "after": ":"
+}

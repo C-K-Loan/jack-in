@@ -1,0 +1,13 @@
+{
+  "id": "tele-16-unplaced-fleet-takes-the-whole-root",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "            found.append(cfg.agent_root)",
+  "new": "            pass",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_a_mapping_without_a_folder_closes_the_root"
+  ],
+  "note": "an isolated fleet whose agents have no folder protects nothing"
+}

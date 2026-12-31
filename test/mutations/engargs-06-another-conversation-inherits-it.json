@@ -1,0 +1,13 @@
+{
+ "id": "engargs-06-another-conversation-inherits-it",
+ "unit": "ENGARGS",
+ "kind": "widening",
+ "file": "cct/lifecycle.py",
+ "old": "return res.mode == \"fresh\" or bool(sa.id_uuid and sa.id_uuid != prev.get(\"uuid\"))",
+ "new": "return res.mode == \"fresh\"",
+ "tests": [
+  "test/test_engineargs.py::test_ea_08_another_conversation_under_the_name_is_a_new_one"
+ ],
+ "note": "A conversation the human never allowed is opened.",
+ "after": ""
+}

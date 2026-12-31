@@ -1,0 +1,13 @@
+{
+  "id": "dbq-28-an-empty-through-write-ships-a-hop",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "    if not ops:\n        return []\n    batch = {",
+  "new": "    if False:\n        return []\n    batch = {",
+  "tests": [
+    "test/test_db.py::test_db_19_queue_rows_open_before_the_hop_sent_before_it_closed_after"
+  ],
+  "note": "A through-write with no ops returns [] without a hop or a journal row.",
+  "after": "\"batch\": uuid.uuid4().hex, \"batch_n\": len(ops)} if atomic else None"
+}

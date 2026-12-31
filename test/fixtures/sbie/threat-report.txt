@@ -1,0 +1,8 @@
+Check-Untrusted  2026-01-05T10:00:00  item: \\<cell-host>\items\_quarantine\2026-01-05-paper-harbor
+files: 4, 1.50 GB; executables not validly signed: 0; scripts/shortcuts: 0
+note: contains archives/images; Defender scans inside zip/7z/rar but not every packer. Unpack only inside the sandbox.
+defender: exit 0, 1.2 min, detections: 0
+defender inside group-paper.harbor.iso: exit 2, detections: 1
+  DETECTION: Trojan:Win32/Pomal!rfn :: \\<cell-host>\items\_quarantine\2026-01-05-paper-harbor\group-paper.harbor.iso->\SETUP.exe
+full mpcmdrun output: C:\ProgramData\cct-box\untrusted\2026-01-05-paper-harbor\mpcmdrun.txt
+VERDICT: FAIL

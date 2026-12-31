@@ -1,0 +1,3 @@
+cct idle [--days N] [--json]
+  multi-day idle sessions + reaper plan
+[exit 0]

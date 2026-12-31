@@ -1,0 +1,13 @@
+{
+  "id": "pud-07-an-unreadable-own-mapping-is-skipped",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "                return \"\", \"\"\n",
+  "new": "                continue  # mutant\n",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_38_an_unreadable_mapping_in_one_own_view_makes_no_member"
+  ],
+  "note": "One readable view would vouch while the other cannot be read.",
+  "after": "    except (OSError, CctError, sqlite3.Error, ValueError):"
+}

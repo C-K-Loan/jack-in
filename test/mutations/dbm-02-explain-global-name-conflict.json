@@ -1,0 +1,13 @@
+{
+  "id": "dbm-02-explain-global-name-conflict",
+  "unit": "DBM",
+  "kind": "removal",
+  "file": "cct/dbmappings.py",
+  "old": "    if conflict is not None:\n        raise db.RefusedError(\n            f\"name",
+  "new": "    if False:\n        raise db.RefusedError(\n            f\"name",
+  "tests": [
+    "test/test_dbmappings.py::test_dbm_04_import_collision_is_atomic_and_identifies_both_owners"
+  ],
+  "note": "The primary reports both identities even though the unique index also refuses the write.",
+  "after": " {rec['name']!r} is claimed by {conflict['host']}/{conflict['cct_uuid']}; \""
+}

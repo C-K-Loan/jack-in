@@ -1,0 +1,13 @@
+{
+  "id": "sfo-01-a-host-without-a-scope-gets-the-null-runner",
+  "unit": "SFO",
+  "kind": "removal",
+  "file": "cct/runner.py",
+  "old": "        raise CctError(\n            f\"cct: CCT_CGROUP=on but {why}",
+  "new": "        return NullRunner()\n        raise CctError(\n            f\"cct: CCT_CGROUP=on but {why}",
+  "tests": [
+    "test/test_runner.py::test_run_06_flag_on_but_systemd_unusable_or_absent_refuses"
+  ],
+  "note": "The old fail-open: a slow or missing systemd started the agent with no limit.",
+  "after": ": refusing to start an agent without its memory, CPU and\""
+}

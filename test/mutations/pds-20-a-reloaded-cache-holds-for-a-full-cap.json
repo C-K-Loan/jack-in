@@ -1,0 +1,13 @@
+{
+  "id": "pds-20-a-reloaded-cache-holds-for-a-full-cap",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/ptydraft.py",
+  "old": "        self.hold_until = time.monotonic()\n        if self.saved and",
+  "new": "        self.hold_until = time.monotonic() + face.cfg.pty_hold_max  # mutant\n        if self.saved and",
+  "tests": [
+    "test/test_pds.py::test_pds_22_orphaned_hold_is_released_at_the_cap"
+  ],
+  "note": "A respawned face reloading an unfinished cache has no transaction to wait for.",
+  "after": " self.saved.get(\"launch\") != face.args.launch:"
+}

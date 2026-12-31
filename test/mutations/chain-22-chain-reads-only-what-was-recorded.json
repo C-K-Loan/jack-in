@@ -1,0 +1,14 @@
+{
+  "id": "chain-22-chain-reads-only-what-was-recorded",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "    forward = [str(h.get(\"uuid\") or \"\") for h in chain_hops(cfg, stored, memo=memo)]",
+  "new": "    forward = []",
+  "tests": [
+    "test/test_chain.py::test_chain_34_a_live_rolled_session_shows_its_chain_with_nothing_written",
+    "test/test_chain.py::test_chain_35_the_chain_is_history_behind_plus_the_walk_forward"
+  ],
+  "note": "Derivation that only re-reads the persisted log. Looks right on any SETTLED session (history already holds the hops) and shows nothing on a live rolled one - the exact set of sessions the feature is for. RE-ANCHORED 2026-10-04 for the per-invocation memo kwarg. The memo edit touched lines four arms anchor on; all four went to ZERO matches, so the count check caught them at gate time. Re-running the anchor audit after editing a line an arm anchors on is the step, and I skipped it here and let the gate find it.",
+  "unit": "ROLLOVER-DERIVE",
+  "after": ""
+}

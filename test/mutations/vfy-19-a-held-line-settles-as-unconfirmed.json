@@ -1,0 +1,13 @@
+{
+  "id": "vfy-19-a-held-line-settles-as-unconfirmed",
+  "unit": "VFY",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "            if transcripts.held_events(jf, payload, since, unscoped=ipc):\n",
+  "new": "            if False:  # mutant: the harness's hold notice is never read\n",
+  "tests": [
+    "test/test_vfy.py::test_vfy_19_a_held_socket_line_is_reported_held_not_delivered"
+  ],
+  "note": "The hold writes no queue record and no user record, so without this read the verify runs out its window and settles at rc 5 -- the exact black hole #129 reports. VFY-19 pins rc 8 + the bus status.",
+  "after": "                # #129: the target's harness HOLDS the line for its human (a session running"
+}

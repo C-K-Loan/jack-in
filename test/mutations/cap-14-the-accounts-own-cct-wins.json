@@ -1,0 +1,13 @@
+{
+  "id": "cap-14-the-accounts-own-cct-wins",
+  "unit": "CAP",
+  "kind": "removal",
+  "file": "scripts/cct_human_proof.py",
+  "old": "path_env = f\"{os.environ.get('PATH', os.defpath)}:{pw.pw_dir}/.local/bin\"",
+  "new": "path_env = f\"{pw.pw_dir}/.local/bin:{os.environ.get('PATH', os.defpath)}\"",
+  "tests": [
+    "test/test_humanproof.py::test_hp_40_helper_takes_cct_from_sudos_path_before_the_accounts"
+  ],
+  "note": "A file the agents can write must not shadow the system one.",
+  "after": ""
+}

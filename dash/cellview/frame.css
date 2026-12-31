@@ -1,0 +1,4 @@
+html,body{margin:0;height:100%;background:#16181d;color:#d7dae0;font:14px/1.5 system-ui,sans-serif}
+#screen{position:absolute;inset:0}
+.control canvas{cursor:crosshair!important}
+#say{position:absolute;inset:0;margin:auto;height:3em;text-align:center;pointer-events:none}

@@ -1,0 +1,13 @@
+{
+  "id": "sbm-26-codex-may-pick-its-folder",
+  "unit": "SBM",
+  "kind": "removal",
+  "file": "cct/sandbox.py",
+  "old": "    out += [f\"--cd {v}\" for v in _values(own, \"--cd\", \"-C\")]\n",
+  "new": "",
+  "tests": [
+    "test/test_sandbox.py::test_sbx_21_an_engine_command_with_its_own_box_flags_is_the_humans"
+  ],
+  "note": "workspace-write follows -C.",
+  "after": "    out += [f\"--profile {v}\" for v in _values(own, \"--profile\", \"-p\")]"
+}

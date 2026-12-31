@@ -1,0 +1,13 @@
+{
+  "id": "calltwin-01-a-clone-has-a-shell",
+  "unit": "CALLTWIN",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "if tool not in CLONE_TOOLS or tool == \"cct\":",
+  "new": "if tool == \"cct\":",
+  "tests": [
+    "test/test_calls_toolsock.py::test_a_clone_has_an_allow_list"
+  ],
+  "note": "A clone has an allow list.",
+  "after": ""
+}

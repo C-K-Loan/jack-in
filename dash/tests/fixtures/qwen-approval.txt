@@ -1,0 +1,41 @@
+# REAL capture: Qwen Code 0.28.4 on a test host, 120x40 tmux pane, loopback fake model, 2026-12-08 (tool approval dialog). Paths anonymised.
+
+   ▄▄▄▄▄▄  ▄▄     ▄▄ ▄▄▄▄▄▄▄ ▄▄▄    ▄▄   ┌──────────────────────────────────────────────────────────┐
+  ██╔═══██╗██║    ██║██╔════╝████╗  ██║  │ >_ Qwen Code (v0.29.6)                                   │
+  ██║   ██║██║ █╗ ██║█████╗  ██╔██╗ ██║  │                                                          │
+  ██║▄▄ ██║██║███╗██║██╔══╝  ██║╚██╗██║  │ API Key | fake-model (/model to change)                  │
+  ╚██████╔╝╚███╔███╔╝███████╗██║ ╚████║  │ /SCRATCH/ws        │
+   ╚══▀▀═╝  ╚══╝╚══╝ ╚══════╝╚═╝  ╚═══╝  └──────────────────────────────────────────────────────────┘
+
+  Tips: You can run any shell commands from Qwen Code using ! (e.g. !ls).
+  ●︎ Read context files: ~/.qwen/output-language.md
+
+  > RUNTOOL please
+  ? Shell touch /tmp/fake-tool-probe ←
+
+     touch /tmp/fake-tool-probe
+
+   Allow execution of: 'touch'?
+
+   › 1. Yes, allow once
+     2. Always allow run 'touch *' commands in this project
+     3. Always allow run 'touch *' commands for this user
+     4. No, suggest changes (esc)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  ⠏ Waiting for user confirmation...

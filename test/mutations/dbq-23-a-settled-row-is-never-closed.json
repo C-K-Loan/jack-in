@@ -1,0 +1,13 @@
+{
+  "id": "dbq-23-a-settled-row-is-never-closed",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "        _close(cfg, op[\"store\"], op[\"op_id\"], outcome, seq)",
+  "new": "        pass",
+  "tests": [
+    "test/test_db.py::test_db_19_queue_rows_open_before_the_hop_sent_before_it_closed_after"
+  ],
+  "note": "Every answered op is closed with its outcome and seq; an unclosed row would be re-sent forever.",
+  "after": ""
+}

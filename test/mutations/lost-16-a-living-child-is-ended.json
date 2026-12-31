@@ -1,0 +1,13 @@
+{
+  "id": "lost-16-a-living-child-is-ended",
+  "kind": "widening",
+  "file": "cct/sendledger.py",
+  "old": "        if rec.get(\"state\") != \"queued\":\n            return {}  # its",
+  "new": "        if False:\n            return {}  # its",
+  "tests": [
+    "test/test_lost_send.py::test_lost_30_ending_a_queued_record_never_ends_a_child_that_checked_in_meanwhile"
+  ],
+  "note": "A child that checked in between the look and the lock would get a final rc while it sends.",
+  "unit": "LOST-SEND",
+  "after": " child checked in after we looked: a living send, not ours to end"
+}

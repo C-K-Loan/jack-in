@@ -1,0 +1,13 @@
+{
+  "id": "pty-07-a-clean-end-leaves-the-pane-dead-on-screen",
+  "unit": "PTY",
+  "kind": "removal",
+  "file": "cct/ptyhost.py",
+  "old": "            if reason not in (\"pane-hangup\", \"reload\"):\n",
+  "new": "            if False and reason != \"pane-hangup\":  # mutant: remain-on-exit stays on\n",
+  "tests": [
+    "test/test_pty.py::test_pty_17_the_engine_exit_status_passes_through_and_the_pen_cleans_up"
+  ],
+  "note": "`remain-on-exit on` is set so a CRASHED face leaves a pane for the holder to respawn into; a face that ends on purpose must turn it off again or every normal engine exit leaves a dead pane behind and the session never ends \u2014 `cct ls` would show a dead agent forever where today the session closes.",
+  "after": "                self._remain_on_exit(False)  # a clean end closes the pane as today"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "calltool-32-an-unknown-code-says-not-sent",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/orders.py",
+  "old": "\"open\" if code == 0 else \"not sent\" if code in NOT_SENT else \"not confirmed\"",
+  "new": "\"open\" if code == 0 else \"not sent\"",
+  "tests": [
+    "test/test_calls_tools.py::test_only_a_code_that_is_certain_says_not_sent"
+  ],
+  "note": "The human is told that nothing went out, and orders it twice.",
+  "after": ""
+}

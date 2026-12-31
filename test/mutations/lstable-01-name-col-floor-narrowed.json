@@ -1,0 +1,13 @@
+{
+  "id": "lstable-01-name-col-floor-narrowed",
+  "unit": "LS-TABLE",
+  "kind": "widening",
+  "file": "cct/fleet.py",
+  "old": "_NAME_COL = 28",
+  "new": "_NAME_COL = 12",
+  "tests": [
+    "test/test_lstable.py::test_lt_02d_a_28_char_name_still_shares_the_grid_at_80_cols"
+  ],
+  "note": "WIDENING a floor: the name column may collapse to the width-derived cap (26 at 80 cols), so a 28-char name overflows and slides its own row off the shared grid. Measured: this arm AND an outright removal of the floor both survive lt_02 (both widths) and lt_02b, which is why the floor was unpinned; lt_02d kills both. This arm is the one kept because it pins the VALUE 28 rather than the mere presence of a floor.",
+  "after": ""
+}

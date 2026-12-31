@@ -1,0 +1,13 @@
+{
+  "id": "callview-01",
+  "unit": "CALLVIEW",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "    if callview.on_call(cfg):  # every form: a call never hears of a private agent",
+  "new": "    if False:",
+  "tests": [
+    "test/test_callview.py::test_no_form_of_ls_names_a_private_agent_or_its_fleet_on_a_call"
+  ],
+  "note": "A call gets the normal ls.",
+  "after": ""
+}

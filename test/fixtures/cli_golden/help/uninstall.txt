@@ -1,0 +1,3 @@
+cct uninstall [--apply]
+  take cct off this account, your data kept (lists only without --apply)
+[exit 0]

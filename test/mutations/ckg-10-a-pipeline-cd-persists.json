@@ -1,0 +1,13 @@
+{
+  "id": "ckg-10-a-pipeline-cd-persists",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "        if piped:\n            ok = bad = dirs",
+  "new": "        if False:\n            ok = bad = dirs",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "ls | cd worktree; git merge runs in the checkout"
+}

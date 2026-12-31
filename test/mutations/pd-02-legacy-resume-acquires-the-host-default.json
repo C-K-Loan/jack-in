@@ -1,0 +1,13 @@
+{
+  "id": "pd-02-legacy-resume-acquires-the-host-default",
+  "unit": "PD",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "else bool(prev.get(\"pty\", cfg.pty_default))",
+  "new": "else bool(prev.get(\"pty\"))",
+  "tests": [
+    "test/test_pd.py::test_pd_02_legacy_resume_inherits_default_and_explicit_opt_out_is_durable"
+  ],
+  "note": "RULING REVERSED after #152: legacy absence MUST acquire the host default. This mutant restores the old bare-resume rule; PD-02 must reject it. Explicit false remains a separate recorded opt-out.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "idn-28-a-failed-probe-reads-dead",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/runs.py",
+  "old": "    return not seen or seen == start\n",
+  "new": "    return seen == start  # mutant: an empty ps probe means dead\n",
+  "tests": [
+    "test/test_idn.py::test_idn_train72_probe_failure_is_unknown_never_dead_and_env_is_pinned"
+  ],
+  "note": "A failed/empty/timed-out ps is UNKNOWN: it must never be the thing that permanently backfills ended_at.",
+  "after": ""
+}

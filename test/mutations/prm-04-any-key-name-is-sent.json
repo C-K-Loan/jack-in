@@ -1,0 +1,13 @@
+{
+  "id": "prm-04-any-key-name-is-sent",
+  "unit": "PRM",
+  "kind": "removal",
+  "file": "cct/promptcli.py",
+  "old": "        bad = [k for k in a[\"keys\"] if k not in KEY_NAMES]",
+  "new": "        bad = []",
+  "tests": [
+    "test/test_prm.py::test_prm_13_usage_errors_send_nothing"
+  ],
+  "note": "The key allowlist: nothing but the named keys is ever pressed.",
+  "after": ""
+}

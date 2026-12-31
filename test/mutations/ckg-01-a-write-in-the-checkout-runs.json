@@ -1,0 +1,13 @@
+{
+  "id": "ckg-01-a-write-in-the-checkout-runs",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "        if True in held:",
+  "new": "        if False:",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "the whole rule: a git write whose directory is the live checkout is allowed"
+}

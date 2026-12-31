@@ -1,0 +1,13 @@
+{
+  "id": "dbq-04-a-dead-writers-row-is-never-pending",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "            or not writer_alive(r.get(\"pid\"), str(r.get(\"pid_start\") or \"\"))",
+  "new": "            or False  # mutant: the dead keep their rows",
+  "tests": [
+    "test/test_db.py::test_db_19b_an_appender_that_finds_the_inode_replaced_reopens_the_new_file"
+  ],
+  "note": "A through-mode row whose writer died mid-hop is pending (a drainer finishes it); a live writer's is not (it is finishing it itself). pid+pid_start, never pid alone.",
+  "after": ""
+}

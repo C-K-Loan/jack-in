@@ -1,0 +1,13 @@
+{
+  "id": "snc-02-a-child-has-no-top",
+  "unit": "SNC",
+  "kind": "removal",
+  "file": "cct/transcriptbackup.py",
+  "old": "own = min(_snapshot_limit(state), SNAPSHOT_MAX_S)",
+  "new": "own = _snapshot_limit(state)",
+  "tests": [
+    "test/test_cell_snapshot.py::test_snc_05_no_child_gets_more_than_the_cap"
+  ],
+  "note": "blocks allocated at once buy a child more time than the backup unit has",
+  "after": ""
+}

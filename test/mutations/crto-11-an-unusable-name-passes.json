@@ -1,0 +1,13 @@
+{
+  "id": "crto-11-an-unusable-name-passes",
+  "unit": "CRTO",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "if taken or display.claims_human(cfg, name):",
+  "new": "if display.claims_human(cfg, name):",
+  "tests": [
+    "test/test_cellreport.py::test_cr_14_no_usable_receiver_means_nothing_is_sent_and_that_is_said"
+  ],
+  "note": "A reserved name, a channel or an option would reach cct send.",
+  "after": ""
+}

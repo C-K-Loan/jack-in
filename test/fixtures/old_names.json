@@ -1,0 +1,38 @@
+{
+  "blocked_suffixes": [
+    "oldlan"
+  ],
+  "browserless_hosts": [
+    "old-desk"
+  ],
+  "bus_files": [
+    "old-messages.jsonl"
+  ],
+  "call_names": [
+    "old-oncall"
+  ],
+  "flags": {
+    "--needs-oldhuman": "--needs-human"
+  },
+  "human_labels": [
+    "oldhuman"
+  ],
+  "marker_files": [
+    ".needs-oldhuman"
+  ],
+  "ref_types": {
+    "oldtracker": "tracker"
+  },
+  "report_keys": {
+    "needs_human": "needs_human"
+  },
+  "roster_files": [
+    "old-agents.json"
+  ],
+  "routes": {
+    "/api/oldhuman-last": "/api/human-last"
+  },
+  "secret_dirs": [
+    "old-secrets"
+  ]
+}

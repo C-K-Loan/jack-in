@@ -1,0 +1,13 @@
+{
+  "id": "m19-12-popped-nowhere-is-not-resent",
+  "unit": "M19",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "                entered = False  # falls through to the loop's own pause, then types again\n",
+  "new": "                break\n",
+  "tests": [
+    "test/test_fr3.py::test_fr3_21_a_popped_payload_that_is_nowhere_is_resent_like_a_removal"
+  ],
+  "note": "a popped payload that is nowhere is re-sent.",
+  "after": "                retype_owed = True"
+}

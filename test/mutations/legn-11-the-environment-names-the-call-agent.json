@@ -1,0 +1,13 @@
+{
+  "id": "legn-11-the-environment-names-the-call-agent",
+  "unit": "LEGN",
+  "kind": "removal",
+  "file": "cct/display.py",
+  "old": "_own(\"CCT_CALL_NAME\") or DEFAULT_CALL",
+  "new": "(cfg.env.get(\"CCT_CALL_NAME\") if cfg else \"\") or DEFAULT_CALL",
+  "tests": [
+    "test/test_legacy.py::test_the_call_name_comes_from_the_accounts_own_config_only"
+  ],
+  "note": "An agent could choose whom a call speaks as.",
+  "after": ", what=\"CCT_CALL_NAME\")"
+}

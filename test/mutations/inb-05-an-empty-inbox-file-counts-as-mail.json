@@ -1,0 +1,13 @@
+{
+  "id": "inb-05-an-empty-inbox-file-counts-as-mail",
+  "kind": "widening",
+  "file": "cct/inbox.py",
+  "old": "        return os.path.getsize(path(cfg, name)) > 0\n",
+  "new": "        return os.path.exists(path(cfg, name))\n",
+  "tests": [
+    "test/test_inb.py::test_inb_08_an_empty_file_is_not_mail"
+  ],
+  "note": "A zero-byte file is debris from a half-written park, not a backlog. Counting it as mail makes every later revive spawn a detached titler to drain nothing -- and on codex, where the titler spawns for no other reason (set_title_line is ''), that is one stray process per wake, forever, for a file nobody will ever clear.",
+  "unit": "ON-WAKE-INBOX",
+  "after": "    except OSError:"
+}

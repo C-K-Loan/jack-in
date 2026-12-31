@@ -1,0 +1,13 @@
+{
+  "id": "callview-02",
+  "unit": "CALLVIEW",
+  "kind": "removal",
+  "file": "cct/callview.py",
+  "old": "        if not privacy.hidden(cfg, (name,), (m.get(\"fleet\"),), caller=\"\"):\n            row = {\"name\": name, \"engine\": str(m.get(\"engine\") or \"claude\")}\n            out.append",
+  "new": "        if True:\n            row = {\"name\": name, \"engine\": str(m.get(\"engine\") or \"claude\")}\n            out.append",
+  "tests": [
+    "test/test_callview.py::test_no_form_of_ls_names_a_private_agent_or_its_fleet_on_a_call"
+  ],
+  "note": "A private agent is listed.",
+  "after": "({**row, \"fleet\": str(m.get(\"fleet\") or \"\")})"
+}

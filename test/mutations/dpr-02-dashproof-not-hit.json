@@ -1,0 +1,13 @@
+{
+  "id": "dpr-02-dashproof-not-hit",
+  "unit": "DPR",
+  "kind": "removal",
+  "file": "cct/dashproof.py",
+  "old": "    if not hit",
+  "new": "    if (not hit) and False",
+  "tests": [
+    "test/test_humanproof.py::test_hp_16_the_dash_proof_store_is_one_time_ttl_bounded_and_fail_closed"
+  ],
+  "note": "REMOVAL: the guard `not hit` never fires, so `return False` is skipped.",
+  "after": ":"
+}

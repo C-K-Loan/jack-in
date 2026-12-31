@@ -1,0 +1,10 @@
+cct ask ls [--all] [--json] | add <owner> | set|note|answer|done|drop|hand <id> ...
+  the ask ledger: every ask of USER's has an owner, a done-when and a state
+cct: usage: cct ask ls [--all] [--json]
+       cct ask add <owner> [--src terminal|chat|call|phone] [--ref <ref>]
+       cct ask set <id> [--title "<line>"] [--done-when "<line>"] [--next <n>m|<n>h]
+       cct ask note <id> "<line>" [--next <n>m|<n>h]
+       cct ask answer|done <id>
+       cct ask drop <id> --why "<line>"
+       cct ask hand <id> <new-owner>
+[exit 0]

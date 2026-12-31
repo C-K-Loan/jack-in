@@ -1,0 +1,13 @@
+{
+  "id": "pgt-01-an-empty-store-reads-clean",
+  "unit": "PGT",
+  "kind": "removal",
+  "file": "cct/payloadgate.py",
+  "old": "    if not len(secrets):\n",
+  "new": "    if False:  # mutant: nothing to look for is a clean scan\n",
+  "after": "        raise secretprov.SecretError(\"the secret store holds no value to look for\")",
+  "tests": [
+    "test/test_payloadgate.py::test_pgt_06d_a_part_of_the_store_that_cannot_be_read_refuses_the_whole"
+  ],
+  "note": "With zero known values the scan can only answer \"clean\": opted in, that must be a refusal."
+}

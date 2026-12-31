@@ -1,0 +1,13 @@
+{
+  "id": "sfo-09-input-the-shim-cannot-read-is-allowed",
+  "unit": "SFO",
+  "kind": "removal",
+  "file": "cct/killguard.py",
+  "old": "        \"raw = 'kill'  # input",
+  "new": "        \"raw = ''  # input",
+  "tests": [
+    "test/test_killguard.py::test_kg_shim_refuses_kills_and_git_on_any_failure"
+  ],
+  "note": "Unreadable hook input says nothing about the command, so it must refuse.",
+  "after": " that cannot be read counts as a kill\\n\""
+}

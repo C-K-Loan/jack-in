@@ -1,0 +1,40 @@
+{
+  "name": "home",
+  "version": "1",
+  "description": "Extra dashboard views: the 'last messages' list of the fleet report.",
+  "dash": {
+    "get_routes": [
+      "/api/human-last",
+      "/api/human-last"
+    ]
+  },
+  "requires": {
+    "python": {
+      "stdlib": true
+    },
+    "host": {
+      "os": [
+        "linux",
+        "macos"
+      ]
+    },
+    "binaries": [
+      {
+        "name": "ssh",
+        "hard": false,
+        "what": "reading the lists of the dash's remote hosts"
+      }
+    ],
+    "network": [
+      {
+        "kind": "outbound",
+        "address": "each dash remote host:22",
+        "scope": "lan",
+        "what": "ssh, only for remote hosts"
+      }
+    ]
+  },
+  "unverified": [
+    "Remote rows need key-based ssh to every dash remote host with `cct` on its PATH; not checked here."
+  ]
+}

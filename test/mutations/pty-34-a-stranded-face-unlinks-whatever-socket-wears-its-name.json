@@ -1,0 +1,13 @@
+{
+  "id": "pty-34-a-stranded-face-unlinks-whatever-socket-wears-its-name",
+  "unit": "PTY",
+  "kind": "widening",
+  "file": "cct/ptyhost.py",
+  "old": "            if _file_id(path) == self._ctl_id:\n",
+  "new": "            if True:  # mutant: unlink by NAME, whoever owns it now\n",
+  "tests": [
+    "test/test_pty.py::test_pty_06_face_attach_handshake_refusals_and_replay"
+  ],
+  "note": "An old face ends when its holder's shutdown lets the engine's output run dry, which can be after a successor face has bound the same control-socket path. Unlinking by name there takes the new pen's socket down: every later `hello`/`inject` to it fails ENOENT. PTY-06 binds a successor and asserts it survives the old face's _restore.",
+  "after": "                with contextlib.suppress(OSError):"
+}

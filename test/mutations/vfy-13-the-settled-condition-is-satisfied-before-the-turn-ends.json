@@ -1,0 +1,13 @@
+{
+  "id": "vfy-13-the-settled-condition-is-satisfied-before-the-turn-ends",
+  "unit": "VFY",
+  "kind": "removal",
+  "file": "test/test_vfy.py",
+  "old": "    seen = False\n    for line in open(iso.transcript_path(iso.agent_root, uuid)):\n        rec = json.loads(line)\n        if rec.get(\"type\") == \"user\" and payload in _record_text(rec):\n            seen = True\n        elif seen and rec.get(\"type\") == \"assistant\":\n            return True\n    return False",
+  "new": "    return True  # arm: the settled condition is a NO-OP, as a bare sleep was",
+  "tests": [
+    "test/test_vfy.py::test_vfy_13_turn_completed_requires_an_assistant_record_after_the_payload"
+  ],
+  "note": "ARMS THE REPLACEMENT FOR AN UNARMABLE FIX. The defect was `time.sleep(2)` then `assert _turns(...) == 1` -- a claim about a two-second window. Reverting THAT leaves the test passing, which IS the defect, so it cannot be armed at the test level. This arm attacks the helper instead: a `_turn_completed` that answers True unconditionally is exactly as weak as the sleep while LOOKING like a condition, and vfy-09 is what notices. Three no-op conditions were rejected during the fix for the same reason (wait_ready reads 200 lines of scrollback so the prompt marker is already on screen; pane_snapshot returns early because the dummy writes nothing during its busy loop without DUMMY_TOOL_NOISE; counting 'long turn done' in the pane hits the spawn's own turn). A condition that is always true is WORSE than the sleep it replaces, because it reads as rigour.",
+  "after": ""
+}

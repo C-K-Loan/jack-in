@@ -1,0 +1,13 @@
+{
+  "id": "vorg-02-undecidable-downgraded-to-bare",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if name or self_origin(cfg):\n",
+  "new": "    if name:  # mutant: an origin nobody can prove reads as bare\n",
+  "tests": [
+    "test/test_attr.py::test_attr_33_a_frozen_origin_naming_a_live_session_still_refuses_a_write_verb"
+  ],
+  "note": "The floor stops distinguishing 'positively no tmux ancestry' from 'holds a credential it cannot prove'. BARE is load-bearing in two places: resolved_sender's human rung reads it as evidence a HUMAN typed the command, and kill/restart read NOT-UNKNOWN as licence to skip the detached executor. A worker under a shared daemon is the opposite of bare - it has an agent runtime and an origin - so calling it bare is a false positive in the one direction that ends with an agent stamped as USER. RE-ANCHORED 2026-10-20 (IDN): the ladder became ancestry-primary and this floor now reads sig.ancestry_verdict rather than a local `verdict`. The BEHAVIOUR it pins is unchanged, so the arm was re-aimed rather than retired -- a moved guard is still a guard.",
+  "after": "        return \"\", SELF_UNKNOWN  # a claim, whoever's: neither proof of self nor evidence of bare",
+  "unit": "ORIGIN-VALID"
+}

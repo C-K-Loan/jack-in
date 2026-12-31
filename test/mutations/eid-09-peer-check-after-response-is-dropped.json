@@ -1,0 +1,13 @@
+{
+  "id": "eid-09-peer-check-after-response-is-dropped",
+  "unit": "EID",
+  "kind": "removal",
+  "file": "cct/ptyhost.py",
+  "old": "        line = _read_line(s)\n        if peer_starts is not None:\n            _assert_server_peer(s, peer_starts)",
+  "new": "        line = _read_line(s)",
+  "tests": [
+    "test/test_workerid.py::test_eid_06_peer_is_rechecked_after_the_response"
+  ],
+  "after": "",
+  "note": "Peer incarnation must be rechecked after receiving the response, not only before sending."
+}

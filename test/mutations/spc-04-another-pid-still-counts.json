@@ -1,0 +1,13 @@
+{
+  "id": "spc-04-another-pid-still-counts",
+  "unit": "SPAWN-CONFIRM",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "drawn + 1 if pid == was else 1",
+  "new": "drawn + 1",
+  "tests": [
+    "test/test_lc_confirm.py::test_the_engine_pid_must_be_the_same_on_both_polls"
+  ],
+  "note": "a respawned engine is not the one that was seen",
+  "after": ""
+}

@@ -1,0 +1,53 @@
+{
+ "asked": [
+  "vpn_proxy_password",
+  "vpn_proxy_password",
+  "invented_vpn_secret"
+ ],
+ "custom_header": "Proxy-Authorization: Basic aW52ZW50ZWQtdXNlcjppbnZlbnRlZC1wdw==\r\n",
+ "doh": [
+  [
+   "security.cloudflare-dns.com",
+   [
+    "GET /dns-query?name=example.com&type=A HTTP/1.1\r\nHost: security.cloudflare-dns.com:443\r\nAccept-Encoding: identity\r\nAccept: application/dns-json\r\nConnection: close\r\n\r\n"
+   ]
+  ]
+ ],
+ "local": [
+  "model",
+  "<HOME>/.cct/relay/vpn.sock"
+ ],
+ "no_secret": "503 vpn-auth vpn proxy auth unavailable",
+ "open": [
+  "93.184.216.34",
+  "FakeSock"
+ ],
+ "paths": [
+  "/srv/vpn.sock",
+  "/srv/vpn.sock",
+  "/srv/vpn.sock",
+  "/srv/vpn.sock",
+  "/srv/vpn.sock",
+  "<HOME>/.cct/relay/vpn.sock",
+  "<HOME>/.cct/relay/vpn.sock",
+  "<HOME>/.cct/relay/model.sock"
+ ],
+ "results": [
+  "open",
+  "503 vpn-auth vpn proxy auth failed",
+  "502 vpn-503 vpn proxy answered 503",
+  "502 vpn-0 vpn proxy answered garbage",
+  "403 rules upstream target is not an IPv4 literal"
+ ],
+ "sent": [
+  [
+   "CONNECT 1.1.1.2:443 HTTP/1.1\r\nHost: 1.1.1.2:443\r\nProxy-Authorization: Basic c2FuZGJveDppbnZlbnRlZC1wdw==\r\n",
+   "\r\n"
+  ],
+  [
+   "CONNECT 93.184.216.34:443 HTTP/1.1\r\nHost: 93.184.216.34:443\r\nProxy-Authorization: Basic c2FuZGJveDppbnZlbnRlZC1wdw==\r\n",
+   "\r\n"
+  ],
+  []
+ ]
+}

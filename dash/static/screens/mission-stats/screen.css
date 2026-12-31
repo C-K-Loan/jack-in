@@ -1,0 +1,19 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:calc(100vw / 120)}
+body{background:#05010d;color:#e8f7ff;font:1.1rem "Courier New",monospace;padding:.6rem}
+.top{display:flex;align-items:center;gap:1.4rem;margin-bottom:.6rem}
+h1{font-size:1.9rem;letter-spacing:.25rem;text-shadow:3px 0 #00f0ff,-3px 0 #ff2bd6}
+.badge{border:1px solid #ffe600;color:#ffe600;padding:.1rem .7rem;font-weight:bold}
+small{color:#a89dc4;font-size:.9rem}
+main{display:grid;grid-template-columns:5fr 7fr;gap:.6rem}
+#tiles{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.right{display:flex;flex-direction:column;gap:.4rem}
+section{border:1px solid #00f0ff;background:#0d0519;padding:.6rem .8rem}
+h2{font-size:1.25rem;color:#fff;margin-bottom:.4rem}
+.value{font-size:3rem;color:#00f0ff;text-shadow:0 0 8px #00f0ff}
+#hours{display:flex;align-items:flex-end;gap:.6rem;height:40rem}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.col i{width:100%;background:#ff2bd6}
+.row{display:grid;grid-template-columns:9rem 1fr 4rem;gap:.8rem;align-items:center;margin-top:1.1rem}
+.row i{display:block;height:1.2rem;background:#00f0ff}
+.row b{text-align:right}

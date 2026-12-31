@@ -1,0 +1,13 @@
+{
+  "id": "reloc-19-client-attaches-between-kills",
+  "unit": "RELOC",
+  "kind": "removal",
+  "file": "cct/relocate.py",
+  "old": "        _check_attached(world, name)  # the previous writer may have taken seconds to exit\n",
+  "new": "",
+  "tests": [
+    "test/test_relocate.py::test_reloc_26_client_attaching_during_another_writers_shutdown_is_not_killed"
+  ],
+  "note": "An attachment check before the group is not enough: a human can attach during the preceding engine shutdown. Recheck immediately before every kill.",
+  "after": "        _journal(cfg, \"kill\", name=name)"
+}

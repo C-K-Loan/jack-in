@@ -1,0 +1,13 @@
+{
+  "id": "callswitch-04-a-stray-stream-is-fine",
+  "unit": "CALLSWITCH",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into",
+  "old": "    if strays(all_, pids):\n        return \"stray\"\n",
+  "new": "",
+  "after": "    if any(s.device == IN and s.way == \"sink\" and (s.pid is None or s.pid != player) for s in all_):",
+  "tests": [
+    "test/test_call_into.py::test_a_call_is_held"
+  ],
+  "note": "the app hears another microphone in the call."
+}

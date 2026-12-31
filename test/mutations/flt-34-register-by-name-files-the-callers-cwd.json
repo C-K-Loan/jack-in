@@ -1,0 +1,13 @@
+{
+  "id": "flt-34-register-by-name-files-the-callers-cwd",
+  "unit": "FLT",
+  "kind": "removal",
+  "file": "cct/fleet.py",
+  "old": "    return name_override, str(m.get(\"cwd\") or world.cwd()), m",
+  "new": "    return name_override, world.cwd(), m",
+  "after": "",
+  "tests": [
+    "test/test_flt.py::test_flt_34_register_accepts_an_explicit_name_and_files_it_under_its_own_cwd"
+  ],
+  "note": "The one-line version anyone would write first, restored: registering ANOTHER session by --name files it under the CALLER's cwd instead of its own, so the target lands in whatever repo the operator happened to be standing in. Silent, rc 0, and the fleet/roster write still succeeds -- which is why the test asserts the STORED cwd rather than the exit code. The flag itself keeps working under the mutant, so only a case that runs register from a DIFFERENT directory than the target's can catch it, and that is the whole shape of FLT-34."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "voice-01-the-private-check-reads-the-raw-name",
+  "unit": "VOICE",
+  "kind": "widening",
+  "file": "cct/mcp.py",
+  "old": "    name = names.slug(parsed[1] if parsed else target)\n    here",
+  "new": "    name = parsed[1] if parsed else target\n    here",
+  "tests": [
+    "test/test_voice.py::test_voice_02_an_ordinary_agent_is_reached_in_any_spelling"
+  ],
+  "note": "The verb slugs the name; a check on the raw spelling judges another name.",
+  "after": " = parsed is None or parsed[0] in remote.self_labels(cfg)"
+}

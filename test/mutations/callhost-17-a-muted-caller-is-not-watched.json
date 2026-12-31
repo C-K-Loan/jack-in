@@ -1,0 +1,13 @@
+{
+  "id": "callhost-17-a-muted-caller-is-not-watched",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-host",
+  "old": "        if now - self.last_ask < (ASK_GAP_S if mic or tap else ASK_S):",
+  "new": "        if not mic or now - self.last_ask < ASK_GAP_S:",
+  "tests": [
+    "test/test_call_host.py::test_how_often_it_asks_and_how_long_it_waits"
+  ],
+  "note": "Another chat would speak to a caller who is silent.",
+  "after": ""
+}

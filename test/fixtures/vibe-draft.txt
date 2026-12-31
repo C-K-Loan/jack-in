@@ -1,0 +1,41 @@
+# REAL capture: Mistral Vibe 3.2.3 on a test host, 120x40 tmux pane, loopback fake model (no key, no network), 2026-12-11 (draft). Paths anonymised.
+
+  ⡠⣒⠄  ⡔⢄⠔⡄   Mistral Vibe v3.2.3
+ ⢸⠸⣀⡔⢉⠱⣃⡢⣂⡣   fake[off]
+  ⠉⠒⠣⠤⠵⠤⠬⠮⠆   Type /help for more information
+
+
+
+> say hi
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  fake reply 2 from the loopback model
+
+
+> SLOW please
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  slow part 0 slow part 1 slow part 2 slow part 3 slow part 4 slow part 5 slow part 6 slow part 7
+
+
+> RUNTOOL do it
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+⏵ Ran touch cct-probe.txt
+
+  fake reply 6 from the loopback model
+
+
+
+
+
+
+
+
+
+
+                                                                                                               ⌕ search
+───────────────────────────────────────────────────────────────────────────────────────────── fake[off] · accept edits ─
+> draft text here
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+~/work                                                                                               ctx ▏      109/202k

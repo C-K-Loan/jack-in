@@ -1,0 +1,13 @@
+{
+  "id": "dbs-04-foreign-host-steals-key",
+  "unit": "DBS",
+  "kind": "removal",
+  "file": "cct/dbstatus.py",
+  "old": "    if owner and owner[0] != host:",
+  "new": "    if False:",
+  "tests": [
+    "test/test_dbstatus.py::test_dbs_01_primary_ownership_replay_checks_and_tombstone"
+  ],
+  "note": "A session key has one writer host.",
+  "after": ""
+}

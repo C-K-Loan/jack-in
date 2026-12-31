@@ -1,0 +1,13 @@
+{
+  "id": "callfirst-01-the-first-tool-stays-refused",
+  "unit": "CALLFIRST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "    if name == \"call_brief\" or answer != {\"error\": FIRST} or",
+  "new": "    if True or",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_21_the_first_tool_result_brings_the_brief_once"
+  ],
+  "note": "The first tool of a call brings the brief.",
+  "after": " CODED.fullmatch(code or \"\"):"
+}

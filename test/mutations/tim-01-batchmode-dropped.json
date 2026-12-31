@@ -1,0 +1,14 @@
+{
+  "id": "tim-01-batchmode-dropped",
+  "unit": "TIMING",
+  "kind": "removal",
+  "file": "cct/remote.py",
+  "old": "        \"BatchMode=yes\",\n",
+  "new": "        \"BatchMode=no\",\n",
+  "after": "        \"-o\",",
+  "tests": [
+    "test/test_rmt.py::test_rmt_04_unknown_host_clean_error_fast",
+    "test/test_rmt.py::test_rmt_04_batchmode_connecttimeout_every_call"
+  ],
+  "note": "fail-fast is a property of the injected ssh argv. Under this arm test_rmt_04_batchmode_connecttimeout_every_call reds on its BatchMode=yes argv assertion; test_rmt_04_unknown_host_clean_error_fast reds first on its 'cannot reach host' check (the recorder stub's 255 path is keyed on the injected options), before reaching the counted argv assertion that replaced its `elapsed < 5` bound."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ppa-05-a-dropped-send-forgets-the-proven-sender",
+  "kind": "removal",
+  "file": "cct/queuewatch.py",
+  "old": " party=str(rec.get(\"party\") or \"\"),",
+  "new": "",
+  "tests": [
+    "test/test_proven_party.py::test_ppa_03_a_send_that_ends_after_its_process_keeps_the_proof"
+  ],
+  "note": "The same for a queued text that was lost.",
+  "unit": "PRIVACY",
+  "after": ""
+}

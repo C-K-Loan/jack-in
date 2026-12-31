@@ -1,0 +1,13 @@
+{
+  "id": "snc-05-a-file-from-1970-is-left-out",
+  "unit": "SNC",
+  "kind": "removal",
+  "file": "cct/transcriptbackup.py",
+  "old": "older = since and min(st.st_mtime, st.st_ctime) <= since",
+  "new": "older = min(st.st_mtime, st.st_ctime) <= since",
+  "tests": [
+    "test/test_cell_snapshot.py::test_snc_08_a_file_from_1970_is_copied"
+  ],
+  "note": "a transcript with mtime 0 is not backed up and is counted as backup-off",
+  "after": "  # 0.0: copy everything"
+}

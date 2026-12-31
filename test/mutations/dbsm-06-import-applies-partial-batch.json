@@ -1,0 +1,13 @@
+{
+  "id": "dbsm-06-import-applies-partial-batch",
+  "unit": "DBSM",
+  "kind": "removal",
+  "file": "cct/dbsmall.py",
+  "old": "refresh(cfg, orgs.write_ops(cfg, f\"db import {store}\", ops, atomic=True))",
+  "new": "refresh(cfg, orgs.write_ops(cfg, f\"db import {store}\", ops, atomic=False))",
+  "tests": [
+    "test/test_dbsmall_edges.py::test_dbsm_12_import_is_atomic_at_primary_and_disabled_ops_refuse"
+  ],
+  "note": "A primary validation error leaves no rows from the batch.",
+  "after": ""
+}

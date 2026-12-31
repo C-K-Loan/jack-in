@@ -1,0 +1,13 @@
+{
+  "id": "tim-02-needs-login-non-terminal",
+  "unit": "TIMING",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    \"needs_login\": (\n        EXIT_NEEDS_LOGIN,\n",
+  "new": "    \"needs_login-UNMAPPED\": (\n        EXIT_NEEDS_LOGIN,\n",
+  "after": "        \"needs_login: target hit an auth error — attach and run /login; message NOT typed\",",
+  "tests": [
+    "test/test_snd.py::test_snd_08_login401_exits_4_no_retry_storm"
+  ],
+  "note": "needs_login stops being a terminal refusal: send keeps settling past the login prompt until the total timeout, rc 3 instead of 4. The counted replacement for `elapsed < 5` pins this via the exit code (two settle windows exceed the total timeout under FAST_ENV) and the absence of the total-timeout wording."
+}

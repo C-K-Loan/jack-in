@@ -1,0 +1,17 @@
+{
+  "id": "idn-52-the-environment-hides-the-session",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/provenance.py",
+  "old": "    return _by_tree(cfg, world)[0] or kernel_agent(cfg)\n",
+  "new": "    return _by_tree(cfg, world)[0]\n",
+  "tests": [
+    "test/test_idn.py::test_idn_46_force_on_another_fleets_card_is_a_persons",
+    "test/test_idn.py::test_idn_46b_an_inherited_name_closes_no_other_agents_item",
+    "test/test_idn.py::test_idn_46c_a_card_for_the_human_is_posted_under_the_own_name",
+    "test/test_idn.py::test_idn_46d_unsigned_text_reaches_only_the_own_session",
+    "test/test_idn.py::test_idn_46e_another_agents_name_is_marked"
+  ],
+  "note": "CCT_TMUX_SOCKET=x turns every owner rule off: --force, inbox done, inbox post --name, --_no-attribution, --from.",
+  "after": ""
+}

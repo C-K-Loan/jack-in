@@ -1,0 +1,13 @@
+{
+  "id": "legn-14-a-broken-file-leaves-a-private-row-unmarked",
+  "unit": "LEGN",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "    except legacy.LegacyError:\n        fleets.add(UNPLACED)\n",
+  "new": "",
+  "tests": [
+    "test/test_privacy.py::test_pv_46_a_row_written_while_the_old_names_are_unreadable_stays_hidden"
+  ],
+  "note": "A row about a private agent gets no mark and is shown once a public agent holds the name.",
+  "after": "    except (OSError, CctError, sqlite3.Error, ValueError):"
+}

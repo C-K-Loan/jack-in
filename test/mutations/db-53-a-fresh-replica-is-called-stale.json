@@ -1,0 +1,13 @@
+{
+  "id": "db-53-a-fresh-replica-is-called-stale",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if age is None or age <= cfg.db_ttl:\n        return \"\"",
+  "new": "    if False:\n        return \"\"",
+  "tests": [
+    "test/test_db.py::test_db_10_reads_never_touch_the_network_and_say_their_age"
+  ],
+  "note": "The stale note prints only past CCT_DB_TTL; a fresh replica (or the primary) reads silently.",
+  "after": ""
+}

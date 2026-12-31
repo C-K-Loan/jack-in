@@ -1,0 +1,13 @@
+{
+  "id": "sbm-30-a-caller-switches-the-sandbox-off",
+  "kind": "removal",
+  "file": "cct/sandboxmodel.py",
+  "old": "    if word == \"off\" and not _profile_says_off(cfg):",
+  "new": "    if False:  # mutant: any caller may say off",
+  "tests": [
+    "test/test_sandboxmodel.py::test_sbm_13_a_caller_cannot_switch_the_sandbox_off"
+  ],
+  "note": "`off` counts only when the host profile says it; a caller setting never turns a protection off.",
+  "unit": "SBM",
+  "after": ""
+}

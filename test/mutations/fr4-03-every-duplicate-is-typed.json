@@ -1,0 +1,13 @@
+{
+  "id": "fr4-03-every-duplicate-is-typed",
+  "unit": "FR4",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "        if i:\n            continue\n",
+  "new": "",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_one_box_copy_of_a_twice_journaled_text_is_typed_once"
+  ],
+  "note": "identical journaled texts were typed once per entry (Fable 4 #5).",
+  "after": "        try:"
+}

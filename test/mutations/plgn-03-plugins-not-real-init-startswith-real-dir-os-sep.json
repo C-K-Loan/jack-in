@@ -1,0 +1,13 @@
+{
+  "id": "plgn-03-plugins-not-real-init-startswith-real-dir-os-sep",
+  "unit": "PLGN",
+  "kind": "removal",
+  "file": "cct/plugins.py",
+  "old": "    if not real_init.startswith(real_dir + os.sep)",
+  "new": "    if (not real_init.startswith(real_dir + os.sep)) and False",
+  "tests": [
+    "test/test_plg.py::test_plg_23b_a_symlinked_init_file_is_refused_too"
+  ],
+  "note": "REMOVAL: the guard `not real_init.startswith(real_dir + os.sep)` never fires, so `raise CctError( f\"cct: plugin '{name}': its __init__.py resolves to {real_init} \u2014 outside the \" f\"plugin dir {real_dir} ` is skipped.",
+  "after": ":"
+}

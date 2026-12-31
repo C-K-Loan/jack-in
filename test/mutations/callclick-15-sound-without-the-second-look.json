@@ -1,0 +1,13 @@
+{
+  "id": "callclick-15-sound-without-the-second-look",
+  "unit": "CALLCLICK",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-into-press",
+  "old": "        return \"wait\" if now - self.clicked < SECOND_S else \"noend\"",
+  "new": "        return \"ok\" if now - self.clicked < SECOND_S else \"noend\"",
+  "after": "",
+  "tests": [
+    "test/test_call_into_press.py::test_wait_until_the_end_button_is_there"
+  ],
+  "note": "the first words go to a page nobody looked at."
+}

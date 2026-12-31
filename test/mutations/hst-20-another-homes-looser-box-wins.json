@@ -1,0 +1,13 @@
+{
+  "id": "hst-20-another-homes-looser-box-wins",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/containerrunner.py",
+  "old": "    for view, own in [*([(account, False)] if account else []), *views]:\n",
+  "new": "    for view, own in [*views[:-1], *([(account, False)] if account else []), views[-1]]:\n",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_28_another_home_adds_a_box_but_does_not_replace_the_accounts"
+  ],
+  "note": "HOME=/tmp/x with 'sandbox on' and the loosest lists would replace the strict sandbox of the account.",
+  "after": "        try:"
+}

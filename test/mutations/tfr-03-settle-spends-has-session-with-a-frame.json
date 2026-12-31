@@ -1,0 +1,13 @@
+{
+  "id": "tfr-03-settle-spends-has-session-with-a-frame",
+  "unit": "PERF",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "        if fr is None:\n            _die_if_dead(world, name)\n",
+  "new": "        _die_if_dead(world, name)\n",
+  "tests": [
+    "test/test_tfr.py::test_tfr_05_a_settle_tick_with_a_frame_spends_no_has_session"
+  ],
+  "note": "has-session per tick again.",
+  "after": "        state = _classify(cfg, m, engine_name, obs, world, name, fr)"
+}

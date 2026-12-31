@@ -1,0 +1,22 @@
+egress broker: <HOME>/.cct/egress-sock/acme-lab/proxy.sock mode 0o666 fleet ''
+guard state <HOME>/.cct/egress/acme-lab.guard.json dials <HOME>/.cct/relay/ctl.sock
+guard active False
+rc 0
+egress broker: <HOME>/.cct/egress-sock/acme-lab--kiln/proxy.sock mode 0o666 fleet 'kiln'
+guard state <HOME>/.cct/egress/acme-lab--kiln.guard.json dials <HOME>/.cct/relay/ctl.sock
+guard active False
+rc 0
+report 127.0.0.1 acme-lab kiln kiln-1
+rc 0
+rc 2
+--- stderr
+cct relay vpn: refused to start: target '192.0.2.1' is not in 127.0.0.0/8
+
+rc 2
+--- stderr
+cct relay-serve: <vpn|model|report|ctl> --port <n> is required
+
+rc 2
+--- stderr
+cct relay-serve: <vpn|model|report|ctl> --port <n> is required
+

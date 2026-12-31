@@ -1,0 +1,13 @@
+{
+  "id": "cap-13-the-cell-rows-are-not-compared",
+  "unit": "CAP",
+  "kind": "removal",
+  "file": "cct/dbsmall.py",
+  "old": "\"cells\": sha(cells)",
+  "new": "\"cells\": sha([])",
+  "tests": [
+    "test/test_settings_cell_gate.py::test_scg_14_a_loosening_judged_by_an_old_copy_is_refused_at_the_primary"
+  ],
+  "note": "The rows are what the loosening gate judged.",
+  "after": ", \"orgs\": sha(places)}"
+}

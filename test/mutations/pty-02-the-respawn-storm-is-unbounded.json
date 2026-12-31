@@ -1,0 +1,13 @@
+{
+  "id": "pty-02-the-respawn-storm-is-unbounded",
+  "unit": "PTY",
+  "kind": "removal",
+  "file": "cct/ptyholder.py",
+  "old": "        if len(self.respawns) >= RESPAWN_MAX:\n",
+  "new": "        if False and len(self.respawns) >= RESPAWN_MAX:  # mutant: respawn forever\n",
+  "tests": [
+    "test/test_pty.py::test_pty_14_a_respawn_storm_ends_the_pen_loudly_and_leaves_a_dead_pane"
+  ],
+  "note": "A face that dies on every start would otherwise be respawned every ~30 ms for as long as the holder lives: a CPU-burning loop with no record anywhere. The bound is what turns that into one loud `respawn-storm` row and a dead pane a human can read; the sixth kill then never ends the pair and the storm record never appears.",
+  "after": "            self._record("
+}

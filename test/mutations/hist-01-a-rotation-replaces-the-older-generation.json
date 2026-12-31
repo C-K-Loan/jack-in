@@ -1,0 +1,13 @@
+{
+  "id": "hist-01-a-rotation-replaces-the-older-generation",
+  "kind": "removal",
+  "file": "cct/bus.py",
+  "old": "                    _move_new(older, following)\n",
+  "new": "                    os.unlink(older)\n",
+  "tests": [
+    "test/test_bus_segments.py::test_seg_23_the_old_generation_moves_whole_and_a_kill_at_any_step_loses_nothing"
+  ],
+  "note": "The bug this fixes: the second rotation destroyed all older messages.",
+  "unit": "BUS-HISTORY",
+  "after": "                _move_new(cfg.bus, older)"
+}

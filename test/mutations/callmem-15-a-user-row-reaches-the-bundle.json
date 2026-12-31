@@ -1,0 +1,13 @@
+{
+  "id": "callmem-15-a-user-row-reaches-the-bundle",
+  "unit": "CALLMEM",
+  "kind": "removal",
+  "file": "plugins/calls/memory.py",
+  "old": "                and row.get(\"role\") in LINE_ROLES\n",
+  "new": "                and True\n",
+  "tests": [
+    "test/test_calls_memory.py::test_a_row_of_another_role_never_reaches_the_bundle"
+  ],
+  "note": "Only the roles call, heard and said reach the start bundle.",
+  "after": "                and \"text\" in row"
+}

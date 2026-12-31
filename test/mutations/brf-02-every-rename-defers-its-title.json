@@ -1,0 +1,14 @@
+{
+  "id": "brf-02-every-rename-defers-its-title",
+  "kind": "widening",
+  "file": "cct/rename.py",
+  "old": "        if pending_brief(cfg, m, new):\n            _defer_rename(cfg, new)\n        else:\n            set_title(",
+  "new": "        if True:  # mutant: defer ALWAYS, so no rename ever verifies its own title\n            _defer_rename(cfg, new)\n        else:\n            set_title(",
+  "tests": [
+    "test/test_rni_int.py::test_rni_int_01_a_rename_whose_title_never_lands_exits_nonzero",
+    "test/test_rni_int.py::test_rni_int_04_the_config_deslop_chain_cannot_complete"
+  ],
+  "note": "THE OTHER SIDE OF THE SAME BRANCH, armed because 'just always defer' is the simpler fix a later reader will reach for. Deferring is the right call ONLY when a brief is pending: the deferred titler injects and never verifies, so making it unconditional would silently retire RNI-01's verified title (one retry onto a re-checked idle pane, then a LOUD rc 3). The two killing cases are the ones that pin exactly that, and neither seeds a brief. TESTS RE-POINTED after this arm SURVIVED its first run, and the mistake is one I made earlier in the same session with fhf-09: rni_01 and rni_01b call `rename.set_title` DIRECTLY, so a mutation inside `rename_session` never executes for them \u2014 a test of the callee standing in for a test of the caller. The end-to-end cases run `cct rename` through the CLI with the dummy swallowing renames (iso.drop_renames), so the fixed code exits 3 with 'did NOT land' while the mutant defers and exits 0 silently. Neither seeds a brief, which is what makes them discriminate.",
+  "unit": "BRF-RACE",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "hdl-22-send-not-refused",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "    headless.refuse_unproven(cfg, other_claim=bool(opts.from_override or opts.worker_of))\n",
+  "new": "",
+  "tests": [
+    "test/test_headless.py::test_hd_21_every_failed_proof_is_one_refusal"
+  ],
+  "note": "REMOVAL: send not refused",
+  "after": "    world = World(cfg)"
+}

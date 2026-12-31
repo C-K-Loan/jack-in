@@ -1,0 +1,13 @@
+{
+  "id": "clu-09-the-kill-switch-is-read-case-sensitively",
+  "unit": "CLU",
+  "kind": "widening",
+  "file": "cct/cluster.py",
+  "old": "    return (cfg.env.get(\"CCT_CLUSTER\") or \"\").strip().lower() != \"off\"",
+  "new": "    return (cfg.env.get(\"CCT_CLUSTER\") or \"\") != \"off\"",
+  "after": "",
+  "tests": [
+    "test/test_clu.py::test_clu_17_the_two_boundaries_a_removal_cannot_pin"
+  ],
+  "note": "KIND=widening: the knob is not removed, it is narrowed to one exact spelling, which WIDENS the set of configurations that keep routing on. `CCT_CLUSTER=OFF` is what an operator reaching for a rollback types half the time, and a trailing newline is what a generated profile line carries. A rollback that silently does not apply is worse than no rollback at all, because the revert gets believed and the next failure is attributed somewhere else entirely. clu-06 (removal) only proves the knob is consulted; nothing but this says which spellings it honours."
+}

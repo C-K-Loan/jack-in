@@ -1,0 +1,13 @@
+{
+  "id": "spn-32-a-resume-forgets-the-opt-in",
+  "unit": "SPN",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    pty = (\n        sa.pty\n        if sa.pty is not None\n        else bool(prev.get(\"pty\", cfg.pty_default))\n        if res.mode == \"resume\"\n        else cfg.pty_default\n    )\n",
+  "new": "    pty = sa.pty if sa.pty is not None else cfg.pty_default\n",
+  "tests": [
+    "test/test_spn.py::test_spn_30_pty_opt_in_wraps_the_launch_in_the_face_and_replays_on_resume"
+  ],
+  "note": "RSM-01 shape: the FLAG wins, else a resume replays the mapping. Cut the replay and the resumed session is the bare engine while the mapping still says pty \u2014 SPN-30's resumed-record wait times out.",
+  "after": ""
+}

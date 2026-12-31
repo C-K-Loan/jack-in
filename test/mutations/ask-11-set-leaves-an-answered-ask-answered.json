@@ -1,0 +1,13 @@
+{
+  "id": "ask-11-set-leaves-an-answered-ask-answered",
+  "unit": "ASKLEDGER",
+  "kind": "removal",
+  "file": "cct/askledger.py",
+  "old": "a[\"state\"] = \"open\"  # new work on an answered ask: it is open again",
+  "new": "pass",
+  "tests": [
+    "test/test_askledger.py::test_a_finished_ask_stays_finished_and_new_work_reopens_an_answered_one"
+  ],
+  "note": "New work on an answered ask is never overdue.",
+  "after": ""
+}

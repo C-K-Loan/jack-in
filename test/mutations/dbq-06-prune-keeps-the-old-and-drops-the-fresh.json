@@ -1,0 +1,13 @@
+{
+  "id": "dbq-06-prune-keeps-the-old-and-drops-the-fresh",
+  "unit": "DB-122",
+  "kind": "widening",
+  "file": "cct/dbq.py",
+  "old": "            live = r is not None and float(r.get(\"t\") or 0.0) >= cutoff",
+  "new": "            live = r is not None and float(r.get(\"t\") or 0.0) < cutoff",
+  "tests": [
+    "test/test_db.py::test_db_23_a_replayed_op_the_primary_refuses_leaves_a_tombstone_and_a_bus_row"
+  ],
+  "note": "--prune-refused archives tombstones older than 24 h and keeps the recent ones the writer has not yet seen.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "stk-07-a-ref-only-task-is-not-archived",
+  "kind": "removal",
+  "file": "cct/status.py",
+  "old": "    if prev.get(\"task\") or prev.get(\"ref\"):\n",
+  "new": "    if prev.get(\"task\"):\n",
+  "tests": [
+    "test/test_stk.py::test_stk_07b_a_ref_only_task_is_archived_too"
+  ],
+  "note": "A tracker task carries NO text (the title resolves at display time), so a guard that asks only about `task` drops exactly those tasks from history with no trace. The arm is the reason the guard asks about both.",
+  "after": "        # Superseded, not closed: the entry carries no `outcome` key and its absence says so.",
+  "unit": "SET-TASK"
+}

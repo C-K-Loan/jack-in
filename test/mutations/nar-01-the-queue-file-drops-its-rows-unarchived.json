@@ -1,0 +1,14 @@
+{
+  "id": "nar-01-the-queue-file-drops-its-rows-unarchived",
+  "unit": "NAR",
+  "kind": "widening",
+  "file": "cct/netoutbox.py",
+  "old": "            if not _file_away(cfg, archive_path(cfg, host), gone):\n",
+  "new": "            if False:\n",
+  "tests": [
+    "test/test_netoutbox_archive.py::test_noa_01_a_failed_message_keeps_its_text_after_it_leaves_the_queue_file",
+    "test/test_netoutbox_archive.py::test_noa_02_the_archive_only_grows"
+  ],
+  "note": "USER's rule: the text of a failed message is history.",
+  "after": "                os.unlink(tmp)  # our own copy: the journal still has every row"
+}

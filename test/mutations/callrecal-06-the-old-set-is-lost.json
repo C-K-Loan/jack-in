@@ -1,0 +1,13 @@
+{
+  "id": "callrecal-06-the-old-set-is-lost",
+  "unit": "CALLRECAL",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-recal",
+  "old": "    os.rename(path, new)\n    return new",
+  "new": "    __import__('shutil').rmtree(path) if os.path.isdir(path) else os.unlink(path)\n    return new",
+  "tests": [
+    "test/test_call_recal.py::test_a_moved_button_with_a_new_look_is_proposed_and_installed"
+  ],
+  "note": "The old pictures could not be put back.",
+  "after": ""
+}

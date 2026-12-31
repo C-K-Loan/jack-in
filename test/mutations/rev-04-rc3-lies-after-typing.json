@@ -1,0 +1,19 @@
+{
+  "id": "rev-04-rc3-lies-after-typing",
+  "unit": "REVIVE-WAIT",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "hunks": [
+    {
+      "old": "        if not delivered and not ever_entered:",
+      "new": "        if not delivered and not entered:",
+      "after": ""
+    }
+  ],
+  "old": "",
+  "new": "",
+  "tests": [
+    "test/test_rev.py::test_rev_05_rc3_is_impossible_once_anything_was_typed"
+  ],
+  "note": "RC3-BUT-DELIVERED restored: `entered` is RESET by the terminal-removal path, so the loop forgets it ever typed and reports rc3 NOT-DELIVERED with copies in the target's queue. Measured in the field as THREE queue-ops behind one rc3, plus a fourth from a contract-correct outer retry that believed the rc."
+}

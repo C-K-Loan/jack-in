@@ -1,0 +1,13 @@
+{
+  "id": "fhf-03-rekey-by-key-not-by-value",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "                if rec.get(key) == src_uuid:\n                    rec[key] = dst_uuid\n",
+  "new": "                if key in rec:\n                    rec[key] = dst_uuid\n",
+  "tests": [
+    "test/test_fhf.py::test_fhf_01b_a_foreign_id_under_the_same_key_is_left_alone"
+  ],
+  "note": "Key-matching instead of value-matching rewrites a row that names some OTHER session - a sidechain or an injected record from elsewhere - into this clone's identity. The rewrite exists to re-key OUR rows, and a row we did not write is not ours to claim. TRAILING CONTEXT re-stamped 2026-10-11 (FHF-FIXES): the anchor and the mutation are untouched; the following line became the streaming write.",
+  "after": "        wfh.write(json.dumps(rec, ensure_ascii=False) + \"\\n\")",
+  "unit": "FULL-HISTORY"
+}

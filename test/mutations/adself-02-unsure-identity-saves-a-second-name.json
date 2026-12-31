@@ -1,0 +1,13 @@
+{
+  "id": "adself-02-unsure-identity-saves-a-second-name",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "cct/adoptself.py",
+  "old": "    elif verdict != lifecycle.SELF_BARE:",
+  "new": "    elif False:",
+  "after": "",
+  "tests": [
+    "test/test_adoptself.py::test_an_unsure_identity_refuses"
+  ],
+  "note": "a cct agent with TMUX stripped gives itself a second name"
+}

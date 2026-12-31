@@ -1,0 +1,13 @@
+{
+  "id": "rpf-05-switch-falls-back-after-a-move",
+  "unit": "RPF",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "    res = _resume_res(cfg, m, name)  # the file the conversation is on NOW, not the recorded one\n    from .resolve import refuse_second_writer\n\n    refuse_second_writer(world, name, res)\n    scwd = res.cwd\n",
+  "new": "    from .resolve import Resolution\n\n    scwd = str(m.get(\"cwd\") or cfg.agent_root)\n    res = Resolution(name=name, mode=\"resume\", uuid=m[\"uuid\"], cwd=scwd)\n    from .resolve import refuse_second_writer\n\n    refuse_second_writer(world, name, res)\n",
+  "tests": [
+    "test/test_restart_preflight.py::test_rpf_01_refused_launch_leaves_real_live_host_and_mapping_untouched[gone-switch]"
+  ],
+  "note": "A gone switch cwd must refuse with the shared relocate/explicit-cwd hint before respawn.",
+  "after": "    cfg = replay_engine_cmd(cfg, m, \"switch\", name)"
+}

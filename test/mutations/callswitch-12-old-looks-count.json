@@ -1,0 +1,13 @@
+{
+  "id": "callswitch-12-old-looks-count",
+  "unit": "CALLSWITCH",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into",
+  "old": "        if now - at > STALE_S:\n            return \"graph\"\n",
+  "new": "",
+  "after": "        if self.listened < pressed:",
+  "tests": [
+    "test/test_call_into.py::test_when_sound_may_pass"
+  ],
+  "note": "the looks stopped and the call goes on."
+}

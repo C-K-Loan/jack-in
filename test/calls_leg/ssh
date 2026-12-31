@@ -1,0 +1,51 @@
+#!/usr/bin/python3 -I
+"""A stand-in for ssh (never the real one): `-L local:far` between two sockets of the test's folder.
+
+Beside it, in the test's folder: `args` gets its arguments and pid, one JSON line per start; `mode` says
+what it does: up | refuse (it is not let in) | hang (it never gets there). A file `cut` ends it."""
+
+import json
+import os
+import socket
+import sys
+import threading
+import time
+
+HERE = os.path.dirname(os.path.abspath(sys.argv[0]))
+with open(f"{HERE}/args", "a") as f:
+    f.write(json.dumps({"argv": sys.argv[1:], "pid": os.getpid(), "sid": os.getsid(0)}) + "\n")
+with open(f"{HERE}/mode") as f:
+    mode = f.read().strip()
+
+
+def cut():
+    while not os.path.exists(f"{HERE}/cut"):
+        time.sleep(0.01)
+    os._exit(255)
+
+
+def pipe(src, dst):
+    while data := src.recv(65536):
+        dst.sendall(data)
+    dst.shutdown(socket.SHUT_WR)
+
+
+threading.Thread(target=cut, daemon=True).start()
+if mode == "refuse":
+    sys.exit(255)
+if mode == "hang":
+    time.sleep(60)
+local, far = sys.argv[sys.argv.index("-L") + 1].split(":")
+door = socket.socket(socket.AF_UNIX)
+door.bind(local)
+door.listen(1)
+near = door.accept()[0]
+away = socket.socket(socket.AF_UNIX)
+try:
+    away.connect(far)
+except OSError:  # as ssh does: the connection closes, ssh itself stays
+    near.close()
+    time.sleep(60)
+threading.Thread(target=pipe, args=(near, away), daemon=True).start()
+pipe(away, near)
+time.sleep(60)

@@ -1,0 +1,13 @@
+{
+  "id": "dbmon-02-the-sweep-runs-with-the-switch-off",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/monitor.py",
+  "old": "    if not db.enabled(cfg):\n        return\n    try:\n        n = dbq.drain(cfg, out=out)",
+  "new": "    if False:\n        return\n    try:\n        n = dbq.drain(cfg, out=out)",
+  "tests": [
+    "test/test_db.py::test_db_31b_the_monitor_sweep_drains_the_queue_and_refreshes_a_stale_replica"
+  ],
+  "note": "Dark by default: a host with CCT_DB unset sees no db line in its monitor sweep and no dbq dir.",
+  "after": ""
+}

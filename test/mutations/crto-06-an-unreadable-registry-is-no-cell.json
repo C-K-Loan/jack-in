@@ -1,0 +1,13 @@
+{
+  "id": "crto-06-an-unreadable-registry-is-no-cell",
+  "unit": "CRTO",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "    orgs.registry_doc(cfg)  # raises",
+  "new": "    # raises",
+  "tests": [
+    "test/test_cellreport.py::test_cr_31_an_unreadable_registry_is_not_no_cell"
+  ],
+  "note": "org_of_fleet reads an unreadable registry as no org.",
+  "after": ": `org_of_fleet` reads an unreadable registry as \"no org\""
+}

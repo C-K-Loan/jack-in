@@ -1,0 +1,13 @@
+{
+  "id": "age-02-unmanaged-rows-pay-the-roster-ladder",
+  "unit": "AGE",
+  "kind": "widening",
+  "file": "cct/picker.py",
+  "old": "            age=_age(e[\"mtime\"]),\n            recency=float(e[\"mtime\"] or 0),",
+  "new": "            age=_age(transcripts.recency_epoch(cfg, e)),\n            recency=float(e[\"mtime\"] or 0),",
+  "tests": [
+    "test/test_age.py::test_age_02_unmanaged_rows_keep_file_mtime"
+  ],
+  "note": "WIDENING: the ladder applied to the 36,036 unowned transcripts too. Unmanaged rows are not the who-is-alive roster (the reasoning LA already applies to adoptables) and the ladder's cost is PER ROW, so this is both a ruling violation and the one change that would make the picker unusable at store scale.",
+  "after": ""
+}

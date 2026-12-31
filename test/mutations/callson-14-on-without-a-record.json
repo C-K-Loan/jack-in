@@ -1,0 +1,13 @@
+{
+  "id": "callson-14-on-without-a-record",
+  "unit": "CALLSON",
+  "kind": "widening",
+  "file": "plugins/calls/dash.py",
+  "old": "if not log_call(ev=\"on\", peer=_peer(h)):",
+  "new": "if log_call(ev=\"on\", peer=_peer(h)) is None:",
+  "tests": [
+    "test/test_calls_on.py::test_no_record_no_change"
+  ],
+  "note": "The request goes without a row in the call log.",
+  "after": "  # no record, no change"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nar-02-an-archive-that-fails-is-taken-for-done",
+  "unit": "NAR",
+  "kind": "widening",
+  "file": "cct/netoutbox.py",
+  "old": "        errlog.note(cfg, \"net-outbox\", \"rows not archived\", why, throttle_s=3600)\n        return False\n",
+  "new": "        errlog.note(cfg, \"net-outbox\", \"rows not archived\", why, throttle_s=3600)\n        return True\n",
+  "tests": [
+    "test/test_netoutbox_archive.py::test_noa_06_no_archive_no_compaction",
+    "test/test_netoutbox_archive.py::test_noa_10_seen_ids_stay_live_when_they_cannot_be_archived"
+  ],
+  "note": "A full disk would drop the rows from both files.",
+  "after": "    return True"
+}

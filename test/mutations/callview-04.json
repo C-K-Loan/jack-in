@@ -1,0 +1,13 @@
+{
+  "id": "callview-04",
+  "unit": "CALLVIEW",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "    if callview.on_call(cfg):\n        if opts.get(\"host\"):  # the other computer would answer without this filter",
+  "new": "    if False:\n        if opts.get(\"host\"):  # the other computer would answer without this filter",
+  "tests": [
+    "test/test_callview.py::test_who_on_a_call_names_no_private_agent"
+  ],
+  "note": "A call gets the normal who.",
+  "after": ""
+}

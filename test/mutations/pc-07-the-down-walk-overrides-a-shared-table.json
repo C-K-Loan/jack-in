@@ -1,0 +1,13 @@
+{
+  "id": "pc-07-the-down-walk-overrides-a-shared-table",
+  "unit": "PC",
+  "kind": "widening",
+  "file": "cct/codexid.py",
+  "old": "    if parents is None and not exact and (fast :=",
+  "new": "    if not exact and (fast :=",
+  "tests": [
+    "test/test_proc_chain.py::test_a_shared_table_is_still_used_when_given"
+  ],
+  "note": "`ls` reads ONE table for every pane on purpose; the per-pane walk must not replace it.",
+  "after": " _proc_descendants(pane_pid)) is not None:"
+}

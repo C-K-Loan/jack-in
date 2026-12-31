@@ -1,0 +1,13 @@
+{
+  "id": "egb-24-egressbroker-len-rest-2-or-rest-1-not-in-modes",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    if len(rest) < 2 or rest[1] not in MODES",
+  "new": "    if (len(rest) < 2 or rest[1] not in MODES) and False",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_02_bad_input_refuses"
+  ],
+  "note": "REMOVAL: the guard `len(rest) < 2 or rest[1] not in MODES` never fires, so `raise usage( \"cct org set-net: <org> none|allowlist|web-vpn|full\" \" [allow=host:port|@pkg-mirrors|@git-mirrors,...] [por` is skipped.",
+  "after": ":"
+}

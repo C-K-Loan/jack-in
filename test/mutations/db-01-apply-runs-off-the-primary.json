@@ -1,0 +1,14 @@
+{
+  "id": "db-01-apply-runs-off-the-primary",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if not is_primary(cfg):\n        raise usage(\n            f\"cct db {verb}: this host is not the DB primary",
+  "new": "    if False:\n        raise usage(\n            f\"cct db {verb}: this host is not the DB primary",
+  "tests": [
+    "test/test_db.py::test_db_02_apply_runs_on_the_primary_only_and_pull_on_a_replica_only",
+    "test/test_db.py::test_db_01_init_creates_the_primary_and_is_idempotent_unless_wiped"
+  ],
+  "note": "THE ONE-PRIMARY RULE (DESIGN-DB \u00a73): init/apply/snapshot/restore run on the primary host only. Without the guard a replica host runs `cct db init` and forks the truth.",
+  "after": " (CCT_DB_PRIMARY=\""
+}

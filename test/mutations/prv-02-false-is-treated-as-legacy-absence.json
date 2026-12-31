@@ -1,0 +1,13 @@
+{
+  "id": "prv-02-false-is-treated-as-legacy-absence",
+  "unit": "PRV",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "else bool(prev.get(\"pty\", cfg.pty_default))",
+  "new": "else bool(prev.get(\"pty\") or cfg.pty_default)",
+  "tests": [
+    "test/test_prv.py::test_prv_01_plain_revive_uses_presence_not_truthiness"
+  ],
+  "note": "A recorded opt-out must beat an on host default, while a recorded true must beat off.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "pud-37-the-rename-is-refused-too-late",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/rename.py",
+  "old": "    backupflag.refuse_undecided(cfg, old_fleet)  # before the settings rows are carried\n",
+  "new": "",
+  "tests": [
+    "test/test_backupflag.py::test_tp_92_no_fleet_is_renamed_while_the_list_is_lost"
+  ],
+  "note": "The settings rows would be carried before the refusal, and the dry run would say yes.",
+  "after": "    if not dry_run:"
+}

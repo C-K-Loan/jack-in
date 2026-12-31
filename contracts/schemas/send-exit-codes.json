@@ -1,0 +1,42 @@
+{
+  "$comment": "The exit-code ladder of `cct send` (cct/errors.py). Every consumer that turns an rc into a verdict (dash _deliver/send-status, broadcast, a2a state_for, relays) reads THIS table. 5 is delivered-but-unconfirmed and is NEVER retried; 3 is the retryable class. 7 (EXIT_TAMPER, #59) is `cct verify chain`'s verdict, listed because the table IS cct/errors.py; a send never returns it. 8 (EXIT_HELD, #129) IS a send code: the target's harness held the line (unattested cross-session inbound to a bypass-permissions session) and Claude never saw it; not delivered, and a re-send is held too, so retry is false. 9 (EXIT_QUEUED, cct-15) IS a send code: the ssh link to the target host was down, the message is durably queued on the sender and will be delivered in order exactly once; retry is false (a re-send queues a second copy). 11 (EXIT_PROFILE) is any verb's: the host profile exists but cannot be read, nothing was done; retry is false (it stays until the file is repaired). 12 (EXIT_IN_PROGRESS, --dedup-key) IS a send code: the first send with this key has no verdict yet; nothing was typed; ask again with the same key; retry is false.",
+  "type": "object",
+  "required": [
+    "codes"
+  ],
+  "properties": {
+    "codes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rc",
+          "name",
+          "retry"
+        ],
+        "properties": {
+          "rc": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string"
+          },
+          "meaning": {
+            "type": "string"
+          },
+          "retry": {
+            "type": "boolean"
+          },
+          "family": {
+            "type": "string",
+            "enum": [
+              "send",
+              "verify"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

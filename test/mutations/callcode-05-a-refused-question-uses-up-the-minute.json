@@ -1,0 +1,13 @@
+{
+  "id": "callcode-05-a-refused-question-uses-up-the-minute",
+  "unit": "CALLCODE",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "        if why == STOP:  # one row each",
+  "new": "        self._too_many()\n        if why == STOP:  # one row each",
+  "tests": [
+    "test/test_calls_toolsock.py::test_refused_questions_do_not_use_up_the_minute_of_the_right_conversation"
+  ],
+  "note": "A lost conversation cannot block the one that has the code.",
+  "after": ", or a lost conversation could fill the log"
+}

@@ -1,0 +1,3 @@
+cct move <name> <host> | --many a,b,c <host> | --fleet <fleet> <host> [--apply] [--force] [--yolo] [--wait-idle[=SECS]] [--mark] [--big] [--force-preflight] [--dormant] [--set-fleet f] [--exclude pat]... [--merge | --no-copy | --to-cwd path | --cwd-map name=path...]
+  move an agent or a whole fleet (cwd + transcript + mapping) to another host; dry-run unless --apply; refreshes the replica + TAB cache on both ends
+[exit 0]

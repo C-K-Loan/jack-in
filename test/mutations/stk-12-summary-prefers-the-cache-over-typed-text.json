@@ -1,0 +1,13 @@
+{
+  "id": "stk-12-summary-prefers-the-cache-over-typed-text",
+  "kind": "removal",
+  "file": "cct/status.py",
+  "old": "    text = str(rec.get(\"task\") or \"\") or str(rec.get(\"title_cache\") or \"\")\n",
+  "new": "    text = str(rec.get(\"title_cache\") or \"\") or str(rec.get(\"task\") or \"\")\n",
+  "tests": [
+    "test/test_stk.py::test_stk_12_summary_prefers_text_then_cache_then_ref"
+  ],
+  "note": "A CACHED remote title would outrank the words the agent typed. The cache is a read-cache that is never required to match the ref (the ruling), so letting it win means a stale Tracker title silently replaces the agent's own description of its work.",
+  "after": "    ref_type, ref = str(rec.get(\"ref_type\") or \"\"), str(rec.get(\"ref\") or \"\")",
+  "unit": "SET-TASK"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "chain-27-memo-outlives-the-invocation",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "    if memo is not None:\n        hit = memo.get(uuid)\n        if hit is None:\n            hit = memo[uuid] = _walk_fresh(cfg, uuid)\n        return hit\n    return _walk_fresh(cfg, uuid)",
+  "new": "    cache = memo if memo is not None else _PERSISTENT_MEMO\n    hit = cache.get(uuid)\n    if hit is None:\n        hit = cache[uuid] = _walk_fresh(cfg, uuid)\n    return hit",
+  "tests": [
+    "test/test_chain.py::test_chain_39_the_memo_is_per_invocation_and_never_outlives_one"
+  ],
+  "note": "THE R7 RULE BROKEN, in the shape that looks like an optimisation. A module-level cache makes every caller faster and silently reintroduces the exact defect this unit exists to fix: the roll happens WHILE a session is live, so a pointer cached by one command is wrong for the next, and resolve/restart/fork would resume a stale file while reporting success. The no-memo path must always walk.",
+  "unit": "ROLLOVER-MEMO",
+  "after": ""
+}

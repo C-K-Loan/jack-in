@@ -1,0 +1,13 @@
+{
+  "id": "idn-34-an-engine-record-outside-the-store-counts",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/workerid.py",
+  "old": "or not store_vouches(cfg):",
+  "new": "or False:",
+  "after": "",
+  "tests": [
+    "test/test_workerid.py::test_an_engine_record_outside_the_store_is_not_read"
+  ],
+  "note": "CCT_PTY_DIR is the caller's: a planted record plus a planted socket would prove any name."
+}

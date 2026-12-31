@@ -1,0 +1,3 @@
+cct engine-args <name> [--set <flag>|--clear]
+  Remote Control for an agent (--set --remote-control[=name]: the Claude app can read AND type into it); human-only, kept across resumes
+[exit 0]

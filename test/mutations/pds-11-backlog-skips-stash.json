@@ -1,0 +1,13 @@
+{
+  "id": "pds-11-backlog-skips-stash",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "_pty_deliver, world, target, pty_sock, cfg=cfg, engine_name=engine_name",
+  "new": "ptyhost.deliver, pty_sock",
+  "after": ")",
+  "tests": [
+    "test/test_pds.py::test_pds_15_send_backlog_and_replay_use_the_same_stash_carrier"
+  ],
+  "note": "Parked mail and stranded replay must preserve the attached human draft before the triggering payload."
+}

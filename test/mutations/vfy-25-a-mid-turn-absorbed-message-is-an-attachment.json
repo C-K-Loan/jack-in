@@ -1,0 +1,13 @@
+{
+  "id": "vfy-25-a-mid-turn-absorbed-message-is-an-attachment",
+  "unit": "VFY",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "        if att.get(\"type\") == \"queued_command\" and isinstance(prompt, str):\n",
+  "new": "        if False and isinstance(prompt, str):\n",
+  "tests": [
+    "test/test_vfy.py::test_vfy_24_a_delivered_message_is_not_rc5_for_its_trimmed_or_absorbed_record"
+  ],
+  "note": "a message the target takes mid-turn is recorded as a queued_command attachment, never a user record; reading user records only left it unproven.",
+  "after": "            return prompt"
+}

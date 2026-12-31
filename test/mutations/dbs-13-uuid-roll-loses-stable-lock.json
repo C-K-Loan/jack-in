@@ -1,0 +1,13 @@
+{
+  "id": "dbs-13-uuid-roll-loses-stable-lock",
+  "unit": "DBS",
+  "kind": "removal",
+  "file": "cct/dbstatus.py",
+  "old": "        locked(_marker_path(cfg, ident)),",
+  "new": "        contextlib.nullcontext(),",
+  "tests": [
+    "test/test_dbstatus.py::test_dbs_19_uuid_roll_uses_one_stable_lock_for_both_writers"
+  ],
+  "note": "Engine UUID changes must not split the status/task lock domain.",
+  "after": ""
+}

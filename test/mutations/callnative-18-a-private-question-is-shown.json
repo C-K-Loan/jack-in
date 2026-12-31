@@ -1,0 +1,13 @@
+{
+  "id": "callnative-18-a-private-question-is-shown",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/tools.py",
+  "old": "if not privacy.hidden(cfg, (name,), (m.get(\"fleet\"),), caller=\"\")",
+  "new": "if m",
+  "tests": [
+    "test/test_calls_tools.py::test_what_waits_for_the_human_blockers_first"
+  ],
+  "note": "What a private agent asks is read out.",
+  "after": ""
+}

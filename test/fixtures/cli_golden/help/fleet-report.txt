@@ -1,0 +1,13 @@
+cct fleet-report set [--fresh] [--cooking "<t>"] [--roadmap-add i[=state]] [--lane l:a,b] [--needs-human i] [--needs-agent i=s] [--needs-yn i] | show | view [--watch s] | tmux-keys
+  write (managers) or show the fleet's board card, validated against the contract
+cct: usage: cct fleet-report set [--fresh] [--cooking "<text>"] [--roadmap-add "item[=state[=note]]"]... [--roadmap-done item]... [--roadmap-drop item]... [--roadmap-why "item=why"]... [--roadmap-task "item=task"]... [--roadmap-agent "item=session"]... [--roadmap-since "item=ISO"]... [--roadmap-yn "item[=off]"]... [--lane "lane:a1,a2[:doing]"]... [--lane-since "lane=ISO"]... [--lane-done lane]... [--needs-human "item[=why]"]... [--needs-blocks "item=what"]... [--needs-task "item=task"]... [--needs-agent "item=session"]... [--needs-since "item=ISO"]... [--needs-yn "item[=off]"]... [--needs-recommendation "item|#id=text"]... [--needs-done item]... [--needs-check item]... [--roadmap-check item]... [--fleet <f>] [--name <n>] [--force] [--json]
+       cct fleet-report import [<directory>|<file>] [--dry-run|--apply]
+       cct fleet-report show [--fleet <f>] [--name <n>] [--json]
+       cct fleet-report view [--fleet <f>|--pane <id>] [--watch <s>] [--pager] [--no-color]
+       cct fleet-report tmux-keys [--install [--conf <file>]]  (Alt+R overlay, Alt+Shift+R)
+  --fresh replaces the whole card with this invocation's flags (merge is the default);
+  --needs-human writes the same rows as the older flag of the human's asks;
+  --needs-check / --roadmap-check re-confirm an ask by its exact text (no '=' split);
+  every needs-human row takes a --needs-recommendation (set names each one without);
+  a needs-human row with no --needs-agent is owned by the writer; ISO = YYYY-MM-DD[THH:MM:SSZ]
+[exit 0]

@@ -1,0 +1,13 @@
+{
+  "id": "labdisk-07-unreadable-mounts-deny-nothing",
+  "unit": "LABD",
+  "kind": "removal",
+  "file": "cct/runnerplan.py",
+  "old": "    if \"/\" not in mounts:  #",
+  "new": "    if False:  #",
+  "tests": [
+    "test/test_cellscope.py::test_cs_mounts_that_cannot_be_trusted_refuse_the_cell"
+  ],
+  "note": "Without the mounts the cell would be provisioned with fewer denies.",
+  "after": " every Linux host has a root mount: this list is empty or cut"
+}

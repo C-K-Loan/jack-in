@@ -1,0 +1,13 @@
+{
+  "id": "legn-19-a-caller-empties-the-table",
+  "unit": "LEGN",
+  "kind": "removal",
+  "file": "cct/legacy.py",
+  "old": "    return dict(_load()[kind])\n",
+  "new": "    return _load()[kind]\n",
+  "tests": [
+    "test/test_legacy.py::test_the_packed_names_are_known"
+  ],
+  "note": "The table is cached: one caller's change must not reach the others.",
+  "after": ""
+}

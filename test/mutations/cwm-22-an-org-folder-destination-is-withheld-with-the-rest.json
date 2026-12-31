@@ -1,0 +1,14 @@
+{
+  "id": "cwm-22-an-org-folder-destination-is-withheld-with-the-rest",
+  "unit": "CWM",
+  "kind": "widening",
+  "file": "cct/cwdmig.py",
+  "old": "    first = real[len(root) + 1 :].split(os.sep, 1)[0]\n    if first in folders:\n        return \"\"\n",
+  "new": "    first = real[len(root) + 1 :].split(os.sep, 1)[0]\n",
+  "tests": [
+    "test/test_cwm.py::test_cwm_32_a_destination_nobody_could_create_is_withheld_and_the_row_says_why",
+    "test/test_cwm.py::test_cwm_21_a_compat_symlink_row_is_handed_to_relocate_not_rewritten"
+  ],
+  "note": "KIND=widening: the org check is what makes this a verdict about ONE path instead of a class refusal. Without it a dangling link into an org folder loses its destination too, although that one is a `mkdir` from runnable and naming it measures the symlink rather than guessing where a tree went.",
+  "after": "    why = f\"{first!r} is not an org folder: the destination is the human's to name\""
+}

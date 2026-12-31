@@ -1,0 +1,13 @@
+{
+  "id": "sbm-04-another-orgs-folder-is-free",
+  "unit": "SBM",
+  "kind": "removal",
+  "file": "cct/membership.py",
+  "old": "    folder = orgs.folder_of(cfg, to) if to != was else None\n",
+  "new": "    folder = None\n",
+  "tests": [
+    "test/test_membership.py::test_mbr_40_another_org_means_another_folder_to_write"
+  ],
+  "note": "The box writes the folder of whatever org it is in.",
+  "after": "    if folder and before.get(\"mode\") == after.get(\"mode\") == \"on\":"
+}

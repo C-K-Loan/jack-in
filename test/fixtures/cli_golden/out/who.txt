@@ -1,0 +1,2 @@
+cct who: nothing registered for 'global'
+[exit 0]

@@ -1,0 +1,13 @@
+{
+  "id": "callnative-26-an-untold-end-is-forgotten",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "        if sent:  # told is told only once it is out\n",
+  "new": "        if True:\n",
+  "tests": [
+    "test/test_calls_native.py::test_a_failed_order_is_told_until_the_app_has_heard_it"
+  ],
+  "note": "The human never hears that an order did not go out.",
+  "after": "            told = {o.get(\"order\") for o in answer.get(\"orders_ended\") or ()}"
+}

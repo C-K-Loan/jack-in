@@ -1,0 +1,3 @@
+cct teleport <name> <host> | <name> --back [--apply] [--force] [--desktop] [--no-cwd] [--session id [--cwd path]] [--to-cwd path] [--merge] [--big]
+  take an agent's conversation to another of your own hosts (CCT_TELEPORT_HOSTS), copy only; --back brings it home; dry-run unless --apply; private fleets refused
+[exit 0]

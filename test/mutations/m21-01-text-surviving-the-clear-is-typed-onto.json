@@ -1,0 +1,13 @@
+{
+  "id": "m21-01-text-surviving-the-clear-is-typed-onto",
+  "unit": "M21",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    if not cleared and _draft_present(\n        tmux, name, engine_name, tmux.capture_pane(name, scrollback=50)\n    ):\n        raise _refused_residue(cfg, world, name)",
+  "new": "    if False and _draft_present(\n        tmux, name, engine_name, tmux.capture_pane(name, scrollback=50)\n    ):\n        raise _refused_residue(cfg, world, name)",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_inject_clears_an_own_remnant_and_refuses_one_that_will_not_clear"
+  ],
+  "note": "popAll text left in the box must never get the next send pasted behind it.",
+  "after": ""
+}

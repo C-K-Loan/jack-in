@@ -1,0 +1,13 @@
+{
+  "id": "callswitch-06-sound-before-the-first-look",
+  "unit": "CALLSWITCH",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-into",
+  "old": "self.switch.held(time.monotonic(), self.pressed_at) is None:",
+  "new": "True:",
+  "after": "",
+  "tests": [
+    "test/test_call_into.py::test_no_sound_passes_before_the_app_was_seen_to_listen_to_us"
+  ],
+  "note": "sound goes to an app nobody looked at."
+}

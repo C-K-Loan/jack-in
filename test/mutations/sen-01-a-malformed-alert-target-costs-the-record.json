@@ -1,0 +1,13 @@
+{
+  "id": "sen-01-a-malformed-alert-target-costs-the-record",
+  "unit": "SEN",
+  "kind": "widening",
+  "file": "cct/alerts.py",
+  "old": "        try:\n            parsed = remote.parse_addr(cfg, dest)\n        except CctError:\n            return BAD\n        return \"relay\" if parsed else BAD\n",
+  "new": "        parsed = remote.parse_addr(cfg, dest)\n        return \"relay\" if parsed else BAD\n",
+  "tests": [
+    "test/test_sen.py::test_sen_01_the_record_is_unconditional"
+  ],
+  "note": "KIND=widening: parse_addr RAISES on a malformed CCT_ALERT_TARGET, the raise reaches the outer swallow in note_unknown_sender BEFORE the row is appended, and one typo in the operator's config silently disables the forensic record -- the ONE output this unit promises is unconditional. This is the restored original defect, measured during the build: CCT_ALERT_TARGET=foo@nohost wrote ZERO rows.",
+  "after": "    if world.tmux.has_session(dest):"
+}

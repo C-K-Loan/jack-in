@@ -1,0 +1,13 @@
+{
+  "id": "bf-04-a-proven-queue-verdict-still-burns-the-budget",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "        if queued_deadline and time.monotonic() >= queued_deadline:\n            # `seen`, NOT the literal QUEUED. The grace is a polling window, and the loop\n            # recomputes `seen` from the newest queue op each pass, so at expiry it is the CURRENT\n            # answer (QUEUED while held, REMOVED once discarded, QUEUED for an ABSORBED remove = a\n            # delivery). Returning the literal LOST MESSAGES: send's re-send triggers only on\n            # `outcome == REMOVED and _remove_is_terminal(...)` and its QUEUED arm BREAKS the\n            # attempt loop, so a removal reported as QUEUED made the re-send unreachable (seen as a\n            # vfy-05 \"flake\"). vfy-15 pins all three verdicts.\n            return seen, jf  # proven held, grace spent: do not make the sender wait it out\n",
+  "new": "",
+  "tests": [
+    "test/test_vfy.py::test_vfy_12_a_proven_queue_verdict_does_not_burn_the_verify_budget"
+  ],
+  "note": "Part B. The queue event is the TARGET'S OWN record, so the verdict is already proven and the remaining poll time buys nothing - measured 32 s of pure waiting on a mid-turn target, after which the sender was told DO NOT RETRY. Note the arm's rc does NOT change (both the mutant and the fix report rc 5 DELIVERED-QUEUED), which is why the killing assertion is the ELAPSED BOUND: here the latency IS the property, so a clock assertion is the instrument rather than a smell.",
+  "unit": "BUSY-FAST",
+  "after": "        _die_if_dead(world, name)"
+}

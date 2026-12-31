@@ -1,0 +1,13 @@
+{
+  "id": "adopt-01-a-fake-process-tree-judges-a-real-transcript",
+  "unit": "ADOPT-GUARD",
+  "kind": "removal",
+  "file": "cct/adopt.py",
+  "old": "        if any(os.path.commonpath([path, h]) == h for h in homes):\n            return _PROC\n",
+  "new": "        pass\n",
+  "tests": [
+    "test/test_adopt_live.py::test_a_fake_tree_never_judges_a_transcript_under_the_real_home"
+  ],
+  "note": "CCT_TEST_MODE and CCT_TEST_PROC can be set by any caller; without the home check an empty fake tree blinds both the running-engine guard and the open-file sweep.",
+  "after": "    return hook"
+}

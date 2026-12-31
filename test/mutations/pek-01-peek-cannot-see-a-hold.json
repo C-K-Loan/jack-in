@@ -1,0 +1,14 @@
+{
+  "id": "pek-01-peek-cannot-see-a-hold",
+  "unit": "PEK",
+  "kind": "removal",
+  "file": "cct/peek.py",
+  "old": "    hits = _HELD_RE.findall(\" \".join(pane.split()))\n",
+  "new": "    hits: list[str] = []  # mutant: the pane's notice is never looked for\n",
+  "tests": [
+    "test/test_vfy.py::test_vfy_21_peek_names_a_hold_from_the_panes_own_notice",
+    "test/test_vfy.py::test_vfy_19_a_held_socket_line_is_reported_held_not_delivered"
+  ],
+  "note": "The issue's reporters found the hold BY PEEKING; a peek that renders the notice as plain terminal text and exits 0 is the silent half. VFY-21 (unit) and VFY-19 (end to end) pin the block, the json field and rc 8.",
+  "after": "    return len(hits), (int(hits[-1]) if hits else 0)"
+}

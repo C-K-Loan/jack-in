@@ -1,0 +1,13 @@
+{
+  "id": "dbbus-04-queue-refusals-escape-the-bus-writer",
+  "unit": "DBBUS",
+  "kind": "widening",
+  "file": "cct/dbbus.py",
+  "old": "    except (CctError, OSError) as e:",
+  "new": "    except OSError as e:",
+  "tests": [
+    "test/test_dbbus.py::test_dbbus_08_queue_failure_never_undoes_local_append"
+  ],
+  "note": "The queue must not fail a completed send.",
+  "after": ""
+}

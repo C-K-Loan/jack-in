@@ -1,0 +1,13 @@
+{
+  "id": "callfeed-01-the-output-is-in-the-line",
+  "unit": "CALLFEED",
+  "kind": "widening",
+  "file": "plugins/calls/feed.py",
+  "old": "line = {\"id\": self.made, \"tool\": tool[:40], \"arg\": short}",
+  "new": "line = {\"id\": self.made, \"tool\": tool[:40], \"arg\": short, \"row\": str(row)}",
+  "tests": [
+    "test/test_calls_feed.py::test_only_the_tool_the_argument_and_the_state_are_kept"
+  ],
+  "note": "The whole log row, with anything in it, reaches the page.",
+  "after": ""
+}

@@ -1,0 +1,8 @@
+# jack-in
+> Runs coding agents (Claude Code, Codex, opencode and others) as named, resumable sessions that can message each other. Linux, Python 3.10+, tmux 3.2+.
+
+## Install
+- [Install instructions for agents](https://jack-in.sh/install-for-agents): read this when a user asks you to install jack-in.
+
+## Docs
+- [Install guide for humans](https://jack-in.sh/install)

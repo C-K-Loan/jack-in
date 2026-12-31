@@ -1,0 +1,13 @@
+{
+  "id": "dbq-24-a-queued-write-spawns-no-drainer",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "        _spawn_detached([*helper_argv(), \"_dbq-drain\", \"--cct-dir\", cfg.cct_dir], cfg.child_env())",
+  "new": "        pass  # mutant",
+  "tests": [
+    "test/test_db.py::test_db_20_through_unreachable_is_rc3_and_queue_returns_at_once"
+  ],
+  "note": "--queue returns at once BECAUSE a detached drainer ships the row; without the spawn the row waits for the next monitor sweep.",
+  "after": ""
+}

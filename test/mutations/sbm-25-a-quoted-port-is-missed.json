@@ -1,0 +1,13 @@
+{
+  "id": "sbm-25-a-quoted-port-is-missed",
+  "unit": "SBM",
+  "kind": "removal",
+  "file": "cct/provenance.py",
+  "old": "Port[\\s=]+\"?(\\d+)",
+  "new": "Port[\\s=]+(\\d+)",
+  "tests": [
+    "test/test_settings_cell_gate.py::test_scg_12_an_ssh_from_this_host_to_itself_is_seen"
+  ],
+  "note": "sshd takes the value in quotes.",
+  "after": "', text)"
+}

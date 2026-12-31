@@ -1,0 +1,13 @@
+{
+  "id": "m18-23-ls-shows-queued-zero",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/fleet.py",
+  "old": "    return {\"queued\": n} if n else {}",
+  "new": "    return {\"queued\": n or 0}",
+  "tests": [
+    "test/test_qdp.py::test_qdp_05_ls_field_only_when_positive_and_only_for_claude"
+  ],
+  "note": "ls rows must stay byte-identical when nothing is queued.",
+  "after": ""
+}

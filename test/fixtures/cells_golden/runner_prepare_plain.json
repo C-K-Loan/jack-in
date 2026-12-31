@@ -1,0 +1,43 @@
+{
+ "ensure": [
+  [
+   "acme-lab",
+   ""
+  ]
+ ],
+ "hops": [
+  [
+   "sudo",
+   "-n",
+   "-u",
+   "cct-org-acme-lab",
+   "/usr/local/bin/cct-enter",
+   "--ensure",
+   "--",
+   "podman",
+   "run",
+   "--detach",
+   "--init",
+   "--name=cct-org-acme-lab",
+   "--read-only",
+   "--cap-drop=all",
+   "--security-opt=no-new-privileges",
+   "--network=none",
+   "--userns=keep-id",
+   "--tmpfs=/tmp:rw,nosuid,nodev,size=512m",
+   "--volume=/home/user/Agent/acme-lab:/home/user/Agent/acme-lab:rw,nosuid,nodev",
+   "--volume=/home/cct-org-acme-lab/state:/state:rw,nosuid,nodev",
+   "--volume=<HOME>/.cct/egress-sock/acme-lab:<HOME>/.cct/egress-sock/acme-lab:ro",
+   "--env=HOME=/state",
+   "--env=CCT_EGRESS_SOCK=<HOME>/.cct/egress-sock/acme-lab/proxy.sock",
+   "--env=HTTPS_PROXY=http://127.0.0.1:3128",
+   "--env=HTTP_PROXY=http://127.0.0.1:3128",
+   "--env=NO_PROXY=127.0.0.1,localhost",
+   "--memory=9448928051",
+   "--memory-swap=9448928051",
+   "--pids-limit=4000",
+   "cct-org-agent"
+  ]
+ ],
+ "lockdown": []
+}

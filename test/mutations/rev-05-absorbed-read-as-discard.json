@@ -1,0 +1,25 @@
+{
+  "id": "rev-05-absorbed-read-as-discard",
+  "unit": "REVIVE-WAIT",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "hunks": [
+    {
+      "old": "    if reason == _ABSORBED:\n        # THE INVERSION THIS EXISTS TO STOP: absorption is the target TAKING the payload.\n        # Re-typing here duplicates a delivered message, which is what the field saw twice\n        # in one send.\n        return False\n    return op == \"remove\"",
+      "new": "    return op == \"remove\"",
+      "after": ""
+    },
+    {
+      "old": "                if _op == \"remove\" and _reason == _ABSORBED:\n                    seen = QUEUED\n                elif _op == \"popAll\":\n                    return POPPED, jf  # terminal: the queue is empty, our text moved elsewhere\n                else:\n                    seen = REMOVED if _op == \"remove\" else QUEUED",
+      "new": "                seen = REMOVED if _op == \"remove\" else QUEUED",
+      "after": ""
+    }
+  ],
+  "old": "",
+  "new": "",
+  "tests": [
+    "test/test_rev.py::test_rev_06_an_absorbed_removal_is_a_delivery_not_a_discard",
+    "test/test_rev.py::test_rev_07_the_terminal_gate_classifies_by_reason_at_the_unit"
+  ],
+  "note": "THE INVERSION AS SHIPPED, both halves (one guard, two sites): a remove carrying reason=absorbed_mid_turn means the RUNNING TURN CONSUMED the payload - terminal SUCCESS - and reading it as a discard makes send re-type an already-delivered message. Field capture 2026-09-02: two absorbed removes, two duplicate injections the model actually saw. Two named tests, one per site: rev_06 covers the _verify_turn reclassification end to end, rev_07 pins _remove_is_terminal's own contract - which _verify_turn now short-circuits, so without rev_07 that hunk would be unreachable defence nothing tests."
+}

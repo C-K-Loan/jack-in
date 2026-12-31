@@ -1,0 +1,13 @@
+{
+  "id": "legn-02-a-broken-list-blocks-nothing",
+  "unit": "LEGN",
+  "kind": "removal",
+  "file": "cct/vpnrules.py",
+  "old": "        return \"the list of blocked names cannot be read, so every name is refused\"\n",
+  "new": "        return \"\"\n",
+  "tests": [
+    "test/test_legacy.py::test_a_broken_file_refuses_everything"
+  ],
+  "note": "A list that cannot be read must refuse, not allow.",
+  "after": "    if any(host == s or host.endswith(\".\" + s) for s in ours):"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "snc-11-a-stopped-childs-file-stays",
+  "unit": "SNC",
+  "kind": "removal",
+  "file": "cct/transcriptbackup.py",
+  "old": "            os.unlink(tmp + suffix)",
+  "new": "            os.stat(tmp + suffix)",
+  "tests": [
+    "test/test_cell_snapshot.py::test_snc_15_what_a_stopped_child_left_does_not_block_the_next_one"
+  ],
+  "note": "one stopped snapshot can block every later one of that cell",
+  "after": ""
+}

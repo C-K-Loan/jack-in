@@ -1,0 +1,13 @@
+{
+  "id": "cap-04-the-helper-keeps-the-callers-home",
+  "unit": "CAP",
+  "kind": "removal",
+  "file": "scripts/cct_human_proof.py",
+  "old": ", \"HOME\": home}",
+  "new": "}",
+  "tests": [
+    "test/test_humanproof.py::test_hp_11_helper_writes_the_proof_and_drops_to_the_human"
+  ],
+  "note": "HOME names the profile, and the profile names every store.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "idn-56-the-kernels-answer-proves-an-owner",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/provenance.py",
+  "old": "    return _by_tree(cfg, world)[0]\n",
+  "new": "    return tree_name(cfg, world)  # mutant: a server the caller started proves a name\n",
+  "after": "",
+  "tests": [
+    "test/test_idn.py::test_idn_56_only_the_poster_in_its_proven_pane_owns_its_item"
+  ],
+  "note": "kernel_agent believes the tmux server above the caller; a session on one's own server can carry any agent's name."
+}

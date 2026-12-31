@@ -1,0 +1,13 @@
+{
+  "id": "callstyle-01-the-default-wins",
+  "unit": "CALLSTYLE",
+  "kind": "widening",
+  "file": "plugins/calls/style.py",
+  "old": "_end(os.path.join(cct_dir, NAME)), \"from\": \"your file\"",
+  "new": "_end(DEFAULT), \"from\": \"your file\"",
+  "tests": [
+    "test/test_calls_style.py::test_the_users_file_wins"
+  ],
+  "note": "The user's own style is ignored.",
+  "after": "}"
+}

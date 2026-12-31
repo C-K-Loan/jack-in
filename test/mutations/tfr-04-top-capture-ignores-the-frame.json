@@ -1,0 +1,13 @@
+{
+  "id": "tfr-04-top-capture-ignores-the-frame",
+  "unit": "PERF",
+  "kind": "widening",
+  "file": "cct/framed.py",
+  "old": "        fr = None if scrollback else self._frame(name)\n",
+  "new": "        fr = None\n",
+  "tests": [
+    "test/test_tfr.py::test_tfr_08_top_snapshot_answers_every_classify_read_from_one_frame"
+  ],
+  "note": "Per-row single captures again.",
+  "after": "        if fr is not None:"
+}

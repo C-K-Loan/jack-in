@@ -1,0 +1,13 @@
+{
+  "id": "uninst-09-restore-overwrites-a-kept-version",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "cct/uninstall.py",
+  "old": "    while [ -e \"$to\" ]; do",
+  "new": "    while false; do",
+  "after": " n=$((n + 1)); to=\"$4.$n\"; done  # never over an earlier one",
+  "tests": [
+    "test/test_uninstall.py::test_two_restores_keep_both_later_versions"
+  ],
+  "note": "a second restore loses the first later version"
+}

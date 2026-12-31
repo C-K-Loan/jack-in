@@ -1,0 +1,13 @@
+{
+  "id": "cor-06-the-payload-is-typed-straight-after-the-backlog",
+  "unit": "COR",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "            target_state, obs = _retry_on_scrape(\n                cfg,\n                world,\n                target,\n                obs,\n                lambda o: _settle(\n                    cfg, world, target, engine_name, o, jf, m, stash_pty=bool(pty_sock)\n                ),\n            )\n",
+  "new": "            pass  # mutant: no re-settle; the payload lands while the agent cooks on the backlog\n",
+  "tests": [
+    "test/test_cor.py::test_cor_10_the_send_re_settles_after_typing_the_backlog"
+  ],
+  "note": "The drain types the backlog and the agent starts answering it; typing the payload now lands it mid-turn, which the verifier reports as rc 5 (queued) by design. INB-03 accepted 0 OR 5 for exactly this reason; COR-10 gives the backlog a 2.5 s answer and expects rc 0.",
+  "after": ""
+}

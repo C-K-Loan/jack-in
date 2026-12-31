@@ -1,0 +1,13 @@
+{
+  "id": "dbq-26-a-non-object-tombstone-line-counts",
+  "unit": "DB-122",
+  "kind": "widening",
+  "file": "cct/dbq.py",
+  "old": "                    if isinstance(rec, dict):\n                        out.append(rec)",
+  "new": "                    if True:\n                        out.append(rec)",
+  "tests": [
+    "test/test_db.py::test_db_23_a_replayed_op_the_primary_refuses_leaves_a_tombstone_and_a_bus_row"
+  ],
+  "note": "refused.jsonl lines that parse but are not objects are skipped like torn ones; only tombstones count.",
+  "after": ""
+}

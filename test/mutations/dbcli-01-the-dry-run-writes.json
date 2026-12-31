@@ -1,0 +1,14 @@
+{
+  "id": "dbcli-01-the-dry-run-writes",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbcli.py",
+  "old": "    if opts.get(\"--dry-run\"):\n        for op in ops:",
+  "new": "    if False:\n        for op in ops:",
+  "tests": [
+    "test/test_db.py::test_db_08_the_live_registry_round_trips_through_import_and_export",
+    "test/test_db.py::test_db_09_import_dry_run_warns_and_writes_nothing_and_replace_is_opt_in"
+  ],
+  "note": "--dry-run prints the ops and writes nothing.",
+  "after": ""
+}

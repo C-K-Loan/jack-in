@@ -1,0 +1,13 @@
+{
+  "id": "rel-01-a-forgotten-gpu-url-starts-boxd",
+  "unit": "REL",
+  "kind": "widening",
+  "file": "plugins/sbie/sbiemain.py",
+  "old": "        or cfg.gpu_url_error\n",
+  "new": "",
+  "tests": [
+    "test/test_sbie_concur.py::test_boxd_refuses_to_start_when_config_json_has_no_gpu_url_key"
+  ],
+  "note": "boxd must not start without the gpu_url key: the GPU hold signal would be off unasked.",
+  "after": "    )"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "legn-06-user-is-free-to-take",
+  "unit": "LEGN",
+  "kind": "removal",
+  "file": "cct/names.py",
+  "old": "\"updates\", \"user\", \"projects\"",
+  "new": "\"updates\", \"projects\"",
+  "tests": [
+    "test/test_legacy.py::test_the_old_label_and_user_stay_reserved"
+  ],
+  "note": "An agent could take the name that stands for the human.",
+  "after": ", \"all\"])"
+}

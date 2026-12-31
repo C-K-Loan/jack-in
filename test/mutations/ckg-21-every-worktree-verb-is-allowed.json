@@ -1,0 +1,13 @@
+{
+  "id": "ckg-21-every-worktree-verb-is-allowed",
+  "unit": "CKG",
+  "kind": "widening",
+  "file": "cct/checkoutguard.py",
+  "old": "args[:1] in ([\"add\"], [\"remove\"], [\"list\"], [\"prune\"]) and",
+  "new": "",
+  "after": " not (forced and \"B\" in short)",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_every_other_verb_or_form_is_a_write"
+  ],
+  "note": "worktree move/repair/lock are not on the allow list"
+}

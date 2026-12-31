@@ -1,0 +1,20 @@
+{
+  "name": "preview",
+  "version": "1",
+  "description": "A browser preview of an opened local dev server in the dash, with phone and tablet sizes.",
+  "dash": {
+    "get_routes": ["/api/preview/ports"],
+    "raw_routes": ["/preview/"],
+    "panel": "preview"
+  },
+  "requires": {
+    "python": {"stdlib": true},
+    "host": {"os": ["linux", "macos"]},
+    "config": [
+      {"key": "CCT_PLUGIN_PREVIEW_PORTS", "default": null, "what": "comma list of the loopback ports the dash may relay; empty relays nothing"}
+    ],
+    "network": [
+      {"kind": "outbound", "address": "127.0.0.1:<the listed ports>", "scope": "loopback", "config": "CCT_PLUGIN_PREVIEW_PORTS", "what": "GET only, to the dev servers the owner opened"}
+    ]
+  }
+}

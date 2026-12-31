@@ -1,0 +1,13 @@
+{
+  "id": "rlk-03-the-locked-agent-root-is-handed-out-as-a-cwd-again",
+  "unit": "RLK",
+  "kind": "removal",
+  "file": "cct/resolve.py",
+  "old": "    if not start_here and os.access(cfg.agent_root, os.W_OK):\n        return cfg.agent_root\n    if start_here or not os.path.isdir(cfg.agent_root):\n",
+  "new": "    return cfg.agent_root\n    if start_here or not os.path.isdir(cfg.agent_root):\n",
+  "tests": [
+    "test/test_rlk.py::test_rlk_08_a_write_locked_root_refuses_as_a_cwd_but_a_writable_one_does_not"
+  ],
+  "note": "KIND=removal: the permission check goes, so a spawn with no project signal is handed the bare agent root again. The root is chmod a-w and holds only org folders, so the session launches into a directory it cannot write and dies LATER, on the first makedirs, with the engine already up. That is the exact failure this unit was opened for.",
+  "after": "        # No agent root on this host (a fresh install): the shell's own directory is the"
+}

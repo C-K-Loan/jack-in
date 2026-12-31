@@ -1,0 +1,13 @@
+{
+  "id": "pts-01-auto-wants-the-pen-for-every-mapping",
+  "unit": "PTY",
+  "kind": "widening",
+  "file": "cct/ptyhost.py",
+  "old": "    if t == \"auto\" and (m or {}).get(\"pty\"):\n",
+  "new": "    if t == \"auto\":  # mutant: auto wants the pen whatever the mapping says\n",
+  "tests": [
+    "test/test_pts.py::test_pts_01_wanted_is_the_transport_knob_crossed_with_the_mapping_rider"
+  ],
+  "note": "Under auto every non-pen target would be resolved as a pen: no record, no face, a 2 s wait and rc 3 on every plain send. PTS-01 pins `auto` without the rider = ''.",
+  "after": "        return \"auto\""
+}

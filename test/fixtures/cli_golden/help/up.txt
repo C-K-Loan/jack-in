@@ -1,0 +1,3 @@
+cct up <project> [--engine e -m|--model model -a|--account acct --fleet f --brief msg --cwd dir --host h] [--pty|--no-pty] <role>...
+  spawn a fleet of roles for a project
+[exit 0]

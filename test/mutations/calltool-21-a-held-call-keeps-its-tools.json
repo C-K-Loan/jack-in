@@ -1,0 +1,13 @@
+{
+  "id": "calltool-21-a-held-call-keeps-its-tools",
+  "unit": "CALLTOOL",
+  "kind": "removal",
+  "file": "plugins/calls/dash.py",
+  "old": "self.ended.is_set() or bool(self.held) or self.read",
+  "new": "self.ended.is_set() or self.read",
+  "tests": [
+    "test/test_calls_toolsock.py::test_a_held_call_has_no_tools_from_that_word_on"
+  ],
+  "note": "The chat that got the voice could run commands.",
+  "after": ".is_set() or _off()"
+}

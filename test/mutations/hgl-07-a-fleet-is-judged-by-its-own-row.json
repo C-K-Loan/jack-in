@@ -1,0 +1,13 @@
+{
+  "id": "hgl-07-a-fleet-is-judged-by-its-own-row",
+  "unit": "HGL",
+  "kind": "removal",
+  "file": "cct/sandbox.py",
+  "old": "        before = effective(cfg, o, f)\n",
+  "new": "        before = _stored(cfg, \"fleet\", f) if f else effective(cfg, o, f)\n",
+  "tests": [
+    "test/test_sandbox.py::test_sbx_15_a_fleet_is_judged_against_the_org_lists_it_replaces"
+  ],
+  "note": "A fleet row replaces the org's lists, so the org's are the yardstick.",
+  "after": "        after = {**_stored(cfg, \"org\", o), **new} if fleet else {**new, **_stored(cfg, \"fleet\", f)}"
+}

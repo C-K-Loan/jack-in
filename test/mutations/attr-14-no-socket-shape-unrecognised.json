@@ -1,0 +1,13 @@
+{
+  "id": "attr-14-no-socket-shape-unrecognised",
+  "unit": "SND-ATTR-FALLBACK",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        no_server = _NO_SERVER in err or all(part in err for part in _NO_SOCKET)",
+  "new": "        no_server = _NO_SERVER in err",
+  "tests": [
+    "test/test_attr.py::test_attr_03_no_server_is_bare_but_a_sick_tmux_is_unknown"
+  ],
+  "note": "tmux has TWO ways of saying there is no server and only one was recognised: a socket that never existed says 'error connecting to <path> (No such file or directory)'. Dropping it makes a bare CLI on a host whose tmux has never started read as UNDECIDABLE, which breaks the legitimate human path. Found by the gate, not by me.",
+  "after": ""
+}

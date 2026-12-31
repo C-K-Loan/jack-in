@@ -1,0 +1,13 @@
+{
+  "id": "rol-05-apply-carries-on-past-a-face-that-did-not-return",
+  "unit": "ROL",
+  "kind": "removal",
+  "file": "cct/rollout.py",
+  "old": "            if apply and \"DID NOT COME BACK\" in word:\n",
+  "new": "            if False:  # mutant: no stop at the first casualty\n",
+  "tests": [
+    "test/test_rol.py::test_rol_05_apply_proves_each_reload_and_stops_at_the_first_that_does_not_return"
+  ],
+  "note": "A build whose face cannot start would take every pane in the fleet through the respawn-storm guard.",
+  "after": "                print(f\"{row['name']:<28} {word}\")"
+}

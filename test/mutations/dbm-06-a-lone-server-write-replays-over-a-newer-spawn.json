@@ -1,0 +1,13 @@
+{
+  "id": "dbm-06-a-lone-server-write-replays-over-a-newer-spawn",
+  "unit": "DBM",
+  "kind": "removal",
+  "file": "cct/dbmappings.py",
+  "old": "    server = op[\"op\"] == \"fields\" and",
+  "new": "    server = False and",
+  "tests": [
+    "test/test_dbq_order.py::test_a_lone_server_write_does_not_replay_over_a_newer_spawn"
+  ],
+  "note": "The server may be journaled as a field write of its own.",
+  "after": " isinstance(fields, dict) and \"tmux_socket\" in fields"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pst-02-a-forged-from-claim-is-believed",
+  "kind": "removal",
+  "old": "    body = msg[claim.end() :]\n    return f\"[from {attrib}] {_one_header(body)}\" if body else f\"[from {attrib}]\"\n",
+  "new": "    return _one_header(msg)\n",
+  "tests": [
+    "test/test_pst.py::test_pst_02_a_forged_from_claim_is_replaced_by_the_resolved_sender",
+    "test/test_pst.py::test_pst_06_the_pane_shows_the_resolved_sender_while_the_bus_keeps_the_raw_claim"
+  ],
+  "note": "THE SPOOFING HALF. Without the replacement an agent opening its message '[from user]' is presented to the recipient as the HUMAN -- same class as #46 RELAY-ATTR, on the channel agents actually read, and invisible from the bus because the bus row is truthful. Two killing tests on purpose: the pure-function case, and the end-to-end one that also asserts the bus still carries the RAW claim (C1), so a 'fix' that laundered the bus instead of the pane would not pass either.",
+  "file": "cct/messaging.py",
+  "unit": "PANE-STAMP",
+  "after": ""
+}

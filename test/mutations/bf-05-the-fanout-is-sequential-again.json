@@ -1,0 +1,13 @@
+{
+  "id": "bf-05-the-fanout-is-sequential-again",
+  "kind": "removal",
+  "file": "cct/broadcast.py",
+  "old": "    with ThreadPoolExecutor(max_workers=workers) as ex:\n",
+  "new": "    with ThreadPoolExecutor(max_workers=1) as ex:\n",
+  "tests": [
+    "test/test_brc2.py::test_bf_05_the_fanout_holds_two_targets_in_flight_at_the_same_time"
+  ],
+  "note": "THE POINT OF THE UNIT, pinned by a barrier rather than a stopwatch. Measured complaint: 20 busy targets at ~15 s each is 5 minutes of wall clock for one broadcast, because the fan-out was sequential 'since the throttle serializes' -- true of the TYPING (~0.5 s under the lock) and false of the cost, which is the per-target VERIFY and needs no lock. A two-party barrier can only clear if two sends are live at once, so the old sequential loop cannot pass that test at all: it is a real discriminator, not merely a slower one. Paired two-sided with bf-09, which mutates this same expression in the other direction.",
+  "unit": "BUSY-FAST",
+  "after": "        results = list(ex.map(_one, targets))  # ex.map preserves TARGET order: stable output"
+}

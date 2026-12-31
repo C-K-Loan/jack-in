@@ -1,0 +1,13 @@
+{
+  "id": "rpl-07b-an-unseen-ask-starts-the-keep-window",
+  "unit": "RPL",
+  "kind": "removal",
+  "file": "cct/monitor.py",
+  "old": "    if rc != 0:\n        # cct-28: send REPORTS",
+  "new": "    if False:  # mutant: any rc counts as asked\n        # cct-28: send REPORTS",
+  "tests": [
+    "test/test_reaper.py::test_rpl_07b_an_ask_the_session_did_not_provably_see_does_not_start_the_window"
+  ],
+  "note": "The polite reaper's contract is never reaped unasked; rc 8 says Claude has NOT seen the line.",
+  "after": " most non-deliveries by rc, it does not raise them. rc 8 is a"
+}

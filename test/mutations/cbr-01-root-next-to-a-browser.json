@@ -1,0 +1,13 @@
+{
+  "id": "cbr-01-root-next-to-a-browser",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/cellbrowser.py",
+  "old": "    if eff[\"root\"]:\n",
+  "new": "    if False:\n",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_03_root_in_both_orders"
+  ],
+  "note": "Chromium would run as root in the cell.",
+  "after": "        out.append(\"root=on would run Chromium as root in the cell\")"
+}

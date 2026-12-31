@@ -1,0 +1,13 @@
+{
+  "id": "callold-04-still-off-is-ok",
+  "unit": "CALLOLD",
+  "kind": "widening",
+  "file": "plugins/calls/dash.py",
+  "old": "    if oldhost.held():\n        return 503",
+  "new": "    if False:\n        return 503",
+  "tests": [
+    "test/test_calls_on.py::test_an_old_host_still_holds_it"
+  ],
+  "note": "The page hears ok while the old service keeps calls off.",
+  "after": ", {\"ok\": False, \"error\": \"one step is left, as root on the call computer: \" + oldhost.RELEASE}"
+}

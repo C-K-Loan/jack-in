@@ -1,0 +1,13 @@
+{
+  "id": "hst-11-the-hop-in-the-pane-is-not-looked-at",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    cell = cell or any(os.path.basename(word) == \"cct-enter\" for word in pane)\n",
+  "new": "    cell = cell or False  # mutant\n",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_20_a_pane_that_is_the_hop_into_a_box_is_never_switched_in_place"
+  ],
+  "note": "A record that names no cell, planted or stale, then respawns the box's pane on the host.",
+  "after": "    if cell and world.tmux.has_session(name):"
+}

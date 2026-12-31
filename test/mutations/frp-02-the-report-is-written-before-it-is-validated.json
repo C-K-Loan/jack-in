@@ -1,0 +1,13 @@
+{
+  "id": "frp-02-the-report-is-written-before-it-is-validated",
+  "unit": "FRP",
+  "kind": "widening",
+  "file": "cct/fleetreport.py",
+  "old": "    problems = validate(rep)\n    if problems:\n        raise usage(\"cct fleet-report: refused \u2014 \" + \"; \".join(problems))\n    return rep, warnings\n",
+  "new": "    return rep, warnings  # mutant: invalid composition is allowed to reach the writer\n",
+  "tests": [
+    "test/test_frp.py::test_frp_03_refusals_leave_the_file_untouched"
+  ],
+  "note": "The shared composition validator must refuse before either file or DB persistence. FRP-03 asserts an invalid card never lands.",
+  "after": ""
+}

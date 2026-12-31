@@ -1,0 +1,13 @@
+{
+  "id": "pds-17-the-loop-ticks-at-idle-pace-mid-transaction",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/ptyhost.py",
+  "old": "            ready, pulled = pump_step(self.lanes, extra, TICK_BUSY if busy else TICK_IDLE)\n",
+  "new": "            ready, pulled = pump_step(self.lanes, extra, TICK_IDLE if busy else TICK_IDLE)\n",
+  "tests": [
+    "test/test_pds.py::test_pds_34_the_loop_ticks_fast_only_while_a_transaction_is_in_flight"
+  ],
+  "note": "Each phase of a hold advances on a tick; at 0.5 s a quiet pane holds the keyboard for seconds doing nothing.",
+  "after": "            for lane, data in pulled:"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "calltool-02-a-private-senders-reply-is-shown",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/tools.py",
+  "old": "    seen = [r for r in rows if not _sender_hidden(cfg, r[\"from\"])]",
+  "new": "    seen = rows",
+  "tests": [
+    "test/test_calls_tools.py::test_a_reply_from_an_agent_that_is_private_now_is_not_shown"
+  ],
+  "note": "Text of an agent that is private now enters the chat history of the app.",
+  "after": ""
+}

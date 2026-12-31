@@ -1,0 +1,13 @@
+{
+  "id": "dbf-03-export-drops-folder",
+  "unit": "DBF",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "        if row[\"folder\"] is not None:\n",
+  "new": "        if False:\n",
+  "tests": [
+    "test/test_db_folder.py::test_dbf_03_folder_fixture_round_trips_exactly_except_overlay_moves"
+  ],
+  "note": "Export and mirrors must retain folder, even though legacy rows omit the optional field.",
+  "after": "            e[\"folder\"] = row[\"folder\"]"
+}

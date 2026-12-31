@@ -1,0 +1,13 @@
+{
+  "id": "rel-04-check-config-passes-a-missing-file",
+  "unit": "REL",
+  "kind": "widening",
+  "file": "plugins/sbie/sbiemain.py",
+  "old": "    if not readable:\n",
+  "new": "    if False:\n",
+  "tests": [
+    "test/test_sbie_concur.py::test_check_config_says_what_is_wrong_and_starts_nothing"
+  ],
+  "note": "--check-config must not pass without a readable config.json.",
+  "after": "        print(f\"boxd: config.json is missing or not a JSON object ({path})\", file=sys.stderr)"
+}

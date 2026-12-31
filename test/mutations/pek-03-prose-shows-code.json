@@ -1,0 +1,13 @@
+{
+  "id": "pek-03-prose-shows-code",
+  "unit": "PEK",
+  "kind": "removal",
+  "file": "cct/peekprose.py",
+  "old": "                fence, hidden = hit[1], 0\n",
+  "new": "                out.append(line)\n",
+  "tests": [
+    "test/test_peekprose.py::test_claude_default_is_prose_and_full_is_the_terminal"
+  ],
+  "note": "Fenced code inside a message is replaced by a count, never printed.",
+  "after": "            else:"
+}

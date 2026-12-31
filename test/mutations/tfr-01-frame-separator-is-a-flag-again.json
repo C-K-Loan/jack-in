@@ -1,0 +1,13 @@
+{
+  "id": "tfr-01-frame-separator-is-a-flag-again",
+  "unit": "PERF",
+  "kind": "widening",
+  "file": "cct/tmuxctl.py",
+  "old": "_FRAME_SEP = \"@@cct-frame-sep@@\"",
+  "new": "_FRAME_SEP = \"--cct-frame-sep--\"",
+  "tests": [
+    "test/test_tfr.py::test_tfr_11_the_separator_can_never_be_read_as_a_tmux_flag"
+  ],
+  "note": "Real tmux 3.4 reads a leading -- as a flag: every frame fell back to single reads.",
+  "after": "  # never a leading \"-\": display-message would read a flag"
+}

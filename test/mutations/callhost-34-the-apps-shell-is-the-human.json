@@ -1,0 +1,13 @@
+{
+  "id": "callhost-34-the-apps-shell-is-the-human",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/host-setup.sh",
+  "old": "Environment=AI_AGENT=cct-call\n",
+  "new": "",
+  "tests": [
+    "test/test_calls_host_setup.py::test_the_apps_unit"
+  ],
+  "note": "cct would take a send from the app's shell for the human's.",
+  "after": "Environment=CCT_SEND_ORIGIN=$AGENT"
+}

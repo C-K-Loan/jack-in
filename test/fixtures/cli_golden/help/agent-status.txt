@@ -1,0 +1,3 @@
+cct agent-status <state> [reason] [--on <target>] [--name <n>]
+  record this agent's state: working|waiting|blocked|idle|done
+[exit 0]

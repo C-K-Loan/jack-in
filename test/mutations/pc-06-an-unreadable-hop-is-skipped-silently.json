@@ -1,0 +1,13 @@
+{
+  "id": "pc-06-an-unreadable-hop-is-skipped-silently",
+  "unit": "PC",
+  "kind": "removal",
+  "file": "cct/codexid.py",
+  "old": "        except (OSError, ValueError):\n            return None\n        # branch-free",
+  "new": "        except (OSError, ValueError):\n            continue\n        # branch-free",
+  "tests": [
+    "test/test_proc_chain.py::test_an_unreadable_root_or_no_children_files_asks_ps"
+  ],
+  "note": "Only a pid that EXITED mid-walk may be skipped; any other read failure (permission, garbage) means the walk cannot be trusted, so it goes to ps whole.",
+  "after": ": a repeat (a thread listing a shared child) adds nothing"
+}

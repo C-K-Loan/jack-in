@@ -1,0 +1,8 @@
+{
+  "session_name": "demo-dash",
+  "identifier": "demo-dash",
+  "state": "waiting",
+  "reason": "Persistent-unit restart instruction acknowledged and documented | Q: Should the wall keep polling every 5 min, or only on demand?",
+  "updated_at": "2026-11-03T19:51:22Z",
+  "on": "human"
+}

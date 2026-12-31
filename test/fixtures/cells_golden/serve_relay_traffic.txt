@@ -1,0 +1,12 @@
+{
+ "got": "pong",
+ "heard": [
+  "ping"
+ ],
+ "left": false,
+ "socket": [
+  "<HOME>/.cct/relay/vpn.sock",
+  "0o600",
+  "0o700"
+ ]
+}

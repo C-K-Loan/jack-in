@@ -1,0 +1,13 @@
+{
+  "id": "pds-12-wake-skips-stash",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "return functools.partial(_pty_deliver, world, name, sock, cfg=cfg, engine_name=engine_name)",
+  "new": "return functools.partial(ptyhost.deliver, sock)",
+  "after": "",
+  "tests": [
+    "test/test_pts.py::test_pts_08_the_titler_resolves_the_on_wake_carrier_the_way_send_does"
+  ],
+  "note": "The titler wake path binds the same guarded carrier as send, not the unguarded primitive."
+}

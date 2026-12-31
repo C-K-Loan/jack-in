@@ -1,0 +1,25 @@
+# SYNTHETIC: made-up content in the layout of Vibe 3.2.3's pane after /compact
+> [from agent-b] please list two sample words…
+──────────────────────────────────────────────────────────────────────────────
+▪ Thought for 1.0s
+
+  Here are two sample words, as the message asked for:
+  alpha beta
+
+⏵ Compacting conversation
+
+  A made-up summary of a made-up talk between two sample agents.
+
+  Sample points
+
+  • alpha
+  • beta
+
+  Nothing is left to do here.
+
+✓ Compaction completed.
+                                                                       ⌕ sample
+────────────────────────────────────────────────────────────────────────────────
+>
+────────────────────────────────────────────────────────────────────────────────
+← /work                                                        9% ctx 6.3k/71.1k

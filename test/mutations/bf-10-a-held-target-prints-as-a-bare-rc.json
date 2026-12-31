@@ -1,0 +1,13 @@
+{
+  "id": "bf-10-a-held-target-prints-as-a-bare-rc",
+  "unit": "BRC",
+  "kind": "removal",
+  "file": "cct/broadcast.py",
+  "old": "        if rc == EXIT_HELD and not err:  # #129: the target's harness holds it; nothing to retry\n",
+  "new": "        if False:  # mutant: the held class is unlabelled\n",
+  "tests": [
+    "test/test_brc2.py::test_bf_07_a_held_target_is_labelled_not_printed_as_a_bare_rc"
+  ],
+  "note": "Completes #140's labelling: an operator reading the broadcast summary must see WHY the target failed (its harness held the line) and that a retry is held the same way. BF-07 pins the label.",
+  "after": "            print("
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbs-19-write-lowers-the-turn",
+  "unit": "DBS",
+  "kind": "removal",
+  "file": "cct/dbstatus.py",
+  "old": "    if turn := max(int(prev.get(\"turn\") or 0), int(rec.get(\"turn\") or 0)):",
+  "new": "    if turn := int(prev.get(\"turn\") or 0):",
+  "tests": [
+    "test/test_dbstatus.py::test_dbs_23_the_turn_counts_every_finished_turn"
+  ],
+  "note": "The turn sticks at 1 and cct wait --fresh never ends.",
+  "after": ""
+}

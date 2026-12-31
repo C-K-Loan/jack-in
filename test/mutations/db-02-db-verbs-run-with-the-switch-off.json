@@ -1,0 +1,13 @@
+{
+  "id": "db-02-db-verbs-run-with-the-switch-off",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if not enabled(cfg):\n        raise usage(\n            f\"cct {verb}: CCT_DB is off on this host",
+  "new": "    if False:\n        raise usage(\n            f\"cct {verb}: CCT_DB is off on this host",
+  "tests": [
+    "test/test_db.py::test_db_17_off_is_byte_identical_to_the_file_store_and_db_verbs_refuse"
+  ],
+  "note": "CCT_DB=off is the dark default (safe to land dark). A DB verb under OFF must name the switch, not run against a store the host does not have.",
+  "after": " (the org registry is the file \""
+}

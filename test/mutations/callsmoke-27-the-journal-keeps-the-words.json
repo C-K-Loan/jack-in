@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-27-the-journal-keeps-the-words",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/smoke.py",
+  "old": "        if self.text and not self.quiet:",
+  "new": "        if self.text:",
+  "tests": [
+    "test/test_calls_smoke.py::test_a_good_night_uses_roots_ticket_and_prints_no_words"
+  ],
+  "note": "The journal keeps the words.",
+  "after": ""
+}

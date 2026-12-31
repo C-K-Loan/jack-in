@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "demo-app-12",
+  "project": "demo-app",
+  "num": 12,
+  "title": "per-platform last-10 import: the demo site",
+  "description": "IG is done; the demo site needs the logged-in session the human approves",
+  "status": "in_progress",
+  "priority": "high",
+  "assigned_to": "demo-codex",
+  "role_for": "dev",
+  "depends_on": [9],
+  "ref": "github:example-org/demo-app#41",
+  "created_by": "demo-master",
+  "source": "cct",
+  "created_at": "2026-11-04T09:00:00Z",
+  "updated_at": "2026-11-04T10:30:00Z",
+  "closed_at": "",
+  "history": [
+    {"ts": "2026-11-04T09:00:00Z", "by": "demo-master", "status": "todo", "note": ""},
+    {"ts": "2026-11-04T10:30:00Z", "by": "demo-codex", "status": "in_progress", "note": "importer branch up"}
+  ]
+}

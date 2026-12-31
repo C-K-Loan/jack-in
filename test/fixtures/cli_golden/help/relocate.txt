@@ -1,0 +1,3 @@
+cct relocate <old-dir> <new-dir> [--dry-run] [--restart-live] [--recent-seconds N]
+  repair sessions after moving a project directory
+[exit 0]

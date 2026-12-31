@@ -1,0 +1,13 @@
+{
+  "id": "cmcp-03-any-protocol-is-agreed-to",
+  "unit": "CMCP",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "asked if asked in PROTOCOLS else PROTOCOLS[0]",
+  "new": "asked or PROTOCOLS[0]",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_03_only_a_known_protocol_is_agreed_to"
+  ],
+  "note": "the server claims a protocol it does not know",
+  "after": ","
+}

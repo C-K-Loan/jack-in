@@ -1,0 +1,13 @@
+{
+  "id": "tsk-03-a-reopened-task-keeps-its-closed-stamp",
+  "unit": "TSK",
+  "kind": "widening",
+  "file": "cct/tasks.py",
+  "old": "        rec[\"closed_at\"] = _now() if status in (\"done\", \"archived\") else \"\"\n",
+  "new": "        rec[\"closed_at\"] = _now() if status in (\"done\", \"archived\") else rec.get(\"closed_at\", \"\")  # mutant\n",
+  "tests": [
+    "test/test_tsk.py::test_tsk_02_status_moves_with_history_and_a_bare_id_is_scoped"
+  ],
+  "note": "closed_at says whether the task is closed NOW; a status move back to review must clear it or the dash counts a reopened task as closed. TSK-02 moves todo -> in_progress -> review and asserts closed_at is empty, then done and asserts it is set.",
+  "after": "        rec.setdefault(\"history\", []).append("
+}

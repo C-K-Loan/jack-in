@@ -1,0 +1,24 @@
+› [from user@host-a] Now apply the fix to calc.py with apply_patch. The sandbox …
+• I’ll apply the one-line fix; the workspace is read-only, so I’m requesting the
+  required write approval.
+
+    ▸ Running python3 -c "from pathlib import Path; p=Path('calc.py'); s=p.read_
+
+
+  Would you like to run the following command?
+
+  Environment: local
+
+  Reason: May I write the requested add fix to calc.py?
+
+  $ python3 -c "from pathlib import Path; p=Path('calc.py'); s=p.read_text();
+  p.write_text(s.replace('return a - b', 'return a + b'))"
+
+
+› 1. Yes, proceed (y)
+  2. Yes, and don't ask again for commands that start with `python3 -c "from
+     pathlib import Path; p=Path('calc.py'); s=p.read_text();
+     p.write_text(s.replace('return a - b', 'return a + b'))"` (p)
+  3. No, and tell Codex what to do differently (esc)
+
+  Press enter to confirm or esc to cancel

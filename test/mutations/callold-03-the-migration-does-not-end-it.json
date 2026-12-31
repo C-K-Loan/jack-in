@@ -1,0 +1,13 @@
+{
+  "id": "callold-03-the-migration-does-not-end-it",
+  "unit": "CALLOLD",
+  "kind": "widening",
+  "file": "plugins/calls/oldhost.py",
+  "old": "    return uids is not None and uids[0] != uids[1]",
+  "new": "    return uids is not None",
+  "tests": [
+    "test/test_calls_oldhost.py::test_the_migration_ends_it_while_the_dash_runs"
+  ],
+  "note": "A migrated host is still taken for an old one.",
+  "after": ""
+}

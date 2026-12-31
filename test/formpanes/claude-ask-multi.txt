@@ -1,0 +1,11 @@
+# SYNTHETIC multi-select AskUserQuestion
+ ☐ Features
+
+Which features?
+
+❯ 1. [ ] Auth
+  2. [✔] Logging
+  3. Type something
+  4. Submit
+
+Enter to select · ↑/↓ to navigate · Esc to cancel

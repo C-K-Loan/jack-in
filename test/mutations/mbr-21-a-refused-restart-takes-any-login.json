@@ -1,0 +1,13 @@
+{
+  "id": "mbr-21-a-refused-restart-takes-any-login",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if not any(isinstance(v, dict) and v.get(\"key\") == key for v in held):",
+  "new": "    if False:",
+  "after": "",
+  "tests": [
+    "test/test_membership.py::test_mbr_44_a_refused_restart_takes_no_other_login"
+  ],
+  "note": "Anyone may ask for a refused restart: it must not take an agent's own login away."
+}

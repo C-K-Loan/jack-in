@@ -1,0 +1,13 @@
+{
+  "id": "tele-08-source-not-rechecked",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "    if _sha(p[\"jf\"]) != want:",
+  "new": "    if False:",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_a_failure_halfway_marks_nothing_and_a_rerun_works[grows]"
+  ],
+  "note": "turns written during the copy are lost and the source archived"
+}

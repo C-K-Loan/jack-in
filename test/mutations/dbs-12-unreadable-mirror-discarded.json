@@ -1,0 +1,13 @@
+{
+  "id": "dbs-12-unreadable-mirror-discarded",
+  "unit": "DBS",
+  "kind": "removal",
+  "file": "cct/dbstatus.py",
+  "old": "current_sha is None or current_sha != mirrors.get(key)",
+  "new": "current_sha is not None and current_sha != mirrors.get(key)",
+  "tests": [
+    "test/test_dbstatus.py::test_dbs_18_unreadable_mirror_is_preserved_by_export"
+  ],
+  "note": "An existing file whose checksum cannot be read is protected, never mistaken for an absent mirror.",
+  "after": ")"
+}

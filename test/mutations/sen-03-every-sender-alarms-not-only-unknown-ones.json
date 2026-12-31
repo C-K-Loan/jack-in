@@ -1,0 +1,13 @@
+{
+  "id": "sen-03-every-sender-alarms-not-only-unknown-ones",
+  "unit": "SEN",
+  "kind": "widening",
+  "file": "cct/alerts.py",
+  "old": "    if provenance != provenance_mod.UNKNOWN:\n        return False\n",
+  "new": "",
+  "tests": [
+    "test/test_sen.py::test_sen_03_only_an_unknown_sender_alarms"
+  ],
+  "note": "KIND=widening: every ordinary send alarms, including established and relay-claimed ones. The alarm stops meaning 'unidentifiable sender' and a reader learns to ignore it, which is how a monitoring surface dies.",
+  "after": "    try:"
+}

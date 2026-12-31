@@ -1,0 +1,13 @@
+{
+  "id": "db-32-the-primary-pulls-from-itself",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if is_primary(cfg):\n        if not force_mirror:\n",
+  "new": "    if False:\n        if not force_mirror:\n",
+  "tests": [
+    "test/test_db.py::test_db_02_apply_runs_on_the_primary_only_and_pull_on_a_replica_only"
+  ],
+  "note": "pull on the primary host is a usage refusal, not an ssh to the alias 'local'.",
+  "after": "            raise usage(\"cct db pull: this host IS the primary; it has no replica to pull\")"
+}

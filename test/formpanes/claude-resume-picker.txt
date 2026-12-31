@@ -1,0 +1,7 @@
+# SYNTHETIC
+ Resume Session
+
+ ❯ fix the login bug
+   add dark mode
+
+ ↑↓ to navigate · Enter to select · Esc to cancel

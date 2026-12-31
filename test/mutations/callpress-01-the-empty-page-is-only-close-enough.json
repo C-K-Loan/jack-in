@@ -1,0 +1,13 @@
+{
+  "id": "callpress-01-the-empty-page-is-only-close-enough",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "look(screen, title, points[\"empty\"], refs[\"empty\"], exact=True)",
+  "new": "look(screen, title, points[\"empty\"], refs[\"empty\"])",
+  "tests": [
+    "test/test_call_press.py::test_a_chat_page_that_is_almost_the_empty_page_is_refused"
+  ],
+  "note": "A chat page that resembles the new chat page would get the voice press.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "egb-09-egressbroker-not-stat-s-issock-old-st-mode",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    if not stat.S_ISSOCK(old.st_mode)",
+  "new": "    if (not stat.S_ISSOCK(old.st_mode)) and False",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_12_a_symlinked_or_foreign_socket_dir_is_refused_and_only_a_socket_is_replaced"
+  ],
+  "note": "REMOVAL: the guard `not stat.S_ISSOCK(old.st_mode)` never fires, so `raise CctError(f\"cct: {path} exists and is not a socket: refusing to replace it\", 1)` is skipped.",
+  "after": ":"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "high-02-high-types-into-a-compaction",
+  "unit": "HIGH",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "            wait_compaction=high,\n",
+  "new": "",
+  "tests": [
+    "test/test_big.py::test_high_02_a_compaction_is_waited_out"
+  ],
+  "note": "--high skips the idle wait during a compaction, which swallows the paste and the Enter. The old Escape ended the compaction first; without it --high has to wait like a plain send.",
+  "after": "        )"
+}

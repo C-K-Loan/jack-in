@@ -1,0 +1,13 @@
+{
+  "id": "callpress-11-the-deadline-between-down-and-up",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "    signal.pthread_sigmask(signal.SIG_BLOCK, [signal.SIGALRM])  # the deadline waits for the up\n",
+  "new": "",
+  "tests": [
+    "test/test_call_press.py::test_the_deadline_cannot_fall_between_down_and_up"
+  ],
+  "note": "The helper could die with the button down.",
+  "after": "    try:"
+}

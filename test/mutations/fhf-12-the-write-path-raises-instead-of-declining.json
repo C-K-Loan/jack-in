@@ -1,0 +1,14 @@
+{
+  "id": "fhf-12-the-write-path-raises-instead-of-declining",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "    except OSError as e:",
+  "new": "    except ValueError as e:  # mutant: OSError escapes, so the write path raises",
+  "tests": [
+    "test/test_fhf.py::test_fhf_13_an_unwritable_destination_declines_and_names_itself",
+    "test/test_fhf.py::test_fhf_13b_a_mid_write_failure_leaves_no_tmp_behind"
+  ],
+  "note": "FINDING 2: the docstring promises 'DECLINES rather than RAISING' and the READ side honoured it while makedirs/open/write/fsync/replace were unguarded. Measured: PermissionError out of a branch() with no handler, turned by cli.py into a generic filesystem error naming CCT_DIR while the unwritable path is the ENGINE's projects tree. The consequence is a REFUSED fork where the contract promised the old context window, which is the exact trade it was written to avoid.",
+  "unit": "FHF-FIXES",
+  "after": ""
+}

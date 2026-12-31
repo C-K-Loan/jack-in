@@ -1,0 +1,13 @@
+{
+  "id": "cmcp-11-the-word-is-not-logged",
+  "unit": "CMCP",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "print(f\"{now} call_status {word}\", file=sys.stderr, flush=True)",
+  "new": "pass",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_01_a_session_as_the_app_opens_it"
+  ],
+  "note": "nobody can compare the spoken word with the real one",
+  "after": ""
+}

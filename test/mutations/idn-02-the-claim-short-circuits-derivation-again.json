@@ -1,0 +1,14 @@
+{
+  "id": "idn-02-the-claim-short-circuits-derivation-again",
+  "unit": "IDENTITY",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    # THE ORDER DEFECT THIS FIXES: the claim used to `return o` RIGHT HERE, so it did not merely\n    # outrank the derived identity, it SHORT-CIRCUITED it -- self_session_id was never reached and\n    # no comparison was possible. Derivation now runs even when a claim is present, which is what\n    # lets a claim be compared against something it must survive.\n    sig = provenance_mod.gather(cfg, world, o)",
+  "new": "    return o, provenance_mod.CLAIMED  # arm: the SHIPPED short-circuit, derivation never runs\n    sig = provenance_mod.gather(cfg, world, o)",
+  "tests": [
+    "test/test_idn.py::test_idn_03_a_disagreeing_claim_is_kept_but_cannot_be_established",
+    "test/test_idn.py::test_idn_18_an_agreeing_claim_still_reads_established_through_the_send_path"
+  ],
+  "note": "REVERTS TO THE CODE THAT SHIPPED, which is the point: `resolved_sender` returned the claim before `self_session_id` was ever called, so the claim did not merely outrank derivation -- it SHORT-CIRCUITED it and no comparison was possible. The refusal in idn-01 is unreachable without this ordering fix, so the two arms pin a guard and the thing that makes the guard reachable, separately.  RE-AIMED 2026-10-20 AND THE CAUSE WAS MINE: I wrote this arm, ran --record-context, and THEN fixed two defects on the very lines it anchors (gather gained the claim parameter). --record-context only examines arms still NEEDING context, so it never re-reported these; the gate's own anchor-integrity leg is what caught it.  KIND corrected 2026-10-20: I wrote 'revert', which is not in the closed vocabulary ('removal', 'widening') -- GR-03 caught it. Restoring the shipped short-circuit REMOVES the derivation and the comparison, so it is a removal.  TEST REFERENCE updated 2026-10-20: test_idn_03 was RENAMED when its property changed from 'a disagreeing claim is refused' to 'kept but cannot be ESTABLISHED'. An arm naming a renamed test is an arm that cannot be killed, and GR-03's dead-entry check is what caught it -- I renamed the test and forgot the arm pointing at it.  SURVIVED TWICE before this. First because its only named test exercised provenance.decide DIRECTLY, which the arm does not edit -- an arm must be killed by a test that runs the code the arm changes. Then again because I wrote the killing test (idn-18, driving resolved_sender_prov where an AGREEING claim must read ESTABLISHED) and did not ADD IT TO THIS LIST. mutate runs only the tests an arm names, so a correct test nobody named is a test the arm cannot be killed by.",
+  "after": ""
+}

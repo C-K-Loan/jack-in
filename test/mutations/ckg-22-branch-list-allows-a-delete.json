@@ -1,0 +1,13 @@
+{
+  "id": "ckg-22-branch-list-allows-a-delete",
+  "unit": "CKG",
+  "kind": "widening",
+  "file": "cct/checkoutguard.py",
+  "old": " and all(map(_LIST_FLAG.fullmatch, flags))",
+  "new": "",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_every_other_verb_or_form_is_a_write"
+  ],
+  "note": "branch --list -D x"
+}

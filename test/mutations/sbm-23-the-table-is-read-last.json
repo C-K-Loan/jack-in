@@ -1,0 +1,13 @@
+{
+  "id": "sbm-23-the-table-is-read-last",
+  "unit": "SBM",
+  "kind": "removal",
+  "file": "cct/isolation.py",
+  "old": "    ours = provenance.ssh_from_here()\n    routed = dataclasses.replace(cfg, env={**cfg.env, \"CCT_ROUTED\": \"1\"})\n    if modelswitch._human_gate(routed, None)[0]:  # noqa: SLF001 -- the one shared check\n        return \"\"\n",
+  "new": "    routed = dataclasses.replace(cfg, env={**cfg.env, \"CCT_ROUTED\": \"1\"})\n    if modelswitch._human_gate(routed, None)[0]:  # noqa: SLF001 -- the one shared check\n        return \"\"\n    ours = provenance.ssh_from_here()\n",
+  "tests": [
+    "test/test_settings_cell_gate.py::test_scg_13_the_table_is_read_before_the_ancestors"
+  ],
+  "note": "The ssh can be closed between the two reads.",
+  "after": "    return \"self\" if ours else \"relay\""
+}

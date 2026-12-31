@@ -1,0 +1,6 @@
+{
+  "name": "plugindemo",
+  "version": "1",
+  "description": "the PLG-01 test fixture plugin",
+  "requires": {"python": {"stdlib": true}, "host": {"os": ["linux", "macos"]}}
+}

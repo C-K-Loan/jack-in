@@ -1,0 +1,13 @@
+{
+  "id": "relb-06-all-plugins-from-the-working-tree",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "scripts/build_pyz.py",
+  "old": "    if commit:\n        held",
+  "new": "    if False:\n        held",
+  "after": " = _git(plugins_root, \"ls-tree\", \"-r\", \"-z\", \"--name-only\", commit).split(\"\\0\")",
+  "tests": [
+    "test/test_release_build.py::test_all_plugins_are_the_ones_head_holds"
+  ],
+  "note": "a never-committed plugin folder is packed under the id of HEAD"
+}

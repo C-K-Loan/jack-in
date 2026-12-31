@@ -1,0 +1,13 @@
+{
+  "id": "hst-09-the-live-sandbox-is-sought-in-the-callers-folder",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        any(sandbox.applied(v, eng.name, was) for v in views)\n",
+  "new": "        sandbox.applied(cfg, eng.name, was)\n",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_18_a_switch_sees_the_sandbox_the_live_engine_has"
+  ],
+  "note": "A caller with another CCT_DIR hides the profile of the live engine: the switch then drops its sandbox without a word.",
+  "after": "        and any(st.get(\"mode\") != \"on\" for st in [now, *recorded])"
+}

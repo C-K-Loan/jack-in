@@ -1,0 +1,33 @@
+{
+ "claude": [
+  "env",
+  "-C",
+  "/",
+  "sudo",
+  "-n",
+  "-u",
+  "cct-org-acme-lab",
+  "/usr/local/bin/cct-enter",
+  "kiln-1",
+  "/srv/p",
+  "--",
+  "claude"
+ ],
+ "opencode": [
+  "env",
+  "-C",
+  "/",
+  "sudo",
+  "-n",
+  "-u",
+  "cct-org-acme-lab",
+  "/usr/local/bin/cct-enter",
+  "kiln-1",
+  "/srv/p",
+  "--",
+  "opencode",
+  "-m",
+  "a/b",
+  "x y"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callpress-17-releases-do-not-count",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "RAW_INPUT = (13, 14, RAW_DOWN",
+  "new": "RAW_INPUT = (13, RAW_DOWN",
+  "tests": [
+    "test/test_call_press.py::test_any_input_is_seen_also_under_another_clients_grab"
+  ],
+  "note": "A key held since before the start acts when it comes up.",
+  "after": ", RAW_UP, 22, 23, 24)  # keys, buttons, touches; not the bare pointer"
+}

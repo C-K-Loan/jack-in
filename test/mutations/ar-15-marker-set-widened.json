@@ -1,0 +1,13 @@
+{
+  "id": "ar-15-marker-set-widened",
+  "unit": "AUTO-RESUME",
+  "kind": "widening",
+  "file": "cct/autoresume.py",
+  "old": "_SELECTION_MARKERS = (\"\u276f\", \">\")",
+  "new": "_SELECTION_MARKERS = (\"\u276f\", \">\", \"-\", \"*\")",
+  "tests": [
+    "test/test_ar.py::test_ar_11_the_selection_marker_set_stays_narrow"
+  ],
+  "note": "W4. A bullet becomes a selection, so the bottom-most 'marked' row can be a dashed rendering of the option list and we answer the wrong option.",
+  "after": "  # noqa: RUF001 the TUI's own selection glyph"
+}

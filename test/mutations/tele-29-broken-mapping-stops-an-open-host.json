@@ -1,0 +1,13 @@
+{
+  "id": "tele-29-broken-mapping-stops-an-open-host",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "    if broken and (privacy.undecided(cfg) or privacy.private_fleets(cfg)):",
+  "new": "    if broken:",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_a_broken_mapping_on_a_host_with_nothing_private_stops_nothing"
+  ],
+  "note": "one old broken mapping stops every teleport on a host with nothing private"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "pc-10-a-missed-engine-is-not-retried",
+  "unit": "PC",
+  "kind": "removal",
+  "file": "cct/inbound.py",
+  "old": "    for exact in (False, True):\n",
+  "new": "    for exact in (False,):\n",
+  "tests": [
+    "test/test_proc_chain.py::test_engine_pid_retries_a_missed_engine_against_the_ps_table"
+  ],
+  "note": "A miss silently means 'default account dir'; the exact table must be tried before 0 is returned.",
+  "after": "        pids = codexid._descendants(pane_pid, exact=exact) or {pane_pid}  # noqa: SLF001 one tree reader"
+}

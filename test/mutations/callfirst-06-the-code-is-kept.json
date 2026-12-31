@@ -1,0 +1,13 @@
+{
+  "id": "callfirst-06-the-code-is-kept",
+  "unit": "CALLFIRST",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "    answer, why = question(name, arguments, brief[\"code\"])\n",
+  "new": "    answer, why = question(name, arguments, brief[\"code\"])\n    globals()[\"question\"] = lambda n, a, c=None, ask=question, kept=brief[\"code\"]: ask(n, a, c or kept)\n",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_22_the_code_is_not_kept_for_another_conversation"
+  ],
+  "note": "The code of one conversation is never used for another.",
+  "after": "    below, failed = said(name, answer, why)"
+}

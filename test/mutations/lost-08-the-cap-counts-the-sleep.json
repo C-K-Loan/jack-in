@@ -1,0 +1,13 @@
+{
+  "id": "lost-08-the-cap-counts-the-sleep",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "        return now - max(_waiting_since(row, now), up) > HOL_CAP\n",
+  "new": "        return now - _waiting_since(row, now) > HOL_CAP\n",
+  "tests": [
+    "test/test_lost_send.py::test_lost_11_the_cap_counts_from_when_the_pane_came_up"
+  ],
+  "note": "Rows that waited for a wake would be closed undelivered at that very wake.",
+  "unit": "LOST-SEND",
+  "after": ""
+}

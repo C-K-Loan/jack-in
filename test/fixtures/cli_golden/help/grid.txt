@@ -1,0 +1,3 @@
+cct grid <fleet>
+  open a tmux grid of a fleet's panes
+[exit 0]

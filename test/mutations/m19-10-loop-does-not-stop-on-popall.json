@@ -1,0 +1,13 @@
+{
+  "id": "m19-10-loop-does-not-stop-on-popall",
+  "unit": "M19",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "                    return POPPED, jf  # terminal: the queue is empty, our text moved elsewhere",
+  "new": "                    seen = QUEUED",
+  "tests": [
+    "test/test_fr3.py::test_fr3_19_the_verify_loop_calls_a_popall_popped"
+  ],
+  "note": "popAll is terminal in the loop.",
+  "after": ""
+}

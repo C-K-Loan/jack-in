@@ -1,0 +1,13 @@
+{
+  "id": "dbs-09-dash-falls-back-to-ssh",
+  "unit": "DBS",
+  "kind": "removal",
+  "file": "dash/srv/remote.py",
+  "old": "    database = statusdb.rows()\n    if database is not None:\n        for h in _remote_hosts():",
+  "new": "    database = None\n    if database is not None:\n        for h in _remote_hosts():",
+  "tests": [
+    "test/test_dbstatus.py::test_dbs_11_dash_replica_pending_and_host_routing"
+  ],
+  "note": "Remote telemetry comes from the replica even when the host cannot answer ssh.",
+  "after": ""
+}

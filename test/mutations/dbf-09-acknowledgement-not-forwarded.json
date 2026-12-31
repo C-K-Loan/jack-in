@@ -1,0 +1,13 @@
+{
+  "id": "dbf-09-acknowledgement-not-forwarded",
+  "unit": "DBF",
+  "kind": "removal",
+  "file": "cct/dbcli.py",
+  "old": "        allow_unknown_keys=bool(opts.get(\"--dry-run\") or allow_unknown),\n",
+  "new": "        allow_unknown_keys=False,\n",
+  "tests": [
+    "test/test_db_folder.py::test_dbf_06_unknown_keys_are_all_listed_and_real_import_requires_ack"
+  ],
+  "note": "Dry-run must show the supported plan, and --allow-unknown-keys must permit an explicitly acknowledged real import.",
+  "after": "    )"
+}

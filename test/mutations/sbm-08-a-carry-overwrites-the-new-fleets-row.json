@@ -1,0 +1,13 @@
+{
+  "id": "sbm-08-a-carry-overwrites-the-new-fleets-row",
+  "unit": "SBM",
+  "kind": "removal",
+  "file": "cct/sandbox.py",
+  "old": "    return {} if _stored(cfg, \"fleet\", new) else _stored(cfg, \"fleet\", old)\n",
+  "new": "    return _stored(cfg, \"fleet\", old)\n",
+  "tests": [
+    "test/test_membership.py::test_mbr_45_a_new_name_with_a_looser_row_of_its_own_is_judged"
+  ],
+  "note": "The row the human gave the new name must stay.",
+  "after": ""
+}

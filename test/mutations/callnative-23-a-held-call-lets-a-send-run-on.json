@@ -1,0 +1,14 @@
+{
+  "id": "callnative-23-a-held-call-lets-a-send-run-on",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "return self.halted() or self.taken() if self.halted else self._over()",
+  "new": "return False",
+  "tests": [
+    "test/test_calls_native.py::test_a_held_call_and_calls_off_stop_a_send_at_once",
+    "test/test_calls_native.py::test_another_dash_on_the_socket_stops_a_send"
+  ],
+  "note": "An order that may not be the human's goes out after the call was held.",
+  "after": ""
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "name": "demo-master",
+    "kind": "live",
+    "state": "idle",
+    "engine": "claude",
+    "account": "b",
+    "fleet": "demo-app",
+    "tags": [
+      "master"
+    ],
+    "age": "3m",
+    "last_activity_epoch": 1793912345.5,
+    "cwd": "/home/user/Agent/demo-app",
+    "pid": 240311,
+    "rss_kb": 184320,
+    "host": "",
+    "uuid": "d1da210a-9fde-42df-9b0d-bf30b4a1c2d3"
+  },
+  {
+    "name": "demo-app-codex-analyst",
+    "kind": "dormant",
+    "state": "",
+    "engine": "codex",
+    "account": "",
+    "fleet": "demo-app",
+    "tags": [],
+    "age": "11d",
+    "last_activity_epoch": 1792778448.89,
+    "cwd": "/home/user/Agent/demo-app",
+    "pid": 0,
+    "rss_kb": null,
+    "host": "",
+    "uuid": ""
+  },
+  {
+    "name": "demo-board-master",
+    "kind": "live",
+    "state": "cooking",
+    "engine": "claude",
+    "account": "a",
+    "fleet": "demo-board",
+    "tags": [],
+    "age": "40s",
+    "last_activity_epoch": 1793912400.0,
+    "cwd": "/home/user/Agent/demo-board",
+    "pid": 31337,
+    "rss_kb": 512000,
+    "host": "host-b",
+    "uuid": ""
+  }
+]

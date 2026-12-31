@@ -1,0 +1,19 @@
+# The call's sound and the app's call button, for one client at a time (docs/CALLS-BRIDGE.md, "The audio service").
+# Root installs it as /etc/systemd/user/cct-call-host.service; it runs only in the session of the user the calls
+# run as: the human's own, the one the dashboard and the Claude app run as.
+[Unit]
+Description=cct calls: the call audio, for one client at a time
+ConditionUser=@CALL_USER@
+After=pipewire-pulse.service wireplumber.service
+
+[Service]
+ExecStart=/usr/local/libexec/cct-call-host
+Restart=always
+RestartSec=5
+# Only the service itself gets the stop signal: it ends the call and presses the app's end button, which takes a few seconds.
+KillMode=mixed
+TimeoutStopSec=45
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

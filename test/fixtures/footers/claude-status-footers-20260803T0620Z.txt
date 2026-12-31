@@ -1,0 +1,15 @@
+# SYNTHETIC: the shapes of claude's status footer, one per row. Counts, numbers and names are made up.
+# The family was measured on real panes on 2026-08-03: every row had the permission-mode glyph and
+# one shape did not say 'bypass permissions'.
+# count<TAB>row<TAB>sample session
+20	  ⏵⏵ bypass permissions on (shift+tab to cycle) · ← 6 agents	agent-a
+12	  ⏵⏵ bypass permissions on (shift+tab to cycle)	agent-b
+7	  ⏵⏵ bypass permissions on (shift+tab to cycle) · ← 6 agents · ctrl+t to hide tasks	agent-c
+5	  ⏵⏵ bypass permissions on · PR #12	agent-d
+4	  ⏵⏵ bypass permissions on (shift+tab to cycle) · esc to interrupt · PR #12 · ← 6 agents	agent-e
+4	  ⏵⏵ bypass permissions on (shift+tab to cycle) · PR #12 · ← 6 agents	agent-f
+3	  ⏵⏵ bypass permissions on (shift+tab to cycle) · PR #12 · ← 6 agents · ctrl+t to hide tasks	agent-g
+3	  ⏵⏵ auto mode on (shift+tab to cycle) · ← 6 agents	agent-h
+2	  ⏵⏵ bypass permissions on (shift+tab to cycle) · gh auth login for PR status · ← 6 agents	agent-i
+2	  ⏵⏵ bypass permissions on · 1 shell · esc to interrupt · ← 6 agents · ↓ to manage	agent-j
+1	  ⏵⏵ bypass permissions on · 2 shells · ← 6 agents	agent-k

@@ -1,0 +1,31 @@
+# REAL capture: Crush 0.102.0 on a test host, tmux pane, loopback fake model, 2026-12-08 (80x30 pane: the permission modal; the busy footer stays on the bottom row). Paths anonymised.
+
+   Charm™ CRUSH ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ master ~/.../d/r/c/ws • 0% • ctrl+d open
+
+ │ RUNTOOL please
+
+   ● Bash touch cct-dialog-probe.txt (took=20s)
+
+     touch cct-d╭──────────────────────────────────────────────╮
+                │  Permission Required ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱  │
+   Requesting pe│                                              │
+                │ Tool bash                                    │
+                │ Path /SCRATCH/                            │
+                │       │
+                │     /crush-174030/ws                         │
+                │ Desc touch cct-dialog-probe.txt              │
+                │                                              │
+                │                                              │
+                │   touch cct-dialog-probe.txt                 │
+                │                                              │
+                │                                              │
+                │     Allow      Allow for Session      Deny   │
+                │                                              │
+                │ ←/→ choose • enter confirm • esc exit        │
+                ╰──────────────────────────────────────────────╯
+   > Brrrrr...
+ :::
+ :::
+
+ esc cancel • tab focus chat • shift+tab mode • / or ctrl+p commands …
+

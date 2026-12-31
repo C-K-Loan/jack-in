@@ -1,0 +1,13 @@
+{
+  "id": "hgl-08-an-org-write-forgets-its-fleets",
+  "unit": "HGL",
+  "kind": "removal",
+  "file": "cct/sandbox.py",
+  "old": "        views = [(org, \"\"), *((org, f) for f in isolation.fleet_rows(cfg, store, org))]",
+  "new": "        views = [(org, \"\")]",
+  "tests": [
+    "test/test_sandbox.py::test_sbx_16_an_org_write_is_judged_for_the_fleets_that_inherit"
+  ],
+  "note": "Org lists reach every fleet without its own.",
+  "after": ""
+}

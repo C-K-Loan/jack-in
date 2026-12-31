@@ -1,0 +1,13 @@
+{
+  "id": "pud-15-one-view-is-enough-for-the-human-voice",
+  "unit": "PUD",
+  "kind": "widening",
+  "file": "cct/privacy.py",
+  "old": "all(is_voice_label(v, s) for v in (*own, cfg))",
+  "new": "any(is_voice_label(v, s) for v in (*own, cfg))",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_45_the_caller_cannot_name_a_private_agent_the_voice_of_the_human"
+  ],
+  "note": "Views that do not agree on the human name nobody.",
+  "after": ":"
+}

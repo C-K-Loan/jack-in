@@ -1,0 +1,13 @@
+{
+  "id": "inb-01-on-wake-revives-the-dormant-target-anyway",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "        if on_wake:\n            namehint.refuse_voice_unknown(cfg, world, \"send\", target, from_override)\n            return _park_on_wake(\n                cfg,\n                world,\n                target,\n                m,\n                msg,\n                high=high,\n                kind=kind,\n                from_override=from_override,\n                tree=tree,\n            )\n",
+  "new": "",
+  "tests": [
+    "test/test_inb.py::test_inb_01_on_wake_to_a_dormant_target_parks_and_does_not_revive"
+  ],
+  "note": "THE FLAG'S ONE PROMISE. A send to a dormant agent wakes it by default; --on-wake delivers ONLY when the agent wakes on its own. Without this branch --on-wake falls straight through to the auto-resume below and behaves exactly like a plain send -- the message is delivered and the agent is woken, which is the one outcome the flag exists to prevent. The killing test asserts the session is NOT in live_sessions() afterwards, not merely that a row was written.  RE-AIMED 2026-10-20 (IDN): the ladder became ancestry-primary and this arm's anchor moved with the code it pins. The BEHAVIOUR is unchanged, so the arm was re-aimed rather than retired. The park block now threads provenance into its bus row; the arm still deletes the whole block, which is the promise it pins. ANCHOR RE-DERIVED on the SND-SENTINEL respin (2026-10-24): unit G wired the unknown-sender hook INSIDE this block, between the identity resolution and the park, so the stored anchor matched 0x and GR-03 scored it a hard error rather than a survivor. The arm's meaning is unchanged -- it still deletes the whole --on-wake park branch, now including that hook, and test_inb_01 still goes red because the flag falls through to an ordinary reviving send. ANCHOR RE-AIMED 2026-11-09 (ROOT-LOCK): the quoted block carries the project derivation, which moved from names.infer_project to orgs.project_of_cwd when the agent root became org-only. The arm's property is unchanged -- --on-wake must PARK and return before every revive-safety refusal -- and only the quoted source text was updated. Re-aimed when the park branch began preserving a separate device label.  RE-AIMED 2026-11-18 (#26 bloat): the park branch moved into _park_on_wake; the arm now deletes the call, which is the same promise (--on-wake must PARK and return before every revive-safety refusal).",
+  "unit": "ON-WAKE-INBOX",
+  "after": "        if m is None:  # a mistyped, half or former name: say which (never deliver to it)"
+}

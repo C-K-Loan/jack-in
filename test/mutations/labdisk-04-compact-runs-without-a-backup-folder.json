@@ -1,0 +1,13 @@
+{
+  "id": "labdisk-04-compact-runs-without-a-backup-folder",
+  "unit": "LABDISK",
+  "kind": "removal",
+  "file": "cct/dbcompact.py",
+  "old": "    if not backup_root:\n",
+  "new": "    if False:\n",
+  "tests": [
+    "test/test_dbcompact.py::test_dbc_01_old_ops_are_rewritten_to_pointers_losslessly"
+  ],
+  "note": "The rewrite must never start without a place for the full copy.",
+  "after": "        raise usage(\"cct db compact: --apply needs --backup-dir DIR (a full copy goes there first)\")"
+}

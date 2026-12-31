@@ -1,0 +1,13 @@
+{
+  "id": "mbr-14-the-keys-fleet-is-not-judged",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if owner and owner != fleet:",
+  "new": "    if False:\n",
+  "after": "  # '' = the shared key, or a model that needs none",
+  "tests": [
+    "test/test_membership.py::test_mbr_37_an_outsider_never_gets_a_private_fleets_key"
+  ],
+  "note": "The spawn's own fleet is free to enter, but --project or the name prefix picked a private fleet's key file."
+}

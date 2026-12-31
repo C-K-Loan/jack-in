@@ -1,0 +1,13 @@
+{
+  "id": "db-57-an-existing-primary-is-not-moved-aside",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if os.path.exists(p):\n        aside = f\"{p}.pre-restore.",
+  "new": "    if False:\n        aside = f\"{p}.pre-restore.",
+  "tests": [
+    "test/test_db.py::test_db_13b_restore_from_litestream_runs_the_tool_and_installs_its_output"
+  ],
+  "note": "A restore over a live primary keeps the old file beside it (`.pre-restore.<utc>`) and drops its -wal/-shm; the verb says where it went.",
+  "after": "{time.strftime('%Y%m%d-%H%M%S', time.gmtime(_now(cfg)))}\""
+}

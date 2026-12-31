@@ -1,0 +1,4 @@
+cct errors [-n N] [--by-signature] [--since 24h] [--component c] [--json]
+  this host's structured error log (errors.jsonl): the last N, or grouped by signature
+usage: cct errors [-n N] [--by-signature] [--since 24h] [--component c] [--json]
+[exit 0]

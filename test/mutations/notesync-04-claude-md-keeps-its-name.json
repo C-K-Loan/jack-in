@@ -1,0 +1,13 @@
+{
+ "id": "notesync-04-claude-md-keeps-its-name",
+ "unit": "NOTESYNC",
+ "kind": "removal",
+ "file": "etc/notes-sync/receive.py",
+ "old": "return f\"CLAUDE.from-{tag}.md\" if name == \"CLAUDE.md\" else name",
+ "new": "return name",
+ "tests": [
+  "test/test_notes_sync.py::test_copies_the_three_files_and_nothing_else"
+ ],
+ "note": "The stale copy would be read as instructions.",
+ "after": ""
+}

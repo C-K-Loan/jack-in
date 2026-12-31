@@ -1,0 +1,13 @@
+{
+  "id": "hdl-07-headless-is-headless-name-cfg-sender",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "    if is_headless_name(cfg, sender)",
+  "new": "    if (is_headless_name(cfg, sender)) and False",
+  "tests": [
+    "test/test_headless.py::test_hd_07_private_refused_both_ways"
+  ],
+  "note": "REMOVAL: the guard `is_headless_name(cfg, sender)` never fires, so `raise CctError( f\"cct send: '{target}': {privacy.STUB} \u2014 the pane-less call identity never messages \" f\"a private fleet\"` is skipped.",
+  "after": ":"
+}

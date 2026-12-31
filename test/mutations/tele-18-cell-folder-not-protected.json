@@ -1,0 +1,13 @@
+{
+  "id": "tele-18-cell-folder-not-protected",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "            for f in (*orgs.folders(cfg), \"\")",
+  "new": "            for f in orgs.folders(cfg)",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_a_cell_folder_directly_under_the_agent_root_is_closed"
+  ],
+  "note": "a cell directly under the agent root is copied"
+}

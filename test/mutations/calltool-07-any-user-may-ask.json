@@ -1,0 +1,13 @@
+{
+  "id": "calltool-07-any-user-may-ask",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "if uid != self.app_uid:",
+  "new": "if uid == -1:",
+  "tests": [
+    "test/test_calls_toolsock.py::test_another_user_is_refused_and_logged_once"
+  ],
+  "note": "Any local user, a cell's too, reads the state of the fleets during a call.",
+  "after": ""
+}

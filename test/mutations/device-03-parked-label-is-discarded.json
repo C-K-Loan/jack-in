@@ -1,0 +1,13 @@
+{
+  "id": "device-03-parked-label-is-discarded",
+  "unit": "DEVICE",
+  "kind": "removal",
+  "file": "cct/inbox.py",
+  "old": "        rec[\"from_display\"] = from_display",
+  "new": "        pass",
+  "tests": [
+    "test/test_dash_device.py::test_device_03_park_preserves_display_for_drain"
+  ],
+  "note": "A parked message retains the original display across wake.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "db-63-an-op-that-always-crashes-is-retried-for-good",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    except _OP_ERRORS as e:",
+  "new": "    except ZeroDivisionError as e:  # mutant",
+  "tests": [
+    "test/test_dbq_commit.py::test_an_op_the_primary_cannot_apply_is_refused_and_holds_nothing_up"
+  ],
+  "note": "An op whose own content raises is refused with its reason; a crash would be retried for good and hold the host's queue.",
+  "after": ""
+}

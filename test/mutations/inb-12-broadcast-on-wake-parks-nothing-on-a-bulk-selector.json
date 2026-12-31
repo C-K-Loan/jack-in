@@ -1,0 +1,13 @@
+{
+  "id": "inb-12-broadcast-on-wake-parks-nothing-on-a-bulk-selector",
+  "kind": "removal",
+  "file": "cct/broadcast.py",
+  "old": "    elif on_wake:\n        # INB/F1 (reviewer-measured at f1ff866: 0 of 2 parked under --fleet AND under --tag,\n        # rc 3, while the explicit-name form parked 2 of 2). TARGET SELECTION HAPPENS HERE,\n        # before send() ever runs, and it consulted only `wake` -- so threading on_wake down to\n        # send() parked nothing on the bulk selectors, which are the documented headline use\n        # (\"standing list of updates\" at fleet scale) and the shape fleets-tags.md advertises.\n        #\n        # NO uuid FILTER, unlike the wake branch: that filter is there because a REVIVE needs a\n        # uuid to resume from, and a park revives nothing. send()'s own `if not m` refusal is the\n        # only precondition, and every name from mapping_mod.all_names has a mapping by\n        # construction.\n        targets += dormant\n",
+  "new": "",
+  "tests": [
+    "test/test_inb.py::test_inb_20_broadcast_on_wake_parks_dormant_members_under_fleet_and_tag"
+  ],
+  "note": "REVIEWER-MEASURED BLOCKER at f1ff866: 0 of 2 parked under --fleet AND under --tag, rc 3, while the explicit-name form parked 2 of 2. broadcast() chooses its targets BEFORE send() ever runs and consulted only `wake`, so threading on_wake down to send() parked nothing on the bulk selectors -- which are the documented headline use ('a standing list of updates' at fleet scale) and the shape fleets-tags.md advertises. The advice printed instead was --wake, whose behaviour is the one thing --on-wake exists to prevent, and rc 3 is RETRY in the fleet contract, so a wrapper retries a condition that can never succeed. INB-09, this unit's only broadcast test, used an EXPLICIT NAME -- which _resolve_targets returns verbatim -- so it could not see this: a selector test is a different test.",
+  "unit": "ON-WAKE-INBOX",
+  "after": "    elif dormant:"
+}

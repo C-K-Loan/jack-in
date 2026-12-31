@@ -1,0 +1,21 @@
+› run it
+
+    ▸ Running touch /home/user/some-very-long-directory-name/another-long-direct
+
+  Would you like to run the following command?
+
+  Environment: local
+
+  Reason: Write the build output?
+
+  $ touch
+  /home/user/some-very-long-directory-name/another-long-directory-name/build-o
+  utput-artifacts.txt
+
+› 1. Yes, proceed (y)
+  2. Yes, and don't ask again for commands that start with `touch /home/user/
+     some-very-long-directory-name/another-long-directory-name/build-output-
+     artifacts.txt` (p)
+  3. No, and tell Codex what to do differently (esc)
+
+  Press enter to confirm or esc to cancel

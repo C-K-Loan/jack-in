@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""cct — thin entry point for the cct/ package.
+
+Implementation lives in the cct/ package (python>=3.10, stdlib only — TECH
+STACK decision 2026-07-11).
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+
+if sys.version_info < (3, 10):  # noqa: UP036 — defensive guard for users on an old interpreter
+    sys.stderr.write("cct: python >= 3.10 required\n")
+    sys.exit(1)
+
+_here = os.path.dirname(os.path.realpath(__file__))
+sys.path.insert(0, os.path.dirname(_here))
+
+
+_PROFILE_LINE = (
+    r"""^\s*(?:export\s+)?(?P<key>[A-Z][A-Z0-9_]*)=(?P<val>"[^"]*"|'[^']*'|[^#\s]*)\s*(?:#.*)?$"""
+)
+
+
+def _plain_dirs(keys: tuple[str, ...]) -> tuple[str, dict[str, str]] | None:
+    """(home, {KEY: value}) for the relocatable dirs in `keys`, or None when it is not certain.
+
+    The profile (~/.cct/config) can relocate them; the process env wins over it. Conservative by
+    construction: anything beyond one plain line per key (substitution, `~`, spaces, a repeated or
+    malformed key) says None and the caller takes the normal path, so a fast path built on this
+    can only ever skip work, never change an answer. The line grammar is the real parser's own
+    (cct/config.py `_PROFILE_LINE`, copied: importing cct is the cost this avoids; a test compares).
+    """
+    env = os.environ
+    home = env.get("HOME") or os.path.expanduser("~")
+    vals = {k: env[k] for k in keys if k in env}
+    profile = env.get("CCT_PROFILE") or os.path.join(home, ".cct", "config")
+    try:
+        with open(profile, encoding="utf-8") as fh:
+            text = fh.read()
+    except FileNotFoundError:
+        text = ""
+    except (OSError, UnicodeDecodeError):
+        return None  # the real parser refuses, and says why
+    if "\0" in text or text.startswith("\ufeff"):
+        return None  # damaged: the real parser refuses
+    lines = [ln for ln in text.split("\n") if any(k in ln for k in keys)]
+    seen: set[str] = set()
+    if lines:
+        import re  # only a profile that names one of the keys pays for it
+
+        for line in lines:
+            named = re.match(r"^\s*(?:export\s+)?([A-Z][A-Z0-9_]*)=", line)
+            if not named or named.group(1) not in keys:
+                continue  # a comment, or another key whose value mentions this one
+            key = named.group(1)
+            full = re.match(_PROFILE_LINE, line)
+            if key in seen or not full:
+                return None  # repeated (the last one wins) or malformed (the real parser warns)
+            seen.add(key)
+            val = full.group("val")
+            if len(val) >= 2 and val[0] in "\"'" and val[-1] == val[0]:
+                val = val[1:-1]
+            vals.setdefault(key, val)  # the process env wins
+    if any(c in v for v in vals.values() for c in "$~ \t") or not all(vals.values()):
+        return None
+    return home, vals
+
+
+def _hb_status_is_empty(name: str) -> bool:
+    """True when `cct _hb-status <name>` is certain to print nothing, decided WITHOUT importing cct.
+
+    tmux runs `cct _hb-status #{session_name}` for every session every status-interval (1 s in
+    the user's tmux.conf): 24 sessions meant ~24 python+cct starts per second (~0.25 CPU-s each,
+    several cores in total) to print an empty string. No heartbeat file means no output, so
+    only a file that EXISTS pays for the full start.
+    """
+    got = _plain_dirs(("CCT_DIR", "CCT_HB_DIR"))
+    if not name or "/" in name or name.startswith(".") or got is None:
+        return False
+    home, vals = got
+    cct_dir = vals.get("CCT_DIR") or os.path.join(home, ".cct")
+    hb = vals.get("CCT_HB_DIR") or os.path.join(cct_dir, "heartbeats")
+    return not os.path.exists(os.path.join(hb, name + ".json"))
+
+
+def _outbox_revive_is_noop() -> bool:
+    """True when `cct outbox --revive` (the systemd timer's tick, every minute) has nothing to do.
+
+    Decided WITHOUT importing cct: no cross-host journal row (an empty file holds none) means
+    nothing pending, so there is nothing to revive and the python+cct start is the whole cost
+    (M15). A journal with content
+    (even a fully delivered one) takes the normal path, which checks properly.
+    """
+    got = _plain_dirs(("CCT_DIR", "CCT_OUTBOX_DIR"))
+    if got is None:
+        return False
+    home, vals = got
+    box = vals.get("CCT_OUTBOX_DIR") or os.path.join(
+        vals.get("CCT_DIR") or os.path.join(home, ".cct"), "outbox"
+    )
+    try:
+        with os.scandir(os.path.join(box, "net")) as it:
+            return not any(e.name.endswith(".jsonl") and e.stat().st_size > 0 for e in it)
+    except FileNotFoundError:
+        return True
+    except OSError:
+        return False
+
+
+if len(sys.argv) == 3 and sys.argv[1] == "_hb-status" and _hb_status_is_empty(sys.argv[2]):
+    sys.exit(0)
+
+if sys.argv[1:] == ["outbox", "--revive"] and _outbox_revive_is_noop():
+    sys.exit(0)
+
+if sys.argv[1:2] == ["_exit-wrap"]:
+    # the pane's launcher (cct/exitwrap.py): stdlib only, skips cct.cli like the pty entries
+    from cct import exitwrap
+
+    sys.exit(exitwrap.main(sys.argv[2:]))
+
+if sys.argv[1:2] == ["_fake-engine"]:
+    from cct import fakeengine
+
+    sys.exit(fakeengine.main(sys.argv[2:]))
+
+if sys.argv[1:2] and sys.argv[1] in ("pty-host", "_pty-holder"):
+    # cct-17: the two per-session long-lived processes skip cct.cli (~5 MiB RSS each)
+    from cct import ptyentry
+
+    _prc = ptyentry.main(sys.argv[1:])
+    if _prc is not None:
+        sys.exit(_prc)
+
+if sys.argv[1:2] and sys.argv[1] in ("peek", "ls", "top", "_hb-status"):
+    # cct-46: the per-host helper answers the polled read-only verbs without a python+cct start
+    # here; None (no socket / not served / any error) = run in-process exactly as before.
+    from cct import daemon
+
+    _rc = daemon.try_client(sys.argv[1:])
+    if _rc is not None:
+        sys.exit(_rc)
+
+if sys.argv[1:2] == ["_daemon"]:
+    # the long-lived helper must have its stdout/stderr proxies in place BEFORE any cct module is
+    # imported: a default argument `out=sys.stdout` binds at import time (see daemon.Switch)
+    from cct import daemon
+
+    daemon.install_streams()
+
+from cct.cli import main  # noqa: E402
+
+sys.exit(main())

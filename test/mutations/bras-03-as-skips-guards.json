@@ -1,0 +1,14 @@
+{
+  "id": "bras-03-as-skips-guards",
+  "unit": "BRANCH-AS",
+  "kind": "removal",
+  "file": "cct/branch.py",
+  "old": "    if as_name:\n        from .resolve import SpawnArgs, guard_new_name\n\n        guard_new_name(cfg, world, bname, SpawnArgs(force_new=force_new))\n",
+  "new": "    if False:\n        from .resolve import SpawnArgs, guard_new_name\n\n        guard_new_name(cfg, world, bname, SpawnArgs(force_new=force_new))\n",
+  "tests": [
+    "test/test_bras.py::test_ba_02_a_near_miss_name_refuses_before_any_fork",
+    "test/test_bras.py::test_ba_02b_a_former_name_refuses"
+  ],
+  "note": "the near-miss and former-name guards never run for an --as name.",
+  "after": "    return bname"
+}

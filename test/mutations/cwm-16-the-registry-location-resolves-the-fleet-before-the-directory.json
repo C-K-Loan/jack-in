@@ -1,0 +1,13 @@
+{
+ "id": "cwm-16-the-registry-location-resolves-the-fleet-before-the-directory",
+ "unit": "CWM",
+ "kind": "removal",
+ "file": "cct/registry.py",
+ "old": "    try:\n        return orgs.project_dir(cfg, repo)  # what every caller can measure, fleet or no fleet\n    except CctError:\n        pass\n    if fleet:\n        try:\n            return orgs.project_dir(cfg, repo, fleet=fleet)  # nothing on disk yet: the hint\n        except CctError:\n            pass\n    return legacy",
+ "new": "    try:\n        return orgs.project_dir(cfg, repo, fleet=fleet)\n    except CctError:\n        return legacy",
+ "tests": [
+  "test/test_cwm.py::test_cwm_30_one_location_is_resolved_one_way_by_callers_that_hold_different_inputs"
+ ],
+ "note": "KIND=removal: with the fleet consulted FIRST, a name that is a fleet of one org and a directory in another resolves two ways -- the write (which passes a fleet) lands in the fleet's org, the repo-keyed reads (which cannot) look in the directory's and find nothing, and a stray empty directory is created beside it. One such name live today, `user-test-vm` (reviewer C2).",
+ "after": ""
+}

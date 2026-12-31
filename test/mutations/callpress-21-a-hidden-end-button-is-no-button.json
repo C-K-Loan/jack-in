@@ -1,0 +1,13 @@
+{
+  "id": "callpress-21-a-hidden-end-button-is-no-button",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "        except Refused:\n            pass\n        found.append(name)\n",
+  "new": "        except Refused:\n            continue\n        found.append(name)\n",
+  "tests": [
+    "test/test_call_press.py::test_a_voice_call_that_is_still_on_refuses_the_start"
+  ],
+  "note": "What cannot be read counts as shown.",
+  "after": "    return found"
+}

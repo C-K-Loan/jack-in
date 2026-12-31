@@ -1,0 +1,13 @@
+{
+  "id": "pts-10-the-face-s-human-pending-refusal-is-not-a-ledger-bounce",
+  "unit": "HTY",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "        if e.reason == \"human-pending\":\n",
+  "new": "        if False:  # mutant: the race refusal is an ordinary rc 3\n",
+  "tests": [
+    "test/test_pts.py::test_pts_07_pty_inject_keeps_r1_s_discriminator_and_maps_the_pen_s_refusals"
+  ],
+  "note": "A human byte landing between the probe and the write makes the FACE refuse; that is the same human-draft class and must mark the ledger the same way. PTS-07 pins bounce_reason.",
+  "after": "            err = _bounced(e, \"human-draft\")"
+}

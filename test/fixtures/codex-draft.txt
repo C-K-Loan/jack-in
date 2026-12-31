@@ -1,0 +1,10 @@
+# SYNTHETIC capture: a half-typed HUMAN DRAFT on the codex composer. No real pane was opened for
+# this file; the layout is copied from the REAL captures test/fixtures/codex-busy-misread.txt
+# (IDLE section) and dash/tests/fixtures/codex-idle-prompt-row.ansi. What it pins: the draft sits
+# on the prompt row right after the `›` glyph, and the status rows the engine paints BELOW it
+# (`<model> <effort> · <cwd> · <brief>`, `← for agents · ? for shortcuts`) are furniture, never
+# in-box content — reading them as one made every idle codex pane `input_busy`.
+  Worked for 5s • 8:16 PM
+› fix the flaky test in test_snd
+  gpt-5.5 medium · ~/Agent/example-project
+  ← for agents · ? for shortcuts

@@ -1,0 +1,4 @@
+# C:\ProgramData\ssh\administrators_authorized_keys is NOT used: boxrpc is not an admin. Put ONE line in
+# C:\Users\boxrpc\.ssh\authorized_keys (the key itself comes from your secret store at deploy time, never from git):
+# from= pins the cell host (LAN + tailnet address; replace both example addresses); restrict turns off forwarding, pty, agent, X11, rc.
+from="192.0.2.14,100.64.0.14",restrict,command="@DATA@\boxd\rpc.cmd" ssh-ed25519 AAAA...REPLACED-AT-DEPLOY boxrpc@cct-boxproxy

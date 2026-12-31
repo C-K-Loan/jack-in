@@ -1,0 +1,13 @@
+{
+  "id": "kill-10-an-unmapped-kill-keeps-the-status-record",
+  "unit": "KILL",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    status.drop(cfg, name, \"\")\n",
+  "new": "",
+  "tests": [
+    "test/test_kill_unmapped.py::test_kill_06_the_human_kills_an_unmapped_session"
+  ],
+  "note": "GRW: a killed session leaves no open items behind.",
+  "after": "    print(f\"cct: killed session '{name}' (it had no cct mapping)\", file=sys.stderr)"
+}

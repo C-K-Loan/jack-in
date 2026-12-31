@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "id": "q-7b2e90",
+  "kind": "q",
+  "from": "demo-master",
+  "identifier": "demo-master",
+  "fleet": "demo-app",
+  "host": "host-a",
+  "text": "merge order: RC first or the split PRs?",
+  "artifacts": [],
+  "on": "human",
+  "status": "answered",
+  "answer": "RC first",
+  "ts": "2026-11-04T08:40:00Z",
+  "closed_ts": "2026-11-04T09:01:30Z"
+}

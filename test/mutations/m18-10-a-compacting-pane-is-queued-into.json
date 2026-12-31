@@ -1,0 +1,13 @@
+{
+  "id": "m18-10-a-compacting-pane-is-queued-into",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "queue_busy and state == \"cooking\" and not _compacting(obs, fr.scroll if fr else None)",
+  "new": "queue_busy and state == \"cooking\"",
+  "tests": [
+    "test/test_bfq.py::test_bfq_04_a_compacting_pane_is_still_waited_for"
+  ],
+  "note": "A compacting pane swallows the payload and the Enter (REVIVE-WAIT): never queued into.",
+  "after": ""
+}

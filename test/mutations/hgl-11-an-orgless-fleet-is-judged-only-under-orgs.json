@@ -1,0 +1,13 @@
+{
+  "id": "hgl-11-an-orgless-fleet-is-judged-only-under-orgs",
+  "unit": "HGL",
+  "kind": "removal",
+  "file": "cct/sandbox.py",
+  "old": "            views.append((\"\", fleet))  # in no org yet: launched outside every org folder too",
+  "new": "            pass",
+  "tests": [
+    "test/test_sandbox.py::test_sbx_20_a_fleet_in_no_org_is_judged_on_its_own_too"
+  ],
+  "note": "An agent of a fleet in no org can start outside every org folder, where only the fleet row counts.",
+  "after": ""
+}

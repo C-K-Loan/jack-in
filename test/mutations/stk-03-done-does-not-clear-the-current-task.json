@@ -1,0 +1,13 @@
+{
+  "id": "stk-03-done-does-not-clear-the-current-task",
+  "kind": "removal",
+  "file": "cct/status.py",
+  "old": "        changes: dict[str, Any] = dict.fromkeys(_TASK_FIELDS, \"\")\n",
+  "new": "        changes: dict[str, Any] = {}\n",
+  "tests": [
+    "test/test_stk.py::test_stk_03_done_appends_history_and_clears_current"
+  ],
+  "note": "--done would append the history row and LEAVE the task current, so the next --done appends it again: a closed task keeps being reported as in-flight and the history grows a duplicate per call.",
+  "after": "        if done:",
+  "unit": "SET-TASK"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "tfr-05-top-never-prefetches",
+  "unit": "PERF",
+  "kind": "widening",
+  "file": "cct/framed.py",
+  "old": "        got = self._tmux.frames(names)\n",
+  "new": "        got = None\n",
+  "tests": [
+    "test/test_tfr.py::test_tfr_14_top_prefetch_seeds_every_row_from_one_batch_and_the_rest_fall_back"
+  ],
+  "note": "One exec per row again.",
+  "after": "        for name, fr in (got or {}).items():"
+}

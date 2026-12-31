@@ -1,0 +1,13 @@
+{
+  "id": "pud-25-a-readable-mapping-vouches-for-a-damaged-one",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "        elif m is not None or os.path.exists(mapping_mod.path(v, name)):\n",
+  "new": "        elif False:\n",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_48_no_key_goes_to_a_pane_that_may_be_private"
+  ],
+  "note": "A planted mapping would make the host's damaged one a known agent.",
+  "after": "            out.add(UNPLACED)"
+}

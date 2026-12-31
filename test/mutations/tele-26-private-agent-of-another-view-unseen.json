@@ -1,0 +1,13 @@
+{
+  "id": "tele-26-private-agent-of-another-view-unseen",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "    agents, broken = _host_listing(cfg)  # every view of the host, not only the caller's",
+  "new": "    agents, broken = [(n, m) for n, m in _everyone(cfg) if m], []",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_a_private_agent_only_in_a_second_view_closes_its_folder"
+  ],
+  "note": "a private agent registered in another view leaves its folder open"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "db-30-a-stale-litestream-is-not-hard",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "        if why:",
+  "new": "        if False:",
+  "tests": [
+    "test/test_db.py::test_db_31_status_reports_role_seq_age_queue_and_hard_findings"
+  ],
+  "note": "A Litestream replica older than the stale bound means the service is down and the primary is unbacked: HARD, rc 3, naming the unit.",
+  "after": ""
+}

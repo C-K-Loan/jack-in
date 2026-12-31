@@ -1,0 +1,13 @@
+{
+  "id": "vfy-20-a-hold-is-labelled-delivered-queued-on-the-bus",
+  "unit": "VFY",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    status = _HELD if held else _POPPED if popped else (_QUEUED if queued else _UNCONFIRMED)\n",
+  "new": "    status = _QUEUED if queued else _UNCONFIRMED  # mutant: the row never says held\n",
+  "tests": [
+    "test/test_vfy.py::test_vfy_19_a_held_socket_line_is_reported_held_not_delivered"
+  ],
+  "note": "The rc alone is not the surface: the bus row is what the dash, the rate metric and every from/to reader see. VFY-19 pins status=held-by-inbound-gate on the row.",
+  "after": "    outbox.close(  # rc as the code below returns it: HELD 8, QUEUED 0 (M18), else 5"
+}

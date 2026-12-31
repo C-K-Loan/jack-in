@@ -1,0 +1,30 @@
+{
+  "id": "term-02-rc-discarded-again",
+  "unit": "SND-TERM",
+  "kind": "removal",
+  "file": "cct/tmuxctl.py",
+  "hunks": [
+    {
+      "old": "    def send_literal(self, name: str, text: str) -> bool:",
+      "new": "    def send_literal(self, name: str, text: str) -> None:",
+      "after": ""
+    },
+    {
+      "old": "        return self.run(\"send-keys\", \"-t\", pane_target(name), \"-l\", \"--\", text).returncode == 0",
+      "new": "        self.run(\"send-keys\", \"-t\", pane_target(name), \"-l\", \"--\", text)",
+      "after": ""
+    }
+  ],
+  "old": "",
+  "new": "",
+  "tests": [
+    "test/test_term.py::test_term_02_the_outcome_is_returned_not_discarded"
+  ],
+  "note": "TWO HUNKS - the signature and the return are one guard. Discarding the rc is what turned a refused keystroke into a LOST brief nobody could see: lifecycle unlinks before delivering, so a caller blind to the failure has already destroyed the text.",
+  "inert_hunks": {
+    "0": {
+      "kind": "COVERED-BY-ANOTHER-GATE",
+      "why": "hunk 0 is the return-type annotation: enforced by mypy --strict in the fast leg, not by tests. Measured - flipping `-> bool` to `-> None` yields two errors, tmuxctl.py (No return value expected) and lifecycle.py at the CALL SITE (does not return a value). Coverage lives elsewhere; this is not absence."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "secstore-12-the-delivery-forgets-the-callers-question",
+  "unit": "SECSTORE",
+  "kind": "removal",
+  "file": "cct/handoff.py",
+  "old": "if not (asked or payloadgate",
+  "new": "if not (payloadgate",
+  "tests": [
+    "test/test_handoff.py::test_hof_09c_a_queued_row_keeps_the_callers_question"
+  ],
+  "note": "The retrier has its own environment; the row carries the question.",
+  "after": ".real_secrets_wanted(cfg.env)):"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "idn-54-a-name-from-the-pane-variable-is-believed",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    if not claim and prov == provenance_mod.ENV_ASSERTED:\n        claim = sender  # TMUX_PANE is the caller's to set: a name from it is a claim too\n",
+  "new": "",
+  "tests": [
+    "test/test_idn.py::test_idn_46g_a_name_from_the_pane_variable_is_a_claim"
+  ],
+  "note": "No --from and no CCT_SEND_ORIGIN: a name that comes from TMUX_PANE alone was never compared with the process tree.",
+  "after": "    if tree is None or not claim or (prov == provenance_mod.ESTABLISHED and not tree):"
+}

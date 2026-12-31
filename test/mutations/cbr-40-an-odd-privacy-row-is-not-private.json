@@ -1,0 +1,13 @@
+{
+  "id": "cbr-40-an-odd-privacy-row-is-not-private",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/cellbrowser.py",
+  "old": "value.get(\"on\") is not False:",
+  "new": "value.get(\"on\") is True:",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_40_who_may_be_watched"
+  ],
+  "note": "What cannot be understood counts as private.",
+  "after": ""
+}

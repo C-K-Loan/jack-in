@@ -1,0 +1,25 @@
+# SYNTHETIC: made-up content in the layout of Vibe 3.2.3's idle composer after one message
+
+  ⡠⣒⠄  ⡔⢄⠔⡄   Mistral Vibe v3.2.3
+ ⢸⠸⣀⡔⢉⠱⣃⡢⣂⡣  sample model · sample plan
+  ⠉⠒⠣⠤⠵⠤⠬⠮⠆   Type /help for more
+
+
+
+> You are agent-a, a sample
+──────────────────────────────────────────────────────────────────────────────
+
+  Ready
+
+
+> [from agent-b] please answer with the one word pong, this is a sample
+──────────────────────────────────────────────────────────────────────────────
+
+  pong
+
+
+                                                                       ⌕ sample
+────────────────────────────────────────────────────────────────────────────────
+>
+────────────────────────────────────────────────────────────────────────────────
+← /work                                                        9% ctx 6.3k/71.1k

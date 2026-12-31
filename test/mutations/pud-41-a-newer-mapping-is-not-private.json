@@ -1,0 +1,13 @@
+{
+  "id": "pud-41-a-newer-mapping-is-not-private",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "    except CctError:  # written by a newer cct\n        return True\n",
+  "new": "    except CctError:  # written by a newer cct\n        return False\n",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_48_no_key_goes_to_a_pane_that_may_be_private"
+  ],
+  "note": "The digest and the corpus would show a private agent whose mapping a newer cct wrote.",
+  "after": "    if m is None:"
+}

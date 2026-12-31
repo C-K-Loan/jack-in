@@ -1,0 +1,13 @@
+{
+  "id": "sorg-04-target-state-not-stamped",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "        target_state=target_state,\n        typed_ts=typed_ts,\n        confirm=outcome,\n        provenance=prov,\n        receipt=ptyhost.receipt_text(receipt) if receipt else \"\",\n    )",
+  "new": "        typed_ts=typed_ts,\n        confirm=outcome,\n        provenance=prov,\n        receipt=ptyhost.receipt_text(receipt) if receipt else \"\",\n    )",
+  "tests": [
+    "test/test_snd.py::test_snd_01_02_idle_delivery_and_invariant_forward"
+  ],
+  "note": "The field NOTHING CAN RECONSTRUCT LATER, dropped from the success row. Without target_state, 'delivered to an idle_bg pane' is not countable and the IDLE-BG unit has no numerator - the first probe landed on a pane that was plain idle and therefore proved nothing. Its AIM is pinned separately by test_snd_12, which sends --high over a live turn and requires 'cooking', so a hardcoded 'idle' fails there while a missing field fails here.  RE-AIMED 2026-10-20 (IDN): the ladder became ancestry-primary and this arm's anchor moved with the code it pins. The BEHAVIOUR is unchanged, so the arm was re-aimed rather than retired. The row gained a provenance field; target_state is still the one dropped. RE-AIMED 2026-10-23: build order E inserted `typed_ts=typed_ts,` INSIDE this anchor, between target_state and confirm. The anchor spanned both lines, so an insertion BETWEEN them took it to 0 matches -- the insertion-inside-an-anchor class GR-03 exists for, and the fourth such drift in this lane. The mutation is unchanged in meaning: it still drops exactly its own field. RE-AIMED 2026-11-09 (#112 PR-3): the pen's `receipt=...` line was inserted INSIDE this anchor, after provenance and before the closing paren -- the same insertion-inside-an-anchor class; the anchor now spans the receipt line too. The mutation is unchanged in meaning: it still drops exactly its own field.",
+  "unit": "SEND-ORIGIN",
+  "after": ""
+}

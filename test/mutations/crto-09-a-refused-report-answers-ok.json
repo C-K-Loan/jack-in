@@ -1,0 +1,13 @@
+{
+  "id": "crto-09-a-refused-report-answers-ok",
+  "unit": "CRTO",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "return 502, f\"refused\\t{why}\"",
+  "new": "return 200, \"accepted\\t\"",
+  "tests": [
+    "test/test_cellreport.py::test_cr_15_without_the_key_or_the_account_config_nothing_is_sent"
+  ],
+  "note": "The cell would believe that somebody was told.",
+  "after": ""
+}

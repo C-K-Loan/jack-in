@@ -1,0 +1,13 @@
+{
+  "id": "m18-05-an-expired-ticket-blocks-again",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/throttle.py",
+  "old": "            if stale or not _pid_alive(int(pid)):",
+  "new": "            if not _pid_alive(int(pid)):",
+  "tests": [
+    "test/test_cov_unit.py::test_an_expired_ticket_of_a_live_pid_is_ignored"
+  ],
+  "note": "A hung (alive) sender would block the queue forever instead of for at most CCT_SEND_LOCK_TIMEOUT.",
+  "after": ""
+}

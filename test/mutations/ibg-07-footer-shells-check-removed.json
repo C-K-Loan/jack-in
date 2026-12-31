@@ -1,0 +1,13 @@
+{
+  "id": "ibg-07-footer-shells-check-removed",
+  "kind": "removal",
+  "file": "cct/engines.py",
+  "old": "            if any(m in ln for m in busy_marks):\n                if not _FOOTER_SHELLS.search(ln):\n                    return \"cooking\"\n                footer_busy = True",
+  "new": "            if any(m in ln for m in busy_marks):\n                footer_busy = True",
+  "tests": [
+    "test/test_ibg.py::test_ibg_08_a_busy_footer_naming_no_background_task_is_the_turn"
+  ],
+  "note": "THE REGRESSION THIS UNIT ALMOST SHIPPED. Without the shell-count check the footer's marker is deferred even when the footer names NO background task, so a pane with no background shells that is merely STREAMING TEXT reads deliverable: there is no spinner row during text output, and send types into a live turn. prod got that case right by treating the footer as decisive, so the arm restores a defect that the fix for the opposite bug introduced. Measured support: of every busy-footer capture on this fleet with no shell count, 4 carried a spinner and 2 carried 'waiting for api response', none were idle.",
+  "unit": "IDLE-BG",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cwm-05-rename-scans-the-root-one-level-deep-again",
+  "unit": "CWM",
+  "kind": "removal",
+  "file": "cct/rename.py",
+  "old": "    for path in registry.all_paths(cfg):",
+  "new": "    for path in [registry.path(cfg, r) for r in os.listdir(cfg.agent_root)]:",
+  "tests": [
+    "test/test_rlk.py::test_rlk_21_rename_and_fleet_membership_reach_the_org_depth"
+  ],
+  "note": "KIND=removal: `cct rename` goes back to listing the root one level deep, which since the reorg sees ORG FOLDERS where it expects projects. Measured: 60 registry inodes of 103 reached, 73 agents left under their old name (reviewer F3).",
+  "after": ""
+}

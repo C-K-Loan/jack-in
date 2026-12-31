@@ -1,0 +1,13 @@
+{
+  "id": "callswitch-11-a-foreign-voice-is-fine",
+  "unit": "CALLSWITCH",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into",
+  "old": "        return \"feed\"\n",
+  "new": "        return None\n",
+  "after": "    if any(s.pid is None and not s.ours for s in all_):",
+  "tests": [
+    "test/test_call_into.py::test_a_call_is_held"
+  ],
+  "note": "another program speaks to the session as the caller."
+}

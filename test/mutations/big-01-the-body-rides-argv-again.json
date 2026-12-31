@@ -1,0 +1,14 @@
+{
+  "id": "big-01-the-body-rides-argv-again",
+  "unit": "BIG",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "        \"load-buffer\", \"-b\", buf, \"-\", SEP, \"paste-buffer\", \"-p\", \"-d\", \"-b\", buf,\n        \"-t\", pane_target(name), stdin=text,\n",
+  "new": "        \"set-buffer\", \"-b\", buf, text, SEP, \"paste-buffer\", \"-p\", \"-d\", \"-b\", buf,\n        \"-t\", pane_target(name),  # mutant: the body back on argv\n",
+  "tests": [
+    "test/test_big.py::test_big_01_a_forty_kilobyte_body_is_delivered_whole",
+    "test/test_big.py::test_big_02_inject_feeds_the_body_over_stdin_never_argv"
+  ],
+  "note": "set-buffer carries the body on ARGV, which tmux 3.4 refuses from ~20 000 chars (measured) and which every same-host user can read in ps. The 40 KB delivery and the stdin pin both go red.",
+  "after": "    )  # fmt: skip"
+}

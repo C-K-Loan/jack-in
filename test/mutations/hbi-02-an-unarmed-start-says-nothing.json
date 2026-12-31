@@ -1,0 +1,13 @@
+{
+  "id": "hbi-02-an-unarmed-start-says-nothing",
+  "kind": "removal",
+  "file": "cct/heartbeat.py",
+  "old": "        print(\n            f\"cct heartbeat: WARNING \u2014 the beater (pid {child.pid}) did not register its \"\n            f\"identity within {cfg.hb_arm_wait:g}s. It may still be starting, or its identity \"\n            f\"file could not be written. Starting anyway; until it registers, cct cannot prove \"\n            f\"that pid is ours, so a replacement will neither kill it nor clear its row.\",\n            file=sys.stderr,\n        )",
+  "new": "        pass  # mutant: the unarmed row is written in silence",
+  "tests": [
+    "test/test_hb.py::test_hb_22b_an_unarmed_beater_is_recorded_loudly_never_refused"
+  ],
+  "note": "The residue the wait cannot close: _register_hb_token is best-effort BY DESIGN (suppresses OSError, returns None), so a child can live unarmed for its whole life and the bound then expires on every start. A row that is not proof of an armed beater must SAY so, or the operator learns nothing and the next UNMANAGED refusal looks like a new bug.",
+  "unit": "HBI",
+  "after": ""
+}

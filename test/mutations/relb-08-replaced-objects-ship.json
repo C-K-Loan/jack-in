@@ -1,0 +1,13 @@
+{
+  "id": "relb-08-replaced-objects-ship",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "scripts/build_pyz.py",
+  "old": "    env[\"GIT_NO_REPLACE_OBJECTS\"] = \"1\"",
+  "new": "    env.pop(\"\", None)",
+  "after": "",
+  "tests": [
+    "test/test_release_build.py::test_the_id_and_the_bytes_are_those_of_this_checkout"
+  ],
+  "note": "git replace changes the bytes behind the id"
+}

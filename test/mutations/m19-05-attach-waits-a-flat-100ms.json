@@ -1,0 +1,13 @@
+{
+  "id": "m19-05-attach-waits-a-flat-100ms",
+  "unit": "M19",
+  "kind": "widening",
+  "file": "cct/control.py",
+  "old": "                select.select([self.fd], [], [], min(0.1, max(0.0, deadline - time.monotonic())))\n                self.pump(0)",
+  "new": "                self.pump(0.1)",
+  "tests": [
+    "test/test_fr3.py::test_fr3_14_the_attach_greeting_is_taken_the_moment_it_arrives"
+  ],
+  "note": "the greeting must not cost a flat 100 ms.",
+  "after": ""
+}

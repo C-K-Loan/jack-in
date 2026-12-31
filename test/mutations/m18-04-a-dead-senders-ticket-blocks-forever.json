@@ -1,0 +1,13 @@
+{
+  "id": "m18-04-a-dead-senders-ticket-blocks-forever",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/throttle.py",
+  "old": "            if stale or not _pid_alive(int(pid)):",
+  "new": "            if stale:",
+  "tests": [
+    "test/test_cov_unit.py::test_a_dead_senders_ticket_never_blocks_and_is_swept"
+  ],
+  "note": "Without the liveness test a sender killed mid-queue wedges every later send to that pane until the lock timeout.",
+  "after": ""
+}

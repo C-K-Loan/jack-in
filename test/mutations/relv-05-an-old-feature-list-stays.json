@@ -1,0 +1,13 @@
+{
+  "id": "relv-05-an-old-feature-list-stays",
+  "unit": "RELV",
+  "kind": "removal",
+  "file": "cct/remote.py",
+  "old": "    _PEER_FEATURES.pop(host, None)  # an answer",
+  "new": "    # an answer",
+  "tests": [
+    "test/test_rmt.py::test_rmt_11_an_answer_without_features_clears_the_old_list"
+  ],
+  "note": "A downgraded peer would be sent verbs it does not know.",
+  "after": " without features must not keep the old list"
+}

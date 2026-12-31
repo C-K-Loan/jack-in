@@ -1,0 +1,13 @@
+{
+  "id": "hdl-04-headless-is-headless-existing",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "    if not mapping_mod.finish_paneless(cfg, name) and name in registry.all_agent_names(cfg)",
+  "new": "    if (not mapping_mod.finish_paneless(cfg, name) and name in registry.all_agent_names(cfg)) and False",
+  "tests": [
+    "test/test_headless.py::test_hd_02_register_refusals"
+  ],
+  "note": "REMOVAL: the guard `not mapping_mod.finish_paneless(cfg, name) and name in registry.all_agent_names(cfg)` never fires, so its refusal is skipped.",
+  "after": ":"
+}

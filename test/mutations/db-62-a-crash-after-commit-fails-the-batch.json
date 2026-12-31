@@ -1,0 +1,13 @@
+{
+  "id": "db-62-a-crash-after-commit-fails-the-batch",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    except Exception as e:  # noqa: BLE001 -- whatever it is, the batch stands",
+  "new": "    except ZeroDivisionError as e:  # mutant",
+  "tests": [
+    "test/test_dbq_commit.py::test_a_step_that_fails_after_commit_does_not_fail_the_batch"
+  ],
+  "note": "What follows COMMIT cannot turn an applied batch into a failed hop.",
+  "after": ""
+}

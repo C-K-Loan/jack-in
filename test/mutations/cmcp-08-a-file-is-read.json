@@ -1,0 +1,13 @@
+{
+  "id": "cmcp-08-a-file-is-read",
+  "unit": "CMCP",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "now = time.strftime(",
+  "new": "open(\"/etc/hostname\").close()\n    now = time.strftime(",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_05_it_touches_its_one_socket_and_no_file_or_process"
+  ],
+  "note": "the tool reads files of the call host",
+  "after": "\"%Y-%m-%dT%H:%M:%SZ\", time.gmtime())"
+}

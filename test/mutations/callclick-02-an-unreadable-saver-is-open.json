@@ -1,0 +1,13 @@
+{
+  "id": "callclick-02-an-unreadable-saver-is-open",
+  "unit": "CALLCLICK",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-into-press",
+  "old": "    if (said or \"\").strip() != \"(false,)\":",
+  "new": "    if \"true\" in (said or \"\"):",
+  "after": "",
+  "tests": [
+    "test/test_call_into_press.py::test_no_click[<lambda>-the screensaver does not answer]"
+  ],
+  "note": "no answer must count as locked."
+}

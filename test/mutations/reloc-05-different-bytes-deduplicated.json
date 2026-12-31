@@ -1,0 +1,13 @@
+{
+  "id": "reloc-05-different-bytes-deduplicated",
+  "unit": "RELOC",
+  "kind": "widening",
+  "file": "cct/relocate.py",
+  "old": "if not os.path.isfile(dst) or not filecmp.cmp(src, dst, shallow=False):",
+  "new": "if not os.path.isfile(dst):",
+  "tests": [
+    "test/test_relocate.py::test_reloc_03_collision_preflight_changes_nothing"
+  ],
+  "note": "Same-name differing files must refuse without discarding either copy.",
+  "after": ""
+}

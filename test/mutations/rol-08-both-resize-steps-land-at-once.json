@@ -1,0 +1,13 @@
+{
+  "id": "rol-08-both-resize-steps-land-at-once",
+  "unit": "ROL",
+  "kind": "removal",
+  "file": "cct/ptyhost.py",
+  "old": "            self._renudge = time.monotonic() + RENUDGE\n",
+  "new": "            self._renudge = 0.0  # mutant: no second step is ever scheduled\n            _set_winsize(self.master, rows, cols)\n",
+  "tests": [
+    "test/test_rol.py::test_rol_07_a_respawned_pane_gets_its_modes_back_and_a_repaint_it_can_see"
+  ],
+  "note": "Two resizes in one go are one SIGWINCH on an unchanged size: claude repaints nothing and the pane stays blank.",
+  "after": "            self._repaint_due = self._renudge + REPAINT_WAIT"
+}

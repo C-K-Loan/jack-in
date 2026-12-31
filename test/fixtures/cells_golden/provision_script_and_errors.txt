@@ -1,0 +1,32 @@
+#!/bin/sh
+# container runner for org 'acme-lab', from `cct org provision-runner acme-lab --script`.
+# Run ONCE as the operator (it uses sudo); safe to re-run. cct itself never runs sudo.
+set -eu
+cd /  # sudo -u keeps this cwd and the cell user cannot enter your home
+
+echo '== 1/2: one'
+true
+
+echo '== 2/2: two '"'"'quoted'"'"''
+false
+
+echo '== done: probing'
+cct org provision-runner acme-lab --probe
+
+#!/bin/sh
+# container runner for org 'acme-lab', from `cct org provision-runner acme-lab --fleet kiln --script`.
+# Run ONCE as the operator (it uses sudo); safe to re-run. cct itself never runs sudo.
+set -eu
+cd /  # sudo -u keeps this cwd and the cell user cannot enter your home
+
+echo '== 1/2: one'
+true
+
+echo '== 2/2: two '"'"'quoted'"'"''
+false
+
+error 2: cct org provision-runner: refusing to emit the image-build step from <REPO>/etc: it is not the deployed tree (<BASE>/agents/cct/cct-prod). Run the deployed cct (`cd <BASE>/agents/cct/cct-prod && bin/cct ...`).
+error 1: cct: usage: cct org provision-runner <org> [--fleet <fleet>] [--probe | --script | --teardown]
+error 1: cct: usage: cct org provision-runner <org> [--fleet <fleet>] [--probe | --script | --teardown]
+error 1: cct: usage: cct org provision-runner <org> [--fleet <fleet>] [--probe | --script | --teardown]
+error 1: cct org provision-runner: '0000000000000000000000000000000000000000' does not make a Linux user name

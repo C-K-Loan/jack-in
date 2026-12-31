@@ -1,0 +1,13 @@
+{
+  "id": "frp-10-updated-by-goes-stale",
+  "unit": "FRP",
+  "kind": "widening",
+  "file": "cct/fleetreport.py",
+  "old": "    rep.pop(\"updated_by\", None)  # says who wrote LAST: never carried over\n",
+  "new": "",
+  "tests": [
+    "test/test_frp.py::test_frp_30_only_that_fleets_manager_writes_its_card"
+  ],
+  "note": "A kept updated_by names a writer of an older version.",
+  "after": "    if updated_by:"
+}

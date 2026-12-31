@@ -1,0 +1,13 @@
+{
+  "id": "lost-01-the-revive-refusal-comes-after-the-row",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "        _revive_check(target, m)  # the last refusal that needs no wait: a refused send has no row\n",
+  "new": "",
+  "tests": [
+    "test/test_lost_send.py::test_lost_01_a_send_the_revive_would_refuse_leaves_no_row"
+  ],
+  "note": "A refused send would leave a journal file (and, killed there, a row the replayer types).",
+  "unit": "LOST-SEND",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "chain-05-guard-does-not-exclude-the-asker",
+  "unit": "FORK-COMPACT",
+  "kind": "widening",
+  "file": "cct/resolve.py",
+  "old": "    owner = live_owner_of_uuid(world, res.uuid, exclude=name)",
+  "new": "    owner = live_owner_of_uuid(world, res.uuid)",
+  "tests": [
+    "test/test_chain.py::test_chain_09_the_owner_resolving_its_own_conversation_is_not_blocked"
+  ],
+  "note": "Over-refusal: a rolled session could never be resumed by its OWN name again, so the guard bricks exactly what it protects.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbm-03-relocate-cas-group",
+  "unit": "DBM",
+  "kind": "removal",
+  "file": "cct/dbmappings.py",
+  "old": "        elif args.get(\"strict\"):\n            raise db.RefusedError(f\"{rec['name']!r} changed cwd or conversation during relocate\")",
+  "new": "        elif False:\n            raise db.RefusedError(f\"{rec['name']!r} changed cwd or conversation during relocate\")",
+  "tests": [
+    "test/test_dbmappings.py::test_dbm_10_atomic_group_cwd_refuses_partial_apply"
+  ],
+  "note": "A concurrent cwd change must refuse the entire group, including earlier members.",
+  "after": ""
+}

@@ -1,0 +1,29 @@
+
+[38;5;174m ▐[48;5;16m▛███▜[49m▌[39m   [1mClaude Code[0m[39m[49m [38;5;246mv2.1.300[39m
+[38;5;174m▝▜[48;5;16m█████[49m▛▘[39m  [38;5;246mSample model · sample plan[39m
+[38;5;174m  ▘▘ ▝▝  [39m  [38;5;246m/tmp/x[39m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[38;5;244m────────────────────────────────────────────────────────────────────────────────────
+[39m❯ [from agent-b@host-a] up report keeps a steady shape for this test and noth
+  from a live pane because each word was picked from a short neutral list the
+  finished and wrote its summary to the scratch folder while the next check read
+  row in order so that the made up report keeps a steady shape for this tes
+  here comes from a live pane because each word was picked from a short neutrals
+  step finished and wrote its summary to the scratch folder while the next che
+  sample row in order so that the made up report keeps a stea
+[38;5;244m────────────────────────────────────────────────────────────────────────────────────
+[39m  [38;5;220m⏵⏵ auto mode on[38;5;246m (shift+tab to cycle)[39m

@@ -1,0 +1,13 @@
+{
+  "id": "mbr-16-a-mistral-key-has-no-owner",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if provider == \"mistral\" and base == \"mistral\":",
+  "new": "    if provider == \"mistral\":",
+  "after": "",
+  "tests": [
+    "test/test_membership.py::test_mbr_37_an_outsider_never_gets_a_private_fleets_key"
+  ],
+  "note": "A per-fleet Mistral key is as private as the OpenRouter one; --project alone selects it without changing the fleet."
+}

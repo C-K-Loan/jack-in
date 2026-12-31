@@ -1,0 +1,3 @@
+cct adopt [<uuid|title> --as <name> [--i-quit-it] | --self --as <name> [--fleet <f>]]
+  bring an unmanaged session under cct
+[exit 0]

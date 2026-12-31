@@ -1,0 +1,13 @@
+{
+  "id": "cm-02-a-half-done-move-skips-the-membership-check",
+  "unit": "CM",
+  "kind": "removal",
+  "file": "cct/rename.py",
+  "old": "    now = prior or mapping_mod.load(cfg, new) or {}",
+  "new": "    now = prior or {}",
+  "tests": [
+    "test/test_calls_adopt.py::test_a_half_done_move_is_judged_again"
+  ],
+  "note": "A move that stopped half way is judged by the fleet of the mapping it has now, as the first run is (rev-sec FIX 4.2).",
+  "after": "  # a run that stopped half way is judged too"
+}

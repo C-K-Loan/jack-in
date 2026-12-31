@@ -1,0 +1,11 @@
+{"ts": "2026-07-10T10:00:00Z", "from": "demo-manager", "to": "demo-dev", "project": "demo", "priority": "normal", "kind": "send", "text": "a short status question"}
+{"ts": "2026-07-10T10:00:01Z", "from": "demo-manager", "to": "demo-dev", "project": "demo", "priority": "high", "kind": "send", "text": "please look at this sample first"}
+{"ts": "2026-07-10T10:00:02Z", "from": "demo-manager", "to": "demo-dev", "project": "demo", "priority": "high", "kind": "dm", "text": "sample question? → pick one"}
+{"ts": "2026-07-10T10:00:03Z", "from": "demo-manager", "to": "demo-dev", "project": "demo", "priority": "normal", "kind": "dm", "text": "a made-up note with an em dash — and an emoji 🚨"}
+{"ts": "2026-07-10T10:00:04Z", "from": "demo-manager", "to": "demo-dev", "project": "demo", "priority": "high", "kind": "dm", "text": "a longer made-up note, only here to give the row some width in the file"}
+{"ts": "2026-07-10T10:00:05Z", "from": "demo-manager", "to": "demo-dev", "project": "demo", "priority": "normal", "kind": "send", "text": "sample answer from the other side"}
+{"ts": "2026-07-10T10:00:06Z", "from": "demo-manager", "to": "demo-dev", "project": "demo", "priority": "normal", "kind": "reap", "text": "idle 14460s → reaped"}
+{"ts": "2026-07-10T10:00:07Z", "from": "demo-manager", "to": "demo-dev", "project": "demo", "priority": "normal", "kind": "restart", "text": "session restarted (engine=claude)"}
+{"ts": "2026-07-10T10:00:08Z", "from": "demo-manager", "to": "demo-dev", "project": "demo", "priority": "high", "kind": "resume_fallback", "text": "dropped uuid=abc; started fresh"}
+{"ts": "2026-07-10T10:00:09Z", "from": "demo-manager", "to": "demo-dev", "project": "demo", "priority": "normal", "kind": "broadcast", "text": "sample call"}
+{"ts": "2026-07-10T10:00:10Z", "from": "demo-manager", "to": "demo-dev", "project": "demo", "priority": "normal", "kind": "broadcast", "text": "sample call"}

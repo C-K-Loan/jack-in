@@ -1,0 +1,13 @@
+{
+  "id": "ibg-02-spinner-guard-removed",
+  "kind": "removal",
+  "file": "cct/engines.py",
+  "old": "            window = rows[max(0, i - _SPINNER_WINDOW) : i]\n            if footer_busy and any(_is_active_spinner(r) for r in window):\n                return \"cooking\"",
+  "new": "            pass",
+  "tests": [
+    "test/test_ibg.py::test_ibg_02_a_cooking_pane_is_still_cooking_in_every_shape"
+  ],
+  "note": "MY OWN FIRST IMPLEMENTATION, which test_dlg_09 caught. Claude keeps the input box drawn and EMPTY while a turn runs, so a cooking pane and an idle-bg one are identical in prompt and footer; without the spinner row to separate them, send types into a mid-turn session and double-queues. The arm restores exactly that. RE-ANCHORED 2026-10-05 when the predicate gained its positional window: the previous anchor named rows[:i] and stopped resolving, which mutate.py reported as SKIP rather than as a pass. An arm whose anchor my own edit stranded is the ANCHOR_STALE case from the chain unit, and the reason --record-context is run before a gate instead of after it.",
+  "unit": "IDLE-BG",
+  "after": ""
+}

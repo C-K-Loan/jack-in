@@ -1,0 +1,4 @@
+cct sweep [--apply] [--json]
+  dry-run (or --apply) reap of leaked dmypy daemons, test orphans and test tmux servers
+usage: cct sweep [--apply] [--json]
+[exit 0]

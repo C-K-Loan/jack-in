@@ -1,0 +1,13 @@
+{
+  "id": "callears-08-a-proxy-gets-the-sound",
+  "unit": "CALLEARS",
+  "kind": "widening",
+  "file": "dash/voiceclient.py",
+  "old": "(_DIRECT.open if to else urllib.request.urlopen)",
+  "new": "urllib.request.urlopen",
+  "tests": [
+    "test/test_calls_ears.py::test_a_call_keeps_to_the_address_it_checked"
+  ],
+  "note": "The sound goes through the environment's proxy.",
+  "after": "(req, timeout=VOICE_PREVIEW_TIMEOUT_S if preview else VOICE_TIMEOUT_S) as r:"
+}

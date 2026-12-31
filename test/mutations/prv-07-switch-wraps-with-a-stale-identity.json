@@ -1,0 +1,13 @@
+{
+  "id": "prv-07-switch-wraps-with-a-stale-identity",
+  "unit": "PRV",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        m = m if m.get(\"cct_uuid\") else mapping.set_fields(cfg, name)",
+  "new": "        m = m",
+  "tests": [
+    "test/test_prv.py::test_prv_04_in_place_switch_uses_default_and_persists_mode"
+  ],
+  "note": "A pre-v2 mapping gains a canonical id on the later account write; wrapping its old id leaves the new face unreachable by send.",
+  "after": ""
+}

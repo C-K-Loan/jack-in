@@ -1,0 +1,13 @@
+{
+  "id": "reloc-16-unready-pane-accepted",
+  "unit": "RELOC",
+  "kind": "widening",
+  "file": "cct/relocate.py",
+  "old": "if eng.ready_marker in pane:",
+  "new": "if True:",
+  "tests": [
+    "test/test_relocate.py::test_reloc_11_verification_observes_pane_and_refuses_failure"
+  ],
+  "note": "A pane containing only loading text is not a verified resumed session.",
+  "after": ""
+}

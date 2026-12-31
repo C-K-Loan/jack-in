@@ -1,0 +1,13 @@
+{
+  "id": "wed-09-consumed-inflight-mail-is-wedged",
+  "unit": "WED",
+  "kind": "removal",
+  "file": "cct/wedge.py",
+  "old": "    return bool(events and events[-1][1:] == (\"remove\", \"absorbed_mid_turn\"))",
+  "new": "    return False",
+  "tests": [
+    "test/test_wedge.py::test_wed_04_parked_and_inflight_inbound"
+  ],
+  "note": "An absorbed in-flight payload is already consumed; its leftover sender journal must not alarm.",
+  "after": ""
+}

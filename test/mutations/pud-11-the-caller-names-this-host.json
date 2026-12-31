@@ -1,0 +1,13 @@
+{
+  "id": "pud-11-the-caller-names-this-host",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "*(v.host_label for v in _known(cfg).host)}",
+  "new": "cfg.host_label}",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_42_the_caller_cannot_make_another_hosts_agent_a_local_one"
+  ],
+  "note": "CCT_HOST=<another host> would place its agents by the local ones of the same name.",
+  "after": ""
+}

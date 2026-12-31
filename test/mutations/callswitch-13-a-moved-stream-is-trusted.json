@@ -1,0 +1,13 @@
+{
+  "id": "callswitch-13-a-moved-stream-is-trusted",
+  "unit": "CALLSWITCH",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-into",
+  "old": "        if key in self.moved or pactl(",
+  "new": "        if pactl(",
+  "after": "f\"move-{kind}\", str(s.index), s.home()) is None:",
+  "tests": [
+    "test/test_call_into.py::test_a_stream_that_does_not_stay_moved_is_muted_until_the_desk"
+  ],
+  "note": "it goes back to the room each time."
+}

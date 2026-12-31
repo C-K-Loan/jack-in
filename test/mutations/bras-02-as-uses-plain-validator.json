@@ -1,0 +1,13 @@
+{
+  "id": "bras-02-as-uses-plain-validator",
+  "unit": "BRANCH-AS",
+  "kind": "widening",
+  "file": "cct/branch.py",
+  "old": "        names.validate_spawn_name(bname, what=\"branch name (--as)\", test_mode=cfg.test_mode)\n",
+  "new": "        names.validate_name(bname, what=\"branch name (--as)\")\n",
+  "tests": [
+    "test/test_bras.py::test_ba_02e_a_reserved_name_refuses"
+  ],
+  "note": "WIDENING: an operator-chosen --as name gets the plain validator, so the RES-27 reserved-name refusal stops firing.",
+  "after": "    else:"
+}

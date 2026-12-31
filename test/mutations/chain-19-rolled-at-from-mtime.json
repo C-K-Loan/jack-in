@@ -1,0 +1,13 @@
+{
+  "id": "chain-19-rolled-at-from-mtime",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "        rec: dict[str, Any] = {\"uuid\": cur, \"rolled_at\": marker[1] if marker else \"\"}",
+  "new": "        rec: dict[str, Any] = {\"uuid\": cur, \"rolled_at\": str(os.path.getmtime(jf))}",
+  "tests": [
+    "test/test_chain.py::test_chain_23_the_real_genuine_rolls_are_followed"
+  ],
+  "note": "mtime is whenever the file was last touched, not when it rolled. Measured on the real pair: d4e980ab's mtime is 227s NEWER than the successor it rolled into, so mtime reports the roll as happening after the thing it caused. Non-empty either way, which is why the test asserts the REAL timestamp and not merely truthiness.",
+  "unit": "FORK-COMPACT-ROLLOVER",
+  "after": ""
+}

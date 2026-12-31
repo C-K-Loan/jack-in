@@ -1,0 +1,7 @@
+# live (0) 🐧 — tmux server not running (reboot?); 1 session(s) restorable with cct <name>
+# dormant (2) — resume: cct <name>
+  ○ {P}alpha-dev             2d  {ROOT}
+  ○ {P}bravo-dev             3d  {ROOT}
+# adoptable (1) — most recent first
+  ○ {P}charlie-adopt         5d  {ROOT}
+[exit 0]

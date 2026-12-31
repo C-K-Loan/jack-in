@@ -1,0 +1,13 @@
+{
+  "id": "fhf-15-the-whole-file-is-materialised",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "    for raw in rfh:",
+  "new": "    for raw in rfh.read().splitlines(keepends=True):  # mutant: the whole file in memory",
+  "tests": [
+    "test/test_fhf.py::test_fhf_15_the_copy_streams_instead_of_materialising_the_file"
+  ],
+  "note": "The old shape, reduced to one line. Measured by the reviewer on a real 21.3 MB / 11,033-row transcript: read-splitlines-map-join peaked at 263 MB RSS, ~12x the file, in a command agents run on a box at load 25; a 40 MB parent would want half a gigabyte. Pinned with tracemalloc (deterministic for pure-Python allocation) at a quarter of the file, ~48x below the old ratio, so it reds on materialising and not on allocator noise.",
+  "unit": "FHF-FIXES",
+  "after": ""
+}

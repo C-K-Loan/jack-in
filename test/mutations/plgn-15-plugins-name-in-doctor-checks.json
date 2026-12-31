@@ -1,0 +1,13 @@
+{
+  "id": "plgn-15-plugins-name-in-doctor-checks",
+  "unit": "PLGN",
+  "kind": "removal",
+  "file": "cct/plugins.py",
+  "old": "        if name in DOCTOR_CHECKS",
+  "new": "        if (name in DOCTOR_CHECKS) and False",
+  "tests": [
+    "test/test_plg.py::test_plg_27_add_doctor_check_refuses_shadow_and_double_names"
+  ],
+  "note": "REMOVAL: the guard `name in DOCTOR_CHECKS` never fires, so `raise CctError( f\"cct: plugin '{self.plugin}' doctor check '{name}' is already registered\" f\" (by another plugin or a do` is skipped.",
+  "after": ":"
+}

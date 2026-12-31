@@ -1,0 +1,13 @@
+{
+  "id": "flt-20-register-writes-back-without-the-entries-it-skipped",
+  "unit": "FLT",
+  "kind": "removal",
+  "file": "cct/registry.py",
+  "old": "        d[\"agents\"] = {**bad, **agents}  # an entry that is no row is skipped, never removed\n",
+  "new": "",
+  "after": "        write_json_atomic(reg, d, indent=2)",
+  "tests": [
+    "test/test_orgs_host.py::test_registering_over_a_bad_entry_reports_it_and_keeps_every_row"
+  ],
+  "note": "rev-sec 1226c: an entry that is no row is skipped for the use but must be written back; registering must never lose a row."
+}

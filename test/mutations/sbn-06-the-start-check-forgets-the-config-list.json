@@ -1,0 +1,13 @@
+{
+  "id": "sbn-06-the-start-check-forgets-the-config-list",
+  "unit": "SBN",
+  "kind": "removal",
+  "file": "plugins/sbie/sbiemain.py",
+  "old": "        closed=cfg.closed_root_files,\n",
+  "new": "",
+  "tests": [
+    "test/test_sbie_closed_root_files.py::test_the_names_are_added_to_every_box_and_the_start_check_wants_them"
+  ],
+  "note": "boxd would start on an ini that leaves the listed files open.",
+  "after": "    )"
+}

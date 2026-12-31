@@ -1,0 +1,13 @@
+{
+  "id": "exg-02-exitguard-status-in-401-403",
+  "unit": "EXG",
+  "kind": "removal",
+  "file": "cct/exitguard.py",
+  "old": "    if status in (401, 403)",
+  "new": "    if (status in (401, 403)) and False",
+  "tests": [
+    "test/test_exitguard.py::test_exg_03_a_401_freezes_without_echoing_the_key"
+  ],
+  "note": "REMOVAL: the guard `status in (401, 403)` never fires, so `return \"\", \"\", f\"control server refused the API key ({status})\"` is skipped.",
+  "after": ":"
+}

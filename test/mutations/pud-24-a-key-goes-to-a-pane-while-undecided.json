@@ -1,0 +1,13 @@
+{
+  "id": "pud-24-a-key-goes-to-a-pane-while-undecided",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "        if undecided(cfg):\n            return True\n",
+  "new": "        if False:\n            return True\n",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_48_no_key_goes_to_a_pane_that_may_be_private"
+  ],
+  "note": "The resume picker of a pane that may be private would be read and answered.",
+  "after": "        fleets = _fleets(cfg)"
+}

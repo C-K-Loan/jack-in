@@ -1,0 +1,13 @@
+{
+  "id": "tele-10-git-merged",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "    if there and not p[\"no_cwd\"]:",
+  "new": "    if False:",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_a_repository_on_the_target_is_not_merged"
+  ],
+  "note": "two repositories are mixed file by file"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "pgt-02-buried-assignment-in-a-benign-value",
+  "unit": "PGT",
+  "kind": "removal",
+  "file": "cct/payloadgate.py",
+  "old": "(_benign(found) and not self._buried(found)):",
+  "new": "_benign(found):",
+  "tests": [
+    "test/test_payloadgate.py::test_pgt_11_what_was_caught_before_is_still_caught"
+  ],
+  "note": "REMOVAL: `/etc/app/token=<token>` reads as a path as a whole, so the assignment inside it must be looked at before the value is skipped.",
+  "after": ""
+}

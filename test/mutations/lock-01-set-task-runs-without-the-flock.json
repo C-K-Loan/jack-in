@@ -1,0 +1,13 @@
+{
+  "id": "lock-01-set-task-runs-without-the-flock",
+  "kind": "removal",
+  "file": "cct/status.py",
+  "old": "    with lock:\n        prev = record(cfg, name, identifier)\n        if closing and not (prev.get(\"task\") or prev.get(\"ref\")):",
+  "new": "    if True:\n        prev = record(cfg, name, identifier)\n        if closing and not (prev.get(\"task\") or prev.get(\"ref\")):",
+  "tests": [
+    "test/test_stk.py::test_stk_16_both_verbs_read_and_write_inside_one_exclusive_lock"
+  ],
+  "note": "REVIEWER-FOUND SURVIVOR (cct-rev-lastact, PASS on b49b930..baf1f4d). 'ONE record neither verb wipes' rests on read-modify-write inside one exclusive flock; with the lock gone a manager's set-task --name and the agent's own end-of-turn agent-status interleave and one of them loses its half of the record - the exact field wipe the unit is named for, reintroduced through the concurrency door rather than the merge door. It survived the WHOLE suite before STK-16 existed.",
+  "unit": "LOCK-PIN",
+  "after": ""
+}

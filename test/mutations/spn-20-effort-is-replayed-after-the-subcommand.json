@@ -1,0 +1,13 @@
+{
+  "id": "spn-20-effort-is-replayed-after-the-subcommand",
+  "unit": "SPN",
+  "kind": "widening",
+  "file": "cct/engines.py",
+  "old": "            argv = list(self.command(cfg))\n            if model:\n                argv += [\"-m\", model]\n            if effort:\n                argv += [\"-c\", f\"model_reasoning_effort={effort}\"]\n            argv += list(self.yolo_flags if yolo else ())\n            argv += self._mcp_argv(cfg, mcp_config)\n            # a resume whose recorded cwd differs from the launch cwd (every moved agent) stops\n            # at \"1 continue / use session directory / always use ...\": nobody answers in a\n            # detached pane. cct launches in the cwd it MEANS: \"current\" (tui.resume_cwd).\n            argv += [\"-c\", \"tui.resume_cwd=current\"] * bool(session_id)\n            # --last = globally-newest codex session (no per-session id): two LIVE\n            # codex sessions can cross on resume. agy --continue shares this (below).\n            return argv + ([\"resume\", session_id] if session_id else [\"resume\", \"--last\"])",
+  "new": "            argv = list(self.command(cfg))\n            argv += list(self.yolo_flags if yolo else ())\n            argv += self._mcp_argv(cfg, mcp_config)\n            argv += [\"resume\", session_id] if session_id else [\"resume\", \"--last\"]\n            if model:\n                argv += [\"-m\", model]\n            if effort:\n                argv += [\"-c\", f\"model_reasoning_effort={effort}\"]\n            return argv",
+  "after": "",
+  "tests": [
+    "test/test_spn.py::test_spn_19_effort_is_validated_refused_and_replayed"
+  ],
+  "note": "KIND=widening: the flags are still EMITTED, so a presence check passes -- they just land AFTER the subcommand, where codex reads them as `resume`'s own arguments instead of as globals. Measured on codex-cli 0.163.0 that a global BEFORE the subcommand is semantically APPLIED (`codex -m gpt-5 doctor` reports gpt-5 against a gpt-6-astra baseline) and that an unknown global in that position is rejected rc 2, so position is the property rather than presence. That is why the test asserts both indices against the `resume` token: an `in argv` assertion passes on this mutant. NOTE TWO EARLIER VERSIONS OF THIS ARM SURVIVED. The first only reordered yolo_flags and left both globals before `resume`. The second appended them after the subcommand WITHOUT removing the original emission, so the argv carried each flag TWICE and `index()` found the correct early copy -- which is also why the test now counts occurrences before checking position. An arm that does not move the property is an arm that pins nothing while looking armed, which is why each one is driven rather than assumed."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "m19-09-popall-is-not-an-event",
+  "unit": "M19",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "popped = rec.get(\"operation\") == \"popAll\" and bool(out) and out[-1][1] == \"enqueue\"",
+  "new": "popped = False",
+  "tests": [
+    "test/test_fr3.py::test_fr3_18_popall_is_an_event_only_when_our_payload_was_the_held_one"
+  ],
+  "note": "a popAll of our queue is seen.",
+  "after": ""
+}

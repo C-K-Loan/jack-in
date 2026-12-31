@@ -1,0 +1,13 @@
+{
+  "id": "callswitch-15-a-caller-who-left-is-taken",
+  "unit": "CALLSWITCH",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into",
+  "old": "        if left(conn):  # it left while it waited for the last call's end\n            return conn.close()\n",
+  "new": "",
+  "after": "        why = H.switched_off() or self.switch.take()",
+  "tests": [
+    "test/test_call_into.py::test_a_caller_who_left_during_the_last_end_starts_no_call"
+  ],
+  "note": "the button on the desktop is pressed for nobody."
+}

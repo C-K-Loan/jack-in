@@ -1,0 +1,13 @@
+{
+  "id": "egb-03-egressbroker-not-listed",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    if not hits",
+  "new": "    if (not hits) and False",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_03_decide_none_allowlist_full"
+  ],
+  "note": "REMOVAL: the guard `not hits` never fires, so its refusal is skipped.",
+  "after": ":"
+}

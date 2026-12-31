@@ -1,0 +1,18 @@
+{
+  "id": "bras-01-as-ignored",
+  "unit": "BRANCH-AS",
+  "kind": "removal",
+  "file": "cct/branch.py",
+  "old": "    if as_name:\n        bname = names.slug(as_name)\n        names.validate_spawn_name(bname, what=\"branch name (--as)\", test_mode=cfg.test_mode)\n    else:\n",
+  "new": "    if False:\n        bname = names.slug(as_name)\n        names.validate_spawn_name(bname, what=\"branch name (--as)\", test_mode=cfg.test_mode)\n    else:\n",
+  "tests": [
+    "test/test_bras.py::test_ba_01_as_names_mapping_and_tmux_from_birth",
+    "test/test_bras.py::test_ba_01b_as_pins_the_in_tui_title_to_the_final_name",
+    "test/test_bras.py::test_ba_01c_topic_still_labels_the_fork",
+    "test/test_bras.py::test_ba_02_a_near_miss_name_refuses_before_any_fork",
+    "test/test_bras.py::test_ba_02d_the_64_char_cap_lands_on_the_final_name",
+    "test/test_bras.py::test_ba_04_the_one_liner_clone"
+  ],
+  "note": "--as is ignored and the derived <parent>-branch-<topic> name is minted instead.",
+  "after": "        bname = f\"{parent}-branch-{topic}\""
+}

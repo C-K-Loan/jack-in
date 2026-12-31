@@ -1,0 +1,9 @@
+# SYNTHETIC free-text AskUserQuestion: only the free row
+────────────────────────────────────────────────────────────────────────
+ ☐ Name
+
+What should the branch be called?
+
+❯ 1. Type something.
+
+Enter to select · ↑/↓ to navigate · Esc to cancel

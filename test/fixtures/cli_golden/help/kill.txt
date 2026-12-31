@@ -1,0 +1,3 @@
+cct kill <name> [--dry-run]
+  kill the tmux host, keep the mapping (resumable); --dry-run only says what would happen
+[exit 0]

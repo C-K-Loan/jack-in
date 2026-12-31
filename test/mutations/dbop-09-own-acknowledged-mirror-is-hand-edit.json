@@ -1,0 +1,13 @@
+{
+  "id": "dbop-09-own-acknowledged-mirror-is-hand-edit",
+  "unit": "DBOP",
+  "kind": "removal",
+  "file": "cct/dbstatus.py",
+  "old": "        if foreign and current != doc and not own and not force:",
+  "new": "        if foreign and current != doc and not force:",
+  "tests": [
+    "test/test_dbops.py::test_dbop_06_status_import_cannot_clobber_newer_primary_or_tombstone"
+  ],
+  "note": "An acknowledged own import mirror is safely replaced by newer DB truth without a false alert.",
+  "after": ""
+}

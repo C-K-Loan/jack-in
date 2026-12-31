@@ -1,0 +1,13 @@
+{
+  "id": "inb-03-the-titler-does-not-spawn-for-parked-mail",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        or inbox.has_mail(cfg, name)\n",
+  "new": "",
+  "tests": [
+    "test/test_inb.py::test_inb_02_a_revive_injects_the_backlog_chronologically"
+  ],
+  "note": "MEASURED, and the reason this clause exists at all: the surrounding condition does NOT fire on a plain resume (its first clause is False once resume_status=='resumed'), and for codex and opencode it never fires at all because set_title_line is '' and trust_prompt is ''. So without this the detached titler is never started on exactly the revive paths the drain exists for, and a `cct <name>` wake delivers nothing. The spec assumed the titler always runs; it does not. (#99: the OBX clause that follows this one has its own arm, obx-01; removing THIS clause must still kill on parked mail with NO stranded send, which is what INB-02 sets up.)",
+  "unit": "ON-WAKE-INBOX",
+  "after": "        # #99 OBX: a STRANDED send needs the titler for the same reason parked mail does. A"
+}

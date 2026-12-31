@@ -1,0 +1,13 @@
+{
+  "id": "db-17-an-oversize-snapshot-rides-inline",
+  "unit": "DB-122",
+  "kind": "widening",
+  "file": "cct/db.py",
+  "old": "        if len(body) <= INLINE_SNAPSHOT_MAX:",
+  "new": "        if True:",
+  "tests": [
+    "test/test_db.py::test_db_07b_apply_builds_no_snapshot_it_could_never_inline"
+  ],
+  "note": "Read-your-writes carries the snapshot in the apply trailer only while the primary is small (1 MiB); past that the write lands and the replica waits for a pull, instead of every write hauling the whole database.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callclick-16-an-old-lock-answer",
+  "unit": "CALLCLICK",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-into-press",
+  "old": "        return self.why or self.at < max(since, time.monotonic() - LOCK_OLD_S)",
+  "new": "        return self.why or self.at < since",
+  "after": "",
+  "tests": [
+    "test/test_call_into_press.py::test_an_old_answer_about_the_lock_is_none"
+  ],
+  "note": "the question about the lock hangs."
+}

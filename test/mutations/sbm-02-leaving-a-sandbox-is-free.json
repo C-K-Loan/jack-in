@@ -1,0 +1,13 @@
+{
+  "id": "sbm-02-leaving-a-sandbox-is-free",
+  "unit": "SBM",
+  "kind": "removal",
+  "file": "cct/membership.py",
+  "old": "    out += _unsandboxes(cfg, old, new, row)\n",
+  "new": "",
+  "tests": [
+    "test/test_membership.py::test_mbr_38_an_agent_cannot_leave_a_sandboxed_fleet"
+  ],
+  "note": "set-fleet, register, a spawn and move-fleet out of a sandboxed fleet pass again.",
+  "after": "    return out + _raised_limits(cfg, old, new, limit_row)"
+}

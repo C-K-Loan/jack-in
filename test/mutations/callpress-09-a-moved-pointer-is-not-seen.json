@@ -1,0 +1,13 @@
+{
+ "id": "callpress-09-a-moved-pointer-is-not-seen",
+ "unit": "CALLPRESS",
+ "kind": "removal",
+ "file": "etc/calls/cct-call-press",
+ "old": "            raise Refused(\"the pointer was moved\")",
+ "new": "            pass",
+ "tests": [
+  "test/test_call_press.py::test_a_hand_on_the_mouse_stops_the_click"
+ ],
+ "note": "The helper would fight a hand on the mouse.",
+ "after": ""
+}

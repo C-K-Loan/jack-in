@@ -1,0 +1,13 @@
+{
+  "id": "mcp-04-an-unknown-nested-key-reaches-argv",
+  "unit": "MCP",
+  "kind": "removal",
+  "file": "cct/mcp.py",
+  "old": "        if sub is None:\n            raise ValueError(\n",
+  "new": "        if sub is None:\n            continue  # mutant: unknown keys inside an object are dropped silently\n            raise ValueError(\n",
+  "tests": [
+    "test/test_mcp.py::test_mcp_01_every_tool_maps_to_the_exact_cli_argv"
+  ],
+  "note": "fleet_report takes nested objects; an unknown key inside one (a model inventing `eta`) must be a refusal the model reads, not a silently dropped field. MCP-01 drives roadmap:[{item, eta}] and expects ValueError.",
+  "after": "                f\"{tool}: unknown argument {key}.{k}\" if key else f\"{tool}: unknown argument {k!r}\""
+}

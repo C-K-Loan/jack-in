@@ -1,0 +1,13 @@
+{
+  "id": "pud-21-a-fleet-rename-replaces-the-lost-list",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/backupflag.py",
+  "old": "    \"\"\"\n    if privacy.undecided(cfg):\n        raise failed(\n            \"cct rename-fleet",
+  "new": "    \"\"\"\n    if False:\n        raise failed(\n            \"cct rename-fleet",
+  "tests": [
+    "test/test_backupflag.py::test_tp_92_no_fleet_is_renamed_while_the_list_is_lost"
+  ],
+  "note": "The rename writes a new settings store that names no fleet private.",
+  "after": ": refused: the settings store is missing or cannot be read, so nobody\""
+}

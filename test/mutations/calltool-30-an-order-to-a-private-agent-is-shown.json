@@ -1,0 +1,13 @@
+{
+  "id": "calltool-30-an-order-to-a-private-agent-is-shown",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/tools.py",
+  "old": "    return orders.listed(cfg, by, _visible(cfg), came)",
+  "new": "    return orders.listed(cfg, by, _mapped(cfg), came)",
+  "tests": [
+    "test/test_calls_tools.py::test_an_order_to_a_private_agent_is_like_one_to_nobody"
+  ],
+  "note": "An order to an agent that is private now is read out.",
+  "after": ""
+}

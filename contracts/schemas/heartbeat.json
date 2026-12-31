@@ -1,0 +1,12 @@
+{
+  "$comment": "<hb_dir>/<name>.json (CCT_HB_DIR, default <cct_dir>/heartbeats) as written by `cct heartbeat` (cct/heartbeat.py): the reminder loop's message and clock. Readers: acme /api/heartbeats + tmux_sessions.py, the dash HB column.",
+  "type": "object",
+  "required": ["message", "interval_s", "duration_s", "started_at"],
+  "properties": {
+    "message": {"type": "string"},
+    "interval_s": {"type": "integer", "minimum": 1},
+    "duration_s": {"type": "integer", "minimum": 0},
+    "started_at": {"type": "integer", "minimum": 0},
+    "expired_at": {"type": "integer", "minimum": 0}
+  }
+}

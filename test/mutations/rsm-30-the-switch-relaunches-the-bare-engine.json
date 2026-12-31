@@ -1,0 +1,13 @@
+{
+  "id": "rsm-30-the-switch-relaunches-the-bare-engine",
+  "unit": "RSM",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if supervised:\n",
+  "new": "    if False:  # mutant: an in-place switch drops the supervisor\n",
+  "tests": [
+    "test/test_rsm.py::test_rsm_30_switch_in_place_replays_the_pty_wrap_and_supersedes_the_old_pair"
+  ],
+  "note": "The in-place switch is a resume too. Without the wrap the respawned pane runs the engine directly; the old holder still shuts down (face lost, pane alive) but no new pen ever appears \u2014 RSM-30 waits for a record with a new token.",
+  "after": "        # #112 PR-2: an in-place switch of a pty session relaunches the FACE with a NEW token. The"
+}

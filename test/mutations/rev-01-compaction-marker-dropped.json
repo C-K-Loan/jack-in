@@ -1,0 +1,14 @@
+{
+  "id": "rev-01-compaction-marker-dropped",
+  "unit": "REVIVE-WAIT",
+  "kind": "removal",
+  "file": "cct/engines.py",
+  "old": "        busy_extra=(\"compacting conversation\",),",
+  "new": "        busy_extra=(),",
+  "tests": [
+    "test/test_rev.py::test_rev_01_a_compacting_row_is_busy_not_idle",
+    "test/test_rev.py::test_rev_02_a_compacting_resume_is_waited_out_and_delivered_once"
+  ],
+  "note": "THE CLASSIFIER GAP AS SHIPPED: a compacting pane reads IDLE, and since titler-guard idle is the SINGLE gate on every injection, so it pierces the whole allowlist and the payload is typed into a session that swallows it.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "mdl-07-a-relayed-switch-needs-no-sshd-ancestor",
+  "unit": "MDL",
+  "kind": "removal",
+  "file": "cct/modelswitch.py",
+  "old": "        if not provenance.under_root_sshd(ssh_parents, sshd):",
+  "new": "        if False:",
+  "tests": [
+    "test/test_mdl.py::test_mdl_05b_a_relayed_switch_must_have_an_sshd_ancestor"
+  ],
+  "note": "A hop relayed from another host must really have come over ssh. RE-ANCHORED after the Sonnet review (2026-12-21): the guard is now the ROOT-PARENT RULE — the sshd ancestor counts only when its own direct parent is the root-owned sshd (uid 0, /proc/<pid>/status), because comm and exe basename are attacker-chosen (an agent can exec a binary it named sshd itself). With the arm off, every routed shape (no sshd, the forged name-only ancestor, the user-owned sshd chain, the unreadable uid) is allowed, so mdl_05b's refusal legs go RED together.",
+  "after": ""
+}

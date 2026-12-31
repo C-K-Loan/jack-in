@@ -1,0 +1,13 @@
+{
+  "id": "cm-03-an-archived-old-name-comes-back-under-the-new-one",
+  "unit": "CM",
+  "kind": "removal",
+  "file": "plugins/calls/adopt.py",
+  "old": "    both = (name, *headless.old_call_names(name))\n",
+  "new": "    both = (name,)\n",
+  "tests": [
+    "test/test_calls_adopt.py::test_an_archived_old_name_is_not_brought_back_under_the_new_one"
+  ],
+  "note": "A press never brings back what the human archived, under either name (rev-sec FIX 4.3).",
+  "after": "    if gone := [n for n in both if headless.is_headless(mapping_mod.load_archived(cfg, n))]:"
+}

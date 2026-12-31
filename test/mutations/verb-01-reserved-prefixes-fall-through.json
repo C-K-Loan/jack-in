@@ -1,0 +1,13 @@
+{
+  "id": "verb-01-reserved-prefixes-fall-through",
+  "unit": "RES-29",
+  "kind": "widening",
+  "file": "cct/cli.py",
+  "old": "if not near and not first_run and not word.startswith(_VERB_PREFIXES):",
+  "new": "if not near and not first_run:",
+  "tests": [
+    "test/test_verbtrap.py::test_res_29_verb_traps_refuse_without_spawning[unstick]"
+  ],
+  "note": "The near-verb guard must refuse accidental verbs and honor explicit creation.",
+  "after": ""
+}

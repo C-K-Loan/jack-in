@@ -1,0 +1,13 @@
+{
+  "id": "callmem-19-the-style-problem-is-not-said",
+  "unit": "CALLMEM",
+  "kind": "removal",
+  "file": "plugins/calls/memory.py",
+  "old": "out[\"style_problem\"] = self.mask(str(got[\"problem\"]))[:200]",
+  "new": "pass",
+  "tests": [
+    "test/test_calls_memory.py::test_a_style_file_that_cannot_be_read_is_said_in_the_bundle"
+  ],
+  "note": "callmem-19-the-style-problem-is-not-said",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "legn-15-the-deploy-check-forgets-the-call-name",
+  "unit": "LEGN",
+  "kind": "removal",
+  "file": "scripts/human_label_check.py",
+  "old": "            if not own.get(\"CCT_CALL_NAME\"):\n                out.append(\"~/.cct/config has no CCT_CALL_NAME: set it to the call agent's name\")\n",
+  "new": "",
+  "tests": [
+    "test/test_legacy.py::test_the_deploy_check_wants_the_settings_and_a_usable_call_name"
+  ],
+  "note": "The call agent would silently become call-master.",
+  "after": "            if own.get(\"CCT_CALL_NAME\") in legacy.names(\"call_names\"):"
+}

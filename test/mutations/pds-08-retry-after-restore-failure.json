@@ -1,0 +1,13 @@
+{
+  "id": "pds-08-retry-after-restore-failure",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "            if receipt and receipt.get(\"draft_restored\") is False:\n                break  # recovery owns the held stream; no Enter or resend may interleave\n",
+  "new": "            pass  # mutant: enter/retry while draft recovery holds the stream\n",
+  "after": "            if outcome == QUEUED:",
+  "tests": [
+    "test/test_pds.py::test_pds_11_confirmed_delivery_with_restore_failure_is_rc5_and_never_a_retry"
+  ],
+  "note": "A restoration failure stops pane actions even if a verification attempt reports removal."
+}

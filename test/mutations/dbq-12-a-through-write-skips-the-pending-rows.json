@@ -1,0 +1,14 @@
+{
+  "id": "dbq-12-a-through-write-skips-the-pending-rows",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "            drain(cfg, store, out=out, exclude=own, wait=cfg.db_deadline or 10.0)",
+  "new": "            pass  # mutant",
+  "tests": [
+    "test/test_db.py::test_db_21_drain_ships_in_file_order_and_a_through_write_drains_first",
+    "test/test_db.py::test_db_20_through_unreachable_is_rc3_and_queue_returns_at_once"
+  ],
+  "note": "Order within a store: a through-write ships the store's pending rows FIRST, so a queued op never lands after a later one.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbbus-05-preview-journals-ops",
+  "unit": "DBBUS",
+  "kind": "widening",
+  "file": "cct/dbbus.py",
+  "old": "        tempfile.TemporaryFile(mode=\"w+t\", encoding=\"utf-8\")\n        if apply\n        else contextlib.nullcontext(None)",
+  "new": "        tempfile.TemporaryFile(mode=\"w+t\", encoding=\"utf-8\")",
+  "tests": [
+    "test/test_dbbus.py::test_dbbus_05_import_is_preview_first_bounded_and_preserves_extensions"
+  ],
+  "note": "Dry-run never queues an op.",
+  "after": ""
+}

@@ -1,0 +1,3 @@
+cct ls [--all [--unscoped] | --archived] [--json [--groups]] [--table|--plain] | --names [--json] | [--role r] [--active] [--host h] [--org o] [--fleet f]
+  list live + dormant + adoptable (all engines)
+[exit 0]

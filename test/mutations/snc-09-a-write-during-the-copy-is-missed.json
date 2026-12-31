@@ -1,0 +1,13 @@
+{
+  "id": "snc-09-a-write-during-the-copy-is-missed",
+  "unit": "SNC",
+  "kind": "removal",
+  "file": "cct/beneath.py",
+  "old": "_content(lstat(anchor, rel)) != closed",
+  "new": "closed == ()",
+  "tests": [
+    "test/test_cell_snapshot.py::test_snc_13_a_closed_db_written_during_the_copy_is_no_snapshot"
+  ],
+  "note": "a copy made while the db changed replaces the last good one",
+  "after": ":"
+}

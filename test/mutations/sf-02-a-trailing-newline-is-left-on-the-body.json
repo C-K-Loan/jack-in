@@ -1,0 +1,13 @@
+{
+  "id": "sf-02-a-trailing-newline-is-left-on-the-body",
+  "unit": "SEND-FILE",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "    body = body.rstrip(\"\\n\")",
+  "new": "    # strip removed: the file's trailing newline rides along",
+  "tests": [
+    "test/test_sf.py::test_sf_07_a_trailing_newline_does_not_cost_a_confirmed_delivery"
+  ],
+  "note": "REMOVAL: the file's trailing newline reaches the paste and SUBMITS during it, so the explicit Enter lands on an empty line and confirmation cannot prove the turn ran. MEASURED on a live pane: rc 5 DELIVERED-UNCONFIRMED with the newline, rc 0 without. The arm is worth having because the message still ARRIVES either way -- only the exit code differs, so no arrival-based assertion can kill this and SF-01's bus-row check cannot either. Unfixed it would also add a delivered-unconfirmed row per --file send, moving the numerator the dm fix's invariant protects.",
+  "after": ""
+}

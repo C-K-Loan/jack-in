@@ -1,0 +1,13 @@
+{
+  "id": "sbm-20-ssh-to-itself-is-a-hop",
+  "unit": "SBM",
+  "kind": "removal",
+  "file": "cct/isolation.py",
+  "old": "    return \"self\" if ours else \"relay\"\n",
+  "new": "    return \"relay\"\n",
+  "tests": [
+    "test/test_settings_cell_gate.py::test_scg_11_only_a_hop_from_another_host_is_the_relay"
+  ],
+  "note": "An agent on the primary runs `ssh localhost cct db apply --stdin`.",
+  "after": ""
+}

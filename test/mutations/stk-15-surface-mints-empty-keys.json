@@ -1,0 +1,13 @@
+{
+  "id": "stk-15-surface-mints-empty-keys",
+  "kind": "widening",
+  "file": "cct/fleet.py",
+  "old": "    fields = {k: rec[k] for k in keys if rec.get(k)}\n",
+  "new": "    fields = {k: rec.get(k, \"\") for k in keys}\n",
+  "tests": [
+    "test/test_stk.py::test_stk_15b_a_row_without_a_status_record_is_unchanged"
+  ],
+  "note": "CONTRACT-1 pin ii: external tools hard-fail on ls --json shape drift. Minting seven empty keys on every row changes the envelope for every session, including the bare ones that have no status record at all.",
+  "after": "    return privacy.blank(cfg, fields, (\"task\", \"ref\", \"title_cache\"), (name,))",
+  "unit": "SET-TASK"
+}

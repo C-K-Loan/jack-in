@@ -1,0 +1,13 @@
+{
+  "id": "callclick-11-the-button-stays-down",
+  "unit": "CALLCLICK",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-into-press",
+  "old": "                return begun == b\"d\"\n",
+  "new": "                return False\n",
+  "after": "        return False",
+  "tests": [
+    "test/test_call_into_press.py::test_dying_between_down_and_up_lets_go_the_button"
+  ],
+  "note": "the human's next move drags something."
+}

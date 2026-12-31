@@ -1,0 +1,13 @@
+{
+  "id": "callpress-03-no-new-chat",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "        press(screen, title, new, refs[\"newchat\"], still=chat.untouched, tol=NEWCHAT_TOL)\n",
+  "new": "        pass\n",
+  "tests": [
+    "test/test_call_press.py::test_a_call_starts_in_a_new_chat_and_never_types"
+  ],
+  "note": "A call would run in whatever chat is open.",
+  "after": "    except NotShown as e:"
+}

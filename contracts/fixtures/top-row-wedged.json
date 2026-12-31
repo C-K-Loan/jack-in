@@ -1,0 +1,20 @@
+[
+  {
+    "name": "wedged-worker",
+    "kind": "live",
+    "state": "wedged",
+    "engine": "claude",
+    "account": "b",
+    "fleet": "demo-app",
+    "tags": [
+      "master"
+    ],
+    "age": "3m",
+    "last_activity_epoch": 1793912345.5,
+    "cwd": "/home/user/Agent/demo-app",
+    "pid": 240311,
+    "rss_kb": 184320,
+    "host": "",
+    "uuid": "d1da210a-9fde-42df-9b0d-bf30b4a1c2d3"
+  }
+]

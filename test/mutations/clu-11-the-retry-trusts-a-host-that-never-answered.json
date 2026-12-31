@@ -1,0 +1,13 @@
+{
+  "id": "clu-11-the-retry-trusts-a-host-that-never-answered",
+  "unit": "CLU",
+  "kind": "widening",
+  "file": "cct/cluster.py",
+  "old": "    found, got = _ask_hosts(cfg, name, hosts)\n    others = [c for c in found if c.host != tried]\n",
+  "new": "    found, got = _ask_hosts(cfg, name, hosts)\n    found = claims(cfg, name, hosts=hosts)\n    others = [c for c in found if c.host != tried]\n",
+  "after": "    if not others:",
+  "tests": [
+    "test/test_clu.py::test_clu_19_a_stale_claimant_that_never_answered_is_not_retried"
+  ],
+  "note": "Re-anchored 2026-12-23: the retry now reads the claimants from the answers in hand (_ask_hosts), so the filter on answered hosts is structural. The mutation goes back to the slices on disk, which mix refreshed views with a stale one of a host that never answered: a refused hop would be re-aimed off a stale slice, on the one path allowed to retry at all."
+}

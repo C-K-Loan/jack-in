@@ -1,0 +1,13 @@
+{
+  "id": "callold-08-an-app-left-on-is-not-told",
+  "unit": "CALLOLD",
+  "kind": "removal",
+  "file": "plugins/calls/dash.py",
+  "old": "        if self.last.get(\"app_error\", NO_PRESS) != NO_PRESS:",
+  "new": "        if False:",
+  "tests": [
+    "test/test_calls_still_on.py::test_one_note_for_an_app_that_may_still_listen"
+  ],
+  "note": "The app may go on listening and nobody is told.",
+  "after": "  # it is always about the end press"
+}

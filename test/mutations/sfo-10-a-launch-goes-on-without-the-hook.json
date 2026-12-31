@@ -1,0 +1,13 @@
+{
+  "id": "sfo-10-a-launch-goes-on-without-the-hook",
+  "unit": "SFO",
+  "kind": "removal",
+  "file": "cct/inbound.py",
+  "old": "        raise CctError(\n            f\"cct: could not wire the Bash kill guard hook",
+  "new": "        return\n        raise CctError(\n            f\"cct: could not wire the Bash kill guard hook",
+  "tests": [
+    "test/test_inbound_accept.py::test_ia_05_malformed_settings_are_preserved_and_refuse_the_launch"
+  ],
+  "note": "One warning, and the agent ran unguarded.",
+  "after": " ({e}): refusing to start a claude agent\""
+}

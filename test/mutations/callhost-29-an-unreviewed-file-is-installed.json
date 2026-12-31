@@ -1,0 +1,13 @@
+{
+  "id": "callhost-29-an-unreviewed-file-is-installed",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/migrate-to-user.sh",
+  "old": "== \"$sum  -\" ]] || die",
+  "new": "== \"$sum  -\" ]] || echo",
+  "tests": [
+    "test/test_calls_migrate.py::test_only_reviewed_files_from_a_folder_of_root"
+  ],
+  "note": "A file an agent changed in the checkout would be installed as root's.",
+  "after": " \"$name is not the reviewed file\""
+}

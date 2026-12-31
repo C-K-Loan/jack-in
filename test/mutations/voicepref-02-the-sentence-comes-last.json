@@ -1,0 +1,13 @@
+{
+  "id": "voicepref-02-the-sentence-comes-last",
+  "unit": "VOICEPREF",
+  "kind": "widening",
+  "file": "plugins/calls/style.py",
+  "old": "got[\"style\"][:at] + said + got[\"style\"][at:]",
+  "new": "got[\"style\"] + said",
+  "tests": [
+    "test/test_voice_prefs.py::test_the_choice_comes_before_the_users_full_file"
+  ],
+  "note": "The bundle's cut drops the choice.",
+  "after": "}"
+}

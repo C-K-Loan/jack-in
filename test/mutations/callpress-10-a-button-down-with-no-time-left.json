@@ -1,0 +1,13 @@
+{
+ "id": "callpress-10-a-button-down-with-no-time-left",
+ "unit": "CALLPRESS",
+ "kind": "removal",
+ "file": "etc/calls/cct-call-press",
+ "old": "        raise Refused(\"no time left for a whole click\")",
+ "new": "        pass",
+ "tests": [
+  "test/test_call_press.py::test_no_button_goes_down_at_the_end_of_the_deadline"
+ ],
+ "note": "The deadline could leave the button pressed.",
+ "after": ""
+}

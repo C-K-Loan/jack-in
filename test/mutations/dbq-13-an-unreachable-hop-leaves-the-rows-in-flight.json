@@ -1,0 +1,13 @@
+{
+  "id": "dbq-13-an-unreachable-hop-leaves-the-rows-in-flight",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "        for op in ops:\n            _close(cfg, op[\"store\"], op[\"op_id\"], CLOSED_UNREACHABLE)",
+  "new": "        for op in ops:\n            pass  # mutant",
+  "tests": [
+    "test/test_db.py::test_db_20_through_unreachable_is_rc3_and_queue_returns_at_once"
+  ],
+  "note": "A through-write the primary never saw is closed `closed-unreachable` (the caller got rc 3 and owns the retry); left in flight it would be drained later behind the caller's back.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "pgg-03-an-unreadable-flag-passes",
+  "unit": "PGG",
+  "kind": "removal",
+  "file": "cct/transcriptpurge.py",
+  "old": "        return f\"cannot tell whether the fleet is private: {e}\"\n",
+  "new": "        return \"\"\n",
+  "tests": [
+    "test/test_backupflag.py::test_bf_32_an_unreadable_flag_refuses_the_human"
+  ],
+  "note": "A flag nobody can read must refuse the purge, never allow it.",
+  "after": "    return \"\" if private else \"the fleet is not private\""
+}

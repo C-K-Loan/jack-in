@@ -1,0 +1,13 @@
+{
+  "id": "rlk-08-the-in-place-switch-respawns-into-the-raw-mapping-cwd",
+  "unit": "RLK",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    world.tmux.respawn_pane(name, cmd, cwd=scwd)\n    mapping.set_fields(cfg, name, account=record, pty=supervised)",
+  "new": "    world.tmux.respawn_pane(name, cmd, cwd=m.get(\"cwd\") or cfg.agent_root)\n    mapping.set_fields(cfg, name, account=record, pty=supervised)",
+  "tests": [
+    "test/test_rlk.py::test_rlk_14_an_in_place_account_switch_is_a_launch_and_takes_the_same_gate"
+  ],
+  "note": "KIND=removal: `cct switch`'s in-place branch drops the gate and respawns the pane in whatever the mapping says, falling back to the bare root. This is the one launch that never calls create_session, so the choke point there does not cover it: the pane is respawned directly into a chmod a-w directory and the engine starts with nowhere to write.",
+  "after": ""
+}

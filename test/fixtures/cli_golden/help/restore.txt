@@ -1,0 +1,3 @@
+cct restore <fleet> | --tag <t> [--dry-run]
+  resume every dormant member of a fleet (one agent: `cct <name>`; after a crash: `cct recover`)
+[exit 0]

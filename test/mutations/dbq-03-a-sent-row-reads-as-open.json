@@ -1,0 +1,14 @@
+{
+  "id": "dbq-03-a-sent-row-reads-as-open",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "            rows[op_id][\"state\"] = OP_SENT",
+  "new": "            rows[op_id][\"state\"] = OP_OPEN  # mutant",
+  "tests": [
+    "test/test_db.py::test_db_19_queue_rows_open_before_the_hop_sent_before_it_closed_after",
+    "test/test_db.py::test_db_22_a_sent_row_whose_drainer_died_is_resent_and_found_never_doubled"
+  ],
+  "note": "`sent` is the state a killed drainer leaves; status and drain tell it from `open` by this field.",
+  "after": ""
+}

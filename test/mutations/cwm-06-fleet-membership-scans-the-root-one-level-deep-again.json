@@ -1,0 +1,13 @@
+{
+  "id": "cwm-06-fleet-membership-scans-the-root-one-level-deep-again",
+  "unit": "CWM",
+  "kind": "removal",
+  "file": "cct/rename.py",
+  "old": "    for reg in registry.all_paths(cfg):  # BOTH depths (F3): a depth-1 listing missed 43 of 103",
+  "new": "    for reg in [registry.path(cfg, r) for r in os.listdir(cfg.agent_root)]:",
+  "tests": [
+    "test/test_rlk.py::test_rlk_21_rename_and_fleet_membership_reach_the_org_depth"
+  ],
+  "note": "KIND=removal: `_fleet_members` under-reports membership for every agent recorded below an org folder, so `cct fleet rename` silently misses them.",
+  "after": ""
+}

@@ -1,0 +1,14 @@
+{
+  "id": "idn-21-the-ladder-takes-any-origin-again",
+  "unit": "IDN",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "    if prov == provenance.ESTABLISHED:\n        return name, SELF_RESOLVED\n",
+  "new": "    if name:  # mutant: a TMUX_PANE with a silent process tree is self again\n        return name, SELF_RESOLVED\n",
+  "tests": [
+    "test/test_idn.py::test_idn_22_no_claim_writes_a_record_whatever_folder_it_is_made_from",
+    "test/test_attr.py::test_attr_06_the_env_rung_labels_a_send_and_never_identifies_self"
+  ],
+  "note": "Only ESTABLISHED is self. The env pane is set by the caller and a silent process tree is one double fork away, so accepting any answered name lets an agent write another agent's status, task and registration. RE-AIMED: the cwd-validated origin rung this arm guarded is gone.",
+  "after": "    if name or self_origin(cfg):"
+}

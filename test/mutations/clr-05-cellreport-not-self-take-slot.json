@@ -1,0 +1,13 @@
+{
+  "id": "clr-05-cellreport-not-self-take-slot",
+  "unit": "CLR",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "            if not self.take_slot()",
+  "new": "            if (not self.take_slot()) and False",
+  "tests": [
+    "test/test_cellreport.py::test_cr_07_ten_an_hour_persisted_across_restarts"
+  ],
+  "note": "REMOVAL: the guard `not self.take_slot()` never fires, so `return 429, f\"refused\\tover {RATE_PER_HOUR} reports per hour\"` is skipped.",
+  "after": ":"
+}

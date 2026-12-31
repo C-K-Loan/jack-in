@@ -1,0 +1,13 @@
+{
+  "id": "dbsm-03-mirror-guard-confuses-false-and-zero",
+  "unit": "DBSM",
+  "kind": "removal",
+  "file": "cct/dbsmall.py",
+  "old": "return json.dumps(read_json(filename), sort_keys=True) == json.dumps(doc, sort_keys=True)",
+  "new": "return read_json(filename) == doc",
+  "tests": [
+    "test/test_dbsmall.py::test_dbsm_05_replica_pull_guards_typed_edits_and_off_store"
+  ],
+  "note": "A JSON type change is a hand edit even if Python says the two values are equal.",
+  "after": ""
+}

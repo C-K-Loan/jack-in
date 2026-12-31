@@ -1,0 +1,13 @@
+{
+  "id": "ckg-13-a-function-is-judged-where-it-is-written",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "            _Script(self, segs, self.seen, errexit=errexit).run()",
+  "new": "            pass",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "f() { git merge; }; cd checkout; f"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "reloc-18-old-prefix-still-selected",
+  "unit": "RELOC",
+  "kind": "widening",
+  "file": "cct/relocate.py",
+  "old": "if _under(new, old):",
+  "new": "if False:",
+  "tests": [
+    "test/test_relocate.py::test_reloc_24_symlink_destinations_within_old_prefix_refuse"
+  ],
+  "note": "A symlink permits an existing new directory lexically under old; accepting it keeps matching the old prefix and breaks idempotency.",
+  "after": ""
+}

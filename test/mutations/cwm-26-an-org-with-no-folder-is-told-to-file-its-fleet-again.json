@@ -1,0 +1,13 @@
+{
+  "id": "cwm-26-an-org-with-no-folder-is-told-to-file-its-fleet-again",
+  "unit": "CWM",
+  "kind": "removal",
+  "file": "cct/orgs.py",
+  "old": "    org = _org_of_fleet(cfg, fleet) if fleet else None\n    if org:\n        return f\"org {org!r} has no folder\", f\"cct org set-folder {org} <folder>\"\n",
+  "new": "",
+  "tests": [
+    "test/test_cwm.py::test_cwm_34_the_refusal_names_the_command_that_ends_this_failure"
+  ],
+  "note": "KIND=removal: this is the state before D1. A fleet whose org IS known and whose org has no folder is told to run `cct org add-fleet <Org> <fleet>`, which records a membership that already exists and changes nothing, so the operator pays a round trip to find out the advice was for a different failure. `cct org set-folder` is the one command that ends it, and it only became a command in #153.",
+  "after": "    if not fleet and not project:"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ckg-20-an-unparseable-line-is-allowed",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "            if self.concerned and self.names_git(text):",
+  "new": "            if False:",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "an unbalanced quote in a git command about the checkout must fail closed"
+}

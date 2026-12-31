@@ -1,0 +1,13 @@
+{
+  "id": "relb-12-a-skipped-plugin-folder-is-silent",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "scripts/build_pyz.py",
+  "old": "                if found.name not in names:",
+  "new": "                if not names:",
+  "after": "",
+  "tests": [
+    "test/test_release_build.py::test_all_plugins_are_the_ones_head_holds"
+  ],
+  "note": "an uncommitted plugin is left out without a word"
+}

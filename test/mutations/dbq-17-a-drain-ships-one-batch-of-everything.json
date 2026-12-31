@@ -1,0 +1,13 @@
+{
+  "id": "dbq-17-a-drain-ships-one-batch-of-everything",
+  "unit": "DB-122",
+  "kind": "widening",
+  "file": "cct/dbq.py",
+  "old": "    for i in range(0, len(rows), BATCH):",
+  "new": "    for i in range(0, len(rows), len(rows) or 1):",
+  "tests": [
+    "test/test_db.py::test_db_21_drain_ships_in_file_order_and_a_through_write_drains_first"
+  ],
+  "note": "Batches of 256: a 300-row backlog ships as 256 + 44 so one hop never carries an unbounded payload.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "egb-10-egressbroker-not-self-server-slots-acquire-blocking-f",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "        if not self.server.slots.acquire(blocking=False)",
+  "new": "        if (not self.server.slots.acquire(blocking=False)) and False",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_11_the_broker_cannot_be_made_to_grow"
+  ],
+  "note": "REMOVAL: the guard `not self.server.slots.acquire(blocking=False)` never fires, so `return self._refuse(503, \"too many connections\", \"\")` is skipped.",
+  "after": ":"
+}

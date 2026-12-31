@@ -1,0 +1,13 @@
+{
+  "id": "m22-11-the-guard-rereads-after-a-proven-empty-clear",
+  "unit": "M22",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    if not cleared and _draft_present(",
+  "new": "    if True and _draft_present(",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_a_proven_empty_clear_does_not_repeat_the_guards_read"
+  ],
+  "note": "the post-clear re-check ran after a proven-empty clear: two extra reads per send (M22 C).",
+  "after": ""
+}

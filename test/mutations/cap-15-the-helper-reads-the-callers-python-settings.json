@@ -1,0 +1,13 @@
+{
+  "id": "cap-15-the-helper-reads-the-callers-python-settings",
+  "unit": "CAP",
+  "kind": "removal",
+  "file": "scripts/cct_human_proof.py",
+  "old": "#!/usr/bin/python3 -I\n",
+  "new": "#!/usr/bin/env python3\n",
+  "tests": [
+    "test/test_humanproof.py::test_hp_41_helper_runs_isolated_from_the_callers_python_settings"
+  ],
+  "note": "Root must not import from the caller.",
+  "after": "\"\"\"cct_human_proof.py, installed as /usr/local/sbin/cct-human-proof by cct-master (root-owned)."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbs-03-stale-export-overwrites-pending",
+  "unit": "DBS",
+  "kind": "removal",
+  "file": "cct/dbstatus.py",
+  "old": "        if marker and not _outcome(con, marker[\"op\"]):",
+  "new": "        if False:",
+  "tests": [
+    "test/test_dbstatus.py::test_dbs_03_queue_before_network_and_pending_overlay_survives_stale_pull"
+  ],
+  "note": "Even forced mirror export cannot overwrite an unacknowledged local status.",
+  "after": ""
+}

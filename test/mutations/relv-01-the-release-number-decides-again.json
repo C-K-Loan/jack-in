@@ -1,0 +1,13 @@
+{
+  "id": "relv-01-the-release-number-decides-again",
+  "unit": "RELV",
+  "kind": "removal",
+  "file": "cct/remote.py",
+  "old": "    if isinstance(remote_v, PeerVersion) and RELAY_SEND_FEATURE in remote_v.features:",
+  "new": "    if False:",
+  "tests": [
+    "test/test_rmt.py::test_rmt_11_the_peer_feature_decides_not_the_release_number"
+  ],
+  "note": "A public 0.0.1 peer would lose sender names and long messages.",
+  "after": ""
+}

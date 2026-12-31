@@ -1,0 +1,13 @@
+{
+  "id": "sfo-05-the-launch-gate-does-not-ask-for-the-limits",
+  "unit": "SFO",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        isolate.prepare(scope_org, fleet)",
+  "new": "        pass",
+  "tests": [
+    "test/test_runner.py::test_run_20_the_launch_gate_refuses_before_anything_is_stopped"
+  ],
+  "note": "The gate is the only place the launch sets its limits.",
+  "after": ""
+}

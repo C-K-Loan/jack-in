@@ -1,0 +1,451 @@
+#!/usr/bin/python3 -I
+"""The call's sound, for one client at a time.
+
+Runs as the human's own user, as the dash and the desktop app do, in that user's systemd session
+(docs/CALLS-BRIDGE.md, "The audio service"). It owns both ends of a call on this computer:
+  - it listens on SOCK and answers only processes of its own user, which the kernel tells it
+    (SO_PEERCRED);
+  - the first client has the call; a second one is told that it is busy and gets no sound;
+  - what the client sends is played into the sink --mic, and what the sink --out plays goes back. It
+    knows these two names and nothing about the program that uses them: a desktop app and a
+    browser tab work the same;
+  - it starts the app's voice call in a new chat when a client comes (cct-call-press, every check of
+    its own; when that does not work, or it is not installed, the call is refused) and presses the
+    end button when the client leaves, for whatever reason: hung up, killed, stalled, the time
+    limit, calls switched off, this service stopped;
+  - the app's voice follows the chat on its screen, so the helper stays and watches that this is
+    still the chat the call began in. A piece of sound, in either direction, moves on only after an
+    "ok" to a question asked after the piece came. Any other answer, or none, HOLDS the call: the
+    sound stops at once, the client is told, the end button is pressed, and it does not come back.
+
+From the client: raw 48 kHz mono s16 sound. An end of file is the hang-up.
+To the client: records of one kind byte, a 2-byte big-endian length, and the payload. "A" is 20 ms
+of the same raw sound. "J" is a JSON object, each at most once:
+  {"app": "pressed", "limit_s"}     after the start press; no sound goes either way before it
+  (a start press that did not work sends only the last record: the call is refused)
+  {"held": why}                     at once when the call is held, before the end press
+  {"end": why, "app_error"?}                                          the last record
+
+It records nothing. The journal gets one line per start, end and refusal.
+"""
+
+import argparse
+import contextlib
+import fcntl
+import json
+import os
+import select
+import signal
+import socket
+import struct
+import subprocess
+import sys
+import time
+
+SOCK = "/run/cct-call/host/audio.sock"
+LIVE = "/run/cct-call/host/live"  # exists while a call is up; the dash shows it
+# The kill switch: calls run only while this file does not exist. On disk, so it survives a reboot.
+OFF = "/var/lib/cct-call/ask/off"  # `cct calls off` makes it, `cct calls on` removes it
+PRESS = "/usr/local/libexec/cct-call-press"
+PRESS_S = 20  # more than the press helper's own deadline (15 s)
+LIMIT_S = 3600  # the longest call
+STALL_S = 15  # a client that sends nothing, or takes nothing, for this long is gone
+POLL_S = 0.25  # how soon a kill switch, a limit or a stop is seen
+AUDIO = ["--format=s16le", "--rate=48000", "--channels=1", "--raw", "--latency-msec=20"]
+FRAME = 1920  # 20 ms
+QUEUE = 10 * FRAME  # sound waiting longer than 200 ms is dropped, so a call never falls behind
+F_SETPIPE_SZ = 1031  # fcntl.F_SETPIPE_SZ
+ASK_S = 0.1  # the app's screen is asked about at least this often, also when nobody speaks
+ASK_GAP_S = 0.02  # and at most this often: the length of one piece of sound
+ANSWER_S = 1  # no answer for this long holds the call
+# Why a call is held: the helper's word -> what is said. Never the helper's own text.
+HOLDS = {
+    "input": "somebody clicked or typed in the Claude app",
+    "title": "the title of the Claude app changed",
+    "window": "the window of the Claude app changed",
+    "silent": "the check of the app's screen gave no answer",
+    "ended": "the check of the app's screen stopped",
+    "odd": "the check of the app's screen gave a wrong answer",
+}
+
+
+def log(text):
+    print(f"cct-call-host: {text}", file=sys.stderr, flush=True)
+
+
+def there(path):
+    """Whether the name exists, a dangling link too. A folder that is missing or closed raises."""
+    os.stat(os.path.dirname(path))
+    try:
+        os.lstat(path)
+    except FileNotFoundError:
+        return False
+    return True
+
+
+def switched_off():
+    """Why no call may run (None = it may). A switch that cannot be read means off."""
+    try:
+        if not there(OFF):
+            return None
+    except OSError as e:
+        return f"cannot use the kill switch ({e.filename}: {e.strerror}), so calls are off"
+    return "calls are switched off (cct calls on)"
+
+
+# ---- the app's own call button
+def press(word):
+    """Start the press helper -> its process, or why it cannot run."""
+    try:
+        return subprocess.Popen(
+            [PRESS, word],
+            stdin=subprocess.PIPE,  # `start` answers on these two for as long as the call lasts
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            errors="replace",
+        )
+    except OSError as e:
+        return e
+
+
+def pressed(proc):
+    """Wait for a press -> {"app": pressed | refused | unknown, "app_error"?: why}."""
+    if isinstance(proc, FileNotFoundError):
+        return {"app": "refused", "app_error": "the press helper is not installed"}
+    if isinstance(proc, OSError):
+        return {"app": "refused", "app_error": f"the press helper cannot run: {proc.strerror}"}
+    try:
+        err = proc.communicate(timeout=PRESS_S)[1]
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.communicate()
+        return {"app": "unknown", "app_error": "the press helper did not finish"}
+    if proc.returncode == 0:
+        return {"app": "pressed"}
+    if proc.returncode in (1, 2):
+        why = (err.strip().splitlines() or ["the press helper gave no reason"])[-1][:200]
+        return {"app": "refused", "app_error": why}
+    return {"app": "unknown", "app_error": f"the press helper was cut off ({proc.returncode})"}
+
+
+# ---- one call
+class Call:
+    """The client's socket, the two sound tools and the start press, moved along by step()."""
+
+    def __init__(self, conn, args):
+        self.conn, self.out, self.mic = conn, bytearray(), bytearray()
+        self.new_mic, self.new_tap = bytearray(), bytearray()  # sound no "ok" has let through yet
+        self.cut = 0  # what is left to send of a record that went out in part
+        self.odd = b""  # half a sample, until its other half comes
+        self.t0 = self.heard = self.taken = time.monotonic()
+        self.tools = {}
+        conn.setblocking(False)
+        conn.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, QUEUE)
+        rec = ["parec", "-d", f"{args.out}.monitor", *AUDIO]
+        play = ["pacat", "-p", "-d", args.mic, *AUDIO]
+        quiet = {"stderr": subprocess.DEVNULL}
+        try:
+            self.tools["parec"] = subprocess.Popen(
+                rec, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, **quiet
+            )
+            self.tools["pacat"] = subprocess.Popen(
+                play, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, **quiet
+            )
+        except OSError:
+            self.silence()
+            raise
+        self.src, self.dst = self.tools["parec"].stdout, self.tools["pacat"].stdin
+        for pipe in (self.src, self.dst):
+            os.set_blocking(pipe.fileno(), False)
+        with contextlib.suppress(OSError):  # the kernel may refuse; then a little more sound waits
+            fcntl.fcntl(self.dst, F_SETPIPE_SZ, 2 * 4096)
+        self.start = press("start")
+        self.starting = True
+        self.no_voice = False  # the helper said that it clicked no voice button
+        self.said = b""  # an answer of the helper that is not whole yet
+        self.asked = None  # when the open question was asked, and how much sound it is about
+        self.last_ask = 0.0
+        self.held = None  # why the call is held
+
+    def record(self, kind, data):
+        self.out += struct.pack(">cH", kind, len(data)) + data
+
+    def tell(self, obj):
+        self.record(b"J", json.dumps(obj).encode())
+
+    def ears(self):
+        """What to wait for besides the client and the app's sound."""
+        return [] if isinstance(self.start, OSError) else [self.start.stdout]
+
+    def begun(self, now, readable):
+        """The start press, until the helper says "pressed" -> why the call is refused, or None."""
+        proc = self.start
+        if not isinstance(proc, OSError):
+            if proc.stdout in readable:
+                more = os.read(proc.stdout.fileno(), 4096)
+                self.said += more
+                if self.said == b"pressed\n":
+                    self.starting, self.said = False, b""
+                    self.tell({"app": "pressed", "limit_s": LIMIT_S})
+                    return None
+                if more and b"pressed\n".startswith(self.said):
+                    return None
+            elif now - self.t0 <= PRESS_S:
+                return None
+            else:
+                proc.kill()
+        self.starting = False
+        done = pressed(proc)
+        # Nothing shows that the app is in a new chat's voice call: no call, no tools
+        why = done.get("app_error", "the press helper is not the one this service needs")
+        self.no_voice = done["app"] == "refused"
+        look = "" if self.no_voice else " (look at the Claude app)"
+        return f"the call did not start: {why.removeprefix('cct-call-press: not pressed: ')}{look}"
+
+    def answered(self):
+        """The helper's word on the app's screen -> why the call must be held, or None."""
+        data = os.read(self.start.stdout.fileno(), 4096)
+        if not data:
+            return "ended"
+        self.said += data
+        if not self.said.endswith(b"\n"):
+            return None  # the rest must come before ANSWER_S is over
+        said, self.said = self.said[:-1].decode(errors="replace"), b""
+        if said != "ok" or self.asked is None:
+            return said if said in ("input", "title", "window") else "odd"
+        _, mic, tap = self.asked
+        self.asked = None
+        self.mic += self.new_mic[:mic]
+        del self.new_mic[:mic]
+        for at in range(0, tap, FRAME):
+            if len(self.out) < QUEUE:
+                self.record(b"A", self.new_tap[at : at + FRAME])
+        del self.new_tap[:tap]
+        return None
+
+    def ask(self, now):
+        """One question at a time, about the sound that is here now -> as answered()."""
+        if self.asked:
+            return "silent" if now - self.asked[0] > ANSWER_S else None
+        mic, tap = len(self.new_mic), len(self.new_tap) // FRAME * FRAME
+        if now - self.last_ask < (ASK_GAP_S if mic or tap else ASK_S):
+            return None
+        try:
+            os.write(self.start.stdin.fileno(), b"?")
+        except OSError:
+            return "ended"
+        self.asked, self.last_ask = (now, mic, tap), now
+        return None
+
+    def step(self, readable, writable):
+        """Move what can be moved -> why the call is over, or None."""
+        now = time.monotonic()
+        if self.starting:
+            if why := self.begun(now, readable):
+                return why
+        else:
+            self.held = self.answered() if self.start.stdout in readable else None
+            self.held = self.held or self.ask(now)
+            if self.held:
+                return f"held: {HOLDS[self.held]}. Call again for a new chat"
+        for name, tool in self.tools.items():
+            if tool.poll() is not None:
+                return f"the call sound stopped ({name} ended)"
+        try:
+            if self.conn in readable and not self.hear(now):
+                return "hung up"
+            if self.src in readable:
+                self.listen()
+            if self.dst in writable:
+                del self.mic[: os.write(self.dst.fileno(), self.mic)]
+            if self.conn in writable:
+                self.sent(self.conn.send(self.out))
+                self.taken = now
+        except BlockingIOError:
+            pass
+        except OSError as e:
+            return f"the connection broke ({e.strerror})"
+        if not self.out:
+            self.taken = now
+        if now - min(self.heard, self.taken) > STALL_S:
+            return "the dashboard stopped responding"
+        if now - self.t0 > LIMIT_S:
+            return f"the {LIMIT_S // 60} minute limit"
+        return None
+
+    def sent(self, n):
+        """`n` bytes of `out` went to the client."""
+        while n > self.cut:
+            n -= self.cut
+            del self.out[: self.cut]
+            self.cut = 3 + struct.unpack(">H", self.out[1:3])[0]
+        del self.out[:n]
+        self.cut -= n
+
+    def hear(self, now):
+        """The client's voice, to wait for an "ok". False = it hung up."""
+        data = self.conn.recv(65536)
+        if not data:
+            return False
+        self.heard = now
+        data = self.odd + data
+        whole = len(data) & ~1
+        self.odd = data[whole:]
+        room = max(0, QUEUE - len(self.mic) - len(self.new_mic)) & ~1
+        if not self.starting:
+            self.new_mic += data[: min(whole, room)]
+        return True
+
+    def listen(self):
+        """What the app says, to wait for an "ok"."""
+        data = os.read(self.src.fileno(), 65536)
+        self.new_tap += data
+        if self.starting:
+            del self.new_tap[: len(self.new_tap) & ~1]  # half a sample stays: its other half comes
+        extra = max(0, len(self.new_tap) - QUEUE) // FRAME * FRAME
+        del self.new_tap[QUEUE : QUEUE + extra]
+
+    def silence(self):
+        for tool in self.tools.values():
+            tool.kill()
+            tool.wait()
+            (tool.stdout or tool.stdin).close()
+
+    def finish(self, why):
+        """Stop the sound, press end, say why. The slot is taken until this is done."""
+        self.silence()
+        if self.held:  # the client must know before the end press, which can take PRESS_S
+            del self.out[self.cut :]  # sound it need not hear any more
+            self.tell({"held": why.removeprefix("held: ")})
+            self.flush()
+        if self.starting:
+            pressed(self.start)  # an end must not overtake a start; a watch ends with its stdin
+        elif not isinstance(self.start, OSError):
+            self.start.kill()
+            self.start.communicate()
+        # always: the app may still be in the voice call before this one
+        done = pressed(press("end"))
+        # after a start that clicked no voice button, finding no end button is no news
+        if self.no_voice and "no end button found" in done.get("app_error", ""):
+            done.pop("app_error", None)
+        with contextlib.suppress(FileNotFoundError):
+            os.unlink(LIVE)
+        self.tell({"end": why, **{k: v for k, v in done.items() if k == "app_error"}})
+        self.flush()
+        self.conn.close()
+        log(f"call end after {time.monotonic() - self.t0:.0f} s: {why}; app: {done}")
+
+    def flush(self):
+        """Send what waits, 1 s at most. A client that does not take it gets nothing more: half a
+        record would spoil the next one."""
+        try:
+            self.conn.settimeout(1)
+            self.conn.sendall(self.out)
+        except OSError:
+            self.conn.close()
+        self.out.clear()
+        self.cut = 0
+
+
+# ---- the service
+class Host:
+    def __init__(self, args):
+        self.args, self.call, self.stop, self.said = args, None, False, 0.0
+        self.uid = os.getuid()
+        self.door = socket.socket(socket.AF_UNIX)
+        with socket.socket(socket.AF_UNIX) as other:
+            if other.connect_ex(SOCK) == 0:
+                raise SystemExit(f"cct-call-host: another one already listens on {SOCK}")
+        with contextlib.suppress(FileNotFoundError):
+            os.unlink(SOCK)
+        self.door.bind(SOCK)
+        os.chmod(SOCK, 0o666)  # noqa: S103  anyone may knock, admit() reads who it is
+        self.door.listen(4)
+        self.door.setblocking(False)
+        if os.path.exists(LIVE):  # the last instance died in a call: the app may still listen
+            log(f"a call was up when this service died; app: {pressed(press('end'))}")
+            os.unlink(LIVE)
+
+    def refuse(self, conn, why):
+        now = time.monotonic()
+        if now - self.said >= 1:  # a client that keeps knocking does not fill the journal
+            self.said = now
+            log(f"refused: {why}")
+        data = json.dumps({"end": why}).encode()
+        with contextlib.suppress(OSError):
+            conn.setblocking(False)
+            conn.send(struct.pack(">cH", b"J", len(data)) + data)
+        conn.close()
+
+    def admit(self):
+        """Take the client that knocks, or say why not."""
+        try:
+            conn, _ = self.door.accept()
+        except OSError:  # it is gone again
+            return
+        cred = conn.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize("3i"))
+        pid, uid, _gid = struct.unpack("3i", cred)
+        if uid != self.uid:
+            return self.refuse(conn, f"user {uid} may not use the call audio")
+        if self.call:
+            return self.refuse(conn, "another program holds the call audio")
+        off = switched_off()
+        if off:
+            return self.refuse(conn, off)
+        conn.setblocking(False)
+        with contextlib.suppress(BlockingIOError):
+            if not conn.recv(1, socket.MSG_PEEK):  # it left while it waited for the last call's end
+                return conn.close()
+        with open(LIVE, "w") as f:  # before the start press: if we die now, the next start ends it
+            json.dump({"since": int(time.time()), "pid": pid}, f)
+        os.chmod(LIVE, 0o644)
+        try:
+            self.call = Call(conn, self.args)
+        except OSError as e:
+            os.unlink(LIVE)
+            return self.refuse(conn, f"cannot start the call sound: {e.filename}: {e.strerror}")
+        log(f"call start: process {pid}")
+
+    def hang_up(self, why):
+        self.call.finish(why)
+        self.call = None
+
+    def turn(self):
+        """One round of the loop."""
+        c = self.call
+        read = [self.door] + ([c.conn, c.src, *c.ears()] if c else [])
+        write = [f for f, data in ((c.conn, c.out), (c.dst, c.mic)) if data] if c else []
+        read, write, _ = select.select(read, write, [], ASK_GAP_S if c else POLL_S)
+        if c:
+            why = c.step(read, write) or switched_off() or (self.stop and "the service stopped")
+            if why:
+                self.hang_up(why)
+        if self.door in read and not self.stop:
+            self.admit()
+
+    def run(self):
+        while not self.stop or self.call:
+            self.turn()
+        os.unlink(SOCK)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--mic", default="cct-call-mic", help="sink the caller's voice is played into")
+    ap.add_argument("--out", default="cct-call-out", help="sink whose sound goes to the caller")
+    args = ap.parse_args(argv)
+    host = Host(args)
+
+    def stop(_sig, _frame):
+        host.stop = True
+
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(sig, stop)
+    log(f"ready on {SOCK}")
+    host.run()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

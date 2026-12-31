@@ -1,0 +1,13 @@
+{
+  "id": "nar-06-the-seen-check-forgets-the-archive",
+  "unit": "NAR",
+  "kind": "widening",
+  "file": "cct/netoutbox.py",
+  "old": "so never in neither\n    return _archived_rc(cfg, sid)\n",
+  "new": "so never in neither\n    return None\n",
+  "tests": [
+    "test/test_netoutbox_archive.py::test_noa_09_an_id_that_left_the_live_file_is_still_not_typed_again"
+  ],
+  "note": "An id that left the live file must still stop a second typing.",
+  "after": ""
+}

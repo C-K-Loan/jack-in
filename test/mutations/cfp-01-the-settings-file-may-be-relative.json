@@ -1,0 +1,13 @@
+{
+  "id": "cfp-01-the-settings-file-may-be-relative",
+  "kind": "removal",
+  "file": "cct/config.py",
+  "old": "_PATH_KEYS = (\"CCT_SETTINGS_FILE\",)",
+  "new": "_PATH_KEYS = ()",
+  "tests": [
+    "test/test_cfg.py::test_cfg_23_a_settings_file_that_is_no_fixed_path_is_refused"
+  ],
+  "note": "A relative CCT_SETTINGS_FILE is another file from every folder; absent reads as no isolation. Keep the key in whichever _PATH_KEYS survives a merge.",
+  "unit": "CFP",
+  "after": ""
+}

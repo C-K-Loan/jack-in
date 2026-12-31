@@ -1,0 +1,13 @@
+{
+  "id": "mlq-02-retag-reads-per-name",
+  "unit": "PERF",
+  "kind": "widening",
+  "file": "cct/rename.py",
+  "old": "        m = listing.get(n)\n        if m and m.get(\"fleet\") == old_fleet and n not in paneless:",
+  "new": "        m = mapping_mod.load_listing(cfg, n)\n        if m and m.get(\"fleet\") == old_fleet and n not in paneless:",
+  "tests": [
+    "test/test_mlq.py::test_mlq_02_rename_fleet_members_and_retag_read_the_listing_once"
+  ],
+  "note": "One SQLite open per name again. RE-ANCHORED 2026-12-21 (CALLS r2 finding 1): the retag loop now also skips kind=call identities (n not in paneless — the call identity never follows a fleet rename), so the widened mutant re-reads per name on the same guarded shape.",
+  "after": ""
+}

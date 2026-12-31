@@ -1,0 +1,13 @@
+{
+  "id": "lost-22-the-host-hop-does-not-check-in",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "            sendledger.depart(cfg, f\"{parsed[0]}:{parsed[1]}\")  # it leaves with the hop\n",
+  "new": "",
+  "tests": [
+    "test/test_lost_send.py::test_lost_40_an_async_message_checks_in_before_it_leaves_without_a_row"
+  ],
+  "note": "The same for another host, which may have typed it.",
+  "unit": "LOST-SEND",
+  "after": "            rc = remote.send("
+}

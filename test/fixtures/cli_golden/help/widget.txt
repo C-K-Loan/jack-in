@@ -1,0 +1,7 @@
+cct widget allow <origin> <agent> [--label l] [--mic] | rm <origin> | ls [--json]
+  which private web apps may show one agent's chat (allow is human-only)
+cct: usage: cct widget allow <https://host[:port]> <agent> [--label l] [--mic]  (human-only)
+       cct widget rm <https://host[:port]>
+       cct widget ls [--json]
+       (one app shows one agent of this machine; never one of a private fleet)
+[exit 0]

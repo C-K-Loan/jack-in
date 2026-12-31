@@ -1,0 +1,13 @@
+{
+  "id": "attr-11-switch-guesses-under-undecidable",
+  "unit": "SND-ATTR-FALLBACK",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if verdict == SELF_UNKNOWN:",
+  "new": "    if False:",
+  "tests": [
+    "test/test_attr.py::test_attr_16_switch_refuses_rather_than_guessing_an_undecidable_self"
+  ],
+  "note": "switch is the one guard with NO safe default - its two orderings exist for opposite reasons, so a guess corrupts one case. Refusing is bounded here (one operator command) in a way it would not be on the send path.",
+  "after": ""
+}

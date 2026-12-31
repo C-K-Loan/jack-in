@@ -1,0 +1,10 @@
+# SYNTHETIC: a claude turn that retries after a rate limit
+● the made up report keeps a steady shape
+  ⎿  the step wrote its made up report to /tmp/x and the next check reads every sample row in order
+
+✻ 429 Rate limited · Retrying in 11s · attempt 2/10
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ bypass permissions on (shift+tab to cycle) · esc to interrupt · ← 6 agents

@@ -1,0 +1,13 @@
+{
+  "id": "stk-06b-task-change-refreshes-the-state-stamp",
+  "kind": "widening",
+  "file": "cct/status.py",
+  "old": "        if not prev.get(\"updated_at\"):\n            changes[\"updated_at\"] = _now()\n",
+  "new": "        changes[\"updated_at\"] = _now()\n",
+  "tests": [
+    "test/test_stk.py::test_stk_06b_set_task_does_not_refresh_the_state_stamp"
+  ],
+  "note": "updated_at is the STATE's freshness and the observer gates on it (C5/D2). Bumping it when only the task changed makes a three-day-old `working` read as just-published - a stall the dashboard can no longer see, caused by the agent doing something unrelated and correct.",
+  "after": "        rec = _compose(prev, **changes)",
+  "unit": "SET-TASK"
+}

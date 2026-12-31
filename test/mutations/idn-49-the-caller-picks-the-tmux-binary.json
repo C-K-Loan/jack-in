@@ -1,0 +1,13 @@
+{
+  "id": "idn-49-the-caller-picks-the-tmux-binary",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/provenance.py",
+  "old": "    asked = replace(cfg, tmux_bin=f\"/proc/{server}/exe\")\n",
+  "new": "    asked = replace(cfg)\n",
+  "tests": [
+    "test/test_idn.py::test_idn_43_the_kernel_names_the_agent_the_environment_hides"
+  ],
+  "note": "CCT_TMUX_BIN and PATH are the caller's: its own binary would answer.",
+  "after": "    _tty, by_pid, err = pane_table_on(asked, socket_path)"
+}

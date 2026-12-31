@@ -1,0 +1,13 @@
+{
+  "id": "pud-02-an-agent-loses-its-own-text",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "    return everyone and not (party or (bool(fleet) and touched <= {fleet}))\n",
+  "new": "    return everyone  # mutant\n",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_30_a_listing_hides_every_fleet_but_the_callers_own"
+  ],
+  "note": "While the list is lost no agent could read its own tasks and messages.",
+  "after": ""
+}

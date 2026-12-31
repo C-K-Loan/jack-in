@@ -1,0 +1,13 @@
+{
+  "id": "drf-12-a-chip-is-cleared-like-a-draft",
+  "unit": "DRF",
+  "kind": "removal",
+  "file": "cct/drafts.py",
+  "old": "    if chip:\n        return PLACEHOLDER, path\n    _clear_input(world.tmux, name, engine_name)",
+  "new": "    _clear_input(world.tmux, name, engine_name)  # mutant: the chip is cleared, the paste is gone",
+  "tests": [
+    "test/test_drf.py::test_drf_12_a_collapsed_paste_chip_is_saved_but_never_cleared"
+  ],
+  "note": "The chip is all the pane shows; the paste's content lives only in the TUI. Clearing saves eleven characters and destroys the draft. DRF-12 seeds a chip and expects zero clears.",
+  "after": "  # only ever AFTER the save landed"
+}

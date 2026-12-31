@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-16-a-test-writes-into-the-chat",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/dash.py",
+  "old": "        if self.smoke:\n            self.words.append(row)",
+  "new": "        if False:\n            self.words.append(row)",
+  "tests": [
+    "test/test_calls_smoke.py::test_a_test_call_leaves_no_line_in_a_chat"
+  ],
+  "note": "The words of a test go into the call agent's chat.",
+  "after": ""
+}

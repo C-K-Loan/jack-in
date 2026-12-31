@@ -1,0 +1,13 @@
+{
+  "id": "cbr-16-the-guard-lets-a-claude-login-through",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "etc/org-agent/cct-browser-guard",
+  "old": "for k in CLAUDE_CODE_OAUTH_TOKEN ANTHROPIC_API_KEY; do\n",
+  "new": "for k in ANTHROPIC_API_KEY; do\n",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_23_the_guard_judges_the_keys_really_in_the_box"
+  ],
+  "note": "The last wall for the claude login.",
+  "after": "  if has \"$k\"; then"
+}

@@ -1,0 +1,3 @@
+cct recover [<name>...] [--apply] [--include-exited] [--since <hours>]
+  after a crash: list what was live, clear stale pty debris, revive (dry-run by default; a fleet: `cct restore`)
+[exit 0]

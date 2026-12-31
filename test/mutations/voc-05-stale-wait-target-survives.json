@@ -1,0 +1,13 @@
+{
+  "id": "voc-05-stale-wait-target-survives",
+  "kind": "removal",
+  "file": "cct/status.py",
+  "old": "                updated_at=_now(),\n                on=on,\n",
+  "new": "                updated_at=_now(),\n",
+  "tests": [
+    "test/test_stk.py::test_voc_05_a_state_change_drops_a_stale_on_target"
+  ],
+  "note": "`on` belongs to the WAIT, not to the agent. Dropping it from the write means a `blocked --on human` row keeps publishing `human` after the agent goes back to `working`: the dashboard's needs-human list fills with agents that need nobody, which is how a human-blocker list stops being read.",
+  "after": "            )",
+  "unit": "SET-TASK"
+}

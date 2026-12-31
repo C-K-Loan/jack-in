@@ -1,0 +1,61 @@
+{
+ "limits": {
+  "conns": 16,
+  "down": 1024,
+  "hostrate": 20,
+  "rate": 5,
+  "up": 209715200
+ },
+ "migrated": {
+  "-": [
+   "<HOME>/.cct/egress-sock/acme-lab",
+   "<HOME>/.cct/egress-sock/acme-lab/proxy.sock",
+   "<HOME>/.cct/egress/acme-lab.log",
+   "<HOME>/.cct/egress/acme-lab.budget.json",
+   "<HOME>/.cct/egress/acme-lab.req.jsonl",
+   "<HOME>/.cct/egress/acme-lab.guard.json"
+  ],
+  "A Very Long Fleet Name Indeed": [
+   "<HOME>/.cct/egress-sock/acme-lab--a-very-c724ff",
+   "<HOME>/.cct/egress-sock/acme-lab--a-very-c724ff/proxy.sock",
+   "<HOME>/.cct/egress/acme-lab--a-very-c724ff.log",
+   "<HOME>/.cct/egress/acme-lab--a-very-c724ff.budget.json",
+   "<HOME>/.cct/egress/acme-lab--a-very-c724ff.req.jsonl",
+   "<HOME>/.cct/egress/acme-lab--a-very-c724ff.guard.json"
+  ],
+  "kiln": [
+   "<CELLS>/acme-lab--kiln/sock",
+   "<CELLS>/acme-lab--kiln/sock/proxy.sock",
+   "<HOME>/.cct/egress/acme-lab--kiln.log",
+   "<HOME>/.cct/egress/acme-lab--kiln.budget.json",
+   "<HOME>/.cct/egress/acme-lab--kiln.req.jsonl",
+   "<HOME>/.cct/egress/acme-lab--kiln.guard.json"
+  ]
+ },
+ "old": {
+  "-": [
+   "<HOME>/.cct/egress-sock/acme-lab",
+   "<HOME>/.cct/egress-sock/acme-lab/proxy.sock",
+   "<HOME>/.cct/egress/acme-lab.log",
+   "<HOME>/.cct/egress/acme-lab.budget.json",
+   "<HOME>/.cct/egress/acme-lab.req.jsonl",
+   "<HOME>/.cct/egress/acme-lab.guard.json"
+  ],
+  "A Very Long Fleet Name Indeed": [
+   "<HOME>/.cct/egress-sock/acme-lab--a-very-c724ff",
+   "<HOME>/.cct/egress-sock/acme-lab--a-very-c724ff/proxy.sock",
+   "<HOME>/.cct/egress/acme-lab--a-very-c724ff.log",
+   "<HOME>/.cct/egress/acme-lab--a-very-c724ff.budget.json",
+   "<HOME>/.cct/egress/acme-lab--a-very-c724ff.req.jsonl",
+   "<HOME>/.cct/egress/acme-lab--a-very-c724ff.guard.json"
+  ],
+  "kiln": [
+   "<HOME>/.cct/egress-sock/acme-lab--kiln",
+   "<HOME>/.cct/egress-sock/acme-lab--kiln/proxy.sock",
+   "<HOME>/.cct/egress/acme-lab--kiln.log",
+   "<HOME>/.cct/egress/acme-lab--kiln.budget.json",
+   "<HOME>/.cct/egress/acme-lab--kiln.req.jsonl",
+   "<HOME>/.cct/egress/acme-lab--kiln.guard.json"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "pv-01-a-private-death-keeps-its-screen",
+  "unit": "PV",
+  "kind": "removal",
+  "file": "cct/panegone.py",
+  "old": "        if hidden:\n            tail = []\n",
+  "new": "        if False:  # mutant: a private agent's screen lines are written\n            tail = []\n",
+  "tests": [
+    "test/test_privacy.py::test_pv_09b_the_holder_s_death_record_keeps_no_private_screen_text"
+  ],
+  "note": "Privacy: the pty holder's death record had no private-fleet check.",
+  "after": "        # `agent`, not `name`: ttl.timeboxed() reads every `name` there as a time-boxed agent"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "crto-02-the-request-names-the-receiver",
+  "unit": "CRTO",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "to, why = receiver(self.cfg, self.agent)",
+  "new": "to, why = str(doc.get(\"to\") or receiver(self.cfg, self.agent)[0]), \"no receiver\"",
+  "tests": [
+    "test/test_cellreport.py::test_cr_06_the_target_and_verbs_cannot_be_changed_by_the_request"
+  ],
+  "note": "The cell could choose who is told.",
+  "after": ""
+}

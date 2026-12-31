@@ -1,0 +1,13 @@
+{
+  "id": "db-58-a-non-object-mirror-is-compared-as-one",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if not isinstance(doc, dict):\n        return doc\n    return {k: v for k, v in doc.items() if k != \"_what\"}",
+  "new": "    if False:\n        return doc\n    return {k: v for k, v in doc.items() if k != \"_what\"}",
+  "tests": [
+    "test/test_db.py::test_db_16_a_hand_edited_mirror_is_never_overwritten_until_adopted_or_forced"
+  ],
+  "note": "A mirror file that is not a JSON object is a hand edit: judged diverged, never crashed on.",
+  "after": ""
+}

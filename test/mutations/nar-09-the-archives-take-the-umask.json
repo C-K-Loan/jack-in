@@ -1,0 +1,13 @@
+{
+  "id": "nar-09-the-archives-take-the-umask",
+  "unit": "NAR",
+  "kind": "removal",
+  "file": "cct/netoutbox.py",
+  "old": "        os.close(os.open(path, os.O_WRONLY | os.O_CREAT, 0o600))  # born private, whatever the umask\n",
+  "new": "",
+  "tests": [
+    "test/test_netoutbox_archive.py::test_noa_08e_both_archives_are_born_private"
+  ],
+  "note": "The cct dir can be 775 on old hosts.",
+  "after": "        append_lines(path, b\"\".join(raw + b\"\\n\" for raw in gone))"
+}

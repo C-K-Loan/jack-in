@@ -1,0 +1,13 @@
+{
+  "id": "rlk-05-a-fresh-project-dir-is-created-in-the-bare-root-again",
+  "unit": "RLK",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    target = registry.repo_dir(cfg, repo, fleet)\n",
+  "new": "    target = os.path.join(cfg.agent_root, repo)\n",
+  "tests": [
+    "test/test_rlk.py::test_rlk_10_a_fresh_repo_dir_is_created_under_its_org_and_the_registry_follows"
+  ],
+  "note": "KIND=removal: the org resolution is dropped and SPN-14's project directory is created at <root>/<repo> again, which is EACCES on a locked root and leaves the registry file pointing into it. repo_dir is the single definition of where a repo lives, so dropping it here also silently disagrees with registry.path.",
+  "after": "    try:"
+}

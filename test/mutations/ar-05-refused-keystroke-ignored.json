@@ -1,0 +1,13 @@
+{
+  "id": "ar-05-refused-keystroke-ignored",
+  "unit": "AUTO-RESUME",
+  "kind": "removal",
+  "file": "cct/autoresume.py",
+  "old": "        if not world.tmux.send_key(name, \"Down\"):\n            return \"unverified\"",
+  "new": "        world.tmux.send_key(name, \"Down\")",
+  "tests": [
+    "test/test_ar.py::test_ar_03c_a_refused_keystroke_stops_the_whole_thing"
+  ],
+  "note": "a Down that tmux REFUSED leaves the selection where it was; ignoring the refusal walks on and can confirm the wrong row.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "wed-07-peek-does-not-show-the-wedge",
+  "unit": "WED",
+  "kind": "removal",
+  "file": "cct/peek.py",
+  "old": "    health = wedge.detect(cfg, world, target, m=m)",
+  "new": "    health = {}",
+  "tests": [
+    "test/test_wedge.py::test_wed_05_peek_who_top_and_monitor_surface_warning_read_only"
+  ],
+  "note": "The named regression must detect this weakened WEDGED observation or public warning.",
+  "after": ""
+}

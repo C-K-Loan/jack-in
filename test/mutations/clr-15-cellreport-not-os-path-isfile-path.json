@@ -1,0 +1,13 @@
+{
+  "id": "clr-15-cellreport-not-os-path-isfile-path",
+  "unit": "CLR",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "    if not os.path.isfile(path)",
+  "new": "    if (not os.path.isfile(path)) and False",
+  "tests": [
+    "test/test_cellreport.py::test_cr_22_install_enable_disable_rm_and_status_rows"
+  ],
+  "note": "REMOVAL: the guard `not os.path.isfile(path)` never fires, so `raise CctError( f\"cct org cell-report {verb}: no unit for this cell yet \" f\"(`{_hint(org, fleet, agent, num, 'install')}` is skipped.",
+  "after": ":"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "idn-30-an-sshd-name-is-a-hop",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/provenance.py",
+  "old": "    return sshd if under_root_sshd(parents, sshd) else 0",
+  "new": "    return sshd  # mutant: any ancestor that looks like sshd",
+  "after": "",
+  "tests": [
+    "test/test_idn.py::test_idn_31_a_hop_needs_roots_sshd_above_and_the_systems_binary"
+  ],
+  "note": "The name, and an unreadable exe link, are the sender's choice; a root-owned sshd as its parent is not."
+}

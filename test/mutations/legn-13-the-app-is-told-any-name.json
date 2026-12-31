@@ -1,0 +1,13 @@
+{
+  "id": "legn-13-the-app-is-told-any-name",
+  "unit": "LEGN",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "isinstance(name, str) and NAME.fullmatch(name)",
+  "new": "isinstance(name, str) and name",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_08b_a_name_that_is_no_agents_name_is_not_said"
+  ],
+  "note": "A sentence in the name would reach the app outside the data mark.",
+  "after": " else \"\""
+}

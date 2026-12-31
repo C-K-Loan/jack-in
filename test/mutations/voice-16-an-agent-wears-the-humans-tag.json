@@ -1,0 +1,13 @@
+{
+  "id": "voice-16-an-agent-wears-the-humans-tag",
+  "unit": "VOICE",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "        o = voice = \"\"\n",
+  "new": "        o = \"\"\n",
+  "tests": [
+    "test/test_idn.py::test_idn_37_the_tag_never_attaches_to_an_agent"
+  ],
+  "note": "The process tree overrules the claim; the tag must not follow. RE-ANCHORED 2026-12-25: the tag now falls together with a claim of the human under an agent, so the check at the re-attach is gone.",
+  "after": "    elif claims_human(cfg, o) and (real := provenance_mod.kernel_agent(cfg)):"
+}

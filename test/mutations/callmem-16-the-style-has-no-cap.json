@@ -1,0 +1,13 @@
+{
+  "id": "callmem-16-the-style-has-no-cap",
+  "unit": "CALLMEM",
+  "kind": "removal",
+  "file": "plugins/calls/memory.py",
+  "old": "out = {\"style\": self.mask(got.get(\"style\", \"\"))[:STYLE_MAX]}",
+  "new": "out = {\"style\": self.mask(got.get(\"style\", \"\"))}",
+  "tests": [
+    "test/test_calls_memory.py::test_the_users_style_is_in_the_start_bundle_masked_and_capped"
+  ],
+  "note": "The user's style in the start bundle is cut to STYLE_MAX.",
+  "after": ""
+}

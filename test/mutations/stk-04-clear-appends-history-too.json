@@ -1,0 +1,13 @@
+{
+  "id": "stk-04-clear-appends-history-too",
+  "kind": "widening",
+  "file": "cct/status.py",
+  "old": "        if done:\n            changes[\"tasks\"] = _append(prev, _entry(prev, ended_at=_now(), outcome=done))\n",
+  "new": "        if done or clear:\n            changes[\"tasks\"] = _append(prev, _entry(prev, ended_at=_now(), outcome=done))\n",
+  "tests": [
+    "test/test_stk.py::test_stk_04_clear_does_not_append"
+  ],
+  "note": "--clear ABANDONS a task; the spec says it does NOT append. Appending an outcome-less row for every abandoned task fills the 50-row history with work that was never done, pushing the real outcomes out of the cap.",
+  "after": "        return changes",
+  "unit": "SET-TASK"
+}

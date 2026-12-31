@@ -1,0 +1,13 @@
+{
+  "id": "pst-04-attribution-off-is-stamped-anyway",
+  "kind": "removal",
+  "old": "    if not attribute:\n        return msg  # the heartbeat supplies its own [heartbeat] prefix\n",
+  "new": "",
+  "tests": [
+    "test/test_pst.py::test_pst_04_attribution_off_is_left_exactly_alone"
+  ],
+  "note": "attribute=False is the heartbeat's path and it supplies its own '[heartbeat]' prefix. Without this guard every tick arrives as '[from <beater>] [heartbeat] ...', and a heartbeat that reads as an ordinary agent message is worse than noise -- the tick is deliberately not attributed to a sender.",
+  "file": "cct/messaging.py",
+  "unit": "PANE-STAMP",
+  "after": "    claim = _FROM_STAMP.match(msg)"
+}

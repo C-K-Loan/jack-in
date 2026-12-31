@@ -1,0 +1,13 @@
+{
+  "id": "relb-07-a-hook-names-the-repository",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "scripts/build_pyz.py",
+  "old": "if not k.startswith(\"GIT_\")}",
+  "new": "if k}",
+  "after": "",
+  "tests": [
+    "test/test_release_build.py::test_the_id_and_the_bytes_are_those_of_this_checkout"
+  ],
+  "note": "GIT_DIR of another repository decides what ships"
+}

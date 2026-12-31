@@ -1,0 +1,13 @@
+{
+  "id": "pc-04-the-self-walk-forks-ps-again",
+  "unit": "PC",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    parents = _ancestor_parents(os.getpid())\n    if not parents:\n        return \"\", SELF_UNKNOWN  # cannot walk",
+  "new": "    parents = _ps_parents()\n    if not parents:\n        return \"\", SELF_UNKNOWN  # cannot walk",
+  "tests": [
+    "test/test_proc_chain.py::test_self_by_ancestry_resolves_a_pane_parent_without_forking_ps"
+  ],
+  "note": "The ~50 ms `ps -e` per send returns.",
+  "after": " -> undecidable, NEVER bare"
+}

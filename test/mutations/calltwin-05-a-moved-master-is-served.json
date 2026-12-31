@@ -1,0 +1,13 @@
+{
+  "id": "calltwin-05-a-moved-master-is-served",
+  "unit": "CALLTWIN",
+  "kind": "widening",
+  "file": "plugins/calls/clones.py",
+  "old": "if (ident, fleet) != (held[\"master\"], held[\"fleet\"]):",
+  "new": "if ident != held[\"master\"]:",
+  "tests": [
+    "test/test_calls_clones.py::test_cct_answers_a_clone_only_while_its_binding_holds"
+  ],
+  "note": "The fleet is part of the binding.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "kgn-01-pkill-is-no-kill-by-name",
+  "unit": "KGN",
+  "kind": "removal",
+  "file": "cct/killguard.py",
+  "old": "*(\"pkill\", \"killall\", \"skill\"),",
+  "new": "*(\"killall\", \"skill\"),",
+  "after": "",
+  "tests": [
+    "test/test_killguard.py::test_kg_hook_refuses_to_kill_the_engines_by_name"
+  ],
+  "note": "pkill claude would end every agent on the host"
+}

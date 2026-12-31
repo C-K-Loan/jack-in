@@ -1,0 +1,13 @@
+{
+  "id": "dbq-30-a-second-failure-settles-an-unknown-outcome",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "        if getattr(first, \"lost_answer\", False) and not",
+  "new": "        if False and not",
+  "tests": [
+    "test/test_dbq_commit.py::test_an_unreachable_primary_does_not_settle_the_first_hop"
+  ],
+  "note": "A hop with an unknown outcome stays unknown when the second ask fails: the rows are kept for the drainer.",
+  "after": " str(e).startswith(db.ATOMIC_REFUSED):"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "chain-16-lineage-appends-a-duplicate-per-lookup",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "    seen = {str(h.get(\"uuid\") or \"\") for h in out}\n    for h in hops:\n        u = str(h.get(\"uuid\") or \"\")\n        if u and u not in seen:\n            out.append(h)\n            seen.add(u)\n    return out",
+  "new": "    out.extend(hops)\n    return out",
+  "tests": [
+    "test/test_chain.py::test_chain_27_the_lineage_is_idempotent_by_uuid",
+    "test/test_chain.py::test_chain_28_an_existing_entry_is_never_rewritten"
+  ],
+  "note": "The chain is re-walked on EVERY resolve, so the same hop is offered over and over. Without the uuid guard the lineage claims the conversation moved once per lookup. SURVIVED on first run: the named test resolved three times and asserted one entry, which holds with the guard deleted because the first resolve repoints the mapping and every later one writes nothing. The guard is reached when a hop is already recorded while the pointer still names it, which is what the test now constructs - directly and through the resolver.",
+  "unit": "FORK-COMPACT-ROLLOVER",
+  "after": ""
+}

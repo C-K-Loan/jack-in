@@ -1,0 +1,13 @@
+{
+  "id": "rel-07-the-box-writes-into-the-smoke-log",
+  "unit": "REL",
+  "kind": "widening",
+  "file": "cct/runnerplan.py",
+  "old": "</dev/null >/dev/null 2>&1 || {",
+  "new": "</dev/null || {",
+  "tests": [
+    "test/test_runnerplan.py::test_rpl_cct_enter_check_lets_no_word_of_the_box_into_the_log"
+  ],
+  "note": "what the box prints stays out of the smoke's log.",
+  "after": ""
+}

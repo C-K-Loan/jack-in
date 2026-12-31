@@ -1,0 +1,13 @@
+{
+  "id": "callswitch-08-a-crash-forgets-the-open-call",
+  "unit": "CALLSWITCH",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into",
+  "old": "        if \"app_error\" in done:\n            notice()\n            return\n",
+  "new": "",
+  "after": "    switch.give_back()",
+  "tests": [
+    "test/test_call_into.py::test_a_start_after_a_crash_in_a_call"
+  ],
+  "note": "the room goes to a call that may still be on."
+}

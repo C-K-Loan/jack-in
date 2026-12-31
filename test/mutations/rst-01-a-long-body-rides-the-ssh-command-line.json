@@ -1,0 +1,14 @@
+{
+  "id": "rst-01-a-long-body-rides-the-ssh-command-line",
+  "unit": "RST",
+  "kind": "removal",
+  "file": "cct/remote.py",
+  "old": "    return len(str(row[\"msg\"]).encode(\"utf-8\", \"replace\")) > STDIN_BODY_BYTES\n",
+  "new": "    return False\n",
+  "tests": [
+    "test/test_relay_stdin.py::test_rst_01_a_long_body_crosses_the_relay_over_stdin_whole_and_once",
+    "test/test_relay_stdin.py::test_rst_06_huge_bodies_cross_the_relay_byte_exact_via_a_recording_cct"
+  ],
+  "note": "A body over STDIN_BODY_BYTES must never be on the ssh command line (one argv element caps at ~128 KB; ssh fails with Argument list too long at 140 000 chars).",
+  "after": ""
+}

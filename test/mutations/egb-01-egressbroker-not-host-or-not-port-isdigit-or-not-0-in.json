@@ -1,0 +1,13 @@
+{
+  "id": "egb-01-egressbroker-not-host-or-not-port-isdigit-or-not-0-in",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    if not host or not _is_num(port) or not 0 < int(port) < 65536 or not _HOST.fullmatch(host)",
+  "new": "    if (not host or not _is_num(port) or not 0 < int(port) < 65536 or not _HOST.fullmatch(host)) and False",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_02_bad_input_refuses"
+  ],
+  "note": "REMOVAL: the guard `not host or not _is_num(port) or not 0 < int(port) < 65536 or not _HOST.fullmatch(host)` never fires, so `raise usage(f\"cct org set-net: {item!r} is not host:port (api.mistral.ai:443)\")` is skipped.",
+  "after": ":"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dborg-01-create-org-is-ignored",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/orgs.py",
+  "old": "    if create_org:\n        ops.append(db.make_op(cfg, \"orgs\", \"add\", {\"org\": org, \"mission\": \"\"}, writer=writer))",
+  "new": "    if False:\n        ops.append(db.make_op(cfg, \"orgs\", \"add\", {\"org\": org, \"mission\": \"\"}, writer=writer))",
+  "tests": [
+    "test/test_db.py::test_db_28_register_org_refuses_an_unknown_org_before_and_after_the_roster"
+  ],
+  "note": "R6's escape hatch: --create-org puts the `add` in the same batch, so the fleet joins a new org in one hop.",
+  "after": ""
+}

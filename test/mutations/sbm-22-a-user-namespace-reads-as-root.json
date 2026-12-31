@@ -1,0 +1,14 @@
+{
+  "id": "sbm-22-a-user-namespace-reads-as-root",
+  "unit": "SBM",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if not _first_userns():  # in a user namespace the caller's own processes read as uid 0\n        return -1\n",
+  "new": "",
+  "tests": [
+    "test/test_mdl.py::test_mdl_41_a_uid_read_in_a_user_namespace_proves_nothing",
+    "test/test_mdl.py::test_mdl_42_the_kernel_names_the_user_namespace_not_a_file"
+  ],
+  "note": "`unshare -r` below two programs named sshd passed the relay rule with no ssh at all.",
+  "after": "    try:"
+}

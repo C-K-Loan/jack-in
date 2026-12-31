@@ -1,0 +1,13 @@
+{
+  "id": "calltool-11-no-rate-limit",
+  "unit": "CALLTOOL",
+  "kind": "removal",
+  "file": "plugins/calls/toolsock.py",
+  "old": "if len(asked) >= limit:",
+  "new": "if False:",
+  "tests": [
+    "test/test_calls_toolsock.py::test_too_many_questions_in_a_minute"
+  ],
+  "note": "A looping app starts cct without end.",
+  "after": ""
+}

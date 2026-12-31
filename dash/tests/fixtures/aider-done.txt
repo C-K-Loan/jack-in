@@ -1,0 +1,41 @@
+# REAL capture: aider 0.86.2 on a test host, 120x40 tmux pane, loopback fake model, 2026-12-08 (after the turn). Paths anonymised.
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Update git name with: git config user.name "Your Name"
+Update git email with: git config user.email "you@example.com"
+Aider v0.86.2
+Model: openai/fake-model with whole edit format
+Git repo: .git with 0 files
+Repo-map: using 1024 tokens, auto refresh
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+> say hello please
+
+fake reply from the loopback model . done
+
+
+Tokens: 594 sent, 10 received.
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

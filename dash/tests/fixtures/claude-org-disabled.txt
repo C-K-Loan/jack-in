@@ -1,0 +1,6 @@
+# SYNTHETIC: phrase 'organization has disabled' given by a fleet agent (the first turn of this fork failed with it)
+  ⎿  API Error: Your organization has disabled this access. Please contact your admin.
+──────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ bypass permissions on (shift+tab to cycle)

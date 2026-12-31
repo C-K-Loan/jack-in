@@ -1,0 +1,13 @@
+{
+  "id": "relb-01-build-reads-the-working-tree",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "scripts/build_pyz.py",
+  "old": "    files = _committed(root, commit, suffixes)",
+  "new": "    files = _walk(root, suffixes)",
+  "after": "",
+  "tests": [
+    "test/test_release_build.py::test_members_are_the_committed_bytes_not_the_working_tree"
+  ],
+  "note": "an unfinished edit ships under the commit id of HEAD"
+}

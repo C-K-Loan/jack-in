@@ -1,0 +1,13 @@
+{
+  "id": "mbr-09-the-id-heal-copies-any-fleet-in",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/ids.py",
+  "old": "                membership.check_agent(cfg, \"cct migrate-ids\", name, \"\", fleet)",
+  "new": "                pass",
+  "after": "",
+  "tests": [
+    "test/test_membership.py::test_mbr_34_the_id_heal_does_not_copy_a_private_fleet_in"
+  ],
+  "note": "A roster row is written by any spawn with --project <fleet>; the heal then made it a membership."
+}

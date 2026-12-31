@@ -1,0 +1,13 @@
+{
+  "id": "cbr-39-a-server-without-its-sockets",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "etc/org-agent/cct-browser.js",
+  "old": "  if (up()) return;\n",
+  "new": "  if (running()) return;\n",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_32d_a_server_without_its_sockets_yet_is_waited_for"
+  ],
+  "note": "Chromium would start before there is a screen, and fail.",
+  "after": "  fs.mkdirSync(path.dirname(RFB), { recursive: true, mode: 0o700 });"
+}

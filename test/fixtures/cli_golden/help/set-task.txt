@@ -1,0 +1,3 @@
+cct set-task "<text>" [--ref t:id] [--done "<outcome>"] [--clear] [--name n]
+  record what this agent is working on (no args: show it)
+[exit 0]

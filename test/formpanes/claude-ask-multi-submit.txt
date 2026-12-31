@@ -1,0 +1,16 @@
+# REAL shape captured live from a Haiku bench agent (2026-12-11): the Submit row has no number and no box
+──────────────────────────────────────────────────
+  Ask · Letters
+
+  Pick letters?
+  ❯ 1. [ ] A
+           Option A
+    2. [ ] B
+           Option B
+    3. [ ] C
+           Option C
+    4. [ ] Type something else
+       Submit
+
+  ↑/↓ to navigate · space to toggle · esc to cancel
+──────────────────────────────────────────────────

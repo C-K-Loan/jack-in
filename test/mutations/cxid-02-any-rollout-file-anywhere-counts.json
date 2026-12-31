@@ -1,0 +1,13 @@
+{
+  "id": "cxid-02-any-rollout-file-anywhere-counts",
+  "kind": "widening",
+  "file": "cct/codexid.py",
+  "old": "            if not target.startswith(root + os.sep):\n                continue",
+  "new": "            pass",
+  "tests": [
+    "test/test_cxid.py::test_cxid_05_a_rollout_outside_the_codex_store_is_not_a_session"
+  ],
+  "note": "Drops the codex-store scoping, so a backup, a copy under /tmp or someone's test fixture named rollout-<uuid>.jsonl becomes a session id. The id has to come from codex's OWN store or it is not evidence about this session.",
+  "unit": "CODEX-ID",
+  "after": ""
+}

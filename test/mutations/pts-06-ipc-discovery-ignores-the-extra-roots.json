@@ -1,0 +1,14 @@
+{
+  "id": "pts-06-ipc-discovery-ignores-the-extra-roots",
+  "unit": "IPC",
+  "kind": "removal",
+  "file": "cct/ipc.py",
+  "old": "    for root in extra_roots:\n",
+  "new": "    for root in ():  # mutant: the extra roots are ignored\n",
+  "tests": [
+    "test/test_pts.py::test_pts_06_ipc_and_codexid_discovery_walk_the_extra_roots_too",
+    "test/test_pts.py::test_pts_15_auto_takes_the_pen_over_a_live_socket_and_ipc_finds_the_engine_via_the_pen"
+  ],
+  "note": "After a tier-1 face respawn the holder and engine are no longer under the pane; without the pen's root the socket is never found and `ipc` refuses forever. PTS-06 pins it on a fake tree, PTS-15 on a real respawn.",
+  "after": "        pids = pids | (codexid._descendants(root) or {root})  # noqa: SLF001"
+}

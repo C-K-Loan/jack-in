@@ -1,0 +1,13 @@
+{
+  "id": "cbr-34-the-wrapper-flags-reach-chromium",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "etc/org-agent/cct-browser.js",
+  "old": "|PW|CHROMIUM_|",
+  "new": "|PW|",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_32_the_desktop_starts_once_and_has_no_port"
+  ],
+  "note": "Debian's wrapper adds CHROMIUM_FLAGS to the command line.",
+  "after": "NODE_OPTIONS$|DEBUG$)/.test(k)) env[k] = v;"
+}

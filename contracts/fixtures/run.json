@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "uuid": "3f1c2a9e-7b4d-4c1e-9a2b-5d6e7f8a9b0c",
+  "name": "demo-run-07",
+  "fleet": "demo-bench",
+  "project": "demo-bench",
+  "engine": "claude",
+  "owner": "demo-bench-manager",
+  "host": "host-a",
+  "argv": ["claude", "-p", "run episode 7", "--model", "claude-haiku-5-5", "--session-id", "3f1c2a9e-7b4d-4c1e-9a2b-5d6e7f8a9b0c"],
+  "cwd": "/home/user/Agent/demo-bench",
+  "pid": 418233,
+  "started_at": "2026-11-04T11:02:10Z",
+  "ended_at": "2026-11-04T11:09:41Z",
+  "rc": 0
+}

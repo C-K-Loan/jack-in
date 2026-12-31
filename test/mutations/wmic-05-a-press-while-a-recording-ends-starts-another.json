@@ -1,0 +1,13 @@
+{
+  "id": "wmic-05-a-press-while-a-recording-ends-starts-another",
+  "unit": "WIDGET",
+  "kind": "removal",
+  "file": "dash/embed/embed.js",
+  "old": "held || ending ||",
+  "new": "held ||",
+  "tests": [
+    "test/test_widget.py::test_a_press_while_a_recording_is_ending_starts_nothing"
+  ],
+  "note": "A second recording started before the first one's words came: they were thrown away.",
+  "after": " document.hidden || performance.now() < until) return;   // ending: a second recording would make the first one's words come too late"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ckg-14-shell-code-is-not-read",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "            self.shell_code(args, seg, cwds)",
+  "new": "            pass",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "bash -c, a heredoc or a pipe into a shell"
+}

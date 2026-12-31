@@ -1,0 +1,13 @@
+{
+  "id": "tele-23-line-twice",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "        if text not in said:",
+  "new": "        if True:",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_the_empty_fleet_line_names_no_fleet_and_comes_once_per_run"
+  ],
+  "note": "the same stderr line comes twice on --apply"
+}

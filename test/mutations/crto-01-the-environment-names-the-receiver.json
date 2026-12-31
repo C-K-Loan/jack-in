@@ -1,0 +1,14 @@
+{
+  "id": "crto-01-the-environment-names-the-receiver",
+  "unit": "CRTO",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "display._own(TO_KEY)",
+  "new": "cfg.env.get(TO_KEY, \"\")",
+  "tests": [
+    "test/test_cellreport.py::test_cr_17_only_the_accounts_own_config_names_the_receiver",
+    "test/test_cellreport.py::test_cr_19_the_childs_argv_names_the_configured_receiver"
+  ],
+  "note": "An agent's environment could choose who is told.",
+  "after": "  # noqa: SLF001 -- the reader of the account's own config"
+}

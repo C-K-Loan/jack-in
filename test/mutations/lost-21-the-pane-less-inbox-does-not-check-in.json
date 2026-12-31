@@ -1,0 +1,13 @@
+{
+  "id": "lost-21-the-pane-less-inbox-does-not-check-in",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "    sendledger.depart(cfg, target, kind)\n",
+  "new": "",
+  "tests": [
+    "test/test_lost_send.py::test_lost_40_an_async_message_checks_in_before_it_leaves_without_a_row"
+  ],
+  "note": "The same for a pane-less inbox.",
+  "unit": "LOST-SEND",
+  "after": "    sendkeys.handed()"
+}

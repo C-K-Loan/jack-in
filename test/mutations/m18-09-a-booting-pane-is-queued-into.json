@@ -1,0 +1,13 @@
+{
+  "id": "m18-09-a-booting-pane-is-queued-into",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "queue_busy and state == \"cooking\" and not _compacting(obs, fr.scroll if fr else None)",
+  "new": "queue_busy and not _compacting(obs, fr.scroll if fr else None)",
+  "tests": [
+    "test/test_bfq.py::test_bfq_03_a_booting_pane_is_still_waited_for"
+  ],
+  "note": "Booting panes have no input box to type into yet: only mid-turn (cooking) is queued into.",
+  "after": ""
+}

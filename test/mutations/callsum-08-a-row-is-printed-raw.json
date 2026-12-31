@@ -1,0 +1,13 @@
+{
+  "id": "callsum-08-a-row-is-printed-raw",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/summary.py",
+  "old": "\"text\": _clean(row[\"text\"])",
+  "new": "\"text\": row[\"text\"]",
+  "tests": [
+    "test/test_calls_summary.py::test_a_row_written_past_the_verb_is_checked_and_cleaned"
+  ],
+  "note": "Terminal codes in the file would reach the terminal and the app.",
+  "after": ", \"by\": _clean(str(row.get(\"by\")))})"
+}

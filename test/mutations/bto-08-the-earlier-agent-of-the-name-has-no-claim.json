@@ -1,0 +1,13 @@
+{
+  "id": "bto-08-the-earlier-agent-of-the-name-has-no-claim",
+  "unit": "BTO",
+  "kind": "removal",
+  "file": "cct/transcriptbackup.py",
+  "old": "return [name, *(n for n in fleets if n.startswith(name + \"-archived-\"))], frozenset()",
+  "new": "return [name], frozenset()",
+  "tests": [
+    "test/test_backup_tooloutput.py::test_bto_08_a_private_fleet_with_backup_on_keeps_its_claim_to_the_files"
+  ],
+  "note": "an earlier private agent's files in a reused folder are shown to agents",
+  "after": ""
+}

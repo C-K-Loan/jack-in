@@ -1,0 +1,13 @@
+{
+  "id": "relb-09-the-id-length-follows-the-clone",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "scripts/build_pyz.py",
+  "old": "    return _commit(root)[:8]",
+  "new": "    return _commit(root)[:12]",
+  "after": "",
+  "tests": [
+    "test/test_release_build.py::test_the_id_and_the_bytes_are_those_of_this_checkout"
+  ],
+  "note": "the same commit is named with different lengths"
+}

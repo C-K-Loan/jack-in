@@ -1,0 +1,13 @@
+{
+  "id": "calltwin-03-a-failed-check-lets-it-run",
+  "unit": "CALLTWIN",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "if answer.get(\"master\") == self.clone:",
+  "new": "if True:",
+  "tests": [
+    "test/test_calls_toolsock.py::test_nothing_runs_for_a_clone_whose_check_fails"
+  ],
+  "note": "No clear yes is a no.",
+  "after": ""
+}

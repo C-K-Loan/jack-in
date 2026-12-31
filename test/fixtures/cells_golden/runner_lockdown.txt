@@ -1,0 +1,9 @@
+error 2: cct: this cell has a devices grant but the devices plugin is not loaded (not in CCT_PLUGINS, or not installed) — hid-lockdown cannot be re-verified at spawn; refusing. Install it and add devices to CCT_PLUGINS, or clear the grant.
+error 2: cct: the devices plugin loaded but its lockdown module is missing — refusing
+rc None
+--- stderr
+cct: devices WARN: invented warning
+
+error 2: cct: hid-lockdown FAILED at spawn — refusing to start a cell with USB devices:
+  first
+  second

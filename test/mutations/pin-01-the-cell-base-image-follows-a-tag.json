@@ -1,0 +1,13 @@
+{
+  "id": "pin-01-the-cell-base-image-follows-a-tag",
+  "unit": "BUILD-PINS",
+  "kind": "removal",
+  "file": "etc/org-agent/Containerfile",
+  "old": "FROM docker.io/library/node:22-bookworm-slim@sha256:",
+  "new": "FROM docker.io/library/node:22-bookworm-slim # ",
+  "tests": [
+    "test/test_orgagent_containerfile.py::test_base_image_is_pinned_by_digest"
+  ],
+  "note": "Without the digest, two builds of one commit can start from different images.",
+  "after": "c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e"
+}

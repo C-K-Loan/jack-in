@@ -1,0 +1,13 @@
+{
+  "id": "pds-03-held-keys-leak",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/ptydraft.py",
+  "old": "        del lane.buf[-len(data) :]\n",
+  "new": "        pass  # mutant: held keys remain in the engine lane\n",
+  "after": "        kept, self.carry = split_mouse(self.carry + data)",
+  "tests": [
+    "test/test_pds.py::test_pds_02_holds_new_keys_until_byte_exact_restore_is_verified"
+  ],
+  "note": "New human input may not interleave with clear, message or restored draft."
+}

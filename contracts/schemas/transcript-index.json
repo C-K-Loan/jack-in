@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Transcript backup index v1",
+  "type": "object",
+  "required": [
+    "v",
+    "host",
+    "engine",
+    "engine_uuid",
+    "owner",
+    "local_path",
+    "sha256",
+    "backup_path",
+    "state",
+    "size",
+    "mtime",
+    "synced_size",
+    "last_synced"
+  ],
+  "properties": {
+    "v": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "host": {
+      "type": "string"
+    },
+    "engine": {
+      "type": "string",
+      "enum": [
+        "claude",
+        "codex"
+      ]
+    },
+    "engine_uuid": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "local_path": {
+      "type": "string"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "[0-9a-f]{64}"
+    },
+    "backup_path": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "present",
+        "missing"
+      ]
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "mtime": {
+      "type": "number",
+      "minimum": 0
+    },
+    "synced_size": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "last_synced": {
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false
+}

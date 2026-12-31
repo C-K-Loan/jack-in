@@ -1,0 +1,13 @@
+{
+  "id": "cwm-03-the-registry-write-resolves-the-location-a-second-time",
+  "unit": "CWM",
+  "kind": "removal",
+  "file": "cct/registry.py",
+  "old": "    return os.path.join(repo_dir(cfg, repo, fleet), cfg.registry_file)",
+  "new": "    return os.path.join(repo_dir(cfg, repo), cfg.registry_file)",
+  "tests": [
+    "test/test_rlk.py::test_rlk_20_one_location_is_resolved_once_and_a_write_refuses_where_a_read_degrades"
+  ],
+  "note": "KIND=removal: `path` drops the fleet, so one project directory is resolved twice from different inputs -- WITH the fleet by the launch gate that creates it, without it by the write. For a name that is a directory in two org folders the second resolution degrades to the locked root (reviewer F2).",
+  "after": ""
+}

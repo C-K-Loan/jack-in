@@ -1,0 +1,13 @@
+{
+  "id": "pds-22-an-unreadable-box-outranks-the-transcript",
+  "unit": "PDS",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    if receipt and receipt.get(\"submitted\") is False:\n        # cct-26: the pen PROVED",
+  "new": "    if receipt and receipt.get(\"submitted\") is not True:\n        # cct-26: the pen PROVED",
+  "tests": [
+    "test/test_pds.py::test_pds_31_a_chip_still_in_the_box_is_never_turn_confirmed"
+  ],
+  "note": "A payload that is in the target's transcript ran; rc 5 for an unreadable input box mislabelled delivered sends.",
+  "after": " a \"[Pasted text]\" chip was still in the input box after its"
+}

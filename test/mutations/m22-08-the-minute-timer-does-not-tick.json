@@ -1,0 +1,13 @@
+{
+  "id": "m22-08-the-minute-timer-does-not-tick",
+  "unit": "M22",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "        _parked_tick(cfg)\n",
+  "new": "        pass\n",
+  "tests": [
+    "test/test_m22_tick.py::test_m22a_the_minute_timer_runs_the_tick"
+  ],
+  "note": "outbox --revive (the timer) never replayed parked mail (M22 A).",
+  "after": "        return EXIT_OK"
+}

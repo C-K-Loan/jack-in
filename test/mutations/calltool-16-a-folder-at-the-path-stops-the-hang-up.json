@@ -1,0 +1,13 @@
+{
+  "id": "calltool-16-a-folder-at-the-path-stops-the-hang-up",
+  "unit": "CALLTOOL",
+  "kind": "removal",
+  "file": "plugins/calls/toolsock.py",
+  "old": "with contextlib.suppress(OSError):\n                os.unlink(self.path)",
+  "new": "with contextlib.suppress(FileNotFoundError):\n                os.unlink(self.path)",
+  "tests": [
+    "test/test_calls_toolsock.py::test_a_hang_up_ends_the_helper_whatever_lies_at_the_path"
+  ],
+  "note": "A folder at the path makes the hang-up raise: the helper runs on and the sound stays open.",
+  "after": ""
+}

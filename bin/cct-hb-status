@@ -1,0 +1,50 @@
+#!/bin/sh
+# cct-hb-status <session> -- the tmux status-right helper: a POSIX-shell early exit.
+#
+# tmux runs `cct _hb-status #{session_name}` for EVERY session every status-interval. Almost every
+# session has no heartbeat, and the answer is then an empty string, which must not cost a python
+# start (0.05-0.2 CPU-s). No heartbeat file -> print nothing and exit 0 in ~1 ms; otherwise hand
+# over to the real handler, so the format has exactly one implementation (cct/heartbeat.py).
+# Anything this shell does not understand (a path-like name, a profile that sets CCT_DIR in a
+# non-trivial way) takes the real path: it can only skip work, never change an answer.
+here=$(dirname "$(readlink -f "$0")")
+name=$1
+case "$name" in
+'' | */* | .*) exec "$here/cct" _hb-status "$@" ;;
+esac
+home=${HOME:-~}
+dir=${CCT_HB_DIR:-}
+if [ -z "$dir" ]; then
+    prof=${CCT_PROFILE:-$home/.cct/config}
+    if [ -e "$prof" ]; then
+        # there but unreadable (or not a file): the real path refuses
+        [ ! -d "$prof" ] && [ -r "$prof" ] || exec "$here/cct" _hb-status "$@"
+        # One pass. Only comment lines and at most one plain `[export ]KEY=/plain/path` line per key
+        # are read here; any other line that names a key (indented, quoted, a trailing comment,
+        # repeated) is the real parser's business (cct/config.py), so it takes the real path.
+        dir=$(home="$home" awk '
+            /\r/ { odd = 1; exit }
+            /^[ \t]*#/ || !/CCT_DIR|CCT_HB_DIR/ { next }
+            !/^(export )?CCT_(HB_)?DIR=[A-Za-z0-9_.\/@%+:,-]+$/ { odd = 1; exit }
+            {
+                key = val = $0
+                sub(/^export /, "", key); sub(/=.*/, "", key); sub(/^[^=]*=/, "", val)
+                if (key in got) { odd = 1; exit }
+                got[key] = val
+            }
+            END {
+                if (odd) exit 3
+                if ("CCT_HB_DIR" in got) { print got["CCT_HB_DIR"]; exit }
+                base = ENVIRON["CCT_DIR"]
+                if (base == "") base = ("CCT_DIR" in got) ? got["CCT_DIR"] : ENVIRON["home"] "/.cct"
+                print base "/heartbeats"
+            }' "$prof" 2>/dev/null) || exec "$here/cct" _hb-status "$@"
+    else
+        dir=${CCT_DIR:-$home/.cct}/heartbeats
+    fi
+fi
+case "$dir" in
+*[\$~\ \"\']* | *[[:cntrl:]]* | '') exec "$here/cct" _hb-status "$@" ;;
+esac
+[ -e "$dir/$name.json" ] || exit 0
+exec "$here/cct" _hb-status "$@"

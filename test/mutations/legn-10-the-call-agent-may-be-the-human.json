@@ -1,0 +1,13 @@
+{
+  "id": "legn-10-the-call-agent-may-be-the-human",
+  "unit": "LEGN",
+  "kind": "removal",
+  "file": "cct/display.py",
+  "old": "if is_reserved(name) or claims_human(cfg, name):",
+  "new": "if is_reserved(name):",
+  "tests": [
+    "test/test_legacy.py::test_a_call_name_that_is_reserved_or_the_humans_is_refused"
+  ],
+  "note": "Every command of a call would run as the human.",
+  "after": ""
+}

@@ -1,0 +1,41 @@
+# REAL capture: aider 0.86.2 on a test host, tmux pane, loopback fake model, 2026-12-08 (the same question after n was typed). Paths anonymised.
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Update git name with: git config user.name "Your Name"
+Update git email with: git config user.email "you@example.com"
+Aider v0.86.2
+Model: openai/fake-model with diff edit format
+Git repo: .git with 0 files
+Repo-map: using 1024 tokens, auto refresh
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+diff> RUNBASH please
+
+Run this:
+
+
+echo hello-from-tool
+
+
+
+Tokens: 2.3k sent, 13 received.
+
+echo hello-from-tool
+Run shell command? (Y)es/(N)o/(D)on't ask again [Yes]: n
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+diff>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

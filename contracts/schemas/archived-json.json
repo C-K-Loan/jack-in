@@ -1,0 +1,30 @@
+{
+  "$comment": "Separate envelope emitted by cct ls --archived --json; normal ls-json stays unchanged. Mapping riders are additive. An interrupted restore can still list its staged archived intent.",
+  "type": "object",
+  "required": ["schema", "archived"],
+  "properties": {
+    "schema": {"type": "integer", "enum": [1]},
+    "archived": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "archive"],
+        "properties": {
+          "name": {"type": "string"},
+          "archive": {
+            "type": "object",
+            "required": ["state", "by", "host", "at", "why"],
+            "properties": {
+              "state": {"type": "string", "enum": ["archived"]},
+              "by": {"type": "string"},
+              "host": {"type": "string"},
+              "at": {"type": "integer"},
+              "why": {"type": "string"}
+            }
+          },
+          "archive_history": {"type": "array", "items": {"type": "object"}}
+        }
+      }
+    }
+  }
+}

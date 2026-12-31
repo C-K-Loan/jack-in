@@ -1,0 +1,13 @@
+{
+  "id": "cap-11-the-registry-is-not-compared",
+  "unit": "CAP",
+  "kind": "removal",
+  "file": "cct/dbsmall.py",
+  "old": "    if not registry[\"orgs\"]:  # the registry",
+  "new": "    if registry:  # the registry",
+  "tests": [
+    "test/test_settings_cell_gate.py::test_scg_15_a_planted_org_registry_does_not_judge_a_real_fleet"
+  ],
+  "note": "A planted orgs.json puts the fleet under an org that has no box.",
+  "after": " is not kept in this DB: nothing to compare with"
+}

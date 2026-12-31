@@ -1,0 +1,13 @@
+{
+  "id": "egb-23-egressbroker-rest-and-want-is-none",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    if rest and want is None",
+  "new": "    if (rest and want is None) and False",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_02_bad_input_refuses"
+  ],
+  "note": "REMOVAL: the guard `rest and want is None` never fires, so `raise usage(f\"cct org net: no such org {rest[0]!r} (cct org ls)\")` is skipped.",
+  "after": ":"
+}

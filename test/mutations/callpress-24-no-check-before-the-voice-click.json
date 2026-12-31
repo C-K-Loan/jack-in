@@ -1,0 +1,13 @@
+{
+  "id": "callpress-24-no-check-before-the-voice-click",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "confirm, chat.same)",
+  "new": "confirm)",
+  "tests": [
+    "test/test_call_press.py::test_a_title_that_changes_before_the_voice_click_stops_the_start"
+  ],
+  "note": "The page can change while the pointer is on its way.",
+  "after": ""
+}

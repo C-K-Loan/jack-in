@@ -1,0 +1,13 @@
+{
+  "id": "hdl-05-headless-in-roster",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "    if in_roster",
+  "new": "    if (in_roster) and False",
+  "tests": [
+    "test/test_headless.py::test_hd_02_register_refusals"
+  ],
+  "note": "REMOVAL: the guard `in_roster` never fires, so its refusal is skipped.",
+  "after": ":"
+}

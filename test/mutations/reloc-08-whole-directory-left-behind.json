@@ -1,0 +1,13 @@
+{
+  "id": "reloc-08-whole-directory-left-behind",
+  "unit": "RELOC",
+  "kind": "removal",
+  "file": "cct/relocate.py",
+  "old": "        os.rename(src, dst)\n",
+  "new": "",
+  "tests": [
+    "test/test_relocate.py::test_reloc_01_exact_prefix_near_miss_dual_store_and_idempotency"
+  ],
+  "note": "Moving mappings without transcript directories breaks same-conversation resume.",
+  "after": "        return"
+}

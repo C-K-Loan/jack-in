@@ -1,0 +1,13 @@
+{
+  "id": "m18-24-stale-transcript-reports-a-queue",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "            if time.time() - st.st_mtime > max_age:\n                return 0\n",
+  "new": "            if False:\n                return 0\n",
+  "tests": [
+    "test/test_qdp.py::test_qdp_03_unreadable_or_stale_or_noise"
+  ],
+  "note": "An old unmatched enqueue is a crash, not a queue.",
+  "after": "            start = max(0, st.st_size - _DEPTH_TAIL)"
+}

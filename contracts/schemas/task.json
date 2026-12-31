@@ -1,0 +1,26 @@
+{
+  "$comment": "<cct_dir>/tasks/<project>.json holds {v, project, next, tasks:[task...]}; this schema is ONE task (cct/tasks.py, #65). id = <project>-<num>, the per-project counter acme called task_num, so an imported task keeps the id its documents cite. `source` says who created it (cct = a verb, tracker = the one-time import). `history` is append-only, newest last. Readers: the dash Tasks view, `cct task ls|show`, `cct set-task --ref task:<id>` (title at display time). Writers: `cct task` only.",
+  "type": "object",
+  "required": ["v", "id", "project", "num", "title", "status", "priority", "created_at", "updated_at", "history"],
+  "properties": {
+    "v": {"type": "integer", "enum": [1]},
+    "id": {"type": "string", "pattern": "[a-z0-9][a-z0-9-]*-[0-9]{1,6}"},
+    "project": {"type": "string", "pattern": "[a-z0-9][a-z0-9-]*"},
+    "num": {"type": "integer", "minimum": 0},
+    "title": {"type": "string"},
+    "description": {"type": "string"},
+    "status": {"type": "string", "enum": ["todo", "claimed", "in_progress", "blocked", "review", "done", "archived"]},
+    "priority": {"type": "string", "enum": ["critical", "high", "medium", "low", "backlog"]},
+    "assigned_to": {"type": "string"},
+    "role_for": {"type": "string"},
+    "depends_on": {"type": "array", "items": {"type": "integer"}},
+    "ref": {"type": "string"},
+    "created_by": {"type": "string"},
+    "source": {"type": "string", "enum": ["cct", "tracker", "file"]},
+    "created_at": {"type": "string"},
+    "updated_at": {"type": "string"},
+    "closed_at": {"type": "string"},
+    "history": {"type": "array", "items": {"type": "object", "required": ["ts", "status"], "properties": {
+      "ts": {"type": "string"}, "by": {"type": "string"}, "status": {"type": "string"}, "note": {"type": "string"}}}}
+  }
+}

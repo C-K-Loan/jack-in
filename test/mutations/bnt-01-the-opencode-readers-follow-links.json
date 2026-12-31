@@ -1,0 +1,13 @@
+{
+  "id": "bnt-01-the-opencode-readers-follow-links",
+  "unit": "BNT",
+  "kind": "removal",
+  "file": "cct/safedb.py",
+  "old": "    if cell:  # also checks",
+  "new": "    if False:  # also checks",
+  "tests": [
+    "test/test_safedb.py::test_the_child_answers_rows_and_refuses_a_link_swapped_in_after_the_look"
+  ],
+  "note": "a revive reads session ids from a database the cell only links to",
+  "after": " what sqlite really opened: a link swapped in after `_check`"
+}

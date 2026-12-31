@@ -1,0 +1,28 @@
+[package]
+name = "cct-dash-desktop"
+version = "0.1.0"
+description = "Thin native shell around the live cct dash: tray, OS notifications for Inbox items, auto-reconnect, window state"
+edition = "2021"
+rust-version = "1.77"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-notification = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-window-state = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# system trust store on purpose: a private dash is often signed by its owner's own CA, which the OS already trusts
+ureq = { version = "2", default-features = false, features = ["tls", "native-certs", "json"] }
+url = "2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

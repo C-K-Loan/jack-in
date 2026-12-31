@@ -1,0 +1,13 @@
+{
+  "id": "callcode-02-any-code-will-do",
+  "unit": "CALLCODE",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "if isinstance(code, str) and hmac.compare_digest(code.encode(errors=\"replace\"), mine):",
+  "new": "if isinstance(code, str):",
+  "tests": [
+    "test/test_calls_toolsock.py::test_the_brief_gives_the_code_once_and_then_only_to_who_has_it"
+  ],
+  "note": "A wrong code is refused.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "mdl-04-remote-hop-skips-the-feature-guard",
+  "unit": "MDL",
+  "kind": "removal",
+  "file": "cct/remote.py",
+  "old": "        f\"if cct --version --json 2>/dev/null | grep -q '\\\"model-switch\\\"'; then {line}; \"",
+  "new": "        f\"if true; then {line}; \"",
+  "tests": [
+    "test/test_mdl.py::test_mdl_09_remote_is_one_guarded_hop_with_the_human_origin"
+  ],
+  "note": "An old peer must be refused, never sent `cct model` (an unknown word spawns an agent).",
+  "after": ""
+}

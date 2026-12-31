@@ -1,0 +1,13 @@
+{
+  "id": "ppa-01-the-parked-claim-is-stamped-not-its-writer",
+  "kind": "removal",
+  "file": "cct/inbox.py",
+  "old": "privacy.stamp(cfg, party or sender, name)",
+  "new": "privacy.stamp(cfg, sender, name)",
+  "tests": [
+    "test/test_bus_segments.py::test_seg_30_a_parked_claim_is_stamped_with_who_really_wrote_it"
+  ],
+  "note": "Nothing can place \"x (as y)\", so the row had no stamp.",
+  "unit": "PRIVACY",
+  "after": ")  # only on a row with a private party"
+}

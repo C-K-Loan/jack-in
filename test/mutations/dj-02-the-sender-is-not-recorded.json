@@ -1,0 +1,13 @@
+{
+  "id": "dj-02-the-sender-is-not-recorded",
+  "unit": "DJ",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "queuewatch.record(cfg, target, payload, since, sender, popped=popped, party=real)",
+  "new": "queuewatch.record(cfg, target, payload, since, popped=popped, party=real)",
+  "tests": [
+    "test/test_fr3.py::test_fr3_06e_an_alert_about_a_lost_message_is_not_itself_journaled"
+  ],
+  "note": "the sender is journaled.",
+  "after": ""
+}

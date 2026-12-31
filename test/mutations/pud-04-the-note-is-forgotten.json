@@ -1,0 +1,13 @@
+{
+  "id": "pud-04-the-note-is-forgotten",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "for f in unsure if everyone or f in private}",
+  "new": "for f in unsure if False}",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_31_a_row_written_meanwhile_is_not_hidden_for_good"
+  ],
+  "note": "A fleet that was private after all shows the rows written while nobody knew.",
+  "after": "  # else that fleet is not private"
+}

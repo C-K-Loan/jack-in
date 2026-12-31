@@ -1,0 +1,13 @@
+{
+  "id": "callrecal-07-anybody-may-fill-the-folder",
+  "unit": "CALLRECAL",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-recal",
+  "old": " or st.st_mode & 0o022:",
+  "new": ":",
+  "tests": [
+    "test/test_call_recal.py::test_a_folder_somebody_else_can_write_is_refused"
+  ],
+  "note": "Any local user could put a picture of its own into the set root installs.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "secstore-09-a-key-block-is-never-found",
+  "unit": "SECSTORE",
+  "kind": "removal",
+  "file": "cct/payloadgate.py",
+  "old": "runs = _RUN.findall(lines) if len(lines.split()) > 1 else []",
+  "new": "runs = []",
+  "tests": [
+    "test/test_payloadgate.py::test_pgt_06h_a_value_with_line_breaks_is_found_by_its_long_runs"
+  ],
+  "note": "A copy with only the middle lines of a key block would pass.",
+  "after": ""
+}

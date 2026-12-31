@@ -1,0 +1,13 @@
+{
+  "id": "exg-04-exitguard-addr-is-none",
+  "unit": "EXG",
+  "kind": "removal",
+  "file": "cct/exitguard.py",
+  "old": "    if addr is None",
+  "new": "    if (addr is None) and False",
+  "tests": [
+    "test/test_exitguard.py::test_exg_09_judge_table"
+  ],
+  "note": "REMOVAL: the guard `addr is None` never fires, so `return \"\", \"\", \"control server gave no exit IP\"` is skipped.",
+  "after": ":"
+}

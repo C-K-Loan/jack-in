@@ -1,0 +1,13 @@
+{
+  "id": "egrcut-02-one-slice-waits-the-whole-idle-time",
+  "unit": "EGR",
+  "kind": "widening",
+  "file": "cct/egressbroker.py",
+  "old": "            dst.settimeout(min(POLICY_S, left))",
+  "new": "            dst.settimeout(left)",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_cut_06_a_stalled_peer_cannot_hold_a_forbidden_tunnel_open"
+  ],
+  "note": "The question is only asked between slices: a slice as long as `idle` brings the 300 s back.",
+  "after": "  # nor the 10 s connect timeout the dial left"
+}

@@ -1,0 +1,30 @@
+# SYNTHETIC: made-up content in the layout of Vibe 3.2.3's first-start trust dialog
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+
+
+
+
+            ┌────────────────────────────────────────────────────────────────────┐
+            │                                                                    │
+            │ These files can change what the agent does:                        │
+            │ • AGENTS.md                                                        │
+            │ • .vibe/                                                           │
+            │                                                                    │
+            │ Only trust folders whose content you know.                         │
+            │                                                                    │
+            │ Trust this folder?                                                 │
+            │ ────────────────────────────────────────────────────────────       │
+            │ /work/proj                                                         │
+            │                                                                    │
+            │   1. Trust folder    2. Don't trust                                │
+            │                                                                    │
+            │ ← → navigate  Enter select                                         │
+            │                                                                    │
+            │ Saved in: /home/user/.vibe/trusted_folders.toml                    │
+            │                                                                    │
+            └────────────────────────────────────────────────────────────────────┘
+
+
+
+
+▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁

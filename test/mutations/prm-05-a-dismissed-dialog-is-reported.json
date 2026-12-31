@@ -1,0 +1,13 @@
+{
+  "id": "prm-05-a-dismissed-dialog-is-reported",
+  "unit": "PRM",
+  "kind": "removal",
+  "file": "cct/prompts.py",
+  "old": "        up = _open_list(rows, ent.needles) if ent.list_below else not _dismissed(engine, rows, i)",
+  "new": "        up = True",
+  "tests": [
+    "test/test_prm.py::test_prm_05_a_dismissed_dialog_above_the_ready_prompt_is_not_reported"
+  ],
+  "note": "A dialog above the engine's own prompt row is history, not a prompt.",
+  "after": ""
+}

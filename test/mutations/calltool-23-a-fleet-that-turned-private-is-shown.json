@@ -1,0 +1,13 @@
+{
+  "id": "calltool-23-a-fleet-that-turned-private-is-shown",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/tools.py",
+  "old": "    agents = _still_visible(cfg, mapped)",
+  "new": "    agents = _filtered(cfg, mapped)",
+  "tests": [
+    "test/test_calls_tools.py::test_a_fleet_that_turns_private_while_cct_reads_is_left_out"
+  ],
+  "note": "The second look answers from what the process remembers, so a fleet made private meanwhile is shown.",
+  "after": ""
+}

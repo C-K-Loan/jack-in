@@ -1,0 +1,13 @@
+{
+  "id": "device-01-live-pane-drops-device",
+  "unit": "DEVICE",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "else pane_sender(cfg, _attrib_base(cfg, from_override, sender))",
+  "new": "else _attrib_base(cfg, from_override, sender)",
+  "tests": [
+    "test/test_dash_device.py::test_device_01_live_send_rewrites_stamp_and_reply_posts_to_human"
+  ],
+  "note": "Live sends keep the device in the pane and the original sender in the bus.",
+  "after": ""
+}

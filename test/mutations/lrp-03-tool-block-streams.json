@@ -1,0 +1,13 @@
+{
+  "id": "lrp-03-tool-block-streams",
+  "unit": "LRP",
+  "kind": "removal",
+  "file": "dash/prose.py",
+  "old": "        if s.startswith(_RESULT):\n            return \"\"\n",
+  "new": "",
+  "tests": [
+    "test/test_prose_of.py::test_a_result_row_makes_the_block_a_tool_block_whatever_its_header_says"
+  ],
+  "note": "REMOVAL: a block with a result row under it is a tool block; without the rule its rows stream to the phone.",
+  "after": "        if _DIFF_ROW.match(r):"
+}

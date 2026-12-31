@@ -1,0 +1,13 @@
+{
+  "id": "cbr-24-view-of-an-old-cell",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/runnerplan.py",
+  "old": "  [ \"$#\" = 1 ] || exit 64\n  [ \"$strict\" = 1 ] || exit 65\n",
+  "new": "  [ \"$#\" = 1 ] || exit 64\n",
+  "tests": [
+    "test/test_runnerplan.py::test_rpl_73_view_needs_a_running_provisioned_cell"
+  ],
+  "note": "Only provisioned cells.",
+  "after": "  for m in root devices; do"
+}

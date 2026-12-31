@@ -1,0 +1,13 @@
+{
+  "id": "ask-07-a-dropped-ask-never-leaves-the-list",
+  "unit": "ASKLEDGER",
+  "kind": "removal",
+  "file": "cct/askledger.py",
+  "old": "and now - int(a[\"changed\"] or 0) > SHOW_DAYS * 86400",
+  "new": "and False",
+  "tests": [
+    "test/test_askledger.py::test_a_dropped_ask_stays_in_the_plain_list_a_week_with_who_and_why"
+  ],
+  "note": "Dropped asks would stay in the plain list for ever.",
+  "after": ""
+}

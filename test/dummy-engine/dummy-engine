@@ -1,0 +1,865 @@
+#!/usr/bin/env python3
+"""dummy-engine — fake TUI per TEST_SPEC §0. Emulates a claude-shaped engine:
+prints the ready marker, echoes input, appends {"type":"user"}/{"type":"assistant"}
+lines to the transcript, supports /rename (custom-title records).
+
+Env modes:  SLOW_BOOT=n  COMPACT_SECONDS=n  NEVER_READY=1  BUSY_FOREVER=1  BUSY_SECONDS=n
+            DIALOG=1  RATELIMIT=1  DUMMY_RULED=1 (ready = claude's ruled input box)  LOGIN401=1  USAGE_CAP=1  EXIT_AFTER=n
+            DUMMY_RESPONSE_DELAY=secs  DUMMY_TRANSCRIPT_LAG=secs
+            DUMMY_OSC_STATUS=1  DUMMY_OSC_LIE=1  (#112 pty-host: OSC 2 title `dummy:<sid>`
+             + OSC 7501 {"state":busy|idle} status; LIE says idle through BUSY_SECONDS)
+            (#112: <DUMMY_STATE_DIR>/winsize-<sid>.json records the tty size at boot and
+             on every SIGWINCH -- the pin that a size change reached the engine's tty.)
+            (<DUMMY_STATE_DIR>/drop-rename holds a COUNT: that many /rename
+             lines echo but write NO custom-title record — RNI-01's silently
+             swallowed rename. A file, not an env flag: the spawn titler would
+             spend a launch-time flag before the test renames anything.)
+            (BUSY_SECONDS: busy for n seconds after boot as if mid-turn, then
+             idle+ready — SND-03's queue-then-deliver half needs it; an ESC
+             byte during the window interrupts it unless DUMMY_PASTE_QUEUES=1
+             (a paste starts with ESC and real claude queues it). TRANSCRIPT_LAG
+             delays the user-record flush — SND-16's verify-lag.)
+Paths:      DUMMY_TRANSCRIPT (explicit transcript path) else
+            <claude-dir>/projects/<encoded-cwd>/<sid>.jsonl where claude-dir =
+            $CLAUDE_CONFIG_DIR or $DUMMY_CLAUDE_DIR or ~/.claude
+            DUMMY_STATE_DIR (default <claude-dir>/dummy-state): argv/env records
+Args:       --session-id <uuid> | --resume <uuid>; --model/-m; every arg recorded
+            (asserted by SPN-02/SPN-13/RSM-01).
+Zero LLM cost, zero network. stdlib only.
+"""
+
+import json
+import os
+import re
+import socket
+import struct
+import sys
+import threading
+import time
+import uuid as uuid_mod
+
+READY = "❯ "
+BUSY = "· Cooking… (esc to interrupt)"
+
+
+def env_flag(k):
+    return os.environ.get(k, "") not in ("", "0")
+
+
+def wait_until_dead():
+    """Block until the pty closes (tmux killed the pane) or our parent dies —
+    then exit. Replaces `while True: sleep` so stuck-mode dummies never leak as
+    orphans after the suite (X-10 zombie-sweep gate)."""
+    import select
+    ppid = os.getppid()
+    while True:
+        try:
+            r, _, _ = select.select([sys.stdin], [], [], 1.0)
+        except (OSError, ValueError):
+            return                       # stdin gone -> pty closed
+        if r:
+            try:
+                if sys.stdin.buffer.read(1) == b"":
+                    return               # EOF on the pty
+            except (OSError, ValueError):
+                return
+        if os.getppid() != ppid or ppid == 1:
+            return                       # reparented / parent died
+
+
+def main():
+    global READY, BUSY
+    if env_flag("DUMMY_AGY"):
+        # agy-shaped markers (architect authed-TUI obs): idle '? for shortcuts',
+        # busy 'esc to cancel'. Plus the first-run per-cwd trust modal (below).
+        READY, BUSY = "? for shortcuts", "esc to cancel"
+    if env_flag("DUMMY_GEMINI"):
+        # gemini-shaped rows (measured on 0.70.0, test/fixtures/gemini-*.txt): the empty
+        # composer shows a placeholder, the turn row carries 'esc to cancel' and is indented.
+        READY, BUSY = " >   Type your message or @path/to/file", " ⠋ Thinking (esc to cancel, 1s)"
+    if env_flag("DUMMY_PI"):
+        # pi-shaped rows (measured on 1.6.0, test/fixtures/pi-*.txt): the footer's context
+        # meter is the only ready signal, the turn row is a rule carrying a spinner frame.
+        READY, BUSY = "0.0%/128k (auto)", "── ⠧ Working ─────────"
+    if env_flag("DUMMY_QWEN"):
+        # qwen-shaped rows (measured on 0.28.4, test/fixtures/qwen-*.txt): a placeholder
+        # composer, and a turn row that carries 'esc to cancel'.
+        READY, BUSY = ">   Type your message or @path/to/file", "  ⠏ Working (6s · ↓ 1 tokens · esc to cancel)"
+    if env_flag("DUMMY_CRUSH"):
+        # crush-shaped rows (measured on 0.102.0, test/fixtures/crush-*.txt): a placeholder
+        # composer, and a footer that carries 'esc cancel' while a turn runs.
+        READY, BUSY = " > Ready?", " esc cancel \u2022 tab focus chat"
+    if env_flag("DUMMY_GOOSE"):
+        # goose-shaped rows (measured on 1.60.2, test/fixtures/goose-*.txt): a placeholder
+        # composer, and a spinner row that exists only until the first token.
+        READY, BUSY = "> Enter to send \u00b7 Ctrl+J newline", "\u25d3  Aligning artificial awareness...  (Ctrl+C to interrupt)"
+    if env_flag("DUMMY_AIDER"):
+        # aider-shaped rows (measured on 0.86.2, test/fixtures/aider-*.txt): a bare '>' prompt row,
+        # and a spinner row that exists only until the first token.
+        READY, BUSY = "> ", "      \u2591\u2588   Waiting for openai/fake-model"
+    if env_flag("DUMMY_VIBE"):
+        # vibe-shaped rows (measured on 3.2.3, test/fixtures/vibe-*.txt): a bare '>' prompt row, and
+        # a turn row that carries 'Esc/Ctrl+C to interrupt'.
+        READY, BUSY = "> ", "\u280b  Generating\u2026 (3s Esc/Ctrl+C to interrupt)"
+    argv = sys.argv[1:]
+    sid = ""
+    sid_flag = ""
+    resumed = False
+    forked = "--fork-session" in argv
+    for i in range(len(argv)):
+        if argv[i] == "--session-id" and i + 1 < len(argv):
+            sid_flag = argv[i + 1]
+        elif argv[i] in ("--resume", "--session") and i + 1 < len(argv) and not argv[i + 1].startswith("-"):
+            sid = argv[i + 1]
+            resumed = True
+        elif argv[i] == "--resume":
+            resumed = True          # goose: `session --resume --name <id>`, the id is --name's
+        elif argv[i] == "--restore-chat-history":
+            resumed = True          # aider: the id is the history file's name (below)
+        elif argv[i] == "--chat-history-file" and i + 1 < len(argv):
+            sid_flag = os.path.basename(argv[i + 1]).removesuffix(".md")
+        elif argv[i] == "--name" and i + 1 < len(argv):
+            sid_flag = argv[i + 1]  # goose pins and resumes a session by NAME
+    if sid_flag:
+        sid = sid_flag
+    # --fork-session: the fork has the parent's context but its OWN transcript,
+    # so it must NOT write to the parent's sid file (BR-02: parent untouched).
+    # Real claude (probe 2026-07-27, #50-B0): a pinned --session-id names the
+    # NEW forked conversation; without one the engine mints. Emulate exactly.
+    if forked:
+        sid = sid_flag or str(uuid_mod.uuid4())
+        resumed = False
+    sid = sid or str(uuid_mod.uuid4())
+    cwd = os.getcwd()
+
+    claude_dir = (
+        os.environ.get("CLAUDE_CONFIG_DIR")
+        or os.environ.get("DUMMY_CLAUDE_DIR")
+        or os.path.expanduser("~/.claude")
+    )
+    transcript = os.environ.get("DUMMY_TRANSCRIPT")
+    if not transcript:
+        enc = re.sub(r"[/._]", "-", cwd)
+        transcript = os.path.join(claude_dir, "projects", enc, sid + ".jsonl")
+
+    state_dir = os.environ.get("DUMMY_STATE_DIR") or os.path.join(claude_dir, "dummy-state")
+    os.makedirs(state_dir, exist_ok=True)
+
+    # DUMMY_ROLL_AFTER=<n>: after the n-th real turn the conversation ROLLS the way claude's
+    # does on a compaction fork: the old file ends in a `continued-in` marker naming a fresh
+    # uuid, and every record from then on lands in the NEW file (TRL: a reader that keeps
+    # asking the stored uuid's file is then reading a dead one).
+    roll_after = int(os.environ.get("DUMMY_ROLL_AFTER", "0") or "0")
+    turns = [0]
+
+    def roll():
+        nonlocal transcript, sid
+        new = str(uuid_mod.uuid4())
+        t_append({"type": "continued-in", "continuedInSessionId": new})
+        sid = new
+        transcript = os.path.join(os.path.dirname(transcript), new + ".jsonl")
+        t_append({"type": "session-start", "cwd": cwd, "resumed": False, "rolled": True})
+
+    def t_append(rec):
+        rec.setdefault("sessionId", sid)
+        # Real claude stamps every record, and cct's content-verification scopes
+        # matches by time (recurring traffic repeats verbatim). A dummy that
+        # omits timestamps would make every scoped read miss — world-false.
+        rec.setdefault("timestamp", time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime()))
+        os.makedirs(os.path.dirname(transcript), exist_ok=True)
+        with open(transcript, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec) + "\n")
+
+    def t_append_pair(first, second):
+        """Two records in ONE write: a reader polling the transcript can never see the enqueue
+        without its remove (that gap made a loaded sender answer QUEUED for a discarded text)."""
+        for rec in (first, second):
+            rec.setdefault("sessionId", sid)
+        os.makedirs(os.path.dirname(transcript), exist_ok=True)
+        with open(transcript, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(first) + "\n" + json.dumps(second) + "\n")
+
+    # launch record — the argv/env ground truth the suite asserts against
+    launch = {
+        "argv": sys.argv,
+        "cwd": cwd,
+        "sid": sid,
+        "resumed": resumed,
+        "pid": os.getpid(),
+        "transcript": transcript,
+        "env": {k: v for k, v in os.environ.items()
+                if k.startswith(("DUMMY_", "CLAUDE_", "CODEX_", "XDG_", "CCT_", "SSH_"))
+                or k == "HOME"},
+        "ts": time.time(),
+    }
+    # atomic publish (tmp + os.replace, mirroring the product's write_json_atomic): a
+    # reader under parallel spawns must never catch a truncated/half-written launch file.
+    launch_path = os.path.join(state_dir, f"launch-{sid}.json")
+    tmp_path = f"{launch_path}.{os.getpid()}.tmp"
+    with open(tmp_path, "w", encoding="utf-8") as fh:
+        json.dump(launch, fh, indent=2)
+    os.replace(tmp_path, launch_path)
+    with open(os.path.join(state_dir, "launches.jsonl"), "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(launch) + "\n")
+
+    if resumed and not os.path.isfile(transcript):
+        print(f"No conversation found with session ID: {sid}", flush=True)
+        sys.exit(1)
+
+    # ── #112 pty-host pins ──
+    # winsize-<sid>.json: the tty size as THIS process sees it, rewritten on every SIGWINCH.
+    # A pty-host that mirrors the pane's size onto the inner pty must make this file move when
+    # the pane is resized; one that forgot SIGWINCH leaves it at the boot size (PTY-21).
+    winsize_path = os.path.join(state_dir, f"winsize-{sid}.json")
+    winch = [0]
+
+    def record_winsize(*_):
+        import fcntl
+        import struct
+        import tempfile
+        import termios
+        try:
+            rows, cols = struct.unpack("HHHH", fcntl.ioctl(0, termios.TIOCGWINSZ, b"\0" * 8))[:2]
+        except OSError:
+            return
+        winch[0] += 1
+        # RE-ENTRANT (PTY-21b): the face sends two SIGWINCHs back to back on every reattach and a
+        # Python-level handler CAN run inside another one. With a pid-named tmp the nested run
+        # replaced the outer run's tmp away and the outer os.replace raised FileNotFoundError --
+        # an uncaught exception, exit 1, the engine gone (the PTY-11/14 flake). A tmp unique to
+        # THIS call cannot be stolen; the replace that loses the race still finds its own file,
+        # and the newest handler's size wins either way.
+        fd, tmp = tempfile.mkstemp(dir=state_dir, prefix=f"winsize-{sid}.", suffix=".tmp")
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            json.dump({"rows": rows, "cols": cols, "count": winch[0], "ts": time.time()}, fh)
+        os.replace(tmp, winsize_path)
+        if env_flag("DUMMY_REPAINT_ON_WINCH"):  # a TUI that repaints on resize (claude does)
+            # os.write, not sys.stdout: the second SIGWINCH runs this handler INSIDE the first
+            # one's write, and a buffered stream raises "reentrant call" there -> exit 1
+            os.write(1, ("\r" + READY + "\n").encode())
+
+    if sys.stdin.isatty():
+        import signal
+        record_winsize()
+        signal.signal(signal.SIGWINCH, record_winsize)
+
+    # OSC hint channel: title (OSC 2) + a self-reported status (OSC 7501, the shape claude's
+    # bg-pty-host daemon emits). cct treats both as HINTS and no verdict reads them; the LIE
+    # mode says idle while the engine is mid-turn so a test can prove that (PTY-30).
+    osc_status = env_flag("DUMMY_OSC_STATUS")
+    osc_lie = env_flag("DUMMY_OSC_LIE")
+
+    def osc(state):
+        if osc_status:
+            sys.stdout.write("\x1b]7501;" + json.dumps({"state": state}) + "\x07")
+            sys.stdout.flush()
+
+    if osc_status:
+        sys.stdout.write(f"\x1b]2;dummy:{sid}\x07")
+        sys.stdout.flush()
+
+    ea = os.environ.get("EXIT_AFTER", "")
+    if ea:
+        threading.Timer(float(ea), lambda: os._exit(0)).start()
+
+    sys.stdout.write("\x1b[?2004h")   # enable bracketed paste, like a real TUI
+    print(f"dummy-engine 1.0 (sid {sid}{', resumed' if resumed else ''})", flush=True)
+
+    # agy first-launch-in-a-new-cwd trust modal — per-cwd, persisted (like real
+    # agy's trustedFolders). Blocks on ready until the modal is accepted; the
+    # spawn ready-poll auto-accepts (Enter). Resume in a trusted cwd -> flag
+    # exists -> no modal (so --continue resume doesn't re-gate).
+    if env_flag("DUMMY_AGY"):
+        enc = re.sub(r"[/._]", "-", cwd)
+        trust_flag = os.path.join(state_dir, "agy-trust-" + enc)
+        if not os.path.exists(trust_flag):
+            print("Do you trust the contents of this project?", flush=True)
+            print("  ▸ Yes, I trust this folder     No", flush=True)
+            if sys.stdin.readline() == "":
+                return                     # pane died before the modal was accepted
+            with open(trust_flag, "w", encoding="utf-8") as fh:
+                fh.write(cwd)
+
+    # "stuck-after-boot" modes: the TUI came up and wrote its session-start line
+    # (so the conversation is resumable — a real 401/rate-limit happens mid-run),
+    # then the pane is wedged on the error until a human intervenes.
+    if env_flag("LOGIN401") or env_flag("RATELIMIT") or env_flag("USAGE_CAP"):
+        t_append({"type": "session-start", "cwd": cwd, "resumed": resumed})
+    if env_flag("LOGIN401"):
+        print("Invalid authentication credentials. Please run /login", flush=True)
+        wait_until_dead(); return
+    if env_flag("RATELIMIT"):
+        print("We are temporarily limiting requests. Please try again later.", flush=True)
+        wait_until_dead(); return
+    if env_flag("USAGE_CAP"):
+        print("Usage limit reached · resets at 10pm", flush=True)
+        wait_until_dead(); return
+    if env_flag("DIALOG"):
+        print("Do you want to proceed?", flush=True)
+        print(" ❯ 1. Yes", flush=True)
+        print("   2. No, and tell Claude what to do differently", flush=True)
+        sys.stdin.readline()  # a human answering would unblock; tests never do
+        wait_until_dead(); return
+
+    comp = float(os.environ.get("COMPACT_SECONDS", "0") or "0")
+    if comp:
+        # REVIVE-WAIT: an auto-compaction as the pane actually renders it — the status line
+        # WITHOUT an interrupt hint, which is why classify() used to read it as idle.
+        # It DRAINS AND DISCARDS stdin for the window: a tty would otherwise buffer early
+        # keystrokes and hand them over afterwards, so a fixture that merely ignored input
+        # would deliver the payload late and pass with the bug present.
+        import select
+
+        print("\u2733 Compacting conversation\u2026", flush=True)
+        _end = time.time() + comp
+        while time.time() < _end:
+            if select.select([sys.stdin], [], [], 0.05)[0]:
+                os.read(sys.stdin.fileno(), 4096)  # swallowed, exactly as the real TUI does
+
+    slow = float(os.environ.get("SLOW_BOOT", "0") or "0")
+    if slow:
+        time.sleep(slow)
+
+    if env_flag("NEVER_READY"):
+        print("still loading…", flush=True)
+        wait_until_dead(); return
+
+    # boot complete: transcript gets a session-start line carrying the cwd
+    t_append({"type": "session-start", "cwd": cwd, "resumed": resumed})
+
+    # ── byte-accurate arrival sink (SND review kit §1): EVERY message that
+    # reaches the TUI is recorded verbatim — raw bytes incl. bracketed-paste
+    # markers, and the decoded text. Multiline pastes are ONE record (proves
+    # no early Enter split them).
+    received_path = os.path.join(state_dir, f"received-{sid}.jsonl")
+
+    def record_received(raw, text, **extra):
+        with open(received_path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"raw": raw, "text": text, "ts": time.time(), **extra}) + "\n")
+
+    # ── IPC (cct/ipc.py): the cross-session socket real claude binds. Only when the sandbox
+    # names a directory (CCT_IPC_SOCK_DIR) -- never near /tmp/cc-socks. One JSON line per
+    # message, the stream-json user shape; the record it leaves in the transcript mirrors the
+    # live capture (2.1.317): a type:"user" record flagged isMeta/userType:"external" whose
+    # content wraps the text, and while the engine is mid-turn a queue-operation enqueue whose
+    # content IS the text, replayed after the turn. Arrivals are recorded via:"ipc" so a test can
+    # prove the pane never carried the message.
+    ipc_dir = os.environ.get("CCT_IPC_SOCK_DIR")
+    ipc_busy = [False]
+    ipc_held = []
+    ipc_lock = threading.Lock()
+    # DUMMY_IPC_HOLD (#129): a claude running with permissions bypassed HOLDS an unattested
+    # cross-session line for its human. Nothing reaches the model -- no queue-operation, no
+    # user record -- only a system/informational/warning notice in the transcript and on
+    # screen, mirroring three real captures (2.1.3xx, 2026-08/09; test/fixtures/held-inbound).
+    ipc_hold = env_flag("DUMMY_IPC_HOLD")
+    ipc_held_n = [0]
+
+    def ipc_deliver(text):
+        print(f"\n{READY}Another Claude session sent a message:\n  {text}", flush=True)
+        t_append({"type": "user", "isMeta": True, "userType": "external",
+                  "message": {"role": "user", "content":
+                              f"Another Claude session sent a message:\n{text}\n\n"
+                              f"This came from another Claude session."}, "cwd": cwd})
+        t_append({"type": "assistant",
+                  "message": {"role": "assistant", "content": f"echo: {text}"}, "cwd": cwd})
+        print(f"● echo: {text}\n{READY}", flush=True)
+
+    def ipc_serve(srv):
+        while True:
+            conn, _ = srv.accept()
+            conn.settimeout(5)
+            data = b""
+            try:
+                while not data.endswith(b"\n"):
+                    chunk = conn.recv(65536)
+                    if not chunk:
+                        break
+                    data += chunk
+            except OSError:
+                pass
+            try:   # the harness prints the SENDER's pid it verified (SO_PEERCRED)
+                peer_pid = struct.unpack("3i", conn.getsockopt(socket.SOL_SOCKET,
+                                                                socket.SO_PEERCRED, 12))[0]
+            except OSError:
+                peer_pid = 0
+            conn.close()
+            for line in data.decode("utf-8", "replace").splitlines():
+                try:
+                    rec = json.loads(line)
+                except ValueError:
+                    continue
+                if rec.get("type") != "user":
+                    continue
+                text = rec["message"]["content"]
+                record_received(line, text, via="ipc")
+                if ipc_hold:
+                    ipc_held_n[0] += 1
+                    first = text.strip().splitlines()[0] if text.strip() else ""
+                    notice = (f"Held peer message — from an unidentified session [verified pid "
+                              f"{peer_pid}]; preview: «{first}» — not delivered to Claude "
+                              f"({ipc_held_n[0]} held). The sender did not attest its permission "
+                              f"mode and this session bypasses prompts. Review it below, or set "
+                              '"crossSessionInbound" to "accept".')
+                    now = time.time()   # ms-stamped like real claude: cct scopes by time
+                    t_append({"type": "system", "subtype": "informational", "level": "warning",
+                              "isMeta": False, "userType": "external", "content": notice,
+                              "cwd": cwd,
+                              "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(now))
+                              + f".{int(now * 1000) % 1000:03d}Z"})
+                    print(f"\n ⚠ {notice}\n{READY}", end="", flush=True)
+                    continue
+                with ipc_lock:
+                    if ipc_busy[0]:              # mid-turn: queued, replayed after the turn
+                        t_append({"type": "queue-operation", "operation": "enqueue",
+                                  "content": text,
+                                  "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+                        ipc_held.append(text)
+                        continue
+                ipc_deliver(text)
+
+    def ipc_bind_and_serve():
+        import socket
+        srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        srv.bind(os.path.join(ipc_dir, f"{os.getpid()}.sock"))
+        srv.listen(8)
+        threading.Thread(target=ipc_serve, args=(srv,), daemon=True).start()
+
+    # DUMMY_IPC_BIND_AFTER_READY=<seconds>: bind only that long AFTER the prompt is painted,
+    # the one order in which cct's first lookup provably misses and its post-settle wait must
+    # be the path that finds the socket (IPC-09); a value past that wait models an engine that
+    # never binds (IPC-09b). Otherwise BOUND HERE, SYNCHRONOUSLY, before the ready prompt can
+    # be painted: real claude binds at process start, long before its prompt.
+    ipc_bind_late = float(os.environ.get("DUMMY_IPC_BIND_AFTER_READY", "0") or "0") if ipc_dir else 0.0
+    if ipc_dir and not ipc_bind_late:
+        ipc_bind_and_serve()
+
+    PASTE_ON, PASTE_OFF = "\x1b[200~", "\x1b[201~"
+    pending = []                                     # bytes seen during busy
+
+    # DUMMY_PASTE_COLLAPSE (R2-HOTFIX world-truth seam): real claude COLLAPSES a
+    # bracketed paste into an input-box placeholder '[Pasted text #N +M lines]'
+    # instead of rendering it literally (and expands it on Enter). The default
+    # cooked-pty dummy echoes literally, so R2's read-back was validated against
+    # a world that never collapses. This mode goes cbreak (echo off, raw stream,
+    # like a real TUI) and RENDERS the placeholder row when a paste closes.
+    paste_collapse = env_flag("DUMMY_PASTE_COLLAPSE")
+    paste_seq = [0]
+
+    def read_composer(initial=()):
+        """Raw TUI composer: independently models editing and ignores terminal reports."""
+        buf, seq, paste, mouse = "", "", False, 0
+        queued = iter(initial)
+        def paint():
+            sys.stdout.write("\r\x1b[2K" + READY + buf)
+            sys.stdout.flush()
+        while True:
+            ch = next(queued, None)
+            if ch is None:
+                ch = sys.stdin.read(1)
+            if not ch:
+                return
+            if mouse:
+                mouse -= 1
+                continue
+            if seq:
+                seq += ch
+                if seq in (PASTE_ON, PASTE_OFF):
+                    paste = seq == PASTE_ON
+                    seq = ""
+                    if not paste and env_flag("DUMMY_COMPOSER_PASTE_CHIP") and len(buf) > 20:
+                        sys.stdout.write("\r\x1b[2K" + READY + "[Pasted text #1 +1 lines]")
+                        sys.stdout.flush()
+                elif PASTE_ON.startswith(seq) or PASTE_OFF.startswith(seq):
+                    continue
+                elif seq == "\x1b[M":
+                    mouse, seq = 3, ""
+                elif seq[1] in "]P_^":
+                    if ch == "\x07" or seq.endswith("\x1b\\"):
+                        seq = ""
+                elif len(seq) == 2 and ch in "[O":
+                    continue
+                elif seq[1] == "[" and not "@" <= ch <= "~":
+                    continue
+                elif seq.endswith("u") or seq.startswith("\x1b[27;") or seq == "\x1bOM":
+                    # Independent keyboard-protocol handling; preserve actual input bytes
+                    # in received.raw so a real attached-client test proves the encoding.
+                    nums = re.findall(r"\d+", seq)
+                    code = int(nums[-1] if seq.endswith("~") else nums[0]) if nums else 13
+                    ctrl = len(nums) > 1 and (int(nums[1]) - 1) & 4
+                    release = seq.endswith(":3u")
+                    terminal_seq, seq = seq, ""
+                    if not release and code in (13, 57414):
+                        text, buf = buf, ""
+                        sys.stdout.write("\r\n")
+                        sys.stdout.flush()
+                        yield text + terminal_seq, text
+                    elif not release and (code in (3, 21) or ctrl and code in (99, 117)):
+                        buf = ""
+                        paint()
+                else:
+                    seq = ""
+                continue
+            if ch == "\x1b":
+                seq = ch
+            elif not paste and ch in "\r\n":
+                text, buf = buf, ""
+                sys.stdout.write("\r\n")
+                sys.stdout.flush()
+                yield text + "\n", text
+            elif not paste and ch in "\x15\x03":
+                buf = ""
+                paint()
+            elif not paste and ch in "\x7f\x08":
+                buf = buf[:-1]
+                paint()
+            elif paste or ch >= " ":
+                buf += ch
+                paint()
+
+    def read_messages(initial=()):
+        """Char-wise pty reader with bracketed-paste awareness: \\r or \\n
+        OUTSIDE a paste terminates a message; inside, they accumulate. A lone
+        ESC (not a paste marker) is an interrupt keystroke — recorded, then
+        dropped from the message text."""
+        # `initial` (keystrokes queued while the engine was mid-turn) is replayed
+        # through the SAME per-char state machine as live input — never as one
+        # pre-filled buffer, which would merge several queued messages into one
+        # (only the last char was inspected) and mis-handle e.g. a queued
+        # /rename followed by a queued message. Real engines replay a queue as
+        # the separate submissions it was.
+        if env_flag("DUMMY_COMPOSER"):
+            yield from read_composer(initial)
+            return
+        buf, paste = [], False
+        queued = list(initial)
+        # Only the TAIL is needed per char (marker checks); joining the whole buffer every char
+        # was O(n^2) -- an 85 KiB paste (PTY-20) took ~30 s of pure dummy CPU. The full text is
+        # built only when a message closes or a paste-collapse chip needs the segment.
+        tail_n = max(len(PASTE_ON), len(PASTE_OFF))
+        while True:
+            tail = "".join(buf[-tail_n:])
+            if not paste and tail.endswith(PASTE_ON):
+                paste = True
+            elif paste and tail.endswith(PASTE_OFF):
+                paste = False
+                if paste_collapse:
+                    s = "".join(buf)
+                    seg = s[s.rfind(PASTE_ON) + len(PASTE_ON):-len(PASTE_OFF)]
+                    paste_seq[0] += 1
+                    print(f"{READY}[Pasted text #{paste_seq[0]} +{seg.count(chr(10))} lines]",
+                          flush=True)
+            elif buf and buf[-1] in ("\r", "\n") and not paste:
+                raw = "".join(buf)
+                text = raw.replace(PASTE_ON, "").replace(PASTE_OFF, "")
+                if "\x1b" in text:                   # stray interrupt bytes
+                    record_received("\x1b", "")      # keep the ordering proof
+                    text = text.replace("\x1b", "")
+                yield raw, text.rstrip("\r\n")
+                buf = []
+            if queued:
+                ch = queued.pop(0)
+            else:
+                ch = sys.stdin.read(1)
+                if ch == "":
+                    return
+            buf.append(ch)
+
+    if env_flag("BUSY_FOREVER"):
+        print(BUSY, flush=True)
+        for raw, text in read_messages():           # consume + record, never answer
+            record_received(raw, text)
+        wait_until_dead(); return
+
+    # STREAM_SECONDS=n: boot mid-reply of an engine that paints no marker while it streams (goose,
+    # aider): plain words every half second, no spinner, no composer, then the prompt.
+    stream_secs = float(os.environ.get("STREAM_SECONDS", "0") or "0")
+    end_stream = time.time() + stream_secs
+    while time.time() < end_stream:
+        print("fake reply streaming from the loopback model", flush=True)
+        time.sleep(0.5)
+
+    busy_secs = float(os.environ.get("BUSY_SECONDS", "0") or "0")
+    if busy_secs:
+        import select
+        if env_flag("DUMMY_NARROW_FOOTER"):
+            # Echo OFF for the whole window: a real TUI swallows mid-turn input
+            # into its queue WITHOUT painting it on the input line, so the pane
+            # keeps looking ready-and-empty. Cooked-pty echo would paint the
+            # text, classify would read input_busy, and the duplication bug
+            # would be masked by an artifact instead of reproduced.
+            import tty
+            try:
+                tty.setcbreak(sys.stdin.fileno())
+            except Exception:
+                pass
+            # ENTER-AT-MOST-ONCE live-repro seam: a REAL footer family that
+            # carries NO busy marker (observed live 2026-07-30: '⏵⏵ auto mode
+            # on (shift+tab to cycle) · ← 6 agents'). The pane therefore LOOKS
+            # ready-and-empty while the engine is mid-turn, so classify says
+            # idle and cct types into the input QUEUE. Everything typed during
+            # the window is queued and replayed after it, exactly like claude.
+            # Faithful to a real claude pane (captured live 2026-07-30): the
+            # input box is BORDERED, and the status footer sits BELOW the
+            # bottom border — the borders are what bound the input line.
+            bar = "─" * 76
+            print(bar, flush=True)
+            print(READY, flush=True)
+            print(bar, flush=True)
+            print("  ⏵⏵ auto mode on (shift+tab to cycle) · ← 6 agents", flush=True)
+        else:
+            print(BUSY, flush=True)                 # boot mid-turn (SND-03)
+        osc("idle" if osc_lie else "busy")           # #112: the hint, truthful or not
+        end = time.time() + busy_secs
+        interrupted = False
+        with ipc_lock:
+            ipc_busy[0] = True                       # a socket message now queues (IPC)
+        # A bracketed paste BEGINS with ESC ("\x1b[200~"), so a mid-turn paste
+        # would trip the SND-12 interrupt check and end the busy window — an
+        # artifact of reading char-by-char, not real behavior (claude QUEUES a
+        # paste arriving mid-turn and keeps working). The repro seam therefore
+        # queues ESC like any other byte; every other mode keeps SND-12 intact.
+        # DUMMY_PASTE_QUEUES: the same, with the ordinary busy marker on the pane.
+        interrupt_on_esc = not (env_flag("DUMMY_NARROW_FOOTER") or env_flag("DUMMY_PASTE_QUEUES"))
+        # QUEUE RECORDS (#15): real claude writes queue-operation records for
+        # input that arrives mid-turn — enqueue when it takes it, remove when it
+        # discards it. DUMMY_QUEUE_OPS emulates that so the send path can be
+        # tested against the signal it actually reads; DUMMY_QUEUE_DROP models
+        # the discard, which live data shows outnumbers dequeues nearly 2:1.
+        queue_ops = env_flag("DUMMY_QUEUE_OPS")
+        # TOOL NOISE: a working agent writes tool_result records CONSTANTLY, and
+        # TOOL_RESULT RECORDS carry type=="user" -- the referent is spelled out because sitting
+        # directly under the QUEUE RECORDS block above, "those" read as the queue records, and a
+        # reviewer went hunting a hole it implied: that a mid-turn submission could set a
+        # type=="user" marker. IT CANNOT. A queued submission appends type=="queue-operation"
+        # (enqueue, then remove), never type=="user", which is what makes VFY-13's ordering guard
+        # sufficient rather than merely plausible. Modelling it is what makes a count-based
+        # verifier visibly wrong (it confirms on the target's own work) while a
+        # content-based one stays correct — 2012 of 2656 records on a live
+        # session were exactly this.
+        tool_noise = env_flag("DUMMY_TOOL_NOISE")
+        next_noise = time.time()
+        q_start = 0   # chars already accounted for: each submission enqueues ALONE
+        release = os.environ.get("DUMMY_BUSY_RELEASE_FILE", "")  # the test ends the turn, not a clock
+        while time.time() < end and not (release and os.path.exists(release)):
+            if tool_noise and time.time() >= next_noise:
+                t_append({"type": "user", "message": {"role": "user", "content": [
+                    {"type": "tool_result", "content": "working"}]}})
+                next_noise = time.time() + 0.5
+            r, _, _ = select.select([sys.stdin], [], [], 0.05)
+            if not r:
+                continue
+            ch = sys.stdin.read(1)
+            if ch == "\x1b" and interrupt_on_esc:    # SND-12: interrupt honored
+                record_received("\x1b", "")          # ESC arrived BEFORE text
+                interrupted = True
+                break
+            pending.append(ch)                       # keystrokes typed while busy
+            if queue_ops and ch in ("\r", "\n"):
+                body = "".join(pending[q_start:]).replace(PASTE_ON, "").replace(PASTE_OFF, "")
+                body = body.replace("\x15", "").strip("\r\n")
+                if body.strip():
+                    stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                    enq = {"type": "queue-operation", "operation": "enqueue",
+                           "content": body, "timestamp": stamp}
+                    if not (env_flag("DUMMY_QUEUE_ABSORB") or env_flag("DUMMY_QUEUE_DROP")):
+                        t_append(enq)
+                    if env_flag("DUMMY_QUEUE_ABSORB"):
+                        # REASON-AWARE: the RUNNING TURN consumed it. A remove, but a
+                        # DELIVERY — the payload is gone from the queue because it was
+                        # taken, not because it was dropped. Re-typing here duplicates a
+                        # message the target already has (field capture 2026-09-02).
+                        t_append_pair(enq, {"type": "queue-operation", "operation": "remove",
+                                            "reason": "absorbed_mid_turn",
+                                            "content": body, "timestamp": stamp})
+                        del pending[q_start:]
+                    elif env_flag("DUMMY_QUEUE_DROP"):  # discarded: it will NEVER run
+                        t_append_pair(enq, {"type": "queue-operation", "operation": "remove",
+                                            "content": body, "timestamp": stamp})
+                        del pending[q_start:]         # gone from the queue for real
+                    else:
+                        q_start = len(pending)        # still queued, replayed after the turn
+                else:
+                    q_start = len(pending)
+        t_append({"type": "assistant",
+                  "message": {"role": "assistant",
+                              "content": "interrupted" if interrupted else "long turn done"},
+                  "cwd": cwd})
+        print("● interrupted" if interrupted else "● long turn done", flush=True)
+        with ipc_lock:                               # IPC: replay what the socket queued
+            ipc_busy[0] = False
+            held, ipc_held[:] = list(ipc_held), []
+        for text in held:
+            t_append({"type": "queue-operation", "operation": "dequeue",
+                      "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+            ipc_deliver(text)
+
+    delay = float(os.environ.get("DUMMY_RESPONSE_DELAY", "0.05") or "0.05")
+    lag = float(os.environ.get("DUMMY_TRANSCRIPT_LAG", "0") or "0")
+    drop_first = env_flag("DROP_FIRST_INJECT")   # SND-16b: force a real re-inject
+    dropped = False
+    eat_partial = env_flag("DUMMY_EAT_PARTIAL")  # SND-16c: first paste half-ingested, no turn
+    if eat_partial or env_flag("DUMMY_PASTE_COLLAPSE") or env_flag("DUMMY_COMPOSER"):
+        # A real TUI reads RAW, so cct's C-u (\x15) reaches its input handler and clears the line.
+        # The default (cooked) pty line-discipline eats Ctrl-U as line-kill (VKILL) before the app
+        # sees it — so go cbreak here to faithfully model a real TUI observing the clear (SND-16c).
+        import tty
+        try:
+            tty.setcbreak(sys.stdin.fileno())
+        except Exception:
+            pass
+    def emit_ready():
+        """Print the ready prompt — optionally with claude's DIM suggestion.
+
+        #15 c2: real claude paints a contextual suggestion on the input row in
+        DIM (SGR 2) and leaves the CURSOR at the input start, which is the
+        shape that was being misread as a human draft. Repainted after EVERY
+        turn, exactly like the real TUI, so the hint survives the titler."""
+        if env_flag("DUMMY_RULED"):
+            # claude's boxed composer: a rule, the prompt row, a rule, the status row; the
+            # cursor back on the prompt row. What `engines.live_composer` reads as "drawn".
+            bar = "\u2500" * 40
+            sys.stdout.write(f"\n{bar}\n{READY}\n{bar}\n  ? for shortcuts\x1b[2A\r\x1b[2C")
+            sys.stdout.flush()
+        elif env_flag("DUMMY_DIM_HINT"):
+            sys.stdout.write(f"\n{READY}\x1b[2mdid it finish?\x1b[0m")
+            sys.stdout.write("\r\x1b[2C")   # cursor parked at the input start
+            sys.stdout.flush()
+        elif env_flag("DUMMY_COMPOSER"):
+            sys.stdout.write(READY)
+            sys.stdout.flush()
+        else:
+            print(READY, flush=True)
+        osc("idle")
+
+    pending_model = None                         # a /model waiting for Enter on the "Switch model?" dialog
+    MODEL_LABELS = {"claude-fable-5-2": "Fable 5.2", "claude-opus-5-5": "Opus 5.5", "claude-sonnet-5-5": "Sonnet 5.5", "claude-haiku-5-5": "Haiku 5.5"}
+    input_remnant = ""                           # what the TUI kept on the input line across retries
+    eaten = False
+    # WAKE-SUBMIT: model the measured wake-by-send failure. A freshly resumed TUI is still
+    # painting its resume/notices screen when the Enter arrives, so the keystroke is EATEN: the
+    # pasted text stays rendered on the input line, unsubmitted, and no turn starts. The second
+    # Enter (cct's new one, or a human's) submits it. Live evidence this models: no human
+    # attached, the input line held exactly the sent text, one manual Enter ran it within 2 s.
+    eat_first_enter = env_flag("EAT_FIRST_ENTER")
+    unsubmitted = ""
+
+    def drop_this_rename():
+        """RNI-01 seam: swallow the next N /rename lines (N in <state>/drop-rename).
+
+        A FILE, not an env flag, because the session's own spawn titler sends the
+        first /rename — an env flag set at launch would be spent before the test
+        ever renames anything.
+        """
+        f = os.path.join(state_dir, "drop-rename")
+        try:
+            with open(f) as fh:
+                n = int(fh.read().strip() or "0")
+        except (OSError, ValueError):
+            return False
+        if n <= 0:
+            return False
+        with open(f, "w") as fh:
+            fh.write(str(n - 1))
+        return True
+    emit_ready()
+    if ipc_bind_late:
+        threading.Timer(ipc_bind_late, ipc_bind_and_serve).start()
+    for raw, text in read_messages(initial=pending):
+        pending = []
+        record_received(raw, text)
+        # SND-16c: C-u (\x15, kill-line) sent by cct before a re-type CLEARS the input line — drop
+        # any partial-eat remnant so the retry starts clean (verified-empty via this recorded event).
+        if "\x15" in text:
+            input_remnant = ""
+            unsubmitted = ""                     # a real TUI's C-u clears the input line too
+            text = text.replace("\x15", "")
+        # SND-16c: eat-partial mode ingests only HALF the FIRST real paste and starts no turn, so
+        # cct's verify fails and it must retry — modelling a TUI that ate half the keystrokes.
+        if eat_first_enter and not unsubmitted and text.strip() and not text.startswith("/rename "):
+            # the Enter was eaten: KEEP the text visibly on the input line and start no turn
+            unsubmitted = text
+            sys.stdout.write(f"\n{READY}{text}")
+            sys.stdout.flush()
+            continue
+        if eat_first_enter and unsubmitted and not text.strip():
+            # a second Enter on the line we are still holding: submit it now
+            text, unsubmitted = unsubmitted, ""
+        if eat_partial and not eaten and text.strip() and not text.startswith("/rename "):
+            input_remnant = text[: len(text) // 2]
+            eaten = True
+            emit_ready()
+            continue
+        if input_remnant:  # a remnant NOT cleared by C-u concatenates onto the retry (the bug)
+            text = input_remnant + text
+            input_remnant = ""
+        if drop_first and not dropped and text.strip() and not text.startswith("/rename "):
+            # swallow the FIRST real injection entirely (no echo, no turn) so the
+            # send's retry path must genuinely re-inject to succeed
+            dropped = True
+            emit_ready()
+            continue
+        if pending_model is not None and not text.strip():   # Enter on claude's "Switch model?" dialog: apply it
+            label, pending_model = MODEL_LABELS.get(pending_model, pending_model), None
+            print(f"Set model to {label}", flush=True)
+            emit_ready()
+            continue
+        if not text.strip():
+            emit_ready()
+            continue
+        if text.startswith("/model "):
+            mid = text[len("/model "):].strip()
+            if env_flag("DUMMY_MODEL_DIALOG"):   # a cached conversation: claude asks first (real, 2.1.331)
+                shown = os.environ.get("DUMMY_MODEL_DIALOG_LABEL") or MODEL_LABELS.get(mid, mid)
+                print(f"  Switch model?\n  ❯ 1. Yes, switch to {shown}\n    2. No, go back", flush=True)
+                pending_model = mid
+            else:
+                print(f"Set model to {MODEL_LABELS.get(mid, mid)}", flush=True)
+                emit_ready()
+            continue
+        if text.startswith("/rename "):
+            title = text[len("/rename "):].strip()
+            if drop_this_rename():
+                # RNI-01: model the TUI swallowing a /rename (busy pane, queued-message
+                # race, a respawn restoring the old title). The keystrokes echo, no
+                # custom-title record is written — the exact silent half-failure that
+                # let a rename report success while the session kept its old name.
+                emit_ready()
+                continue
+            t_append({"type": "custom-title", "customTitle": title})
+            print(f"Renamed to: {title}", flush=True)
+            emit_ready()
+            continue
+        print(BUSY, flush=True)
+        osc("busy")
+        if lag:
+            time.sleep(lag)                          # SND-16: verify-lag
+        t_append({"type": "user", "message": {"role": "user", "content": text}, "cwd": cwd})
+        time.sleep(delay)
+        t_append({"type": "assistant",
+                  "message": {"role": "assistant", "content": f"echo: {text}"}, "cwd": cwd})
+        print(f"● echo: {text}", flush=True)
+        turns[0] += 1
+        if roll_after and turns[0] == roll_after:
+            roll()
+        emit_ready()
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except SystemExit:
+        raise
+    except BaseException:
+        # The engine's stderr is the inner pty: a traceback painted there dies with the pane,
+        # and a holder log that reads `engine exited code=1` is then the whole post-mortem.
+        # Leave the traceback where the retained X-07 sandbox keeps it (PTY-11 flake hunt).
+        import traceback
+        _d = os.environ.get("DUMMY_STATE_DIR") or os.path.join(
+            os.environ.get("DUMMY_CLAUDE_DIR") or os.path.expanduser("~/.claude"), "dummy-state")
+        try:
+            with open(os.path.join(_d, f"crash-{os.getpid()}.txt"), "w", encoding="utf-8") as _fh:
+                _fh.write(traceback.format_exc())
+        except OSError:
+            pass
+        raise

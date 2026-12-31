@@ -1,0 +1,13 @@
+{
+  "id": "plgn-06-plugins-verb-in-man-get-verbs",
+  "unit": "PLGN",
+  "kind": "removal",
+  "file": "cct/plugins.py",
+  "old": "            if verb in man.get(\"verbs\", ())",
+  "new": "            if (verb in man.get(\"verbs\", ())) and False",
+  "tests": [
+    "test/test_plg.py::test_plg_10_a_disabled_plugins_verb_answers_the_hint"
+  ],
+  "note": "REMOVAL: the guard `verb in man.get(\"verbs\", ())` never fires, so `return ( f\"cct: '{verb}' is a plugin verb \u2014 it needs plugin \" f\"'{man['name']}' (set CCT_PLUGINS in your profile to enab` is skipped.",
+  "after": ":"
+}

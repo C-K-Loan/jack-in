@@ -1,0 +1,13 @@
+{
+  "id": "tele-32-modes-entries-may-differ",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "same = all(e.get(key) == first for e in entries)",
+  "new": "same = True",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_entries_of_one_talk_must_agree"
+  ],
+  "note": "a mode one entry never had is invented"
+}

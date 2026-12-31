@@ -1,0 +1,17 @@
+# SYNTHETIC capture: a half-typed HUMAN DRAFT in the opencode composer box. No real pane was
+# opened for this file; the layout is copied from the REAL capture
+# dash/tests/fixtures/opencode-idle.txt (opencode 1.19.6, 120x40, loopback fake model). What it
+# pins: the box's LAST row is the mode/model status line, the rows above it are the editor, and
+# a draft is LEFT-ALIGNED text in the editor rows.
+  
+  ┃
+  ┃  hello
+  
+     fake reply: done.
+  
+  ┃
+  ┃  fix the flaky test in test_snd
+  ┃
+  ┃  Build · fake-m Fake
+  ╹▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+   /tmp/fake-proj                                                           tab agents  ctrl+p commands

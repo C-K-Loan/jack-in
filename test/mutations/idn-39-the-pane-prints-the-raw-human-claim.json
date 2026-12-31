@@ -1,0 +1,14 @@
+{
+  "id": "idn-39-the-pane-prints-the-raw-human-claim",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    if \" via \" in from_override or claims_human(cfg, from_override):",
+  "new": "    if \" via \" in from_override:",
+  "tests": [
+    "test/test_idn.py::test_idn_39_the_pane_shows_the_name_the_ladder_answered",
+    "test/test_voice.py::test_voice_45_an_agents_parked_mail_does_not_carry_the_humans_name"
+  ],
+  "note": "The bus row was right, the receiving agent still read the human's name.",
+  "after": ""
+}

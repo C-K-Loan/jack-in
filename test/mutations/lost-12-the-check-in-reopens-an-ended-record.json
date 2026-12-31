@@ -1,0 +1,13 @@
+{
+  "id": "lost-12-the-check-in-reopens-an-ended-record",
+  "kind": "removal",
+  "file": "cct/sendledger.py",
+  "old": "        if rec.get(\"state\") != \"queued\" and not (reopen and mine):\n            return False\n",
+  "new": "",
+  "tests": [
+    "test/test_lost_send.py::test_lost_24_a_late_child_finds_the_record_ended_and_sends_nothing"
+  ],
+  "note": "A late child would send after its caller read rc 3 and sent again.",
+  "unit": "LOST-SEND",
+  "after": "        _save(cfg, msg_id, {**rec, **fields})"
+}

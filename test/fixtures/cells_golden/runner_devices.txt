@@ -1,0 +1,33 @@
+null
+
+null
+
+error 2: cct: cell acme-lab/kiln has a broken 'devices' settings row — re-run the grant: `cct devices grant acme-lab --fleet kiln devices=...`
+error 2: cct: the root-owned devices marker is missing — run the grant's provisioning step (`cct devices grant` prints it; it needs sudo)
+[
+ [
+  "/dev/null"
+ ],
+ "full"
+]
+
+[
+ [
+  "/dev/null"
+ ],
+ "full"
+]
+
+{
+ "kiln": {
+  "paths": [
+   "/dev/null"
+  ],
+  "transmit": "full"
+ }
+}
+
+error 2: cct: the root-owned devices marker does not match the devices grant of acme-lab/kiln — re-run the grant and its marker step
+error 2: cct: <CELLS>/acme-lab--kiln/devices: transmit must be one of filtered, full, not 'loud' — re-run the grant's provisioning step
+error 2: cct: <CELLS>/acme-lab--kiln/devices: 'relative' is neither an absolute device path nor a transmit= line — re-run the grant's provisioning step
+error 2: cct: granted device /dev/cg-absent is not present as a device node right now — plug it in and run `cct devices reattach acme-lab --fleet kiln` (human)

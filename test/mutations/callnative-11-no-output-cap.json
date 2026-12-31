@@ -1,0 +1,13 @@
+{
+  "id": "callnative-11-no-output-cap",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/native.py",
+  "old": "(out + more)[-OUT_MAX:]",
+  "new": "(out + more)",
+  "tests": [
+    "test/test_calls_native.py::test_a_long_output_keeps_its_end"
+  ],
+  "note": "The whole output goes to the app.",
+  "after": ", total + len(more)"
+}

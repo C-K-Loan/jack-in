@@ -1,0 +1,13 @@
+{
+  "id": "relv-03-the-probe-cache-drops-the-features",
+  "unit": "RELV",
+  "kind": "removal",
+  "file": "cct/remote.py",
+  "old": "_peer_version(version, ent.get(\"features\"))",
+  "new": "_peer_version(version, None)",
+  "tests": [
+    "test/test_rmt.py::test_rmt_11_the_peer_feature_decides_not_the_release_number"
+  ],
+  "note": "The second send inside the probe TTL would lose the sender name.",
+  "after": ", True)"
+}

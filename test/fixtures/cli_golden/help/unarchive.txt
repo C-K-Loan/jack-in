@@ -1,0 +1,3 @@
+cct unarchive <name>... [--why text]
+  bring archived mappings back; never touches transcripts (backups: `cct transcripts restore`)
+[exit 0]

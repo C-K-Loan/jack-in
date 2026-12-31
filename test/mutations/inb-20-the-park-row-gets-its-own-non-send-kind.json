@@ -1,0 +1,13 @@
+{
+  "id": "inb-20-the-park-row-gets-its-own-non-send-kind",
+  "unit": "ON-WAKE-INBOX",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "        kind,\n        msg,\n        party=real,\n        status=_PARKED,",
+  "new": "        \"inbox-park\",\n        msg,\n        party=real,\n        status=_PARKED,",
+  "tests": [
+    "test/test_inb.py::test_inb_29_a_real_park_row_still_reaches_the_parked_bucket"
+  ],
+  "note": "REMOVAL of the INTERACTION, not of a guard: park gets its own kind, which reads as a tidy refactor now that `inbox-drain` exists. F3's parked bucket keys on STATUS while the metric's filter keys on KIND, so a non-send kind makes the filter drop park rows, zeroes F3's bucket and restores the defect F3 fixed -- on the live bus, silently. RUN BY HAND BEFORE THIS ARM EXISTED: under exactly this change test_inb_29 FAILS and test_inb_26 PASSES, because inb-26's synthetic rows hardcode kind=send (which predates the allow-list). That split is the whole reason inb-29 exists.",
+  "after": ""
+}

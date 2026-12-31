@@ -1,0 +1,13 @@
+{
+  "id": "idn-25-a-reused-pid-stays-live",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/runs.py",
+  "old": "    return not seen or seen == start\n",
+  "new": "    return True  # mutant: any live process with that pid counts\n",
+  "tests": [
+    "test/test_idn.py::test_idn_train72_mac_shaped_recycled_pid_is_dead"
+  ],
+  "note": "A recycled pid must not keep a crashed run live: the recorded start time has to match.",
+  "after": ""
+}

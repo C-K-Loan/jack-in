@@ -1,0 +1,13 @@
+{
+  "id": "reloc-21-first-verify-aborts-group",
+  "unit": "RELOC",
+  "kind": "removal",
+  "file": "cct/relocate.py",
+  "old": "        except (CctError, OSError) as e:  # noqa: PERF203 -- every member needs its own verdict\n            failures.append(name)\n",
+  "new": "        except (CctError, OSError) as e:  # noqa: PERF203 -- every member needs its own verdict\n            raise\n",
+  "tests": [
+    "test/test_relocate.py::test_reloc_27_failed_first_verify_does_not_strand_later_session"
+  ],
+  "note": "A failed ready check must be collected so later launched sessions still get verified and reported.",
+  "after": "            _journal(cfg, \"verify-failed\", name=name, error=str(e))"
+}

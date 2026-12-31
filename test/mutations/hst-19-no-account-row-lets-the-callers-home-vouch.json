@@ -1,0 +1,13 @@
+{
+  "id": "hst-19-no-account-row-lets-the-callers-home-vouch",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    own = hosts if hostcfg.account_home() else []\n",
+  "new": "    own = hosts  # mutant\n",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_26_without_an_account_row_nothing_vouches_for_a_bare_face"
+  ],
+  "note": "In a container the only home known is the caller's HOME: his planted record then vouches.",
+  "after": "    told = [word for v in ([account] if account else own) for word in words(v)]"
+}

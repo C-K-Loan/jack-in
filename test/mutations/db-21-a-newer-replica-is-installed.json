@@ -1,0 +1,13 @@
+{
+  "id": "db-21-a-newer-replica-is-installed",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "        uv = _check_db_file(tmp, \"pull\")\n        _forward_refuse(uv, \"replica\")",
+  "new": "        uv = _check_db_file(tmp, \"pull\")\n        pass  # mutant",
+  "tests": [
+    "test/test_db.py::test_db_12_a_bad_snapshot_never_replaces_the_replica"
+  ],
+  "note": "The forward-refuse call site on install: a snapshot from an upgraded primary is refused BEFORE it replaces the replica this cct can still read.",
+  "after": ""
+}

@@ -1,0 +1,14 @@
+{
+  "id": "gse-02-the-repo-is-looked-up-with-the-callers-env",
+  "unit": "GSE",
+  "kind": "removal",
+  "file": "cct/gitsafe.py",
+  "old": "cwd=cwd, env=clean_env(), capture_output=True,\n            timeout",
+  "new": "cwd=cwd, env=dict(os.environ), capture_output=True,\n            timeout",
+  "after": "=_SETUP_S, check=False,",
+  "tests": [
+    "test/test_gitsafe.py::test_run_acts_on_the_named_repo_whatever_the_environment_says",
+    "test/test_gitsafe.py::test_a_new_worktree_of_a_leaves_what_is_staged_in_b"
+  ],
+  "note": "rev-parse answers from GIT_DIR, and shadow then pins that repo"
+}

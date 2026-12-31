@@ -1,0 +1,13 @@
+{
+  "id": "sbm-28-any-user-namespace-is-the-first",
+  "unit": "SBM",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "            return os.fstat(ns).st_ino == 0xEFFFFFFD  # PROC_USER_INIT_INO\n",
+  "new": "            return True\n",
+  "tests": [
+    "test/test_mdl.py::test_mdl_42_the_kernel_names_the_user_namespace_not_a_file"
+  ],
+  "note": "`unshare -rm` lays a full map over uid_map; the inode is what it cannot paint.",
+  "after": "        finally:"
+}

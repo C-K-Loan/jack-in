@@ -1,0 +1,13 @@
+{
+  "id": "callears-03-the-queue-has-no-bound",
+  "unit": "CALLEARS",
+  "kind": "widening",
+  "file": "plugins/calls/ears.py",
+  "old": "collections.deque(maxlen=WAITING)\n        self.thread",
+  "new": "collections.deque()\n        self.thread",
+  "tests": [
+    "test/test_calls_ears.py::test_a_slow_service_drops_the_oldest_and_a_hang_up_stops_it"
+  ],
+  "note": "A slow speech service piles up the whole call.",
+  "after": ": threading.Thread | None = None"
+}

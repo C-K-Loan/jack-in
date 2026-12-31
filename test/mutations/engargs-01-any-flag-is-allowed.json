@@ -1,0 +1,13 @@
+{
+ "id": "engargs-01-any-flag-is-allowed",
+ "unit": "ENGARGS",
+ "kind": "widening",
+ "file": "cct/engineargs.py",
+ "old": "if flag != FLAG:",
+ "new": "if not flag:",
+ "tests": [
+  "test/test_engineargs.py::test_ea_05_anything_else_is_refused"
+ ],
+ "note": "A permission-skipping flag reaches the engine.",
+ "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "mbr-04-the-key-files-fleet-is-not-judged",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if fleet != judged:\n",
+  "new": "    if False:\n",
+  "after": "        _judge_fleet(cfg, world, res, sa, prev, fleet)",
+  "tests": [
+    "test/test_membership.py::test_mbr_28_a_fleet_taken_from_the_opencode_key_file_is_judged_too"
+  ],
+  "note": "An opencode spawn without a fleet adopts the fleet of the key file its name matches, after the first check has passed it as being in no fleet."
+}

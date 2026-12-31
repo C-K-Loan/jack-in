@@ -1,0 +1,13 @@
+{
+  "id": "pds-10-stale-count-not-reconciled",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/ptydraft.py",
+  "old": "        if empty_authoritative(current, probe, quiet=quiet, stale=stale) and (\n            f.tracker.pending or not f.tracker.exact or ghost\n        ):\n",
+  "new": "        if False:  # mutant: a stale counter rejects a proven empty prompt\n",
+  "after": "            if not self.empty_seen:",
+  "tests": [
+    "test/test_pds.py::test_pds_13_proven_empty_prompt_reconciles_stale_counts_under_the_hold"
+  ],
+  "note": "A proven empty prompt resets stale accounting under the hold before sending."
+}

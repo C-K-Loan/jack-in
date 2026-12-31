@@ -1,0 +1,13 @@
+{
+  "id": "hdl-15-human-marks-the-mail-read",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "if who or mark is not None or isolation",
+  "new": "if who or isolation",
+  "tests": [
+    "test/test_headless.py::test_hd_26_who_may_read_and_mark"
+  ],
+  "note": "REMOVAL: human marks the mail read",
+  "after": "._not_human(cfg):  # noqa: SLF001 -- the shared check"
+}

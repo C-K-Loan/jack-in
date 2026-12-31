@@ -1,0 +1,13 @@
+{
+  "id": "cfp-02-an-unset-variable-inside-the-path-passes",
+  "kind": "removal",
+  "file": "cct/config.py",
+  "old": " or \"$\" in value",
+  "new": "",
+  "tests": [
+    "test/test_cfg.py::test_cfg_23_a_settings_file_that_is_no_fixed_path_is_refused"
+  ],
+  "note": "/x/$UNSET/s is absolute but names a folder called $UNSET: the file is absent and reads as no settings.",
+  "unit": "CFP",
+  "after": ":"
+}

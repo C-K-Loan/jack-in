@@ -1,0 +1,13 @@
+{
+  "id": "idn-03-the-bridge-peer-is-read-from-the-environment",
+  "unit": "IDENTITY",
+  "kind": "removal",
+  "file": "cct/provenance.py",
+  "old": "    peers = _peer_addrs(sshd)\n    if not peers:\n        return \"\"",
+  "new": "    # arm: peer read from SSH_CONNECTION -- plain env, forgeable by the same actor\n    peers = {(cfg.env.get(\"SSH_CONNECTION\") or \"\").split(\" \")[0]} - {\"\"}\n    if not peers:\n        return \"\"",
+  "tests": [
+    "test/test_idn.py::test_idn_08_the_bridge_compares_the_real_resolved_host_against_the_socket_peer"
+  ],
+  "note": "The bridge gate's ONLY value is that its evidence cannot be written by the sender. An sshd ancestor cannot be fabricated by a same-uid agent; SSH_CONNECTION is an environment variable. This arm produces the SAME BRIDGED answer on a cooperative input, which is why the test asserts the SOURCE (no sshd ancestor -> no bridge, even with SSH_CONNECTION naming a registered host) rather than merely the outcome.  RE-AIMED 2026-10-20, same cause as idn-02: the portability fix replaced the /proc parent map with _ps_parents AFTER this arm was written.  RE-AIMED AGAIN 2026-10-20 after the resolver blocker fix rewrote _bridge_host. THIRD time this arm went stale from my own edits to the lines it anchors -- the habit this earns is to re-run the anchor check after EVERY code edit in a unit that has arms, not once at the end.  TEST REFERENCE updated: I renamed test_idn_08 when its construction changed (real resolver + real socket instead of a stub), and left this arm pointing at the old name. SECOND dangling reference I have created by renaming a test without grepping the manifest for it -- the arm then SURVIVES, because a test that does not exist cannot go red.",
+  "after": ""
+}

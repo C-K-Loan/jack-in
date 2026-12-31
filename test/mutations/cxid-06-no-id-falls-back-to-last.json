@@ -1,0 +1,13 @@
+{
+  "id": "cxid-06-no-id-falls-back-to-last",
+  "kind": "removal",
+  "file": "cct/resolve.py",
+  "old": "    if eng.name in _REFUSE_WITHOUT_ID and not uuid and not allow_last:",
+  "new": "    if False:",
+  "tests": [
+    "test/test_cxid.py::test_cxid_08_a_codex_resume_with_no_id_is_refused_rc1"
+  ],
+  "note": "THE BUG THIS UNIT EXISTS TO CLOSE, restored. Every resume succeeds and reports success, and a codex session with no stored id silently resumes the newest conversation on the box. Measured 2026-10-04: that would have been the app-server-daemon's 01a10841 (20:52) under cct-neutral-review's name, whose own conversation 01a10513 was last written at 06:08.",
+  "unit": "CODEX-ID",
+  "after": ""
+}

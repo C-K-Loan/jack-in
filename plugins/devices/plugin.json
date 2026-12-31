@@ -1,0 +1,44 @@
+{
+  "name": "devices",
+  "version": "1",
+  "description": "USB devices for sandbox cells (Flipper Zero): the human-only grant and the hid-lockdown check.",
+  "requires": {
+    "python": {
+      "stdlib": true
+    },
+    "host": {
+      "os": [
+        "linux"
+      ]
+    },
+    "binaries": [
+      {
+        "name": "usbguard",
+        "hard": false,
+        "what": "the live state source; a root-written status file is the other"
+      },
+      {
+        "name": "sudo",
+        "hard": false,
+        "what": "the human's marker step the grant prints"
+      }
+    ],
+    "privileges": [
+      {
+        "who": "sudo",
+        "step": "write the root-owned <cell root>/devices marker (`cct devices grant` prints the line)"
+      },
+      {
+        "who": "root",
+        "step": "USBGuard active with an implicit block policy; cct-enter v17 and cct-devices-lockdown from `cct org provision-runner`"
+      },
+      {
+        "who": "human",
+        "step": "`cct devices grant` needs the human proof"
+      }
+    ]
+  },
+  "unverified": [
+    "USBGuard's policy and daemon state are checked by `cct doctor hid-lockdown`, not here."
+  ]
+}

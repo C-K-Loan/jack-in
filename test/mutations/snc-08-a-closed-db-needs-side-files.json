@@ -1,0 +1,13 @@
+{
+  "id": "snc-08-a-closed-db-needs-side-files",
+  "unit": "SNC",
+  "kind": "removal",
+  "file": "cct/beneath.py",
+  "old": "immutable=closed is not None",
+  "new": "immutable=False",
+  "tests": [
+    "test/test_cell_snapshot.py::test_snc_11_a_closed_wal_db_is_copied_and_nothing_is_written_beside_it"
+  ],
+  "note": "a closed WAL db in a folder the host user may not write is never backed up",
+  "after": ")) as con:"
+}

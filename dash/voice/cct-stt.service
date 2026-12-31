@@ -1,0 +1,22 @@
+# systemd USER unit for the local STT service (#66). Install on the box that does the transcribing:
+#   mkdir -p ~/.config/systemd/user ~/.local/share/cct-voice && python3 -m venv ~/.local/share/cct-voice/venv && ~/.local/share/cct-voice/venv/bin/pip install faster-whisper
+#   cp stt_service.py ~/.local/share/cct-voice/ && cp cct-stt.service ~/.config/systemd/user/
+#   (umask 077; head -c 24 /dev/urandom | base64 > ~/.cct/voice-token)     # copy the same line to the dash host's ~/.cct/voice.json
+#   systemctl --user daemon-reload && systemctl --user enable --now cct-stt
+# CCT_STT_BIND: loopback by default. For another box to reach it, put CCT_STT_BIND=<this box's Tailscale address> into
+# ~/.cct/stt.env (tailnet only; never 0.0.0.0, never public).
+[Unit]
+Description=cct local speech-to-text (faster-whisper) for the dashboard mic
+
+[Service]
+Environment=CCT_STT_BIND=127.0.0.1 CCT_STT_PORT=8780 CCT_STT_MODEL=base.en CCT_STT_FALLBACK_MODEL=tiny.en CCT_STT_THREADS=4
+# Per-box values (they override the line above); this file is never part of the repo.
+EnvironmentFile=-%h/.cct/stt.env
+ExecStart=%h/.local/share/cct-voice/venv/bin/python %h/.local/share/cct-voice/stt_service.py
+CPUWeight=300
+CPUQuota=400%
+MemoryMax=3G
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

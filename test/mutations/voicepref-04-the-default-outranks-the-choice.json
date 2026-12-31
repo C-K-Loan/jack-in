@@ -1,0 +1,13 @@
+{
+  "id": "voicepref-04-the-default-outranks-the-choice",
+  "unit": "VOICEPREF",
+  "kind": "widening",
+  "file": "plugins/calls/style.py",
+  "old": "at = len(shipped) if got[\"style\"].startswith(shipped) else 0",
+  "new": "at = 0",
+  "tests": [
+    "test/test_voice_prefs.py::test_the_choice_comes_between_the_copied_default_and_the_users_lines"
+  ],
+  "note": "A picked length loses to the default's own.",
+  "after": ""
+}

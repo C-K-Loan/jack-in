@@ -1,0 +1,13 @@
+{
+  "id": "reloc-13-gone-cwd-falls-back",
+  "unit": "RELOC",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "if not os.path.isdir(cwd):",
+  "new": "if False:",
+  "tests": [
+    "test/test_cov_life.py::test_life_resume_recorded_cwd_gone_refuses"
+  ],
+  "note": "All engines must refuse a vanished cwd before starting or changing resume metadata.",
+  "after": ""
+}

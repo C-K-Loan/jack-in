@@ -1,0 +1,25 @@
+{
+  "$comment": "~/.cct/fleet-reports/<fleet>.json, written by the fleet's manager (FLEET-REPORT-SPEC.md v1). The file key IS the fleet tag. Readers: dash fleet panels (local and over ssh). Every string is clamped on read; a missing file is a legal state.",
+  "type": "object",
+  "required": ["v", "fleet", "manager", "ts"],
+  "properties": {
+    "v": {"type": "integer", "enum": [1]},
+    "fleet": {"type": "string", "pattern": "[A-Za-z0-9._-]{1,100}"},
+    "manager": {"type": "string"},
+    "host": {"type": "string"},
+    "updated_by": {"type": "string"},
+    "ts": {"type": "string"},
+    "cooking": {"type": "string"},
+    "roadmap": {"type": "array", "items": {"type": "object", "required": ["item", "state"], "properties": {
+      "item": {"type": "string"}, "state": {"type": "string", "enum": ["queued", "active", "blocked", "done"]},
+      "note": {"type": "string"}, "eta": {"type": "string"},
+      "why": {"type": "string"}, "task": {"type": "string"}, "since": {"type": "string"}, "checked": {"type": "string"},
+      "answer_type": {"type": "string", "enum": ["", "yn"]}, "agent": {"type": "string"}}}},
+    "lanes": {"type": "array", "items": {"type": "object", "required": ["lane"], "properties": {
+      "lane": {"type": "string"}, "agents": {"type": "array", "items": {"type": "string"}}, "doing": {"type": "string"}, "since": {"type": "string"}}}},
+    "needs_human": {"type": "array", "items": {"type": "object", "required": ["item"], "properties": {
+      "item": {"type": "string"}, "why": {"type": "string"}, "recommendation": {"type": "string"}, "since": {"type": "string"}, "checked": {"type": "string"},
+      "blocks": {"type": "string"}, "task": {"type": "string"},
+      "answer_type": {"type": "string", "enum": ["", "yn"]}, "agent": {"type": "string"}}}}
+  }
+}

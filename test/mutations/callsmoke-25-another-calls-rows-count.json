@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-25-another-calls-rows-count",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/smokeproof.py",
+  "old": "or row.get(\"id\") != call_id",
+  "new": "",
+  "tests": [
+    "test/test_calls_smokeproof.py::test_the_rows_of_one_call"
+  ],
+  "note": "Another calls rows count.",
+  "after": ":"
+}

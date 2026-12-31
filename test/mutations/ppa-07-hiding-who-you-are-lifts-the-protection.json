@@ -1,0 +1,13 @@
+{
+  "id": "ppa-07-hiding-who-you-are-lifts-the-protection",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "                    fleets.add(UNPLACED)\n                    continue\n",
+  "new": "                    continue\n",
+  "tests": [
+    "test/test_proven_party.py::test_ppa_08_an_agent_that_hides_who_it_is_counts_as_private"
+  ],
+  "note": "unknown-agent: surely an agent, and nobody can say which.",
+  "unit": "PRIVACY",
+  "after": "                found, who = _places(cfg, name, private)"
+}

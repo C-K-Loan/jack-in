@@ -1,0 +1,13 @@
+{
+  "id": "ckg-26-reflog-expire-is-allowed",
+  "unit": "CKG",
+  "kind": "widening",
+  "file": "cct/checkoutguard.py",
+  "old": "args[:1] not in ([\"expire\"], [\"delete\"], [\"drop\"], [\"write\"])",
+  "new": "bool(args) or True",
+  "after": ",",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_every_other_verb_or_form_is_a_write"
+  ],
+  "note": "reflog expire/delete remove the way back"
+}

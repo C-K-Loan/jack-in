@@ -1,0 +1,2 @@
+cct prompts: no agent is waiting on input
+[exit 0]

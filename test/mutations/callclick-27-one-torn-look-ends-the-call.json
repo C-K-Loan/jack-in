@@ -1,0 +1,13 @@
+{
+ "id": "callclick-27-one-torn-look-ends-the-call",
+ "unit": "CALLCLICK",
+ "kind": "removal",
+ "file": "etc/calls/cct-call-into-press",
+ "old": "return \"window\" if self.torn > 1 else \"wait\"",
+ "new": "return \"window\"",
+ "after": "",
+ "tests": [
+  "test/test_call_into_press.py::test_a_window_that_closes_in_the_call"
+ ],
+ "note": "a closing tooltip must not end a call."
+}

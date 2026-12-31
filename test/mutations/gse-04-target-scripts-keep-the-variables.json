@@ -1,0 +1,13 @@
+{
+  "id": "gse-04-target-scripts-keep-the-variables",
+  "unit": "GSE",
+  "kind": "removal",
+  "file": "cct/gitsafe.py",
+  "old": "    'do unset \"$_v\"; done; '",
+  "new": "    'do :; done; '",
+  "after": "",
+  "tests": [
+    "test/test_gitsafe.py::test_the_target_scripts_act_on_the_named_repo"
+  ],
+  "note": "the shell half: probe, clone and worktree move on the target"
+}

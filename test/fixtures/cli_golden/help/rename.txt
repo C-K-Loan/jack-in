@@ -1,0 +1,3 @@
+cct rename <old> <new> [--dry-run]
+  rename a session (identity-preserving)
+[exit 0]

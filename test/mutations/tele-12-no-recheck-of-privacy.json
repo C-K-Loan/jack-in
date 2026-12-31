@@ -1,0 +1,13 @@
+{
+  "id": "tele-12-no-recheck-of-privacy",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "        privacy.reset()  # asked again with fresh records right before the first byte leaves\n        _refuse_private(cfg, p)",
+  "new": "        pass",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_privacy_is_asked_again_before_the_first_byte"
+  ],
+  "note": "a fleet made private meanwhile still leaves"
+}

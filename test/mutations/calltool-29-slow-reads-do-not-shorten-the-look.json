@@ -1,0 +1,13 @@
+{
+  "id": "calltool-29-slow-reads-do-not-shorten-the-look",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/tools.py",
+  "old": "    spent = 0.0 if began is None else time.monotonic() - began",
+  "new": "    spent = 0.0",
+  "tests": [
+    "test/test_calls_tools.py::test_slow_reads_leave_less_time_for_the_panes"
+  ],
+  "note": "The dash ends the command and the caller hears nothing.",
+  "after": ""
+}

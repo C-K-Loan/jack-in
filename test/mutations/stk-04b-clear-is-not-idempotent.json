@@ -1,0 +1,13 @@
+{
+  "id": "stk-04b-clear-is-not-idempotent",
+  "kind": "removal",
+  "file": "cct/status.py",
+  "old": "            if clear:\n                print(f\"cct set-task: {name} — no current task to clear\", file=out)\n                return 0\n",
+  "new": "",
+  "tests": [
+    "test/test_stk.py::test_stk_04b_clear_is_idempotent_done_is_not"
+  ],
+  "note": "--clear on an already-clear task would refuse rc 1 with a message about CLOSING. It is a declarative end state that already holds; a refusal there makes a defensive `set-task --clear` in a wrapper script fail for doing nothing wrong.",
+  "after": "            raise usage(f\"cct set-task: {name} has no current task to close\")",
+  "unit": "SET-TASK"
+}

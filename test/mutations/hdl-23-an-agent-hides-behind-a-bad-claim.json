@@ -1,0 +1,13 @@
+{
+  "id": "hdl-23-an-agent-hides-behind-a-bad-claim",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "    return None if provenance.kernel_agent(cfg) else",
+  "new": "    return None if False and provenance.kernel_agent(cfg) else",
+  "tests": [
+    "test/test_headless.py::test_hd_22b_an_agent_cannot_hide_behind_a_bad_claim"
+  ],
+  "note": "REMOVAL: an agent cannot hide behind a bad claim",
+  "after": " (UNKNOWN_AGENT, provenance.UNKNOWN)"
+}

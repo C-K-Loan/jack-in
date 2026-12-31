@@ -1,0 +1,13 @@
+{
+  "id": "sbfm-04-ini-cell",
+  "unit": "SBM",
+  "kind": "widening",
+  "file": "plugins/sbie/sbieiso.py",
+  "old": "if _CELL.fullmatch(name):",
+  "new": "if _CELL.match(name):",
+  "tests": [
+    "test/test_sbie_fullmatch.py::test_a_section_name_with_a_last_newline_is_no_cell_section"
+  ],
+  "note": "A section name with a newline is judged as a cell.",
+  "after": ""
+}

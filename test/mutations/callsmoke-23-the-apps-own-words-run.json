@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-23-the-apps-own-words-run",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "return {\"args\": list(self.smoke or ())}",
+  "new": "return args",
+  "tests": [
+    "test/test_calls_toolsock.py::test_a_test_call_runs_the_dashs_own_words"
+  ],
+  "note": "The apps own words run.",
+  "after": ""
+}

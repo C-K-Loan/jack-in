@@ -1,0 +1,3 @@
+cct roles
+  list the spawn role profiles (`cct <name> --role r`)
+[exit 0]

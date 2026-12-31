@@ -1,0 +1,13 @@
+{
+  "id": "cbr-22-the-grant-asks-only-the-named-org",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "plugins/devices/grant.py",
+  "old": "        for o in isolation.scope_orgs(cfg, org, fleet, \"devices grant\"):\n",
+  "new": "        for o in [org]:\n",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_05b_a_grant_asks_under_every_org_the_fleet_can_be_in"
+  ],
+  "note": "The row is stored by fleet name.",
+  "after": "            if isolation.effective_sandbox(cfg, o, fleet)[\"browser\"] != \"off\":"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "reloc-25-partial-restart-reports-success",
+  "unit": "RELOC",
+  "kind": "widening",
+  "file": "cct/relocate.py",
+  "old": "    return EXIT_FAILED if failures else 0\n",
+  "new": "    return 0\n",
+  "tests": [
+    "test/test_relocate.py::test_reloc_27_failed_first_verify_does_not_strand_later_session"
+  ],
+  "note": "A partial restart must return nonzero even when later members were successfully verified.",
+  "after": ""
+}

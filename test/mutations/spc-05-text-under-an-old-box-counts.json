@@ -1,0 +1,13 @@
+{
+  "id": "spc-05-text-under-an-old-box-counts",
+  "unit": "SPAWN-CONFIRM",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": " or any(not (r[:1].isspace() or r.startswith(\"─\")) for r in rows[at + 1 :]):",
+  "new": ":",
+  "tests": [
+    "test/test_lc_confirm.py::test_without_a_drawn_box_the_window_runs_in_full"
+  ],
+  "note": "a shell error below an old box is not a live input box",
+  "after": ""
+}

@@ -1,0 +1,15 @@
+===== main scan of \\<cell-host>\items\_quarantine\2026-01-05-paper-harbor (exit 0) =====
+Scan starting...
+Scan finished.
+Scanning \\<cell-host>\items\_quarantine\2026-01-05-paper-harbor found 0 threats.
+===== scan inside \\<cell-host>\items\_quarantine\2026-01-05-paper-harbor\group-paper.harbor.iso (mounted E:\, exit 2) =====
+Scan starting...
+Scan finished.
+Scanning E:\ found 1 threats.
+
+********************
+Threat                  : Trojan:Win32/Pomal!rfn
+Resources               : 2 total
+    file                : \\<cell-host>\items\_quarantine\2026-01-05-paper-harbor\group-paper.harbor.iso->\SETUP.exe
+    containerfile       : \\<cell-host>\items\_quarantine\2026-01-05-paper-harbor\group-paper.harbor.iso
+********************

@@ -1,0 +1,13 @@
+{
+  "id": "pgg-02-a-public-fleet-is-purged",
+  "unit": "PGG",
+  "kind": "removal",
+  "file": "cct/transcriptpurge.py",
+  "old": "    return \"\" if private else \"the fleet is not private\"\n",
+  "new": "    return \"\"\n",
+  "tests": [
+    "test/test_backupflag.py::test_bf_30_a_public_fleet_is_refused_even_for_the_human"
+  ],
+  "note": "Only a private fleet's history may ever be deleted, whoever asks.",
+  "after": ""
+}

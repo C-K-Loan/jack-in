@@ -1,0 +1,13 @@
+{
+  "id": "mdl-02-any-model-id-is-typed",
+  "unit": "MDL",
+  "kind": "removal",
+  "file": "cct/modelswitch.py",
+  "old": "    if rest[1] not in MODELS:",
+  "new": "    if False:",
+  "tests": [
+    "test/test_mdl.py::test_mdl_04_an_id_outside_the_allowlist_types_nothing"
+  ],
+  "note": "The id must come from the fixed list: the verb never types free text.",
+  "after": ""
+}

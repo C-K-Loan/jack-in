@@ -1,0 +1,13 @@
+{
+  "id": "m21e-06-another-senders-text-is-shown-to-a-stranger",
+  "unit": "M21e",
+  "kind": "widening",
+  "file": "cct/queuewatch.py",
+  "old": "        if _is_current_sender(cfg, sender):\n",
+  "new": "        if True:\n",
+  "tests": [
+    "test/test_fr3.py::test_fr3_06f_a_sender_from_this_box_routes_locally_and_the_current_sender_sees_its_text"
+  ],
+  "note": "an unreachable sender's popped/lost notice (with its message text) landed on whoever sent next.",
+  "after": "            print(f\"cct send: {body}\", file=sys.stderr)"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "mlq-04-resume-cwd-reads-per-name",
+  "unit": "PERF",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "        m = listing.get(n)\n        if m and m.get(\"cwd\"):",
+  "new": "        m = mapping_mod.load_listing(cfg, n)\n        if m and m.get(\"cwd\"):",
+  "tests": [
+    "test/test_mlq.py::test_mlq_04_resume_cwd_universe_reads_the_listing_once"
+  ],
+  "note": "One SQLite open per name again.",
+  "after": ""
+}

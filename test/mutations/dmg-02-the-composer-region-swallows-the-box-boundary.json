@@ -1,0 +1,13 @@
+{
+  "id": "dmg-02-the-composer-region-swallows-the-box-boundary",
+  "unit": "DMG",
+  "kind": "widening",
+  "file": "cct/engines.py",
+  "old": "        if _is_status_footer(below) or not _box_strip(below):\n            break\n",
+  "new": "",
+  "tests": [
+    "test/test_cur.py::test_cur_01_the_false_refusal_sites_read_empty"
+  ],
+  "note": "KIND=widening: with no boundary the region runs past the bottom border and the status footer, so EVERY pane reads as holding composer content and no send is ever allowed. This is the opposite failure from dmg-01 and the one the DRAFT-MERGE fix could have introduced: a guard that refuses everything protects nothing, it just stops the fleet talking. Pinned against the original false-refusal sites.",
+  "after": "        out.append(below)"
+}

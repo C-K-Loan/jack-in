@@ -1,0 +1,13 @@
+{
+  "id": "calltwin-02-a-clone-routes-anywhere",
+  "unit": "CALLTWIN",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "isinstance(args, dict) and set(args) == {\"text\"} and",
+  "new": "isinstance(args, dict) and",
+  "tests": [
+    "test/test_calls_toolsock.py::test_a_clone_routes_to_its_own_master_only"
+  ],
+  "note": "A clone routes to its own master only.",
+  "after": " isinstance(args[\"text\"], str):"
+}

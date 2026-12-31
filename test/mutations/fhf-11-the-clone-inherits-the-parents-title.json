@@ -1,0 +1,14 @@
+{
+  "id": "fhf-11-the-clone-inherits-the-parents-title",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "                wfh.write(_title_row(dst_uuid, title or dst_uuid))\n                rows += 1",
+  "new": "                pass  # mutant: the clone keeps whatever title rows the parent had",
+  "tests": [
+    "test/test_fhf.py::test_fhf_12_the_clone_does_not_inherit_the_parents_title",
+    "test/test_fhf.py::test_fhf_12b_a_titleless_caller_still_cannot_duplicate_the_parents_title"
+  ],
+  "note": "FINDING 1 (reviewer, pre-deploy): the clone is the parent's WHOLE file, so every custom-title row comes across and the parent's title matches TWO transcripts (measured 1 before, 2 after). resolve.py:302 and adopt.py:295 raise AMBIGUOUS on 2+ and fleet.py:58 needs exactly 1, so resume-by-title, adopt-by-title and register's uuid recovery all stop working for the PARENT, and the refusal's advice names a file cct itself created. Two killing tests because the fix is unconditional: with a title and without one.",
+  "unit": "FHF-FIXES",
+  "after": ""
+}

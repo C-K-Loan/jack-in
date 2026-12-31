@@ -1,0 +1,13 @@
+{
+  "id": "tele-09-links-followed-out",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "            if e.is_symlink() and not _inside(os.path.realpath(e.path), project):",
+  "new": "            if False:",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_links_that_leave_the_project_folder_are_not_followed"
+  ],
+  "note": "a link pulls a private file along"
+}

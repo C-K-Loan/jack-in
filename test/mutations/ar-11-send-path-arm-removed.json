@@ -1,0 +1,13 @@
+{
+  "id": "ar-11-send-path-arm-removed",
+  "unit": "AUTO-RESUME",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "            if (\n                state == \"blocked\"\n                and not resume_tried\n                and autoresume.answer_resume_picker(cfg, world, name) == \"answered\"\n            ):",
+  "new": "            if False:",
+  "tests": [
+    "test/test_ar.py::test_ar_10_send_answers_a_live_picker"
+  ],
+  "note": "the send path stops answering the picker, so a DM to a stuck agent waits for the next monitor sweep - the latency the USER use case is about.",
+  "after": ""
+}

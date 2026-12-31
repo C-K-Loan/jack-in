@@ -1,0 +1,15 @@
+body { margin: 0; height: 100vh; overflow: auto; background: #05010d; color: #e8f7ff; font-family: "Courier New", monospace; }
+h1 { margin: 1.4vh 1.5vw .3vh; font-size: 3.4vh; letter-spacing: .3em; text-shadow: 0 0 14px #ff2bd6, 3px 0 #00f0ff; }
+#note { margin: 0 1.5vw 1vh; color: #00f0ff; font-size: 1.6vh; letter-spacing: .2em; }
+#grid { columns: 18em; column-gap: .8vw; padding: 0 1.2vw 12vh; font-size: 1.6vh; }
+.card { break-inside: avoid; margin-bottom: .8vh; padding: .7vh .6vw; border: 1px solid #ff2bd666; background: #0b0418; }
+.card.on { border: 2px solid #ffe600; box-shadow: 0 0 12px #ffe600aa; }
+h2 { margin: 0 0 .4vh; color: #ffe600; font-size: 1.1em; text-transform: uppercase; }
+ul { margin: 0; padding: 0; list-style: none; }
+li { line-height: 1.4; }
+.done { color: #39ff88; }
+.you { color: #ffb3ec; }
+.busy { color: #7fd8ff; }
+.num { margin-right: .35em; color: #ffe600; }
+#legend { position: fixed; right: 1.2vw; bottom: 1.2vh; padding: .6vh .8vw; border: 1px solid #00f0ff66;
+  background: #05010dee; font-size: 1.5vh; line-height: 1.7; }

@@ -1,0 +1,13 @@
+{
+  "id": "eid-03-peer-uid-is-not-checked",
+  "unit": "EID",
+  "kind": "removal",
+  "file": "cct/ptyhost.py",
+  "old": "if uid != os.getuid() or not expected.get(pid) or _proc_start(pid) != expected[pid]:",
+  "new": "if not expected.get(pid) or _proc_start(pid) != expected[pid]:",
+  "tests": [
+    "test/test_workerid.py::test_eid_05_kernel_peer_identity_checks_all_evidence"
+  ],
+  "after": "",
+  "note": "PID/start agreement cannot excuse a different kernel peer UID."
+}

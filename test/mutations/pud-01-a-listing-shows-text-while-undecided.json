@@ -1,0 +1,13 @@
+{
+  "id": "pud-01-a-listing-shows-text-while-undecided",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "    if not (touched if everyone else watched):\n",
+  "new": "    if not watched:  # mutant\n",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_30_a_listing_hides_every_fleet_but_the_callers_own"
+  ],
+  "note": "With the list lost, the read tools show what `cct peek` hides.",
+  "after": "        return False"
+}

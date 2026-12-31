@@ -1,0 +1,13 @@
+{
+  "id": "callpress-37-the-new-chat-rule-takes-any-picture",
+  "unit": "CALLPRESS",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-press",
+  "old": "NEWCHAT_TOL = 40 ",
+  "new": "NEWCHAT_TOL = 96 ",
+  "tests": [
+    "test/test_call_press.py::test_check_says_ok_for_the_line_and_not_for_a_wrong_page"
+  ],
+  "note": "A tolerance of 96 takes a dark theme's empty spot for the New chat button, and a call would start from a wrong page.",
+  "after": " # \"New chat\" only: after an app restart a grey line of the app can be in the top row (off by 31)"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callfirst-05-the-brief-is-left-out",
+  "unit": "CALLFIRST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "    return UNASKED.format(name) + text + \"\\n\\n\" + below, failed",
+  "new": "    return below, failed",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_21_the_first_tool_result_brings_the_brief_once"
+  ],
+  "note": "The app gets the brief and the code with the first answer.",
+  "after": ""
+}

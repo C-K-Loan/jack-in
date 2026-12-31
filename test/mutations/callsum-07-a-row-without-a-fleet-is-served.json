@@ -1,0 +1,13 @@
+{
+  "id": "callsum-07-a-row-without-a-fleet-is-served",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/summary.py",
+  "old": "            and isinstance(row.get(\"fleet\"), str)  # no fleet recorded: nobody knows if it may\n            and not privacy.is_private_fleet(cfg, row[\"fleet\"])\n",
+  "new": "            and not privacy.is_private_fleet(cfg, str(row.get(\"fleet\") or \"\"))\n",
+  "tests": [
+    "test/test_calls_summary.py::test_a_row_written_past_the_verb_is_checked_and_cleaned"
+  ],
+  "note": "A row that may be private would be served.",
+  "after": "        ):"
+}

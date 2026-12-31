@@ -1,0 +1,13 @@
+{
+  "id": "spn-21-effort-is-not-persisted-in-the-mapping",
+  "unit": "SPN",
+  "kind": "removal",
+  "file": "cct/mapping.py",
+  "old": "        \"effort\": keep(effort, \"effort\"),\n",
+  "new": "",
+  "after": "    }",
+  "tests": [
+    "test/test_spn.py::test_spn_20_effort_persists_in_the_mapping_and_is_inherited"
+  ],
+  "note": "KIND=removal: effort is accepted, applied to the LAUNCH argv, and then forgotten, so the flag works exactly once. Every later resume reverts to the configured default with no diagnostic -- which is the defect `model` already had on the codex resume path and the reason this unit exists. The mutant is invisible on a fresh spawn, which is the only shape a hand-test usually takes; it needs the stored row read back."
+}

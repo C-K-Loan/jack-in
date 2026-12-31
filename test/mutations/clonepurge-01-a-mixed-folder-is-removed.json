@@ -1,0 +1,13 @@
+{
+  "id": "clonepurge-01-a-mixed-folder-is-removed",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "cct/transcriptpurge.py",
+  "old": "    if len(ours) != len(rows):\n",
+  "new": "    if False:\n",
+  "tests": [
+    "test/test_backupflag.py::test_bf_31_a_folder_with_other_text_is_left"
+  ],
+  "note": "Another fleet's text would be deleted with the private fleet's.",
+  "after": "        why = \"also holds text not known to be this fleet's; not removed\""
+}

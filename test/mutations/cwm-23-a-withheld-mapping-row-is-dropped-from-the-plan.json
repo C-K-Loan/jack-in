@@ -1,0 +1,13 @@
+{
+ "id": "cwm-23-a-withheld-mapping-row-is-dropped-from-the-plan",
+ "unit": "CWM",
+ "kind": "removal",
+ "file": "cct/cwdmig.py",
+ "old": "        if not real and not skip:\n            return []  # not ours; a withheld destination is \"\" WITH a reason, and is reported",
+ "new": "        if not real:\n            return []",
+ "tests": [
+  "test/test_cwm.py::test_cwm_32_a_destination_nobody_could_create_is_withheld_and_the_row_says_why"
+ ],
+ "note": "KIND=removal: withholding the destination must not withhold the ROW. On the old sentinel (\"\" means not ours) the withheld mapping vanishes from the plan entirely, so the one row that needs a human to name a destination is the one row USER never sees.",
+ "after": ""
+}

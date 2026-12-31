@@ -1,0 +1,13 @@
+{
+  "id": "kill-07-the-unmapped-kill-never-asks-for-the-human",
+  "unit": "KILL",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    isolation.gate(cfg, f\"session '{name}'\", \"kill\", \"killed\", [why], cmd=\"cct kill\")\n",
+  "new": "",
+  "tests": [
+    "test/test_kill_unmapped.py::test_kill_06_an_agent_cannot_kill_an_unmapped_session"
+  ],
+  "note": "The gate is the refusal and the audit row.",
+  "after": "    _kill_host(world, name)  # a refused kill is never reported as done"
+}

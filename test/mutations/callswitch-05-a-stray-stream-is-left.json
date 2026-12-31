@@ -1,0 +1,13 @@
+{
+  "id": "callswitch-05-a-stray-stream-is-left",
+  "unit": "CALLSWITCH",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into",
+  "old": "        for s in strays(all_ or (), pids):\n            self.cut(s)\n",
+  "new": "",
+  "after": "        if mode == \"call\" and player:",
+  "tests": [
+    "test/test_call_into.py::test_a_room_microphone_is_taken_from_the_app_at_once"
+  ],
+  "note": "held, but the app still hears the room."
+}

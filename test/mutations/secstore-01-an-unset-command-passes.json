@@ -1,0 +1,13 @@
+{
+  "id": "secstore-01-an-unset-command-passes",
+  "unit": "SECSTORE",
+  "kind": "removal",
+  "file": "cct/payloadgate.py",
+  "old": "        if not (own.get(key) or \"\").strip():\n",
+  "new": "        if False:\n",
+  "tests": [
+    "test/test_payloadgate.py::test_pgt_06_an_unset_command_refuses_whatever_the_callers_environment_says"
+  ],
+  "note": "No command set: refuse, never an empty list.",
+  "after": "            raise secretprov.SecretError(f\"{key} is not set in this account's ~/.cct/config\")"
+}

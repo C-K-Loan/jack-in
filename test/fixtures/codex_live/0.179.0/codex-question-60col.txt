@@ -1,0 +1,39 @@
+
+  >_ OpenAI Codex (v0.179.0)
+     /tmp/cxlive-fakeroot/work/proj
+
+• Model changed to fake-m medium for Plan mode.
+
+
+› ASKUSER please
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  Question 1/1 (1 unanswered)
+  Which fake colour should I use?
+
+  › 1. Red (Recommended)  The fake default.
+    2. Blue               The other fake colour.
+    3. None of the above  Optionally, add details in notes
+                          (tab)
+
+  tab to add notes | enter to submit answer
+  esc to interrupt

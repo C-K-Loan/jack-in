@@ -1,0 +1,13 @@
+{
+  "id": "tru-08-the-spawn-path-no-longer-pre-trusts",
+  "unit": "TRU",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    _pretrust_cwd(cfg, eng, env_prefix, cwd)\n",
+  "new": "",
+  "after": "",
+  "tests": [
+    "test/test_tru.py::test_tru_10_a_spawn_into_an_unseen_cwd_is_pre_trusted_and_the_brief_survives"
+  ],
+  "note": "KIND=removal: the hook leaves create_session, which is the incident path itself -- and it also covers restart, auto-resume on the send path and cct restore, so one removal un-trusts every spawn and every revive. Armed separately from the switch site because they are independent call sites and a refactor can drop either silently."
+}

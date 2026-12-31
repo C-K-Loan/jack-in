@@ -1,0 +1,17 @@
+SYNTHETIC: made-up text in the shape of a wedged claude pane, 84 columns by 29 rows.
+The message is the one in control-fresh-84x29-20260814.txt, which wraps to 7 rows there.
+
+CAPTURE 1: the box paints 4 of the 7 rows and no closing border below them
+────────────────────────────────────────────────────────────────────────────────────
+❯ [from agent-b@host-a] up report keeps a steady shape for this test and noth
+  from a live pane because each word was picked from a short neutral list the
+  finished and wrote its summary to the scratch folder while the next check read
+  row in order so that the made up report keeps a steady shape for this tes
+[pane visible region ends here]
+
+CAPTURE 2: a later paste landed below a remnant that was never cleared
+❯ this test and nothing here comes from a live pane because each word was
+  a short neutral list the build step finished and wrote its summary to the scra
+  the next check reads every sample row in order so that the made up reports
+  [from agent-c@host-a] shape for this test and nothing here comes from a li
+[pane visible region ends here]

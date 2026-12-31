@@ -1,0 +1,13 @@
+{
+  "id": "tele-11-back-over-home-turns",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "        if n > size or _remote_file(cfg, host, there, head=n)[1] != _sha(here):",
+  "new": "        if False:",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_back_refuses_when_the_two_went_apart"
+  ],
+  "note": "--back overwrites turns made at home"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "db-24-the-skew-sign-is-ours-not-the-primarys",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    skew = float(header.get(\"now\") or now) - now  # the PRIMARY's offset from our clock",
+  "new": "    skew = now - float(header.get(\"now\") or now)  # mutant: our offset",
+  "tests": [
+    "test/test_db.py::test_db_30_a_clock_skew_is_noted_once_a_day_and_never_refused"
+  ],
+  "note": "skew_s is the PRIMARY's clock minus ours (the review caught the inverted sign). The note says 'the primary's clock is -100s from this host's' when we are 100 s ahead.",
+  "after": ""
+}

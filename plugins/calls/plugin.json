@@ -1,0 +1,109 @@
+{
+  "name": "calls",
+  "version": "2",
+  "description": "The WebRTC audio bridge between the dash and the call host.",
+  "dash": {
+    "get_routes": [
+      "/api/calls/state",
+      "/api/calls/clips"
+    ],
+    "post_routes": [
+      "/api/calls/offer",
+      "/api/calls/ping",
+      "/api/calls/hangup",
+      "/api/calls/on",
+      "/api/calls/feed"
+    ]
+  },
+  "requires": {
+    "python": {
+      "venv": "CCT_PLUGIN_CALLS_PYTHON",
+      "hard": false
+    },
+    "host": {
+      "os": [
+        "linux"
+      ]
+    },
+    "binaries": [
+      {
+        "name": "parec",
+        "hard": false,
+        "what": "records the app's audio (pulseaudio-utils)"
+      },
+      {
+        "name": "pacat",
+        "hard": false,
+        "what": "plays the caller's audio (pulseaudio-utils)"
+      },
+      {
+        "name": "ssh",
+        "hard": false,
+        "what": "reaches a session on another computer (CCT_PLUGIN_CALLS_INTO)"
+      }
+    ],
+    "config": [
+      {
+        "key": "CCT_PLUGIN_CALLS_PYTHON",
+        "default": null,
+        "what": "python of a venv with aiortc; unset = the dash's own"
+      },
+      {
+        "key": "CCT_PLUGIN_CALLS_PROJECT",
+        "default": null,
+        "what": "project of the pane-less identity (profile file only); unset = the Call press registers nothing"
+      },
+      {
+        "key": "CCT_PLUGIN_CALLS_FLEET",
+        "default": null,
+        "what": "fleet of the pane-less identity, in an org (profile file only); unset = the Call press registers nothing"
+      },
+      {
+        "key": "CCT_PLUGIN_CALLS_INTO",
+        "default": null,
+        "what": "sessions on other computers that may be called, session=sshhost:/path/of/the.sock, comma separated (profile file only); unset = none"
+      },
+      {
+        "key": "CCT_HOST",
+        "default": null,
+        "what": "this host's label, for the `cct ls` of a test call; unset = the hostname"
+      },
+      {
+        "key": "CCT_CALL_TEST",
+        "default": null,
+        "what": "internal: set by the calls plugin itself for a test call's commands (no notes, no style); never set by hand"
+      }
+    ],
+    "network": [
+      {
+        "kind": "listen",
+        "address": "the dash's loopback address, one UDP port per call",
+        "scope": "loopback",
+        "what": "WebRTC media"
+      },
+      {
+        "kind": "listen",
+        "address": "the dash's tailnet address, one UDP port per call",
+        "scope": "tailnet",
+        "what": "WebRTC media"
+      },
+      {
+        "kind": "outbound",
+        "address": "the ssh hosts of CCT_PLUGIN_CALLS_INTO, one ssh per call",
+        "scope": "tailnet",
+        "config": "CCT_PLUGIN_CALLS_INTO",
+        "what": "the sound of a call into a session on another computer"
+      }
+    ],
+    "privileges": [
+      {
+        "who": "human",
+        "step": "let the dash user open the call host's pulse socket (docs/CALLS-BRIDGE.md)"
+      }
+    ]
+  },
+  "unverified": [
+    "Calls answer 503 unless the dash runs with CCT_DASH_LOCAL_CHECK=enforce; not checked here.",
+    "That the python named by CCT_PLUGIN_CALLS_PYTHON has aiortc."
+  ]
+}

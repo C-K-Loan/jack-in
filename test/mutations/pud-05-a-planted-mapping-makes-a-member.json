@@ -1,0 +1,14 @@
+{
+  "id": "pud-05-a-planted-mapping-makes-a-member",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "        for v in _known(cfg).host:\n",
+  "new": "        for v in _known(cfg).views[-1:]:  # mutant: the caller's own\n",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_33_a_planted_mapping_does_not_make_the_caller_a_member",
+    "test/test_privacy_sources.py::test_ps_34_a_mapping_only_the_caller_has_makes_no_member"
+  ],
+  "note": "CCT_MAP_DIR with an own mapping would make any caller a member of the private fleet.",
+  "after": "            if m := mapping_mod.load_listing(v, me):"
+}

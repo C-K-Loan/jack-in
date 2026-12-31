@@ -1,0 +1,13 @@
+{
+  "id": "pud-23-find-believes-the-callers-registry-alone",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/transcriptbackup.py",
+  "old": "    views = privacy.judges(cfg)\n",
+  "new": "    views = (cfg,)\n",
+  "tests": [
+    "test/test_backupflag.py::test_tp_93_the_callers_own_registry_shows_no_private_row"
+  ],
+  "note": "An agent with its own CCT_DIR and CCT_MAP_DIR would be shown a private conversation.",
+  "after": "    if privacy.undecided(cfg) or not views:"
+}

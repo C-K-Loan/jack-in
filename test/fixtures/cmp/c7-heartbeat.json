@@ -1,0 +1,7 @@
+{
+  "pid": 4242,
+  "message": "sample heartbeat",
+  "interval_s": 600,
+  "duration_s": 3600,
+  "started_at": 1783700000
+}

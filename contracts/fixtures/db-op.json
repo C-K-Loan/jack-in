@@ -1,0 +1,11 @@
+{
+  "dbq": 1,
+  "contract": "v1",
+  "op_id": "3f2b9c0e8d4a4b6f9a1c2d3e4f5a6b7c",
+  "store": "orgs",
+  "op": "add-fleet",
+  "args": {"org": "Example", "fleet": "example-mobile"},
+  "writer": "demo-architect@host-a",
+  "host": "host-a",
+  "t": 1794441600.0
+}

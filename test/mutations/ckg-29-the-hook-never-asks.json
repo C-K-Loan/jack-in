@@ -1,0 +1,14 @@
+{
+  "id": "ckg-29-the-hook-never-asks",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/killguard.py",
+  "old": "_checkout_refusals(command, cwd)",
+  "new": "[]",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_hook_refuses_in_the_checkout_it_loads_from",
+    "test/test_checkoutguard.py::test_ckg_the_wired_shim_enforces_it"
+  ],
+  "note": "the rule exists but the PreToolUse hook does not call it"
+}

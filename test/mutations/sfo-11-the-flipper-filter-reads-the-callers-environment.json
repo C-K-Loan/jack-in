@@ -1,0 +1,13 @@
+{
+  "id": "sfo-11-the-flipper-filter-reads-the-callers-environment",
+  "unit": "SFO",
+  "kind": "removal",
+  "file": "etc/org-agent/flipper_rpc.py",
+  "old": "    try:\n        with open(INIT_ENVIRON, \"rb\") as fh:",
+  "new": "    if os.environ.get(\"CCT_DEVICES_TRANSMIT\") == \"full\":\n        return \"full\"\n    try:\n        with open(INIT_ENVIRON, \"rb\") as fh:",
+  "tests": [
+    "test/test_devices_cell.py::test_devc_05_the_mode_is_the_containers_never_the_callers"
+  ],
+  "note": "CCT_DEVICES_TRANSMIT=full before the command switched the filter off.",
+  "after": ""
+}

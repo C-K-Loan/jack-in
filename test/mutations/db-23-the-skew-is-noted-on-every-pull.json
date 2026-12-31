@@ -1,0 +1,13 @@
+{
+  "id": "db-23-the-skew-is-noted-on-every-pull",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if isinstance(seen, dict) and seen.get(\"day\") == today:\n        return",
+  "new": "    if False:\n        return",
+  "tests": [
+    "test/test_db.py::test_db_30_a_clock_skew_is_noted_once_a_day_and_never_refused"
+  ],
+  "note": "Once per host per UTC day: the monitor pulls every TTL, so without the marker the note would print on every sweep.",
+  "after": ""
+}

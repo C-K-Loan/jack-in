@@ -1,0 +1,3 @@
+cct budget [--json]
+  weekly quota % and agents over the daily cap
+[exit 0]

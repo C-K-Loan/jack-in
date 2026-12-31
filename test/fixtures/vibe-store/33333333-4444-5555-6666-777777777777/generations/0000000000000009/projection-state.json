@@ -1,0 +1,14 @@
+{
+ "projection_state_version": 1,
+ "snapshot": {
+  "session": {
+   "id": "33333333-4444-5555-6666-777777777777",
+   "contextUsage": {
+    "inputTokens": 100,
+    "outputTokens": 20,
+    "totalTokens": 120,
+    "cachedInputTokens": 0
+   }
+  }
+ }
+}

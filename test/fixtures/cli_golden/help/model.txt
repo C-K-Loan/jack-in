@@ -1,0 +1,3 @@
+cct model [--why <text>] <name|host:name> <model-id> | --log [<name>] [--json]
+  switch a live claude session's model (human only; audited, --log shows it)
+[exit 0]

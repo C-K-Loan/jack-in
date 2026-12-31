@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-28-the-journal-keeps-the-errors",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/smoke.py",
+  "old": "return self.why if quiet or not self.more else",
+  "new": "return self.why if not self.more else",
+  "tests": [
+    "test/test_calls_smoke.py::test_a_night_that_fails_is_told_once_without_words"
+  ],
+  "note": "The journal keeps the errors.",
+  "after": " f\"{self.why}: {self.more}\""
+}

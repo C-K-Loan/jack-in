@@ -1,0 +1,14 @@
+{
+  "id": "cwm-07-evidence-is-applied-as-though-it-were-a-derivation",
+  "unit": "CWM",
+  "kind": "widening",
+  "file": "cct/cwdmig.py",
+  "old": "APPLIED = frozenset({\"at-root/fleet\", \"at-root/project\"})",
+  "new": "APPLIED = frozenset(CLASSES)",
+  "tests": [
+    "test/test_cwm.py::test_cwm_14_the_conversations_own_cwd_is_reported_as_evidence_never_applied",
+    "test/test_cwm.py::test_cwm_21_a_compat_symlink_row_is_handed_to_relocate_not_rewritten"
+  ],
+  "note": "KIND=widening: --apply starts writing the classes it only has EVIDENCE for, and the ones `cct relocate` owns. A transcript's cwd says where a session once ran, not where its work belongs, and a records-only rewrite of a relocate row strands the transcripts.",
+  "after": ""
+}

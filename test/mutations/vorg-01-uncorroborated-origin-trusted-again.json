@@ -1,0 +1,15 @@
+{
+  "id": "vorg-01-uncorroborated-origin-trusted-again",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "    if name or self_origin(cfg):\n        return \"\", SELF_UNKNOWN  # a claim, whoever's: neither proof of self nor evidence of bare\n",
+  "new": "    if self_origin(cfg):\n        return self_origin(cfg), SELF_RESOLVED  # mutant: an uncorroborated origin is a name again\n",
+  "tests": [
+    "test/test_attr.py::test_attr_33_a_frozen_origin_naming_a_live_session_still_refuses_a_write_verb",
+    "test/test_attr.py::test_attr_28_an_uncorroborated_origin_is_undecidable_not_a_name",
+    "test/test_idn.py::test_idn_22_no_claim_writes_a_record_whatever_folder_it_is_made_from"
+  ],
+  "note": "THE DEFECT THE RULING REVERSED, restored: an INHERITED name answers for a writer again. Measured on prod 2026-10-11, the shared codex daemon (pid 846619, 0.162.1) froze CCT_SEND_ORIGIN=alpha-manager and outlived nothing - alpha-manager was still LIVE - so every codex worker on the box would write THAT agent's status record and compare against THAT name in kill/restart/switch. A liveness check does not catch it; the claimed session exists.  RE-AIMED 2026-10-20 (IDN): the ladder became ancestry-primary and this arm's anchor moved with the code it pins. The BEHAVIOUR is unchanged, so the arm was re-aimed rather than retired. It shared its anchor lines with vorg-02 before this change and still does; only the local variable became sig.ancestry_verdict.",
+  "after": "    return \"\", sig.ancestry_verdict",
+  "unit": "ORIGIN-VALID"
+}

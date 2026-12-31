@@ -1,0 +1,3 @@
+cct org add <org> | add-fleet <org> <fleet> | move-fleet <fleet> <org> | ls|show <org> | [--queue] | ...
+  the org registry: list / assign fleets to organizations (`cct org` lists every subverb)
+[exit 0]

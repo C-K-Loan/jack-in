@@ -1,0 +1,13 @@
+{
+  "id": "fhf-08-provenance-minted-on-every-branch",
+  "kind": "widening",
+  "file": "cct/mapping.py",
+  "old": "        if forked_from:\n            out[\"forked_from\"], out[\"fork_rows\"] = forked_from, int(fork_rows)\n",
+  "new": "        out[\"forked_from\"], out[\"fork_rows\"] = forked_from, int(fork_rows)\n",
+  "tests": [
+    "test/test_fhf.py::test_fhf_09_fork_provenance_is_additive_and_carried"
+  ],
+  "note": "C2 never-minted, broken: a legacy --fork-session branch (and anything that writes a branch mapping without a clone) grows two empty keys, so every pre-full-history row stops being byte-identical and CONTRACT-1's consumers see shape drift on records where nothing was forked from anything.",
+  "after": "        return out",
+  "unit": "FULL-HISTORY"
+}

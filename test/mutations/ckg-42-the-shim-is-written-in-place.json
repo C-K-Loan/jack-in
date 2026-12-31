@@ -1,0 +1,13 @@
+{
+  "id": "ckg-42-the-shim-is-written-in-place",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/killguard.py",
+  "old": "    _replace(path, body.encode())\n",
+  "new": "    with open(path, \"wb\") as fh:\n        fh.write(body.encode())\n",
+  "after": "    return path",
+  "tests": [
+    "test/test_killguard.py::test_kg_the_shim_is_replaced_never_rewritten_in_place"
+  ],
+  "note": "a hook starting mid-write reads an empty shim"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-26-rows-before-the-start-count",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/smokeproof.py",
+  "old": "return every, [] if begun is None else every[begun:]",
+  "new": "return every, every",
+  "tests": [
+    "test/test_calls_smokeproof.py::test_the_rows_of_one_call"
+  ],
+  "note": "Rows before the start count.",
+  "after": ""
+}

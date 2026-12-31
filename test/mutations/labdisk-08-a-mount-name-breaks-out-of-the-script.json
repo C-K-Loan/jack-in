@@ -1,0 +1,13 @@
+{
+  "id": "labdisk-08-a-mount-name-breaks-out-of-the-script",
+  "unit": "LABD",
+  "kind": "removal",
+  "file": "cct/runnerplan.py",
+  "old": "    if any(not p.isprintable() for p in others):\n",
+  "new": "    if False:\n",
+  "tests": [
+    "test/test_cellscope.py::test_cs_mounts_that_cannot_be_trusted_refuse_the_cell"
+  ],
+  "note": "A line break in a mount name would add a line to a script the human runs with sudo.",
+  "after": "        raise failed(\"cct org provision-runner: a mount point has a control character in its name\")"
+}

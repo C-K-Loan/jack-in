@@ -1,0 +1,14 @@
+{
+  "id": "db-25-a-hand-edited-mirror-is-overwritten",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if foreign and _semantic(cur_doc) != _semantic(doc) and not force:",
+  "new": "    if False:",
+  "tests": [
+    "test/test_db.py::test_db_16_a_hand_edited_mirror_is_never_overwritten_until_adopted_or_forced",
+    "test/test_db.py::test_db_27_the_return_direction_is_said_and_the_file_is_never_clobbered"
+  ],
+  "note": "THE HAND-EDIT GUARD (DB-16/27): a mirror that is not our last export and differs in content is never overwritten; the export goes to a side file and status says MIRROR DIVERGED until `cct org import` adopts it or --force-mirror discards it.",
+  "after": ""
+}

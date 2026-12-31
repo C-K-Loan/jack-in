@@ -1,0 +1,23 @@
+{
+  "day": "invented day",
+  "tiles": [
+    {"label": "focus hours", "value": "5", "note": "two long blocks"},
+    {"label": "breaks", "value": "4", "note": "10 minutes each"},
+    {"label": "tasks done", "value": "30", "note": "of 40 planned"},
+    {"label": "reviews passed", "value": "12", "note": "2 sent back"},
+    {"label": "open questions", "value": "3", "note": "oldest from this morning"},
+    {"label": "agents running", "value": "5", "note": "in alpha-fleet"}
+  ],
+  "hours": [
+    {"hour": "09", "done": 2}, {"hour": "10", "done": 5}, {"hour": "11", "done": 6},
+    {"hour": "12", "done": 1}, {"hour": "13", "done": 4}, {"hour": "14", "done": 7},
+    {"hour": "15", "done": 5}
+  ],
+  "agents": [
+    {"name": "atlas", "done": 10},
+    {"name": "harbor", "done": 8},
+    {"name": "quill", "done": 6},
+    {"name": "orchard", "done": 4},
+    {"name": "agent-1", "done": 2}
+  ]
+}

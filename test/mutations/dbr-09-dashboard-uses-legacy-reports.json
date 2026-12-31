@@ -1,0 +1,13 @@
+{
+  "id": "dbr-09-dashboard-uses-legacy-reports",
+  "unit": "DBR",
+  "kind": "widening",
+  "file": "dash/srv/reports.py",
+  "old": "    database_rows = reportdb.rows()",
+  "new": "    database_rows = None",
+  "tests": [
+    "test/test_dbreports.py::test_dbr_09_dashboard_reads_replica_and_all_history_transitions"
+  ],
+  "note": "The enabled dashboard must ignore divergent mirrors and future-dated remote copies.",
+  "after": ""
+}

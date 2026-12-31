@@ -1,0 +1,965 @@
+#!/usr/bin/python3 -I
+"""Start or end the desktop app's voice call, or only look: `cct-call-press start|end|check`.
+
+`start` clicks the app's "New chat" button, waits until the empty new chat page is on the screen,
+and only then clicks the voice button of that page: every call gets a chat of its own. The app's
+voice button runs in whatever chat is open, so without this a call would continue an old one. When
+the empty page is already there, "New chat" is not clicked. A voice call that is still on refuses it.
+Then `start` stays and watches: the app's voice follows the chat on the screen, so the call may go on
+only while that is the chat it began in. It says "pressed", and answers each byte on stdin with one
+line: "ok", or "input" (somebody clicked or typed on this display), "title" or "window" (the app's
+title or window is another one) and ends. It ends with its stdin too. It clicks nothing any more.
+The "New chat" button scrolls with the chat list, so it is looked for a little above and below its
+configured point. `end` clicks the button that ends the voice call, which the app draws in up to
+three places, and checks that the button went away. `check` compares every reference image with the
+screen as `start` and `end` do, and says what it found as one JSON line. It clicks nothing and does
+not even move the pointer.
+
+Runs as the user the calls run as, the human's own (docs/CALLS-BRIDGE.md, "The press helper"). The
+caller chooses one word and nothing else: its environment is dropped, and the display, the cookie,
+the config and the reference images have fixed places. It can move the pointer and left-click
+configured points. It has no way to type, and it never prints what is on the screen.
+
+Every picture may have more than one known look: `<name>.ppm` and, next to it, any `<name>-*.ppm`
+of the same size. A match with any of them counts; the rule of the match stays the same.
+When `start` does not know the "New chat" button, or `end` finds no end button, it keeps the one
+piece of the screen most like it (for "New chat" within reach, for an end button among its places)
+in ~/.cct/calls/<name>-seen.ppm (0600, overwritten each time) and names the root command that adds
+it to the looks. Those are the only things of the screen it ever saves, and nothing sends or logs
+them.
+
+A click is made like a person's: the pointer moves there, then the button goes down and, a moment
+later, up. The X server is grabbed only to look, never while clicking: the app did not take a click
+made under the grab. It clicks a point only when ALL of this holds, checked under the grab:
+  - exactly one visible window has the configured title;
+  - the point, and the whole reference image around it, are inside that window;
+  - that window is the topmost one at the point;
+  - the screen around the point looks like the reference image. This is what catches a dialog
+    inside the app, which is not a window of its own.
+The empty new chat page is confirmed by one more picture, which must match exactly, not one pixel
+off: without it, no voice button is clicked. That page has an animation, so a miss there is looked
+at again, TRIES times in all, each time with the same rule. After the pointer moved there, the window checks are
+made once more; a window or dialog that appears in the moment before the click is not seen.
+
+Exit: 0 the word was carried out (`check`: it looked, whatever it saw); 1 not (`start`: no voice
+button clicked; the reason is on stderr, for `check` in its JSON line), the watched call must stop,
+or nobody asks about it; 2 wrong usage. No text it prints has a title, a key or a button in it.
+"""
+
+import configparser
+import contextlib
+import ctypes as C
+import fcntl
+import hashlib
+import json
+import os
+import pwd
+import re
+import signal
+import socket
+import stat
+import struct
+import sys
+import time
+
+USER_NAME = r"[a-z_][a-z0-9_-]{0,31}"
+DISPLAY = ":99"
+CONF = "/etc/cct-call-press.conf"
+COOKIE = ".cct/calls/Xauthority"  # in the home; the sandbox of an agent's commands denies ~/.cct
+OLD_COOKIE = ".Xauthority"  # where a host that was not migrated to that place has it
+RUN = "/run/cct-call"  # its host/ and dash/ have two owners on such a host, one on a migrated one
+IMAGES = "/usr/local/share/cct-call-press"  # <name>.ppm for every name in POINTS (binary PPM, P6)
+EXTRAS = 8  # at most this many <name>-*.ppm, other looks of one picture
+SEEN = ".cct/calls/{}-seen.ppm"  # in the home: what `start` or `end` did not know as that button
+RECAL = "/usr/local/libexec/cct-call-recal"  # its `add` makes that a look
+# The points of each word, in the order used. newchat: the app's "New chat" button. empty: a part of
+# the empty new chat page that no chat shows. composer: the voice button of that page. end: the
+# button that ends the voice call, in the order tried: end_bar (the bar that floats over another
+# chat), end (the composer at the bottom of a chat), end_empty (the centre composer).
+# `start` looks at the end places too: a call that is still on there must not get a second caller.
+# signin: a part of the app's sign-in page. Only `check` looks for it, nothing ever clicks it.
+ENDS = ("end_bar", "end", "end_empty")
+POINTS = {"start": ("newchat", "empty", "composer", *ENDS), "end": ENDS}
+POINTS["check"] = (*POINTS["start"], "signin")
+OPTIONAL = ("end_bar", "end_empty", "signin")  # used only when the config names them
+NEWCHAT_REACH = 40  # how far above and below its point the "New chat" button is looked for
+PAGE_WAIT_S = 10  # how long the empty new chat page is waited for
+END_WAIT_S = 8  # an end button is looked for this long: the app may redraw it while it talks
+QUIET_S = 1  # before the first click nobody may touch the display for this long
+TRIES = 3  # looks at the empty new chat page before it counts as not there: a snow flake passes
+TRY_GAP_S = 0.2  # between two of them, on top of SETTLE_S: about 0.5 s from look to look
+GONE_S = 5  # how long a clicked end button may take to go away
+AGAIN_S = 2  # and when the screen is looked at once more, for a call the click itself started
+LEFT_S = 1  # no button goes down with less of DEADLINE_S left: it could not come up again
+HOVER_S = 0.1  # between the pointer's arrival and the button going down
+CLICK_S = 0.05  # between the button going down and up
+END_DEADLINE_S = 18  # the whole run of `end`; less than the audio service waits for it (20 s)
+TRUSTED_UID = 0  # who must own the config and the images
+DEADLINE_S = 15  # the whole run, not the watch after it; the default SIGALRM action ends it, and X drops the grab
+GRAB_S = 1  # from the grab on: the longest a frozen helper can hold the screen
+SETTLE_S = 0.3  # after the pointer left the button: time for the app to repaint without hover
+GAP_S = 3  # between two runs with the same word
+WINDOW_S, MAX_RUNS = 600, 20  # and at most this many runs with the same word per 10 minutes
+PIXEL_TOL = 24  # a pixel differs when one colour channel is off by more than this
+NEWCHAT_TOL = 40  # "New chat" only: after an app restart a grey line of the app can be in the top row (off by 31)
+MAX_DIFF = 0.02  # the share of pixels that may differ
+ALIKE = (
+    0.10  # an end picture this close to the voice button or "New chat" is never a look of an end
+)
+NOT_AN_END = ("composer", "newchat")
+LAST_S = 3  # of END_DEADLINE_S: kept for the last looks and the message
+MIN_DETAIL = 0.06  # the share of a reference image that must differ from its commonest colour
+SIDE = range(12, 201)  # allowed width and height of a reference image
+VIEWABLE, Z_PIXMAP, ALL_PLANES = 2, 2, C.c_ulong(-1).value
+TITLE = r"(.* — )?Claude"  # the app's whole title: "Claude", or "<chat> — Claude"; no browser's
+BARE = "Claude"  # the title of a chat that has no name yet
+XI_MASTERS, GENERIC_EVENT = 1, 35
+RAW_DOWN, RAW_UP = 15, 16
+RAW_INPUT = (13, 14, RAW_DOWN, RAW_UP, 22, 23, 24)  # keys, buttons, touches; not the bare pointer
+
+
+class Refused(Exception):
+    """Why nothing was clicked."""
+
+    seen = None  # (name, (w, h, RGB)): a button that was not known, to be kept
+    why = ""  # what more to say, after the command that keeping it gives
+
+
+class NotShown(Refused):
+    """The screen there does not look like the button."""
+
+
+class Stop(Refused):
+    """Waiting does not help: no more tries."""
+
+
+# ---- where the X cookie is
+def owner(path):
+    """-> the uid of the real folder at `path`, or None."""
+    try:
+        st = os.lstat(path)
+    except OSError:
+        return None
+    return st.st_uid if stat.S_ISDIR(st.st_mode) else None
+
+
+def cookie(home):
+    """-> the X cookie of the app's display, by what the host says of itself; where it says
+    nothing clear, the new place when a file is there."""
+    new, old = f"{home}/{COOKIE}", f"{home}/{OLD_COOKIE}"
+    host, dash = owner(f"{RUN}/host"), owner(f"{RUN}/dash")
+    if host is not None and dash is not None:
+        return old if host != dash else new
+    return new if os.path.exists(new) else old
+
+
+# ---- files only root can change
+def trusted(path):
+    """The bytes of a root-owned file that nobody else can write."""
+    try:
+        with open(path, "rb") as f:
+            st = os.fstat(f.fileno())
+            if not stat.S_ISREG(st.st_mode) or st.st_uid != TRUSTED_UID or st.st_mode & 0o022:
+                raise Refused(f"{path} must be a file owned by root that only root can write")
+            return f.read(1 << 20)
+    except OSError as e:
+        raise Refused(f"cannot read {path}: {e.strerror}") from None
+
+
+def config(word):
+    """-> (the user who may run this, title pattern, {name: (x, y)} for POINTS[word]); the points are
+    relative to the app window's top left."""
+    cp = configparser.ConfigParser(interpolation=None)
+    try:
+        cp.read_string(trusted(CONF).decode())
+        user = cp["press"]["user"]
+        title = re.compile(cp["press"].get("title", TITLE))
+        names = [n for n in POINTS[word] if n not in OPTIONAL or n in cp["press"]]
+        texts = [cp["press"][name] for name in names]
+    except (configparser.Error, KeyError, ValueError, re.error, OverflowError, RecursionError) as e:
+        raise Refused(f"{CONF} is not usable ({type(e).__name__})") from None
+    if not re.fullmatch(USER_NAME, user):
+        raise Refused(f"{CONF}: `user` must be a plain user name")
+    points = {}
+    for name, text in zip(names, texts):
+        at = re.fullmatch(r"([0-9]{1,4}),([0-9]{1,4})", text)
+        if not at or not title.pattern:
+            raise Refused(f"{CONF}: `title` must not be empty and `{name}` must be `x,y`")
+        points[name] = (int(at[1]), int(at[2]))
+    return user, title, points
+
+
+def reference(name):
+    """-> (width, height, RGB bytes) of the reference image of one point."""
+    path = f"{IMAGES}/{name}.ppm"
+    return image(path, trusted(path))
+
+
+def flat(rgb):
+    """Whether a picture is almost one colour."""
+    pixels = [rgb[i : i + 3] for i in range(0, len(rgb), 3)]
+    return differing(rgb, max(set(pixels), key=pixels.count) * len(pixels)) < MIN_DETAIL
+
+
+def image(path, data):
+    """-> (width, height, RGB bytes) of the P6 file `data`, when it can serve as a reference."""
+    head = re.match(rb"P6\s+(\d{1,4})\s+(\d{1,4})\s+255\s", data)
+    w, h = (int(head[1]), int(head[2])) if head else (0, 0)
+    if w not in SIDE or h not in SIDE or len(data) != head.end() + w * h * 3:
+        raise Refused(f"{path} is not a P6 image of {SIDE[0]} to {SIDE[-1]} pixels a side")
+    rgb = data[head.end() :]
+    if flat(rgb):
+        raise Refused(f"{path} is almost one flat colour, it would match an empty area")
+    return w, h, rgb
+
+
+def extras(folder, name):
+    """-> the paths of the other looks of `name` in `folder`."""
+    try:
+        files = os.listdir(folder)
+    except FileNotFoundError:
+        return []
+    found = sorted(f for f in files if re.fullmatch(rf"{name}-[a-z0-9]+\.ppm", f))
+    if len(found) > EXTRAS:
+        raise Refused(f"{folder} has more than {EXTRAS} other looks of {name}")
+    return [f"{folder}/{f}" for f in found]
+
+
+def looks(name):
+    """-> (width, height, (RGB of `<name>.ppm`, and of every other look of it))."""
+    w, h, rgb = reference(name)
+    known = [rgb]
+    for path in extras(IMAGES, name):
+        ew, eh, other = image(path, trusted(path))
+        if (ew, eh) != (w, h):
+            raise Refused(f"{path} is not the size of {name}.ppm")
+        known.append(other)
+    return w, h, tuple(known)
+
+
+# ---- how often
+def rate_limit(home, word):
+    """Count this run, refused ones too, and refuse when there were too many. Returns the open
+    file: its lock keeps a second run with the same word out until this process ends."""
+    fd = os.open(f"{home}/.cct-call-press.{word}", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    f = os.fdopen(fd, "r+", errors="replace")  # junk in it counts as no stamp, never a traceback
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        f.close()
+        raise Refused("another press is running") from None
+    now = time.time()
+    stamps = [float(s) for s in re.findall(r"\d+\.\d+", f.read(4096))]
+    recent = [t for t in stamps if now - WINDOW_S < t <= now]
+    if len(recent) >= MAX_RUNS or (recent and now - recent[-1] < GAP_S):
+        f.close()
+        raise Refused(f"too many presses (one per {GAP_S} s, {MAX_RUNS} per {WINDOW_S // 60} min)")
+    f.seek(0)
+    f.truncate()
+    f.write("".join(f"{t:.3f}\n" for t in [*recent, now]))
+    f.flush()
+    return f
+
+
+# ---- the screen
+class Attributes(C.Structure):  # XWindowAttributes
+    _fields_ = [(n, C.c_int) for n in ("x", "y", "width", "height", "border_width", "depth")] + [
+        ("visual", C.c_void_p), ("root", C.c_ulong), ("c_class", C.c_int), ("bit_gravity", C.c_int),
+        ("win_gravity", C.c_int), ("backing_store", C.c_int), ("backing_planes", C.c_ulong),
+        ("backing_pixel", C.c_ulong), ("save_under", C.c_int), ("colormap", C.c_ulong),
+        ("map_installed", C.c_int), ("map_state", C.c_int), ("all_event_masks", C.c_long),
+        ("your_event_mask", C.c_long), ("do_not_propagate_mask", C.c_long),
+        ("override_redirect", C.c_int), ("screen", C.c_void_p),
+    ]  # fmt: skip
+
+
+class EventMask(C.Structure):  # XIEventMask
+    _fields_ = [("deviceid", C.c_int), ("mask_len", C.c_int), ("mask", C.c_char_p)]
+
+
+class Cookie(C.Structure):  # the head of XGenericEventCookie
+    _fields_ = [
+        ("type", C.c_int), ("serial", C.c_ulong), ("send_event", C.c_int), ("display", C.c_void_p),
+        ("extension", C.c_int), ("evtype", C.c_int),
+    ]  # fmt: skip
+
+
+class Image(C.Structure):  # the public head of XImage
+    _fields_ = [
+        ("width", C.c_int), ("height", C.c_int), ("xoffset", C.c_int), ("format", C.c_int),
+        ("data", C.c_void_p), ("byte_order", C.c_int), ("bitmap_unit", C.c_int),
+        ("bitmap_bit_order", C.c_int), ("bitmap_pad", C.c_int), ("depth", C.c_int),
+        ("bytes_per_line", C.c_int), ("bits_per_pixel", C.c_int), ("red_mask", C.c_ulong),
+        ("green_mask", C.c_ulong), ("blue_mask", C.c_ulong),
+    ]  # fmt: skip
+
+
+def server_is_ours(display):
+    """Refuse a server another user runs in the place of a stopped one: connecting would hand it
+    the cookie. Xlib tries the abstract socket and the one in /tmp, so both are looked at."""
+    path = f"/tmp/.X11-unix/X{display.lstrip(':')}"  # noqa: S108
+    found = 0
+    for addr in ("\0" + path, path):
+        with socket.socket(socket.AF_UNIX) as s:
+            try:
+                s.connect(addr)
+            except OSError:
+                continue
+            cred = s.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize("3i"))
+            if struct.unpack("3i", cred)[1] != os.getuid():
+                raise Refused(f"the X server on {display} belongs to another user")
+            found += 1
+    if not found:
+        raise Refused(f"no X server on {display}")
+
+
+class Screen:
+    """The X calls this needs. There is no key event among them."""
+
+    def __init__(self, display):
+        server_is_ours(display)
+        self.x, self.tst = C.CDLL("libX11.so.6"), C.CDLL("libXtst.so.6")
+        x, win, ptr, n = self.x, C.c_ulong, C.c_void_p, C.c_int
+        for name, res, *args in (
+            ("XOpenDisplay", ptr, C.c_char_p),
+            ("XDefaultRootWindow", win, ptr),
+            ("XGrabServer", n, ptr),
+            ("XUngrabServer", n, ptr),
+            ("XCloseDisplay", n, ptr),
+            ("XSync", n, ptr, n),
+            ("XPending", n, ptr),
+            ("XNextEvent", n, ptr, ptr),
+            ("XQueryPointer", n, ptr, win, *[ptr] * 7),
+            ("XQueryTree", n, ptr, win, ptr, ptr, ptr, ptr),
+            ("XFree", n, ptr),
+            ("XGetWindowAttributes", n, ptr, win, ptr),
+            ("XInternAtom", win, ptr, C.c_char_p, n),
+            ("XGetWindowProperty", n, ptr, win, win, C.c_long, C.c_long, n, win, *[ptr] * 5),
+            ("XTranslateCoordinates", n, ptr, win, win, n, n, ptr, ptr, ptr),
+            ("XGetImage", C.POINTER(Image), ptr, win, n, n, C.c_uint, C.c_uint, win, n),
+        ):
+            fn = getattr(x, name)
+            fn.restype, fn.argtypes = res, args
+        self.tst.XTestFakeMotionEvent.argtypes = [ptr, n, n, n, win]
+        self.tst.XTestFakeButtonEvent.argtypes = [ptr, C.c_uint, n, win]
+        self.d = x.XOpenDisplay(display.encode())
+        if not self.d:
+            raise Refused(f"cannot open the display {display} (is the cookie right?)")
+        self.root = x.XDefaultRootWindow(self.d)
+        self.mine, self.seen = [], []  # our own button events, and all input since watch_input()
+
+    def close(self):
+        """Also releases the grab, and sends whatever is still queued."""
+        self.x.XCloseDisplay(self.d)
+
+    def watch_input(self):
+        """From here on `touched` knows of every key, button and touch on this display. Raw events:
+        they come whichever window they go to, and from version 2.1 on also while another client
+        holds a grab, as an open menu does."""
+        xi, ptr = C.CDLL("libXi.so.6"), C.c_void_p
+        xi.XIQueryVersion.argtypes = [ptr, ptr, ptr]
+        xi.XISelectEvents.argtypes = [ptr, C.c_ulong, ptr, C.c_int]
+        major, minor = C.c_int(2), C.c_int(2)
+        bad = xi.XIQueryVersion(self.d, C.byref(major), C.byref(minor))
+        if bad or (major.value, minor.value) < (2, 1):
+            raise Stop("this display cannot tell when somebody uses it (needs XInput 2.1)")
+        bits = sum(1 << kind for kind in RAW_INPUT).to_bytes(4, "little")
+        mask = EventMask(XI_MASTERS, len(bits), bits)  # "all devices" would tell each event twice
+        if xi.XISelectEvents(self.d, self.root, C.byref(mask), 1):
+            raise Stop("this display does not tell when somebody uses it")
+        self.x.XSync(self.d, 0)
+
+    def touched(self):
+        """Whether there was any input but our own clicks. They are known by number and order, not
+        by device: a remote desktop may click through the very device we use."""
+        self.x.XSync(self.d, 0)  # what the server already has is in the queue after this
+        event = C.create_string_buffer(192)
+        while self.x.XPending(self.d):
+            self.x.XNextEvent(self.d, event)
+            head = Cookie.from_buffer(event)
+            if head.type == GENERIC_EVENT:
+                self.seen.append(head.evtype)
+        return self.seen != self.mine
+
+    def attributes(self, w):
+        a = Attributes()
+        self.x.XGetWindowAttributes(self.d, w, C.byref(a))
+        return a
+
+    def children(self, w):
+        a, b, kids, n = C.c_ulong(), C.c_ulong(), C.POINTER(C.c_ulong)(), C.c_uint()
+        self.x.XQueryTree(self.d, w, C.byref(a), C.byref(b), C.byref(kids), C.byref(n))
+        out = kids[: n.value]
+        if kids:
+            self.x.XFree(kids)
+        return out
+
+    def title(self, w):
+        for prop in (b"_NET_WM_NAME", b"WM_NAME"):
+            atom = self.x.XInternAtom(self.d, prop, 0)
+            kind, fmt, n, rest, data = (
+                C.c_ulong(),
+                C.c_int(),
+                C.c_ulong(),
+                C.c_ulong(),
+                C.c_void_p(),
+            )
+            self.x.XGetWindowProperty(
+                self.d, w, atom, 0, 256, 0, 0, *map(C.byref, (kind, fmt, n, rest, data))
+            )
+            text = C.string_at(data, n.value) if data and fmt.value == 8 else b""
+            if data:
+                self.x.XFree(data)
+            if text:
+                return text.decode(errors="replace")
+        return ""
+
+    def windows(self, title):
+        """Every visible window, at any depth, whose whole title matches."""
+        found, todo = [], self.children(self.root)
+        while todo:
+            w = todo.pop()
+            if self.attributes(w).map_state == VIEWABLE and title.fullmatch(self.title(w)):
+                found.append(w)
+            todo += self.children(w)
+        return found
+
+    def translate(self, src, dst, x, y):
+        """-> (x, y in dst, the child of dst at that point or 0)."""
+        a, b, child = C.c_int(), C.c_int(), C.c_ulong()
+        self.x.XTranslateCoordinates(self.d, src, dst, x, y, *map(C.byref, (a, b, child)))
+        return a.value, b.value, child.value
+
+    def is_top(self, w, x, y):
+        """Whether `w` is the window, or holds the window, that a click at root x,y goes to."""
+        at = self.root
+        while at and at != w:
+            at = self.translate(self.root, at, x, y)[2]
+        return at == w
+
+    def grab_rgb(self, x, y, w, h):
+        """What is on the screen there, windows of every client included."""
+        p = self.x.XGetImage(self.d, self.root, x, y, w, h, ALL_PLANES, Z_PIXMAP)
+        im = p.contents
+        if (im.bits_per_pixel, im.byte_order, im.red_mask, im.blue_mask) != (32, 0, 0xFF0000, 0xFF):
+            raise Refused("the display is not 24-bit RGB")
+        raw = C.string_at(im.data, im.bytes_per_line * h)
+        out = bytearray(w * h * 3)  # memory order is B G R x
+        out[0::3], out[1::3], out[2::3] = raw[2::4], raw[1::4], raw[0::4]
+        return bytes(out)
+
+    def move(self, x, y):
+        self.tst.XTestFakeMotionEvent(self.d, -1, x, y, 0)
+        self.x.XSync(self.d, 0)
+
+    def pointer(self):
+        """-> the root x,y of the pointer."""
+        root, child, mask = C.c_ulong(), C.c_ulong(), C.c_uint()
+        x, y, wx, wy = C.c_int(), C.c_int(), C.c_int(), C.c_int()
+        refs = map(C.byref, (root, child, x, y, wx, wy, mask))
+        self.x.XQueryPointer(self.d, self.root, *refs)
+        return x.value, y.value
+
+    def down(self, x, y):
+        """The motion and the button go out together: a hand on the mouse cannot get between."""
+        self.mine.append(RAW_DOWN)
+        self.tst.XTestFakeMotionEvent(self.d, -1, x, y, 0)
+        self.tst.XTestFakeButtonEvent(self.d, 1, 1, 0)
+        self.x.XSync(self.d, 0)
+
+    def up(self):
+        self.mine.append(RAW_UP)
+        self.tst.XTestFakeButtonEvent(self.d, 1, 0, 0)
+        self.x.XSync(self.d, 0)
+
+
+def differing(a, b, tol=PIXEL_TOL):
+    """The share of pixels that differ between two RGB images of the same size."""
+    off = [abs(p - q) > tol for p, q in zip(a, b)]
+    return sum(map(any, zip(off[0::3], off[1::3], off[2::3]))) / (len(off) // 3)
+
+
+def alike(a, b):
+    """Whether two (w, h, RGB) pictures look much the same around the centre, on the size both
+    have."""
+    w, h = min(a[0], b[0]), min(a[1], b[1])
+
+    def middle(wide, high, rgb):
+        left, top = (wide - w) // 2, (high - h) // 2
+        return b"".join(rgb[((top + y) * wide + left) * 3 :][: w * 3] for y in range(h))
+
+    return differing(middle(*a), middle(*b), NEWCHAT_TOL) <= ALIKE
+
+
+def no_end(picture):
+    """Whether this (w, h, RGB) may be the voice button or "New chat": every `end` would click a
+    look made of it, and start a call. True when that cannot be told."""
+    try:
+        known = [(w, h, rgb) for w, h, rgbs in map(looks, NOT_AN_END) for rgb in rgbs]
+    except Refused:
+        return True
+    return any(alike(picture, one) for one in known)
+
+
+def time_left():
+    """-> the seconds left of the run's deadline."""
+    return signal.getitimer(signal.ITIMER_REAL)[0]
+
+
+@contextlib.contextmanager
+def grabbed(screen):
+    """Nothing on the screen can change inside. A frozen helper is killed after GRAB_S."""
+    # Replaces what is left of DEADLINE_S, which comes back below. Not alarm(): it rounds to whole
+    # seconds, and the deadline would never come nearer.
+    left, begun = signal.setitimer(signal.ITIMER_REAL, GRAB_S)[0], time.monotonic()
+    screen.x.XGrabServer(screen.d)
+    try:
+        yield
+    finally:
+        screen.x.XUngrabServer(screen.d)
+        screen.x.XSync(screen.d, 0)  # the app must get the screen back now, not at the next call
+        signal.setitimer(signal.ITIMER_REAL, max(0.001, left - (time.monotonic() - begun)))
+
+
+def rest(screen):
+    """The pointer out of the way, and time for the app to repaint."""
+    screen.move(0, 0)
+    time.sleep(SETTLE_S)
+
+
+def app_window(screen, title):
+    found = screen.windows(title)
+    if len(found) != 1:
+        raise Refused(f"{len(found)} visible windows have the app's title, need exactly 1")
+    return found[0]
+
+
+def spot(screen, title, at, w, h):
+    """-> the root x,y of window point `at`, when a w x h picture around it is inside the app's
+    window and the screen, and a click there goes to that window."""
+    win = app_window(screen, title)
+    size, root = screen.attributes(win), screen.attributes(screen.root)
+    left, top = at[0] - w // 2, at[1] - h // 2
+    x, y, _ = screen.translate(win, screen.root, *at)
+    rx, ry = x - w // 2, y - h // 2
+    if left < 0 or top < 0 or left + w > size.width or top + h > size.height:
+        raise Refused("the button's position is outside the app's window")
+    if rx < 0 or ry < 0 or rx + w > root.width or ry + h > root.height:
+        raise Refused("the button is outside the screen")
+    if not screen.is_top(win, x, y):
+        raise Refused("another window covers the button")
+    return x, y
+
+
+def sight(screen, title, at, w, h):
+    """-> the root x,y of window point `at` and the w x h picture around it. Grabbed only."""
+    x, y = spot(screen, title, at, w, h)
+    return x, y, screen.grab_rgb(x - w // 2, y - h // 2, w, h)
+
+
+def matches(seen, rgb, exact=False, tol=PIXEL_TOL):
+    """The one rule for every word: `exact` is not one byte off, else MAX_DIFF of the pixels, where a
+    pixel differs when a channel is off by more than `tol`. Only "New chat" passes NEWCHAT_TOL."""
+    return seen == rgb if exact else differing(seen, rgb, tol) <= MAX_DIFF
+
+
+def look(screen, title, at, ref, exact=False, tol=PIXEL_TOL):
+    """-> the root x,y to click for window point `at`, only when every check holds. Grabbed only."""
+    w, h, known = ref
+    x, y, seen = sight(screen, title, at, w, h)
+    if not any(matches(seen, rgb, exact, tol) for rgb in known):
+        raise NotShown("the screen does not show the button there")
+    return x, y
+
+
+def again(one_look, tries=TRIES):
+    """`one_look()`, made up to `tries` times while it says NotShown. What it accepts stays the same:
+    every look has the full rule, none is put together from two. The last miss is raised."""
+    for _ in range(tries - 1):
+        with contextlib.suppress(NotShown):
+            return one_look()
+        time.sleep(TRY_GAP_S)
+    return one_look()
+
+
+def places(screen, title, at, w, h, reach):
+    """-> [(dy, the w x h picture around window point `at` moved by dy)] for every dy within
+    `reach` that is inside the app's window and the screen, the nearest first."""
+    with grabbed(screen):
+        win = app_window(screen, title)
+        size, root = screen.attributes(win), screen.attributes(screen.root)
+        x, y, _ = screen.translate(win, screen.root, *at)
+        rx, ry = x - w // 2, y - h // 2
+        top = at[1] - h // 2
+        low = max(-reach, -top, -ry)
+        high = min(reach, size.height - h - top, root.height - h - ry)
+        if rx < 0 or rx + w > root.width or low > high:
+            return []
+        strip = screen.grab_rgb(rx, ry + low, w, h + high - low)
+    return [
+        (dy, strip[(dy - low) * w * 3 :][: w * h * 3])
+        for dy in sorted(range(low, high + 1), key=abs)
+    ]
+
+
+def find_y(screen, title, at, ref, reach, tol=NEWCHAT_TOL):
+    """-> `at`, moved up or down to the nearest place within `reach` pixels that has a known look,
+    or `at` itself when there is none. It only proposes a point: the click makes every check."""
+    w, h, known = ref
+    for dy, seen in places(screen, title, at, w, h, reach):
+        if any(matches(seen, rgb, tol=tol) for rgb in known):
+            return at[0], at[1] + dy
+    return at
+
+
+def closest(screen, title, at, ref, reach):
+    """-> (w, h, RGB) of the place within `reach` of `at` that is most like a known look, looked at
+    with the checks of a click (the app's window, on top there), or None when that is not to be had."""
+    w, h, known = ref
+    near = places(screen, title, at, w, h, reach)
+    if not near:
+        return None
+    dy = min(near, key=lambda one: min(differing(one[1], rgb) for rgb in known))[0]
+    with contextlib.suppress(Refused), grabbed(screen):
+        return w, h, sight(screen, title, (at[0], at[1] + dy), w, h)[2]
+    return None
+
+
+def moved_by(screen, title, points, refs):
+    """-> (name, pixels) of an end button that has a known look a little above or below its
+    point, or None. `end` looks only at the point: a picture from there would never match."""
+    for name, at in points.items():
+        if time_left() < LAST_S:  # a search takes seconds with many looks: the message comes first
+            break
+        with contextlib.suppress(Refused):
+            y = find_y(screen, title, at, refs[name], NEWCHAT_REACH, PIXEL_TOL)[1]
+            if y != at[1]:
+                return name, y - at[1]
+    return None
+
+
+def likeliest(screen, title, points, refs):
+    """-> (name, crop) of the end place that is most like a known look of its button, or None.
+    Never a picture that may be another button."""
+    found = []
+    for name, at in points.items():
+        if time_left() < LAST_S:
+            return None
+        crop = closest(screen, title, at, refs[name], 0)
+        if crop and not flat(crop[2]) and not no_end(crop):
+            found.append((min(differing(crop[2], rgb) for rgb in refs[name][2]), name, crop))
+    return min(found)[1:] if found else None
+
+
+def keep(home, name, crop):
+    """Write the picture that was not known as `name`, for its user alone -> what the refusal
+    says of it."""
+    w, h, rgb = crop  # at most SIDE[-1] pixels a side: image() took no larger reference
+    data = b"P6\n%d %d\n255\n" % (w, h) + rgb
+    path = f"{home}/{SEEN.format(name)}"
+    try:
+        os.makedirs(os.path.dirname(path), mode=0o700, exist_ok=True)
+        flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW | os.O_NONBLOCK
+        with os.fdopen(os.open(path, flags, 0o600), "wb") as f:
+            os.fchmod(f.fileno(), 0o600)  # one that was there may be open to others
+            f.write(data)
+    except OSError:
+        return ""
+    # the command first: the audio service cuts a long line at its end
+    digits = hashlib.sha256(data).hexdigest()[:16]
+    if name == "newchat":
+        return f"; add: sudo {RECAL} add {digits}, look first: {path}"
+    # an end picture: the person must know what may be added at all
+    return (
+        f"; END button only, not voice/send: sudo {RECAL} add {digits} {name}, look first: {path}"
+    )
+
+
+def press(screen, title, at, ref, confirm=None, still=None, tol=PIXEL_TOL):
+    """Check, move the pointer there, button down, button up. `confirm` is one more check, made
+    in the same grab as the button's own, and `still` one with the last look before the click. The
+    server is not grabbed while clicking."""
+    rest(screen)
+    with grabbed(screen):
+        if confirm:
+            confirm()
+        x, y = look(screen, title, at, ref, tol=tol)
+    screen.move(x, y)
+    time.sleep(HOVER_S)
+    with grabbed(screen):  # the picture now shows the pointer over it: only the window checks
+        if spot(screen, title, at, ref[0], ref[1]) != (x, y):
+            raise Refused("the app's window moved")
+        if screen.pointer() != (x, y):
+            raise Refused("the pointer was moved")
+        if still:
+            still()
+    if signal.getitimer(signal.ITIMER_REAL)[0] < LEFT_S:
+        raise Refused("no time left for a whole click")
+    signal.pthread_sigmask(signal.SIG_BLOCK, [signal.SIGALRM])  # the deadline waits for the up
+    try:
+        screen.down(x, y)
+        time.sleep(CLICK_S)
+    finally:
+        screen.up()
+        signal.pthread_sigmask(signal.SIG_UNBLOCK, [signal.SIGALRM])
+
+
+class Chat:
+    """The chat a call began in: the app's window and its title. Its title may change once, from
+    the bare one: that is the app giving the new chat a name."""
+
+    def __init__(self, screen, pattern):
+        self.screen, self.pattern = screen, pattern
+        self.window = self.title = None
+
+    def untouched(self):
+        if self.screen.touched():
+            raise Stop("somebody used the app's display during the start")
+
+    def begin(self):
+        self.window = app_window(self.screen, self.pattern)
+        self.title = self.screen.title(self.window)
+        self.untouched()
+
+    def same(self):
+        before = self.title
+        if self.look() != "ok" or self.title != before:  # nobody spoke yet: too early for a name
+            raise Stop("the app changed during the start")
+
+    def look(self):
+        """-> "ok", or what is not as it was. The input is read last: a click that changed the
+        title is in it, so a new title without one is the app's own."""
+        found = self.screen.windows(self.pattern)
+        title = self.screen.title(self.window)
+        if self.screen.touched():
+            return "input"
+        if found != [self.window]:
+            return "window"
+        if title != self.title:
+            if self.title != BARE or not self.pattern.fullmatch(title):
+                return "title"
+            self.title = title
+        return "ok"
+
+
+def start(screen, title, points, refs):
+    """The voice button of the empty new chat page, only once that page is confirmed. New chat is
+    clicked first when another page is there. -> the Chat."""
+    chat = Chat(screen, title)
+    ends = {name: points[name] for name in ENDS if name in points}
+    screen.watch_input()
+    time.sleep(QUIET_S)  # a click just before the watch has changed the page by now
+    chat.untouched()
+
+    def confirm():
+        look(screen, title, points["empty"], refs["empty"], exact=True)
+        if shown(screen, title, ends, refs):
+            raise Stop("a voice call is still on in the app")
+        chat.begin()
+
+    def voice():
+        press(screen, title, points["composer"], refs["composer"], confirm, chat.same)
+        return chat
+
+    # a page with a name is a chat: more looks would only delay the call
+    tries = TRIES if bare(screen, title) else 1
+    with contextlib.suppress(NotShown):
+        return again(voice, tries)
+    rest(screen)
+    new = find_y(screen, title, points["newchat"], refs["newchat"], NEWCHAT_REACH)
+    try:
+        press(screen, title, new, refs["newchat"], still=chat.untouched, tol=NEWCHAT_TOL)
+    except NotShown as e:
+        crop = closest(screen, title, points["newchat"], refs["newchat"], NEWCHAT_REACH)
+        e.seen = ("newchat", crop) if crop else None
+        raise
+    until = time.monotonic() + PAGE_WAIT_S
+    while True:
+        try:
+            return voice()
+        except Stop:
+            raise
+        except Refused as e:
+            why = e
+        chat.untouched()
+        if time.monotonic() >= until:
+            raise Refused(f"the empty new chat page was not confirmed ({why})")
+
+
+def watch(chat, questions=0):
+    """Answer each byte on `questions` with one look at the call's chat, until one is not ok."""
+    print("pressed", flush=True)
+    said = ""
+    while said in ("", "ok") and os.read(questions, 1):
+        said = chat.look()
+        print(said, flush=True)
+    if not said:  # an older audio service asks nothing: its call would run unwatched
+        raise Refused("the audio service does not ask about the call's chat: install both files")
+    return 0 if said == "ok" else 1
+
+
+STILL_ON = "THE APP'S VOICE CALL MAY STILL BE ON"
+
+
+def shown(screen, title, points, refs):
+    """-> the end places where a button is on the screen, or where it cannot be told. Grabbed only,
+    with the pointer out of the way."""
+    found = []
+    for name, at in points.items():
+        try:
+            look(screen, title, at, refs[name])
+        except NotShown:
+            continue
+        except Refused:
+            pass
+        found.append(name)
+    return found
+
+
+def still_shown(screen, title, points, refs):
+    rest(screen)
+    with grabbed(screen):
+        return shown(screen, title, points, refs)
+
+
+def gone(screen, title, name, points, refs):
+    """After a click: no end button in any place, and still none a moment later. The app may have
+    ended the call just before the click, which then started a new one. Never a second click: the
+    app may only be slow, and what it draws there next can be the voice button."""
+    until = time.monotonic() + GONE_S
+    while still_shown(screen, title, points, refs):
+        if time.monotonic() >= until or time_left() < LAST_S:
+            raise Refused(f"{STILL_ON}: `{name}` was clicked and did not go away")
+    time.sleep(AGAIN_S)
+    if found := still_shown(screen, title, points, refs):
+        raise Refused(f"{STILL_ON}: `{name}` was clicked and `{found[0]}` shows an end button")
+
+
+def end(screen, title, points, refs):
+    """The first end button that is on the screen, out of the places the app draws it."""
+    until = time.monotonic() + END_WAIT_S
+    while True:
+        why, there = {}, False
+        for name, at in points.items():
+            try:
+                press(screen, title, at, refs[name])
+            except Refused as e:
+                why[str(e)] = None
+                there = there or not isinstance(e, NotShown)
+                continue
+            return gone(screen, title, name, points, refs)
+        if time.monotonic() >= until or time_left() < LAST_S:
+            what = "an end button is there but was not clicked" if there else "no end button found"
+            refused = Refused(f"{STILL_ON}: {what}")
+            refused.why = f" ({'; '.join(why)})"
+            if not there:
+                rest(screen)
+                if moved := moved_by(screen, title, points, refs):
+                    note = f"; the `{moved[0]}` button moved by {moved[1]}: grab new positions"
+                    refused = Refused(f"{refused}{note}")
+                    refused.why = f" ({'; '.join(why)})"
+                else:
+                    refused.seen = likeliest(screen, title, points, refs)
+            raise refused
+
+
+def compare(screen, title, name, at, ref):
+    """One look at the place of `name` -> what `check` says of it. The rule is `matches`, as before a
+    click. The pointer is not moved out of the way, so it is said when it is in the picture."""
+    w, h, known = ref
+    exact = name == "empty"
+    tol = NEWCHAT_TOL if name == "newchat" else PIXEL_TOL
+    try:
+        if name == "newchat":
+            at = find_y(screen, title, at, ref, NEWCHAT_REACH)
+        with grabbed(screen):
+            x, y, seen = sight(screen, title, at, w, h)
+            px, py = screen.pointer()
+    except Refused as e:
+        return {"ok": False, "at": at, "why": str(e)}
+    off = min(differing(seen, rgb, 0 if exact else tol) for rgb in known)
+    ok = any(matches(seen, rgb, exact, tol) for rgb in known)
+    said = {"ok": ok, "at": at, "off": round(off, 6)}
+    if not said["ok"] and abs(px - x) <= w // 2 and abs(py - y) <= h // 2:
+        said["why"] = "the pointer is over it"
+    return said
+
+
+def bare(screen, title):
+    """Whether the app shows a page without a name: the empty new chat page is one."""
+    with grabbed(screen):
+        return screen.title(app_window(screen, title)) == BARE
+
+
+def check(screen, title, points, refs):
+    """Look at every place, with the tries `start` has. "New chat" gets one look, as there.
+    -> {"bare": the app shows a page without a name, "refs": {name: said}}"""
+    screen.tst = None  # the only way to move or click: from here on neither can happen
+    begun, said = bare(screen, title), {}
+
+    def one_look():
+        time.sleep(SETTLE_S)  # `start` waits this long before each look, after moving the pointer
+        for name, at in points.items():
+            if name not in said or not (said[name]["ok"] or name == "newchat"):
+                said[name] = compare(screen, title, name, at, refs[name])
+        if not all(one["ok"] for one in said.values()):
+            raise NotShown("some pictures do not match")
+
+    with contextlib.suppress(NotShown):
+        again(one_look)
+    if bare(screen, title) != begun:
+        raise Refused("the app changed during the check")
+    return {"bare": begun, "refs": said}
+
+
+def main(args):
+    if args not in [[word] for word in POINTS]:
+        print("usage: cct-call-press start|end|check", file=sys.stderr)
+        return 2
+    word = args[0]
+    # Stopped while it holds the grab, it would freeze the screen, and a stopped process misses its
+    # deadline. So the caller's terminal cannot stop it, and a blocked SIGALRM is not inherited.
+    for stop in (signal.SIGTSTP, signal.SIGTTIN, signal.SIGTTOU):
+        signal.signal(stop, signal.SIG_IGN)
+    signal.signal(signal.SIGALRM, signal.SIG_DFL)
+    signal.pthread_sigmask(signal.SIG_UNBLOCK, [signal.SIGALRM])
+    signal.alarm(END_DEADLINE_S if word == "end" else DEADLINE_S)
+    try:
+        if os.getuid() == 0:  # by number: a second name of root is root
+            raise Refused("never runs as root")
+        user, title, points = config(word)
+        me = pwd.getpwuid(os.getuid())
+        if me.pw_name != user:
+            raise Refused(f"runs only as {user}")
+        os.environ.clear()
+        os.environ["XAUTHORITY"] = cookie(me.pw_dir)
+        with rate_limit(me.pw_dir, word):
+            refs = {name: looks(name) for name in points}
+            screen = Screen(DISPLAY)
+            try:
+                if word == "start":
+                    chat = start(screen, title, points, refs)
+                    signal.alarm(0)  # the watch lasts as long as the call
+                    return watch(chat)
+                if word == "check":
+                    found = check(screen, title, points, refs)
+                    print(json.dumps({"at": time.time(), **found}))
+                    return 0
+                end(screen, title, points, refs)
+            finally:
+                screen.close()
+    except (Refused, OSError) as e:
+        if word == "check":
+            print(json.dumps({"at": time.time(), "error": str(e)}))
+            return 1
+        seen, why = getattr(e, "seen", None), getattr(e, "why", "")
+        hint = keep(me.pw_dir, *seen) if seen else ""
+        print(f"cct-call-press: not pressed: {e}{hint}{why}", file=sys.stderr)
+        return 1
+    finally:
+        signal.alarm(0)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

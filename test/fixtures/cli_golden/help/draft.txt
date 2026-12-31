@@ -1,0 +1,3 @@
+cct draft <name> [--recover|--restore]
+  inspect draft; --recover saves/clears, --restore retries a PTY stash
+[exit 0]

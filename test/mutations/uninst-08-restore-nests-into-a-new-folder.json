@@ -1,0 +1,13 @@
+{
+  "id": "uninst-08-restore-nests-into-a-new-folder",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "cct/uninstall.py",
+  "old": "      exit 1\n    fi\n    mv \"$1\" \"$2\"\n",
+  "new": "    fi\n    mv \"$1\" \"$2\"\n",
+  "after": "  fi",
+  "tests": [
+    "test/test_uninstall.py::test_restore_stops_when_the_moved_folder_exists_again"
+  ],
+  "note": "the old state lands inside the new one"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "nar-07-the-archive-search-stops-at-the-first-decoy",
+  "unit": "NAR",
+  "kind": "widening",
+  "file": "cct/netoutbox.py",
+  "old": "                    at = mm.find(needle, end)\n",
+  "new": "                    at = -1\n",
+  "tests": [
+    "test/test_netoutbox_archive.py::test_noa_11_the_archive_search_wants_the_whole_row"
+  ],
+  "note": "The first hit can be a torn line.",
+  "after": "    except FileNotFoundError:"
+}

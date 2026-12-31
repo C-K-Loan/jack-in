@@ -1,0 +1,13 @@
+{
+  "id": "til-01-the-titler-types-on-the-marker-alone",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "        if _pane_takes_keys(world, eng, name):\n",
+  "new": "        if eng.ready_marker in world.tmux.capture_pane(name):  # mutant: marker only\n",
+  "tests": [
+    "test/test_spn.py::test_til_01_the_titler_never_types_into_a_dialog"
+  ],
+  "note": "THE DEFECT VERBATIM, reverted to the shipped text. claude's ready_marker IS the prompt glyph and a dialog paints that same glyph on its SELECTED row, so the marker alone says 'safe to send keys' while the pane is a modal - and the titler's inject is text plus ENTER, which on a modal CONFIRMS the selected row (the resume picker's lossy default). cct rename has had this gate since RNI-01 and _pane_takes_keys names this exact case; the titler, which runs on EVERY spawn, did not. Measured symptom: test_eao_04 reddened about 1 run in 6 at load 30+, at the same rate on prod 94c3720 and on brf-race, because the titler's /rename landed in a pane that case had snapshotted.",
+  "unit": "TIL",
+  "after": "            # NOT \"the marker is on screen\" (TIL-01): claude's ready_marker is the prompt glyph,"
+}

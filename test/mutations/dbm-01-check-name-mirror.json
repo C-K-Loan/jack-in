@@ -1,0 +1,13 @@
+{
+  "id": "dbm-01-check-name-mirror",
+  "unit": "DBM",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "name TEXT NOT NULL CHECK (name IS json_extract(body, '$.name')),",
+  "new": "name TEXT NOT NULL,",
+  "tests": [
+    "test/test_dbmappings.py::test_dbm_01_schema_7_upgrade_keeps_other_rows_and_readonly_vacuum"
+  ],
+  "note": "SQLite must enforce the lifted name even for writes outside the handler.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "notesync-07-a-failed-run-counts-as-good",
+  "unit": "NOTESYNC",
+  "kind": "removal",
+  "file": "etc/notes-sync/receive.py",
+  "old": "    if not rc:\n        replace",
+  "new": "    if True:\n        replace",
+  "tests": [
+    "test/test_notes_sync.py::test_the_other_side_judges_again"
+  ],
+  "note": "LAST-SYNC would say a failed run was good.",
+  "after": "(folder, \"LAST-SYNC\", status(folder, tag, states))"
+}

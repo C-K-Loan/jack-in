@@ -1,0 +1,13 @@
+{
+  "id": "callhost-24-the-helpers-words-are-passed-on",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-host",
+  "old": "return said if said in (\"input\", \"title\", \"window\") else \"odd\"",
+  "new": "return said",
+  "tests": [
+    "test/test_call_host.py::test_a_look_that_is_not_ok_holds_the_call"
+  ],
+  "note": "Only words of a fixed list may reach a log.",
+  "after": ""
+}

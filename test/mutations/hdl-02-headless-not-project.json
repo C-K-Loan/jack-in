@@ -1,0 +1,13 @@
+{
+  "id": "hdl-02-headless-not-project",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "    if not project",
+  "new": "    if (not project) and False",
+  "tests": [
+    "test/test_headless.py::test_hd_02c_register_without_a_project_names_the_flag"
+  ],
+  "note": "REMOVAL: the guard `not project` never fires, so `raise usage( \"cct register --headless: pass --project <repo> (a pane-less agent has no cwd to \" \"infer it from)\" )` is skipped.",
+  "after": ":"
+}

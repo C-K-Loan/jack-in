@@ -1,0 +1,13 @@
+{
+  "id": "lrp-02-live-reply-sends-the-text-sampled-during-a-flip",
+  "unit": "LRP",
+  "kind": "removal",
+  "file": "dash/app.py",
+  "old": "        if txt is not None and live_row_private(name):   # asked again AFTER the sample, before anything is written: a flip during a slow `cct peek` must not send that text\n            write(b\"event: idle\\ndata: {}\\n\\n\")\n            return \"private\"\n",
+  "new": "",
+  "tests": [
+    "test/test_live_reply_private.py::test_lrp_01_live_reply_refuses_private_fleets"
+  ],
+  "note": "REMOVAL: the fleet can turn private while a slow sample (a remote `cct peek`, up to 20 s) is running; without the second check that text is still sent.",
+  "after": "        t = now()"
+}

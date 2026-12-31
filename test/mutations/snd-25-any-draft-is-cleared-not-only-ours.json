@@ -1,0 +1,13 @@
+{
+  "id": "snd-25-any-draft-is-cleared-not-only-ours",
+  "unit": "SND",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    if got != _squash(typed_payload):\n        return False\n",
+  "new": "",
+  "after": "    _clear_input(tmux, name, engine_name)",
+  "tests": [
+    "test/test_snd.py::test_snd_25_our_own_residue_is_cleared_and_a_human_draft_never_is"
+  ],
+  "note": "KIND=widening: the set of drafts this is willing to destroy widens from 'byte-equal to what we just typed' to EVERYTHING in the box. That is the one mistake this unit cannot make -- byte-equality is its entire safety argument, and without it a post-send C-u eats a human's unsent sentence on any pane where someone happened to be typing. The mutant is especially plausible because the residue case it was built for still passes: the arm is killed only by the NEGATIVE cases (one byte added/removed/changed, a human sentence, and our own words minus the `[from x]` prefix), which is why those are pinned as bytes rather than by a looks-like-ours predicate."
+}

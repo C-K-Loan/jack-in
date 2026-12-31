@@ -1,0 +1,13 @@
+{
+  "id": "legn-08-user-is-always-the-human",
+  "unit": "LEGN",
+  "kind": "removal",
+  "file": "cct/display.py",
+  "old": "return frozenset((human, *legacy",
+  "new": "return frozenset((human, DEFAULT_HUMAN, *legacy",
+  "tests": [
+    "test/test_legacy.py::test_user_is_the_human_only_where_it_is_the_label"
+  ],
+  "note": "A peer's agent called user would be this host's human.",
+  "after": ".names(\"human_labels\")))"
+}

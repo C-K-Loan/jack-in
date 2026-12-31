@@ -1,0 +1,13 @@
+{
+  "id": "prv-01-false-is-erased-by-the-mapping-writer",
+  "unit": "PRV",
+  "kind": "removal",
+  "file": "cct/mapping.py",
+  "old": "    if pty is not None or \"pty\" in prev:\n",
+  "new": "    if pty if pty is not None else prev.get(\"pty\"):\n",
+  "tests": [
+    "test/test_prv.py::test_prv_07_mapping_merge_preserves_absence_and_explicit_false"
+  ],
+  "note": "Restore the old truthiness guard: explicit false vanishes during both direct writes and F6 merge-writes.",
+  "after": "        # Absence is legacy/default inheritance; False must survive every merge-write."
+}

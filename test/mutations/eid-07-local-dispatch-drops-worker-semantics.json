@@ -1,0 +1,13 @@
+{
+  "id": "eid-07-local-dispatch-drops-worker-semantics",
+  "unit": "EID",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "                attribute=not opts.no_attribution,\n                worker_of=opts.worker_of,",
+  "new": "                attribute=not opts.no_attribution,",
+  "tests": [
+    "test/test_workerid.py::test_eid_01_real_fork_and_worker_send_without_identity_environment"
+  ],
+  "after": "",
+  "note": "The parsed worker flag must reach the actual local send so bus and pane mark the worker."
+}

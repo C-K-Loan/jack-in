@@ -1,0 +1,13 @@
+{
+  "id": "pgg-06-a-cached-flag-decides",
+  "unit": "PGG",
+  "kind": "removal",
+  "file": "cct/transcriptpurge.py",
+  "old": "    privacy.reset()\n",
+  "new": "    pass\n",
+  "tests": [
+    "test/test_backupflag.py::test_bf_33_the_purge_does_not_trust_a_cached_private_flag"
+  ],
+  "note": "A fleet that just turned public must not be purged on the cached answer.",
+  "after": "    try:"
+}

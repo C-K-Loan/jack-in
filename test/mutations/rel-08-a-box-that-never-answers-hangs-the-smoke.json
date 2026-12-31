@@ -1,0 +1,13 @@
+{
+  "id": "rel-08-a-box-that-never-answers-hangs-the-smoke",
+  "unit": "REL",
+  "kind": "widening",
+  "file": "cct/runnerplan.py",
+  "old": "timeout -k 5 20 podman exec \"$user\" cct-fetch check",
+  "new": "podman exec \"$user\" cct-fetch check",
+  "tests": [
+    "test/test_runnerplan.py::test_rpl_cct_enter_check_does_not_wait_for_a_box_that_never_answers"
+  ],
+  "note": "--check may not wait on a box for ever.",
+  "after": " </dev/null >/dev/null 2>&1 || {"
+}

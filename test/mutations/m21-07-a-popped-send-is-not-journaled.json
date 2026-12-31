@@ -1,0 +1,13 @@
+{
+  "id": "m21-07-a-popped-send-is-not-journaled",
+  "unit": "M21",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    if (queued or popped) and kind != \"alert\":",
+  "new": "    if queued and kind != \"alert\":",
+  "tests": [
+    "test/test_fr3.py::test_fr3_20_a_popped_payload_sitting_in_the_human_draft_is_reported_not_resent"
+  ],
+  "note": "a POPPED send must be journaled: it is what proves the box text is ours (M21c a).",
+  "after": "  # an alert about a lost message is not watched"
+}

@@ -1,0 +1,17 @@
+# User unit for the per-host cct poll helper (cct-46): answers peek/ls/top --json/_hb-status over
+# ~/.cct/cctd.sock (0600, AF_UNIX only) so pollers stop starting python per call. bin/cct falls back
+# to in-process when the socket is absent, so stopping this unit is always safe.
+#   cp etc/systemd/cct-daemon.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now cct-daemon.service
+# It exits when the cct sources change on disk; Restart=always brings it back on the new code.
+[Unit]
+Description=cct poll helper (peek/ls/top/hb-status over a unix socket)
+
+[Service]
+ExecStart=%h/.local/bin/cct _daemon
+Restart=always
+RestartSec=1
+Nice=5
+
+[Install]
+WantedBy=default.target

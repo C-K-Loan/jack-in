@@ -1,0 +1,13 @@
+{
+  "id": "pud-20-a-leaving-agent-is-forgotten-while-undecided",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/backupflag.py",
+  "old": "    if not (privacy.private_fleets(cfg) or privacy.undecided(cfg)):\n",
+  "new": "    if not privacy.private_fleets(cfg):\n",
+  "tests": [
+    "test/test_backupflag.py::test_tp_91_a_conversation_that_leaves_a_fleet_while_the_list_is_lost_is_remembered"
+  ],
+  "note": "Its conversations would be the new fleet's once the list is back.",
+  "after": "        return"
+}

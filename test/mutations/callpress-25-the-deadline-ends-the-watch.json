@@ -1,0 +1,13 @@
+{
+  "id": "callpress-25-the-deadline-ends-the-watch",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "                    signal.alarm(0)  # the watch lasts as long as the call\n",
+  "new": "",
+  "tests": [
+    "test/test_call_press.py::test_the_run_has_a_deadline_and_the_file_runs_as_a_program"
+  ],
+  "note": "Every call would be held after a few seconds.",
+  "after": "                    return watch(chat)"
+}

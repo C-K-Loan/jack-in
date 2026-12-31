@@ -1,0 +1,13 @@
+{
+  "id": "pst-13-no-attribution-is-dropped-across-a-host-hop",
+  "unit": "PANE-STAMP",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "            if opts.no_attribution:\n                # REFUSED, NOT DROPPED: `remote.send`'s surface is frozen (C8), so the flag could\n                # only ride as an env prefix, which would carry an unauthenticated \"do not stamp\n                # me\" across a host hop. Nothing needs it: the only producer is the heartbeat\n                # beater, whose target is its own session.\n                raise usage(\n                    \"cct send: --_no-attribution is local-only — it cannot cross a host hop \"\n                    f\"(target '{target}'). The stamp is applied by the RECEIVING host, which \"\n                    \"cannot authenticate the request to omit it.\"\n                )",
+  "new": "            # guard removed: the flag is accepted locally and then never sent",
+  "tests": [
+    "test/test_pst.py::test_pst_08_no_attribution_is_refused_across_a_host_hop_never_dropped"
+  ],
+  "note": "REMOVAL: back to the shipped defect the reviewer found as finding 1. remote.send is called without no_attribution, so the flag is accepted locally and the RECEIVING host stamps the message anyway. Silent either way, because the bus row keeps the raw text. The sibling --on-wake four lines up was already refused for exactly this reason.",
+  "after": ""
+}

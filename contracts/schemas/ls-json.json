@@ -1,0 +1,181 @@
+{
+  "$comment": "The object printed by `cct ls --all --json` (and `cct ls --json`: the same keys, fewer rows). Four lists keyed by kind (a broken row carries uuid when its mapping had one, none for a name-only wreck); each kind has its own row shape. A live row carries state/task/on/started_at ONLY once the session has a status record (additive, absent before the first agent-status). Readers: acme cct_roster.py (/api/sessions, fleet page), swarm-board tooling via the dash. `schema` is the version of THIS object. `runs` (additive, #55): headless runs registered with `cct run` \u2014 the join keys of a `run` record, no tmux behind them.",
+  "type": "object",
+  "required": [
+    "schema",
+    "live",
+    "dormant",
+    "adoptable",
+    "broken"
+  ],
+  "properties": {
+    "schema": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "live": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "engine",
+          "fleet",
+          "uuid"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "string"
+          },
+          "fleet": {
+            "type": "string"
+          },
+          "uuid": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "task": {
+            "type": "string"
+          },
+          "on": {
+            "type": "string"
+          },
+          "started_at": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "dormant": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "uuid",
+          "engine",
+          "cwd"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "uuid": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "string"
+          },
+          "cwd": {
+            "type": "string"
+          },
+          "chain": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "adoptable": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "uuid",
+          "engine",
+          "cwd",
+          "mtime"
+        ],
+        "properties": {
+          "uuid": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "string"
+          },
+          "cwd": {
+            "type": "string"
+          },
+          "mtime": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "broken": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "engine",
+          "cwd"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "string"
+          },
+          "cwd": {
+            "type": "string"
+          },
+          "uuid": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "fleet",
+          "uuid",
+          "engine",
+          "started_at",
+          "ended_at",
+          "rc"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fleet": {
+            "type": "string"
+          },
+          "uuid": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "string"
+          },
+          "started_at": {
+            "type": "string"
+          },
+          "ended_at": {
+            "type": "string"
+          },
+          "rc": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

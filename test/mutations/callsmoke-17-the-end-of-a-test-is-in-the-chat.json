@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-17-the-end-of-a-test-is-in-the-chat",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/dash.py",
+  "old": "            if not self.smoke and not self.into:\n                self.history",
+  "new": "            if not self.into:\n                self.history",
+  "tests": [
+    "test/test_calls_smoke.py::test_a_test_call_leaves_no_line_in_a_chat"
+  ],
+  "note": "The end of a test is a line in the call agent's chat.",
+  "after": ".add(self.id, ev=\"end\", secs=secs)"
+}

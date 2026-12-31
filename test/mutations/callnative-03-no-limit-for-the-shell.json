@@ -1,0 +1,13 @@
+{
+  "id": "callnative-03-no-limit-for-the-shell",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "asked, limit = self.shells, SHELL_PER_MINUTE",
+  "new": "asked, limit = self.shells, 10**9",
+  "tests": [
+    "test/test_calls_native.py::test_too_many_commands_in_a_minute"
+  ],
+  "note": "The shell has no limit per minute.",
+  "after": ""
+}

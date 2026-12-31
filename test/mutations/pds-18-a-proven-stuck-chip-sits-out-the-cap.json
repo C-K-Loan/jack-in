@@ -1,0 +1,13 @@
+{
+  "id": "pds-18-a-proven-stuck-chip-sits-out-the-cap",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/ptydraft.py",
+  "old": "        if phase == \"sending\" and receipt is not None and receipt.get(\"submitted\") is False:\n",
+  "new": "        if phase == \"sending\" and receipt is None and receipt is not None:  # mutant\n",
+  "tests": [
+    "test/test_pds.py::test_pds_35_a_proven_stuck_chip_releases_the_keyboard_at_once"
+  ],
+  "note": "The pen proved the chip is still in the box and stopped: the rest of the 10 s cap is a dead keyboard for nothing.",
+  "after": "            # cct-28: the pen PROVED the message is still in the box and gave up. Waiting out"
+}

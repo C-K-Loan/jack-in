@@ -1,0 +1,13 @@
+{
+  "id": "gate-02-pythonpath-replaces",
+  "unit": "GATE-RESTRUCTURE",
+  "kind": "removal",
+  "file": "Makefile",
+  "old": "\tPYTHONPATH=$(CURDIR)$(if $(PYTHONPATH),:$(PYTHONPATH)) \\\n",
+  "new": "\tPYTHONPATH=$(CURDIR) \\\n",
+  "tests": [
+    "test/test_gate.py::test_gr_02_the_coverage_recipe_appends_to_pythonpath"
+  ],
+  "note": "the coverage recipe clobbers a runner's PYTHONPATH \u2014 the runner's pinned tooling and the symlinked-python3 coverage fix both vanish.",
+  "after": "\t\t$(PY) scripts/quarantine.py run -- env $(PYTEST) -n $(N) --cov=cct --cov=test --cov=scripts --cov=plugins --cov-branch \\"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "secstore-03-a-failed-listing-counts",
+  "unit": "SECSTORE",
+  "kind": "removal",
+  "file": "cct/payloadgate.py",
+  "old": "if got.returncode == 0 and got.stdout.strip():",
+  "new": "if got.stdout.strip() or got.returncode:",
+  "tests": [
+    "test/test_payloadgate.py::test_pgt_06b_a_listing_that_fails_or_names_nothing_refuses"
+  ],
+  "note": "A failed listing is no listing.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "m22-06-ran-evidence-ignores-the-ceiling",
+  "unit": "M22",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "        if until and (ts is None or ts > until):\n            continue\n",
+  "new": "",
+  "tests": [
+    "test/test_m22_twin.py::test_m22b_evidence_after_the_ceiling_is_not_the_rows_own"
+  ],
+  "note": "a user row newer than the ceiling still counted as the row's own (M22 B).",
+  "after": "        if want in _ran_text(rec):"
+}

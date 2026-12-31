@@ -1,0 +1,4 @@
+cct push ls | rm <id> | rotate
+  phone push devices of the dash: list, remove a lost phone, renew the key
+cct: usage: cct push ls | rm <id> | rotate
+[exit 0]

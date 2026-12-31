@@ -1,0 +1,13 @@
+{
+  "id": "db-51-an-unknown-hidden-kind-passes",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if kind not in (\"fleet\", \"agent_prefix\"):\n        raise RefusedError(\"hidden kind must be 'fleet' or 'agent_prefix'\")",
+  "new": "    if False:\n        raise RefusedError(\"hidden kind must be 'fleet' or 'agent_prefix'\")",
+  "tests": [
+    "test/test_db.py::test_db_04_org_names_are_case_insensitive_and_keep_their_authored_spelling"
+  ],
+  "note": "hide/unhide take exactly the two kinds the dash knows; the refusal names them.",
+  "after": ""
+}

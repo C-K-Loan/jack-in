@@ -1,0 +1,13 @@
+{
+ "id": "cwm-24-a-withheld-registry-row-is-dropped-from-the-plan",
+ "unit": "CWM",
+ "kind": "removal",
+ "file": "cct/cwdmig.py",
+ "old": "        if real or skip:  # \"\" with a reason is a withheld destination, not a row to drop",
+ "new": "        if real:",
+ "tests": [
+  "test/test_cwm.py::test_cwm_32_a_destination_nobody_could_create_is_withheld_and_the_row_says_why"
+ ],
+ "note": "KIND=removal: the same drop in the other store, and the worse half of it -- a registry row is not an identity record, so nothing else surveys those rows and a dropped one is simply not reported anywhere.",
+ "after": ""
+}

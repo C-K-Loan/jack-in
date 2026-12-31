@@ -1,0 +1,13 @@
+{
+  "id": "namehint-06-the-send-rewrites-or-ignores-capitals",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "        namehint.check_typed(cfg, world, \"send\", target)\n",
+  "new": "        pass\n",
+  "tests": [
+    "test/test_namehint.py::test_verbs_refuse_at_their_entry_and_touch_nobody"
+  ],
+  "note": "The send must refuse capitals at its entry, with the right name.",
+  "unit": "NAMEHINT",
+  "after": "    if opts.no_attribution and not opts.worker_of:  # with a worker, `send` refuses the pair"
+}

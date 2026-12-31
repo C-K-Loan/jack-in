@@ -1,0 +1,13 @@
+{
+  "id": "covh-04-the-dash-omit-swallows-every-plugin-file",
+  "unit": "COVH",
+  "kind": "widening",
+  "file": "pyproject.toml",
+  "old": "  \"*/plugins/*/dash.py\",",
+  "new": "  \"*/plugins/*/*.py\",",
+  "tests": [
+    "test/test_qa.py::test_coverage_config_cannot_silently_exclude_files"
+  ],
+  "note": "only a plugin's dash.py is measured on the dash side. Widened to the directory, the core half of every plugin leaves the 100% rule with nothing saying so.",
+  "after": "                # dash code, measured by make dash-cov instead: pytest never runs it"
+}

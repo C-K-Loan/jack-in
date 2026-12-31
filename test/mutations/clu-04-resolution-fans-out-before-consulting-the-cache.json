@@ -1,0 +1,14 @@
+{
+  "id": "clu-04-resolution-fans-out-before-consulting-the-cache",
+  "unit": "CLU",
+  "kind": "removal",
+  "file": "cct/cluster.py",
+  "old": "    if cached and all(c.fresh for c in cached):\n        if len(cached) > 1:\n            _refuse_ambiguous(name, cached)\n        return cached[0].host\n",
+  "new": "",
+  "after": "    # MISS, or a view older than the TTL (which proves nothing): go ask. Only here -- a fan-out on",
+  "tests": [
+    "test/test_clu.py::test_clu_09_fan_out_only_on_a_miss",
+    "test/test_clu.py::test_clu_05_single_node_is_structurally_inert"
+  ],
+  "note": "RE-AIMED after F1 removed the `probe` kwarg, which the previous anchor spanned -- the drift GR-03 caught the moment cluster.py changed, the second time this lane the validator earned its place. KIND moves widening -> removal with the shape: deleting the cache-first short-circuit makes every resolution reach the fan-out, so a cache HIT pays one connect timeout per host and so does a typo. It also destroys the point of U0 -- the 29ms query exists so the cache can be REFRESHED on a budget, not so every lookup can skip the cache. 'Always ask, the cache is only an optimisation' is the plausible shortcut that reads as the CONSERVATIVE choice, which is exactly why it is armed."
+}

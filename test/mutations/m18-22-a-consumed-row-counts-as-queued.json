@@ -1,0 +1,13 @@
+{
+  "id": "m18-22-a-consumed-row-counts-as-queued",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/engines.py",
+  "old": "_CODEX_QUEUED_ROW = re.compile(r\"^\\s+\\u21b3\\s+(\\S.*)$\")",
+  "new": "_CODEX_QUEUED_ROW = re.compile(r\"^\\s*[\\u21b3\\u203a]\\s+(\\S.*)$\")",
+  "tests": [
+    "test/test_cxq.py::test_cxq_03_a_consumed_row_is_not_proof_and_neither_is_an_empty_pane"
+  ],
+  "note": "A consumed history row sits on idle panes and proves nothing about our line.",
+  "after": "  # \"  \u21b3 [from x] text\" in the pending block"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "tfr-02-classify-ignores-the-frame",
+  "unit": "PERF",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    if frame.dead if frame else world.tmux.pane_dead(name):",
+  "new": "    if world.tmux.pane_dead(name):",
+  "tests": [
+    "test/test_tfr.py::test_tfr_04_classify_from_a_frame_reads_no_single_tmux_state"
+  ],
+  "note": "Five spawns per tick again.",
+  "after": ""
+}

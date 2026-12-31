@@ -1,0 +1,13 @@
+{
+  "id": "brf-03-the-sweep-stops-chasing-the-brief",
+  "kind": "removal",
+  "file": "cct/rename.py",
+  "old": "        (\n            os.path.join(cfg.cct_dir, \"briefs\", old + \".txt\"),\n            os.path.join(cfg.cct_dir, \"briefs\", new + \".txt\"),\n        ),\n",
+  "new": "",
+  "tests": [
+    "test/test_nam.py::test_nam_10b_the_sweep_moves_a_pending_brief_when_no_pane_owns_it"
+  ],
+  "note": "NEWLY ARMABLE, and that is the point. The sweep's brief entry could not be armed while the only case covering it raced the session's own deliverer: a mutant that stops moving the brief SURVIVES whenever the deliverer wins the race, which on a loaded box was 16 of 20 runs. NAM-10b removes the pane from the fixture, so the sweep is the only actor and this arm dies deterministically. A property can be unpinnable purely because its test shares its file with a live consumer.",
+  "unit": "BRF-RACE",
+  "after": "        ("
+}

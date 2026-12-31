@@ -1,0 +1,64 @@
+# SYNTHETIC: made-up text. Replaces a real capture; only the geometry and the escape codes follow it.
+# claude, 141 columns, state: idle, the engine's own dim suggestion in the box
+# cursor: x=2 y=57
+# ---- capture WITH escapes ----
+
+
+[38;5;246m✻[39m [38;5;246mWorked for 31s · 1 shell still running[39m
+
+[38;5;211m● neutral list the build step finished and wrote its summary to the scratch folder wh[39m
+
+[38;5;231m● check reads every sample row in[39m order so that the made up[38;5;153m report keeps a steady shape for this tes[39m
+
+[38;5;246m✻[39m [38;5;246mCooked for 6s[39m
+
+[38;5;239m[48;5;237m❯ [38;5;231mhere comes from a live pane because each word was picked from a short[39m
+[49m
+[38;5;246m  the build st[39m
+
+[38;5;239m[48;5;237m❯ [38;5;231mand wrote its summary to the scratch folder while the next check reads every sample row ins[39m
+
+[38;5;231m● the made[49m up report[39m keeps a[1m steady shape[0m for this[39m test and nothing here comes from as[49m
+
+[38;5;246m  each word was pickeds[39m
+
+[38;5;239m[48;5;237m❯ [38;5;231mneutral list the build step finished and wrote its summary to the scratch folde[39m
+[49m
+[38;5;246m  next check reads ever[39m
+
+[38;5;231m● in order so that the made up report keeps a steady shape for this test and n[39m
+
+[38;5;114m● comes from[39m a live[1m pane because[0m each word[39m was picked from[49m
+[38;5;246m  ⎿ list the build[39m
+[2m       10 and[38;5;231m wrote[0m its[38;5;231m[49m s[39m
+[2m       11 scratch[38;5;231m folder[0m while[38;5;231m[49m the[39m
+[2m       12 read[38;5;231m[0m[38;5;231m[49m[39m
+[38;5;77m       13 row in order[48;5;22m so that the[38;5;231m made up report[38;5;148m keeps a steady[38;5;231m shape for this[38;5;186m test and nothing[38;5;231m here comes from[39m a live pane because e[49m
+[38;5;77m       14 picked from[48;5;22m a short[38;5;231m neutral list[38;5;148m the build[38;5;231m step finished[38;5;186m and wrote[38;5;231m its summary[39m to the scratch folder while the next check re[49m
+[38;5;77m       15 row in order[48;5;22m so that the[38;5;231m made up report[38;5;148m keeps a steady[38;5;231m shape for this[38;5;186m test and nothing[38;5;231m here comes from[39m a live pane because e[49m
+[38;5;77m       16 picked from[48;5;22m a short[38;5;231m neutral list[38;5;148m the build[38;5;231m step finished[38;5;186m and wrote[38;5;231m its summary[39m to the scratch folder while the next check re[49m
+[38;5;77m       17 row in order[48;5;22m so that the[38;5;231m made up report[38;5;148m keeps a steady[38;5;231m shape for this[38;5;186m test and nothing[38;5;231m here comes from[39m a live pane because e[49m
+[38;5;77m       18 picked from[48;5;22m a short[38;5;231m neutral list[38;5;148m the build[38;5;231m step finished[38;5;186m and wrote[38;5;231m its summary[39m to the scratch folder while the next check re[49m
+[2m       19 row[38;5;231m in[0m order[38;5;231m so[49m that the[39m
+[2m       20 keeps[38;5;231m a[0m steady[38;5;231m[49m shap[39m
+[2m       21 and[38;5;231m nothing[0m here[38;5;231m comes[49m from a lives[39m
+
+[38;5;246m  each word was pickeds[39m
+
+[38;5;231m● neutral list the build step finished and wrote its summ[39m
+
+[38;5;246m  folder while the nex[39m
+
+[38;5;231m● every sam[39m
+
+[1m  - so that the made[0m up report keeps a[39m steady shape for this test and no[49m
+[1m  - from a live[0m pane because each[39m word was picked from a shor[49m
+[1m  - the build step finished and[0m wrote its summary to the[39m scratch folder while the next[49m check reads every sample row[94m in order so that the mad[39m
+    keeps a
+
+[38;5;246m✻[39m [38;5;246mCooked for 1m 47s[39m
+[38;5;246m                                                                                                                      for this test and noth[39m
+[38;5;37m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[38;5;16m[48;5;37m agent-c [38;5;37m[49m──
+[39m❯ [2mrun the next check for me?[0m[39m[49m
+[38;5;37m─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[39m  [38;5;211m⏵⏵ bypass permissions on[38;5;246m (shift+tab to cycle) · ← 6 agents[39m

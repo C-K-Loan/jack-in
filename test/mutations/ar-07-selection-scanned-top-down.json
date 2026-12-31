@@ -1,0 +1,13 @@
+{
+  "id": "ar-07-selection-scanned-top-down",
+  "unit": "AUTO-RESUME",
+  "kind": "widening",
+  "file": "cct/autoresume.py",
+  "old": "    for i, row in reversed(list(enumerate(rows))):",
+  "new": "    for i, row in enumerate(rows):",
+  "tests": [
+    "test/test_ar.py::test_ar_01b_scrollback_prompt_rows_do_not_masquerade_as_the_selection"
+  ],
+  "note": "AR1, FATAL AS SHIPPED: top-down scanning finds the session's OWN stale prompt row out of the scrollback, because the engine's ready marker IS the selection glyph. The ca8af31 spatial lesson, re-derived wrongly two modules from the classifier built around it.",
+  "after": ""
+}

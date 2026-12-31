@@ -1,0 +1,13 @@
+{
+  "id": "callclick-09-the-end-is-looked-at-once",
+  "unit": "CALLCLICK",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into-press",
+  "old": "        else:\n            P.look(screen, title, at, ref, tol=tol)\n",
+  "new": "",
+  "after": "    if P.time_left() < P.LEFT_S:",
+  "tests": [
+    "test/test_call_into_press.py::test_the_app_ended_its_call_between_the_look_and_the_click"
+  ],
+  "note": "the click for the end starts a call."
+}

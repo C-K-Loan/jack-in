@@ -1,0 +1,13 @@
+{
+  "id": "clu-14-an-unknown-age-is-printed-as-a-number",
+  "unit": "CLU",
+  "kind": "removal",
+  "file": "cct/cluster.py",
+  "old": "    if c.age == float(\"inf\"):\n        return \"   (age unknown -- that slice carries no usable timestamp)\"\n",
+  "new": "",
+  "after": "    return f\"   (view {c.age / 60:.0f}m old)\"",
+  "tests": [
+    "test/test_clu.py::test_clu_21_an_untrusted_stamp_reads_as_unknown_not_as_a_number"
+  ],
+  "note": "The rendering half, armed separately from clu-13 because it is a DIFFERENT property: clu-13 is 'do not compute a trustworthy age from an untrustworthy stamp', this is 'do not PRINT a measurement you do not have'. With the branch gone an inf age formats as '(view infm old)' in a refusal a human reads. Both halves have to hold: a correct inf rendered as a number is as misleading as a wrong number, and fixing only one would leave the user-facing symptom intact in one of the two directions."
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "test": "test/test_pty.py::test_pty_20_bytes_pass_both_ways_untouched_and_in_order",
+    "owner": "cct-testspeed-cl",
+    "why": "timing-sensitive byte pump under host load; failed once in the 2026-12-07 gates and passes alone",
+    "expires": "2027-01-07"
+  },
+  {
+    "test": "test/test_rmt.py::test_rmt_01_send_roundtrips_to_remote_bus",
+    "owner": "cct-testspeed-cl",
+    "why": "loopback-sshd roundtrip under load (7 gate failures 2026-12-08, still failed after #872); one rerun while the real fix is open",
+    "expires": "2027-01-07"
+  },
+  {
+    "test": "test/test_rev.py::test_rev_05_rc3_is_impossible_once_anything_was_typed",
+    "owner": "cct-testspeed-cl",
+    "why": "wall-time dependent: 8 s plain, 35 s under coverage (3 gate failures 2026-12-08); fix is to scale the timeout",
+    "expires": "2027-01-07"
+  },
+  {
+    "test": "test/test_recover.py::test_rc_15_a_real_holder_marks_only_a_clean_engine_exit",
+    "owner": "cct-testspeed-cl",
+    "why": "real pty holder timing under load (2 gate failures 2026-12-08)",
+    "expires": "2027-01-07"
+  }
+]

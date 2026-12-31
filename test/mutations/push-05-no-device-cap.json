@@ -1,0 +1,13 @@
+{
+  "id": "push-05-no-device-cap",
+  "unit": "PUSH",
+  "kind": "removal",
+  "file": "cct/pushstore.py",
+  "old": "            if len(_active(devs)) >= MAX_DEVICES:\n",
+  "new": "            if False:\n",
+  "tests": [
+    "test/test_pushstore.py::test_five_devices_and_ten_changes_a_day"
+  ],
+  "note": "Any number of devices could be registered.",
+  "after": "                raise RefusedError("
+}

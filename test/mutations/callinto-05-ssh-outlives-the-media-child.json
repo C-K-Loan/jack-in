@@ -1,0 +1,13 @@
+{
+  "id": "callinto-05-ssh-outlives-the-media-child",
+  "unit": "CALLINTO",
+  "kind": "removal",
+  "file": "plugins/calls/into.py",
+  "old": "        libc.prctl(1, signal.SIGKILL)  # PR_SET_PDEATHSIG\n",
+  "new": "        libc.prctl(1, 0)\n",
+  "after": "        if os.getppid() != parent:  # it was gone before",
+  "tests": [
+    "test/test_calls_into.py::test_ssh_dies_with_the_media_child"
+  ],
+  "note": "a killed child would leave the leg open."
+}

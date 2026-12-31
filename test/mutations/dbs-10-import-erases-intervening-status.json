@@ -1,0 +1,17 @@
+{
+  "id": "dbs-10-import-erases-intervening-status",
+  "unit": "DBS",
+  "kind": "removal",
+  "file": "cct/dbstatus.py",
+  "hunks": [
+    {
+      "old": "                if os.path.realpath(source) == os.path.realpath(target) and read_json(\n                    source\n                ) != _body(op):\n                    raise usage(\"cct agent-status import: source changed during preparation; retry\")\n",
+      "new": "",
+      "after": "                if not _publish(cfg, op, identifier):"
+    }
+  ],
+  "tests": [
+    "test/test_dbstatus.py::test_dbs_15_import_cannot_overwrite_a_live_update_during_preparation"
+  ],
+  "note": "Import must not replace an agent update published while its batch was being prepared."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbq-27-a-foreign-verdict-is-settled",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "        if op is None:\n            continue\n        outcome = str(res.get(\"outcome\") or \"\")",
+  "new": "        if False:\n            continue\n        outcome = str(res.get(\"outcome\") or \"\")",
+  "tests": [
+    "test/test_db.py::test_db_19_queue_rows_open_before_the_hop_sent_before_it_closed_after"
+  ],
+  "note": "A verdict naming an op_id this batch never sent is ignored (the primary's line, not ours), never a crash or a stray close.",
+  "after": ""
+}

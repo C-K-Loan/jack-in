@@ -1,0 +1,13 @@
+{
+  "id": "rst-03-an-old-peer-is-sent-the-file-flag",
+  "unit": "RST",
+  "kind": "removal",
+  "file": "cct/remote.py",
+  "old": "    if not _from_supported(\n        remote_v\n    ):  # the same check",
+  "new": "    if False:  # the same check",
+  "tests": [
+    "test/test_relay_stdin.py::test_rst_05_an_old_peer_is_refused_clearly_not_sent_a_flag_it_cannot_read"
+  ],
+  "note": "A peer without the relay flags would read --file as a session name (the frozen old surface): refuse the long send, never run it.",
+  "after": " as the attribution flag: `--file` is not in the frozen old surface"
+}

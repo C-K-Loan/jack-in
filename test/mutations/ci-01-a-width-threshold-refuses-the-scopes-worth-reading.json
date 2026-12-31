@@ -1,0 +1,13 @@
+{
+  "id": "ci-01-a-width-threshold-refuses-the-scopes-worth-reading",
+  "unit": "RATE-INTERVALS",
+  "kind": "widening",
+  "file": "_scripts/bus_unconfirmed_rate.py",
+  "old": "    print(f\"{scope}  window={since}  sends={total}\")",
+  "new": "    widest = max(b[\"ci\"][1] - b[\"ci\"][0] for b in buckets)\n    if widest > 0.10:  # the \"minimum confidence\" guard that was DECLINED\n        print(\"interval too wide to act on — not a measurement\")\n        return 1\n    print(f\"{scope}  window={since}  sends={total}\")",
+  "tests": [
+    "test/test_ci.py::test_ci_02_a_high_rate_scope_is_reported_not_refused"
+  ],
+  "note": "WIDENING, and what it widens is a DECISION rather than a guard. A width threshold looks principled and is perverse: Wilson width scales with p(1-p), minimal at rate 0 and maximal at 50%, so any delta tight enough to mean something refuses the scopes whose rate is most worth reading and prints the all-zero ones. Measured across 541 live scopes: at 1pp only 6 survive, and cct-architect at 13.7% over 859 sends -- the fleet's most informative scope -- is refused by anything under 5pp while grove-north-reviewer at 0.0% over 574 is reported everywhere. The arm exists because this is the fix a future reader will reach for on seeing `100.0% [34.2-100.0]`, and the whole point of the interval is that it makes that fix unnecessary.",
+  "after": ""
+}

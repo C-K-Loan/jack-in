@@ -1,0 +1,13 @@
+{
+  "id": "device-04-device-can-attach-to-any-agent",
+  "unit": "DEVICE",
+  "kind": "removal",
+  "file": "cct/display.py",
+  "old": "        return sender in names or sender == match[1]",
+  "new": "        return True",
+  "tests": [
+    "test/test_dash_device.py::test_device_03_park_preserves_display_for_drain"
+  ],
+  "note": "A syntactically valid stored label must also match the actual sender.",
+  "after": ""
+}

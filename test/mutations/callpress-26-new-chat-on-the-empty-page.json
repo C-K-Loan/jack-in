@@ -1,0 +1,13 @@
+{
+  "id": "callpress-26-new-chat-on-the-empty-page",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "    with contextlib.suppress(NotShown):\n        return again(voice, tries)\n",
+  "new": "",
+  "tests": [
+    "test/test_call_press.py::test_an_empty_page_is_used_as_it_is"
+  ],
+  "note": "The start was refused on the empty page: New chat looks chosen there.",
+  "after": "    rest(screen)"
+}

@@ -1,0 +1,41 @@
+#!/usr/bin/python3 -I
+"""A ticket for one test call: `cct calls smoke` runs it through sudo (docs/CALLS-BRIDGE.md, "The test call").
+
+It prints 32 random bytes as hex and leaves only their sha256 in a folder that only root can write.
+The dash takes a ticket whose hash is in that file, for a minute and once: it lets one test call
+start and does nothing else. No argument, no input, and it runs nothing.
+"""
+
+import hashlib
+import os
+import secrets
+import sys
+
+FILE = "/run/cct-call/smoke/ticket"  # the same path as in plugins/calls/smoketicket.py
+ROOT = 0
+
+
+def main(argv):
+    if argv:
+        print("usage: cct-call-smoke-ticket", file=sys.stderr)
+        return 2
+    if os.geteuid() != ROOT:
+        print("cct-call-smoke-ticket: only root gives out tickets", file=sys.stderr)
+        return 1
+    ticket = secrets.token_hex(32)
+    new = f"{FILE}.{os.getpid()}"
+    try:
+        fd = os.open(new, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, "w") as f:
+            f.write(hashlib.sha256(ticket.encode()).hexdigest())
+            os.fchmod(f.fileno(), 0o644)
+        os.replace(new, FILE)
+    except OSError as e:
+        print(f"cct-call-smoke-ticket: {e.filename}: {e.strerror}", file=sys.stderr)
+        return 1
+    print(ticket)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

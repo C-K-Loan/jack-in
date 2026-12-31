@@ -1,0 +1,13 @@
+{
+  "id": "kg-03-the-comment-lifts-a-crash-refusal",
+  "unit": "KG",
+  "kind": "removal",
+  "file": "cct/killguard.py",
+  "old": "        named = _names(_KILL_WORD, command)\n",
+  "new": "        named = _names(_KILL_WORD, command) and \"cct-allow-kill\" not in command\n",
+  "tests": [
+    "test/test_killguard.py::test_kg_hook_main_allows_and_a_crash_refuses_only_kills"
+  ],
+  "note": "The third: a guard crash refuses a command that names a kill, whatever its comment says.",
+  "after": "        refusals = [_CRASHED] if named else []"
+}

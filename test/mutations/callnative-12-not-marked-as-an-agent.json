@@ -1,0 +1,13 @@
+{
+  "id": "callnative-12-not-marked-as-an-agent",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/native.py",
+  "old": "\"AI_AGENT\": \"cct-call\"",
+  "new": "\"AI_AGENT\": \"\"",
+  "tests": [
+    "test/test_calls_native.py::test_the_call_is_the_call_master_and_never_the_human"
+  ],
+  "note": "The human-only verbs do not see an agent.",
+  "after": "}"
+}

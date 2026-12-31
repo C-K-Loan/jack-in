@@ -1,0 +1,13 @@
+{
+  "id": "ckg-04-core-worktree-ignored",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "                places.append(m.group(1))",
+  "new": "                pass",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "-c core.worktree=<checkout> writes its files from another repo"
+}

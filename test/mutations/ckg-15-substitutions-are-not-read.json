@@ -1,0 +1,13 @@
+{
+  "id": "ckg-15-substitutions-are-not-read",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "            self.walk(text, cwds)",
+  "new": "            pass",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "echo $(git merge x)"
+}

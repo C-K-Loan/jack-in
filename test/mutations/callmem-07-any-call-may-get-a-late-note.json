@@ -1,0 +1,13 @@
+{
+  "id": "callmem-07-any-call-may-get-a-late-note",
+  "unit": "CALLMEM",
+  "kind": "removal",
+  "file": "plugins/calls/memory.py",
+  "old": "            if not gone or gone[\"call\"] != call:",
+  "new": "            if False:",
+  "tests": [
+    "test/test_calls_memory.py::test_a_dropped_call_has_its_note_asked_for_at_the_next_start"
+  ],
+  "note": "A late note is only for the call whose note is missing.",
+  "after": ""
+}

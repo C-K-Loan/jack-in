@@ -1,0 +1,13 @@
+{
+  "id": "la-01-the-window-stops-growing-and-reads-the-file-whole",
+  "unit": "AGE",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "            best, win = None, _TAIL_BYTES\n            while best is None:\n                start = max(0, size - win)\n                fh.seek(start)\n                lines = fh.read().split(b\"\\n\")\n                if start:\n                    del lines[0]  # window opened mid-record: an unparseable fragment\n                best = _newest_epoch(lines)\n                if start == 0:\n                    break  # the window covered the file: this read IS the last word\n                win *= 2",
+  "new": "            start = max(0, size - _TAIL_BYTES)\n            fh.seek(start)\n            lines = fh.read().split(b\"\\n\")\n            if start:\n                del lines[0]  # window opened mid-record: an unparseable fragment\n            best = _newest_epoch(lines)\n            if best is None and start:\n                fh.seek(0)  # no stamp in the tail: the whole file is the last word\n                best = _newest_epoch(fh.read().split(b\"\\n\"))",
+  "tests": [
+    "test/test_la.py::test_la_07_window_doubles_and_stops_before_reading_the_file_whole"
+  ],
+  "note": "REMOVAL: back to one 64 KiB window and then the WHOLE file. This arm returns the IDENTICAL value for every input, which is why it survived unnoticed in prod for two months and why its test must tally bytes read rather than assert the stamp: on USER's store one 68.1 MB transcript resolved only via the whole-file re-read and cost 668.4 ms of the roster's 878.5 ms, 76% of the total for 1 of 449 rows. The worst case is unbounded in file size and the largest transcript measured is 306 MB. The LA-06 guarantee is NOT what this arm attacks: both forms end only on a stamp or full coverage, so a value-only test cannot tell them apart.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbs-01-status-never-queued",
+  "unit": "DBS",
+  "kind": "removal",
+  "file": "cct/dbstatus.py",
+  "old": "        dbq.write_queued(cfg, [op])",
+  "new": "        pass  # mutant",
+  "tests": [
+    "test/test_dbstatus.py::test_dbs_03_queue_before_network_and_pending_overlay_survives_stale_pull"
+  ],
+  "note": "Every live update must reach the durable queue before returning.",
+  "after": ""
+}

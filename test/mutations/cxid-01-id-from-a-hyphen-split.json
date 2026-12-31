@@ -1,0 +1,13 @@
+{
+  "id": "cxid-01-id-from-a-hyphen-split",
+  "kind": "widening",
+  "file": "cct/codexid.py",
+  "old": "ROLLOUT_ID = re.compile(\n    r\"rollout-.*?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\.jsonl$\"\n)",
+  "new": "ROLLOUT_ID = re.compile(r\"rollout-([^.]+)\\.jsonl$\")",
+  "tests": [
+    "test/test_cxid.py::test_cxid_01_the_id_is_the_anchored_uuid_not_a_hyphen_split"
+  ],
+  "note": "The loose parse. It still matches every real rollout file and still produces a non-empty string, so any truthiness assertion passes - and the string is the TIMESTAMP plus the uuid, which codex will not accept. The wrong id that looks right is the whole hazard: the brief's own suggestion, split('-')[1], yields '2026'.",
+  "unit": "CODEX-ID",
+  "after": ""
+}

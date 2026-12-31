@@ -1,0 +1,13 @@
+{
+  "id": "callhost-21-the-caller-is-heard-before-the-start",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-host",
+  "old": "        if not self.starting:\n            self.new_mic +=",
+  "new": "        if True:\n            self.new_mic +=",
+  "tests": [
+    "test/test_call_host.py::test_no_sound_goes_either_way_before_the_start_press_is_done"
+  ],
+  "note": "Before the press the app shows any chat.",
+  "after": " data[: min(whole, room)]"
+}

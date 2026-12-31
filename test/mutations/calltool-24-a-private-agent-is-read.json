@@ -1,0 +1,13 @@
+{
+  "id": "calltool-24-a-private-agent-is-read",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/tools.py",
+  "old": "    facts = _facts(cfg, _filtered(cfg, live), {})",
+  "new": "    facts = _facts(cfg, live, {})",
+  "tests": [
+    "test/test_calls_tools.py::test_the_overview_reads_only_live_agents_a_call_may_know"
+  ],
+  "note": "A private agent's status and transcript are read, and only its row is dropped later.",
+  "after": "  # who is hidden goes before anything is read"
+}

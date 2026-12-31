@@ -1,0 +1,13 @@
+{
+  "id": "attr-13-unknown-agent-not-reserved",
+  "unit": "SND-ATTR-FALLBACK",
+  "kind": "removal",
+  "file": "cct/names.py",
+  "old": "RESERVED_NAMES = RESERVED | _RESERVED_CHANNELS | _RESERVED_IDENTITIES",
+  "new": "RESERVED_NAMES = RESERVED | _RESERVED_CHANNELS",
+  "tests": [
+    "test/test_attr.py::test_attr_08_unknown_agent_is_a_reserved_identity"
+  ],
+  "note": "A session spawned onto the label could impersonate the undecidable case.",
+  "after": ""
+}

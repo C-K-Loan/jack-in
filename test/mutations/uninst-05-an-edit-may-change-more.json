@@ -1,0 +1,13 @@
+{
+  "id": "uninst-05-an-edit-may-change-more",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "cct/uninstall.py",
+  "old": "    if json.loads(after) != expected:\n",
+  "new": "    if False:\n",
+  "after": "        raise failed(\"cct uninstall: an edit would change more than cct's entry; nothing done\")",
+  "tests": [
+    "test/test_uninstall.py::test_duplicate_keys_and_an_edit_that_changes_more_are_refused"
+  ],
+  "note": "a damaged config is written"
+}

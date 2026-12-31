@@ -1,0 +1,13 @@
+{
+  "id": "sbn-02-any-data-folder-starts",
+  "unit": "SBN",
+  "kind": "removal",
+  "file": "plugins/sbie/sbiemain.py",
+  "old": "[] if names.same_dir(data) else [",
+  "new": "[] if True else [",
+  "tests": [
+    "test/test_sbie_names.py::test_boxd_refuses_a_data_folder_the_ini_does_not_close"
+  ],
+  "note": "boxd would run on a folder every box can read.",
+  "after": "f\"--data is not {names.boxd_dir}\"]"
+}

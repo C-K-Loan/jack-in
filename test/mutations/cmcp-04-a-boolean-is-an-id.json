@@ -1,0 +1,13 @@
+{
+  "id": "cmcp-04-a-boolean-is-an-id",
+  "unit": "CMCP",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "if type(req.get(\"id\")) in (str, int):",
+  "new": "if isinstance(req.get(\"id\"), (str, int)):",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_04_a_bad_request_gets_one_error_and_the_next_one_works"
+  ],
+  "note": "true is taken for a request id",
+  "after": "  # not bool, which is an int too"
+}

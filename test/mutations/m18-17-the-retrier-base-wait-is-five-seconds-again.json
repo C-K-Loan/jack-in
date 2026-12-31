@@ -1,0 +1,13 @@
+{
+  "id": "m18-17-the-retrier-base-wait-is-five-seconds-again",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/remote.py",
+  "old": "    base: float = 0.3,\n",
+  "new": "    base: float = 5.0,\n",
+  "tests": [
+    "test/test_netoutbox.py::test_net_29_the_retrier_first_waits_a_beat_not_five_seconds"
+  ],
+  "note": "The 5 s first wait is the 6 s step M18 measured in a cross-host burst.",
+  "after": "    cap: float = 6.0,"
+}

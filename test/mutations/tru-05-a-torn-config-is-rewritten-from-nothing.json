@@ -1,0 +1,13 @@
+{
+  "id": "tru-05-a-torn-config-is-rewritten-from-nothing",
+  "unit": "TRU",
+  "kind": "widening",
+  "file": "cct/trust.py",
+  "old": "            except (OSError, ValueError):\n                # A torn or unparseable config is NOT ours to repair: rewriting it from {} would\n                # destroy every project entry and credential pointer in it.\n                return \"unreadable\"",
+  "new": "            except (OSError, ValueError):\n                obj = {}",
+  "after": "",
+  "tests": [
+    "test/test_tru.py::test_tru_06_a_torn_config_is_left_exactly_as_it_was"
+  ],
+  "note": "KIND=widening: an unparseable config is replaced with a fresh one containing only our key, destroying every project entry, credential pointer and account setting in a 226 KB file that cct does not own. The correct outcome is to leave it alone and let the engine ask: a parked spawn is recoverable, a truncated config is not."
+}

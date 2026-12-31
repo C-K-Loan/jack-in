@@ -1,0 +1,158 @@
+rc 0
+cct org: org acme-lab net: allowlist deb.debian.org:443,pypi.org:443,files.pythonhosted.org:443,registry.npmjs.org:443,github.com:443,codeload.github.com:443,objects.githubusercontent.com:443,release-assets.githubusercontent.com:443,api.example.com:443 (live: no restart)
+{
+ "allow": [
+  "deb.debian.org:443",
+  "pypi.org:443",
+  "files.pythonhosted.org:443",
+  "registry.npmjs.org:443",
+  "github.com:443",
+  "codeload.github.com:443",
+  "objects.githubusercontent.com:443",
+  "release-assets.githubusercontent.com:443",
+  "api.example.com:443"
+ ],
+ "mode": "allowlist"
+}
+rc 0
+cct org: org acme-lab net: allowlist deb.debian.org:443,pypi.org:443,files.pythonhosted.org:443,registry.npmjs.org:443,github.com:443,codeload.github.com:443,objects.githubusercontent.com:443,release-assets.githubusercontent.com:443,api.example.com:443 (live: no restart)
+{
+ "allow": [
+  "deb.debian.org:443",
+  "pypi.org:443",
+  "files.pythonhosted.org:443",
+  "registry.npmjs.org:443",
+  "github.com:443",
+  "codeload.github.com:443",
+  "objects.githubusercontent.com:443",
+  "release-assets.githubusercontent.com:443",
+  "api.example.com:443"
+ ],
+ "mode": "allowlist"
+}
+rc 0
+cct org: org acme-lab net: full (private exceptions: 127.0.0.1:18793) (live: no restart)
+{
+ "allow": [
+  "127.0.0.1:18793"
+ ],
+ "mode": "full"
+}
+error 1: cct org set-net: in full mode allow= takes an exact IPv4 literal and port (127.0.0.1:18793), not 'name.example:1': no names, CIDR ranges or wildcards
+{
+ "allow": [
+  "127.0.0.1:18793"
+ ],
+ "mode": "full"
+}
+error 1: cct org set-net: allow=: unknown preset '@nope' (known: @pkg-mirrors, @git-mirrors)
+{
+ "allow": [
+  "127.0.0.1:18793"
+ ],
+ "mode": "full"
+}
+error 1: cct org set-net: allowlist needs allow=host:port (nothing would pass)
+{
+ "allow": [
+  "127.0.0.1:18793"
+ ],
+ "mode": "full"
+}
+error 1: cct org set-net: ports= belongs to web-vpn only
+{
+ "allow": [
+  "127.0.0.1:18793"
+ ],
+ "mode": "full"
+}
+error 1: cct org set-net: the only options are allow=host:port,host:port and ports=80,443 (web-vpn), each once
+{
+ "allow": [
+  "127.0.0.1:18793"
+ ],
+ "mode": "full"
+}
+error 1: cct org set-net: the only options are allow=host:port,host:port and ports=80,443 (web-vpn), each once
+{
+ "allow": [
+  "127.0.0.1:18793"
+ ],
+ "mode": "full"
+}
+error 1: cct org set-net: no such org 'nope' (cct org ls)
+{
+ "allow": [
+  "127.0.0.1:18793"
+ ],
+ "mode": "full"
+}
+error 1: cct org set-net: <org> none|allowlist|web-vpn|full [allow=host:port|@pkg-mirrors|@git-mirrors,...] [ports=80,443]
+{
+ "allow": [
+  "127.0.0.1:18793"
+ ],
+ "mode": "full"
+}
+rc 0
+cct org: fleet kiln net: web-vpn ports=80,443,8443 (live: no restart)
+{
+ "allow": [],
+ "mode": "web-vpn",
+ "ports": [
+  80,
+  443,
+  8443
+ ]
+}
+rc 0
+cct org: fleet kiln net: web-vpn ports=80,443,8443 (live: no restart)
+{
+ "allow": [],
+ "mode": "web-vpn",
+ "ports": [
+  80,
+  443,
+  8443
+ ]
+}
+error 1: cct org set-net: ports 25, 465 and 587 (mail) can never be added
+{
+ "allow": [],
+ "mode": "web-vpn",
+ "ports": [
+  80,
+  443,
+  8443
+ ]
+}
+error 1: cct org set-net: ports= is a comma list of port numbers (80,443)
+{
+ "allow": [],
+ "mode": "web-vpn",
+ "ports": [
+  80,
+  443,
+  8443
+ ]
+}
+error 1: cct org set-net: fleet kiln is already the web-vpn cell (one at a time: the exit IP is shared); switch that one off first
+{
+ "allow": [],
+ "mode": "web-vpn",
+ "ports": [
+  80,
+  443,
+  8443
+ ]
+}
+rc 0
+acme-lab             full (private exceptions: 127.0.0.1:18793)
+plain                none
+rc 0
+acme-lab             web-vpn ports=80,443,8443 | down 0/2G up 0/200M | 60/min 20/min/host 16 conns
+rc 0
+{"orgs": [{"org": "acme-lab", "mode": "full", "allow": ["127.0.0.1:18793"], "exceptions": ["127.0.0.1:18793"], "private_fleets": [], "backup_off_fleets": []}, {"org": "plain", "mode": "none", "allow": [], "private_fleets": [], "backup_off_fleets": []}]}
+error 1: cct org net: no such org 'nope' (cct org ls)
+rc 0
+acme-lab             allowlist a.example:443 | down 3G/2G up 5/200M | 60/min 20/min/host 16 conns | THROTTLED until 00:00 UTC

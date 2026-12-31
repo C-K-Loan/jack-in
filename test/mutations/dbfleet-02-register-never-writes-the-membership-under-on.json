@@ -1,0 +1,13 @@
+{
+  "id": "dbfleet-02-register-never-writes-the-membership-under-on",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/fleet.py",
+  "old": "    if db.enabled(cfg, \"orgs\"):\n        orgs.add_fleet(cfg, org, register_fleet, create_org=create_org)\n    return register_fleet",
+  "new": "    if False:\n        orgs.add_fleet(cfg, org, register_fleet, create_org=create_org)\n    return register_fleet",
+  "tests": [
+    "test/test_db.py::test_db_28_register_org_refuses_an_unknown_org_before_and_after_the_roster"
+  ],
+  "note": "Under ON the membership write lives in _org_membership (the post-roster OFF path is skipped), so dropping it writes nothing at all.",
+  "after": ""
+}

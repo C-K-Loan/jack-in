@@ -1,0 +1,3 @@
+cct prompts [--json] [--local]
+  agents waiting on input (any host): kind, screen tail, parsed options, screen hash
+[exit 0]

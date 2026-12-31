@@ -1,0 +1,13 @@
+{
+  "id": "plgn-11-plugins-key-not-in-seams-or-key-in-subcommands",
+  "unit": "PLGN",
+  "kind": "removal",
+  "file": "cct/plugins.py",
+  "old": "        if key not in _SEAMS or key in SUBCOMMANDS",
+  "new": "        if (key not in _SEAMS or key in SUBCOMMANDS) and False",
+  "tests": [
+    "test/test_plg.py::test_plg_28_add_subcommand_refuses_an_unknown_seam_and_a_taken_one"
+  ],
+  "note": "REMOVAL: the guard `key not in _SEAMS or key in SUBCOMMANDS` never fires, so `raise CctError( f\"cct: plugin '{self.plugin}' sub-verb '{key}' is not a free core seam\", EXIT_USAGE )` is skipped.",
+  "after": ":"
+}

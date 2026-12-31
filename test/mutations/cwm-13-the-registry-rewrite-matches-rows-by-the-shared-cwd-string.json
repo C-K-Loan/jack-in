@@ -1,0 +1,13 @@
+{
+ "id": "cwm-13-the-registry-rewrite-matches-rows-by-the-shared-cwd-string",
+ "unit": "CWM",
+ "kind": "widening",
+ "file": "cct/registry.py",
+ "old": "        for key, (old, new) in sorted(rewrites.items()):\n            row = d[\"agents\"].get(key)\n            if not isinstance(row, dict):\n                continue  # the row was deleted or is not a row: nothing of ours to rewrite\n            if not new or str(row.get(\"cwd\") or \"\") != old:\n                continue  # compare-and-set: it moved meanwhile, so the snapshot does not win\n            done.append((str(key), old, new))\n            row[\"cwd\"] = new",
+ "new": "        by_cwd = {o: n for o, n in rewrites.values()}\n        for key, row in d[\"agents\"].items():\n            if not isinstance(row, dict):\n                continue\n            new = by_cwd.get(str(row.get(\"cwd\") or \"\"))\n            if not new:\n                continue\n            done.append((str(key), str(row[\"cwd\"]), new))\n            row[\"cwd\"] = new",
+ "tests": [
+  "test/test_cwm.py::test_cwm_29_one_eligible_row_authorises_itself_and_nothing_else"
+ ],
+ "note": "KIND=widening: the pre-fix behaviour, reached through the new signature. Matching on the cwd STRING rewrites every row in the file carrying it, and the string this migration replaces is almost always one value (the bare agent root): one eligible row then authorises the whole file, including the rows printed as HOLD for USER and other sessions' rows under `cct repoint` (reviewer C1; 13 live files hold 2+ at-root rows).",
+ "after": ""
+}

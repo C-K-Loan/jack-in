@@ -1,0 +1,13 @@
+{
+  "id": "calltwin-06-a-clone-goes-to-an-old-chat",
+  "unit": "CALLTWIN",
+  "kind": "widening",
+  "file": "plugins/calls/dash.py",
+  "old": "if (clone or smoke or place) and res.get(\"app\") != \"pressed\":",
+  "new": "if (clone or smoke or place) and res.get(\"app\") == \"refused\":",
+  "tests": [
+    "test/test_calls_toolsock.py::test_an_offer_for_a_master_needs_the_press_helper_and_the_clone"
+  ],
+  "note": "A clone needs a new chat.",
+  "after": "  # by hand the app stays in an old chat: a clone or a test never goes there"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cbr-09-set-net-does-not-ask",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "            cellbrowser.check_other(cfg, o, fleet, \"set-net\", new, net=new)\n",
+  "new": "            pass\n",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_04_net_full_in_both_orders"
+  ],
+  "note": "Net full after the browser.",
+  "after": "    widens = isolation.net_loosens(old, new)"
+}

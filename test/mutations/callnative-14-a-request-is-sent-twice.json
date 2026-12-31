@@ -1,0 +1,13 @@
+{
+  "id": "callnative-14-a-request-is-sent-twice",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/native.py",
+  "old": "if key and self._repeat(key):",
+  "new": "if key and self._repeat(key) and False:",
+  "tests": [
+    "test/test_calls_native.py::test_a_request_is_routed_once"
+  ],
+  "note": "The same request reaches the agent twice.",
+  "after": ""
+}

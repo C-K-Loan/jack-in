@@ -1,0 +1,13 @@
+{
+  "id": "egb-02-egressbroker-mode-none",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    if mode == \"none\"",
+  "new": "    if (mode == \"none\") and False",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_03_decide_none_allowlist_full"
+  ],
+  "note": "REMOVAL: the guard `mode == \"none\"` never fires, so `return [], \"egress is off for this org (cct org set-net)\"` is skipped.",
+  "after": ":"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ar-08-marked-row-need-not-carry-a-label",
+  "unit": "AUTO-RESUME",
+  "kind": "widening",
+  "file": "cct/autoresume.py",
+  "old": "        return opt[2] if opt and _fits_menu(rows, i) else \"\"",
+  "new": "        return row",
+  "tests": [
+    "test/test_ar.py::test_ar_01c_an_answered_dialog_in_scrollback_never_attracts_keystrokes"
+  ],
+  "note": "AR2 half one: a bare prompt row counts as a selection, so any marked row anywhere in the pane is treated as the picker's answer.",
+  "after": ""
+}

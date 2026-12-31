@@ -1,0 +1,13 @@
+{
+  "id": "cxid-03-ambiguity-resolved-by-coin-flip",
+  "kind": "widening",
+  "file": "cct/codexid.py",
+  "old": "    if found:\n        # TWO OR MORE open rollout files under one pane. \"Found several and cannot tell which is\n        # this session's\" is a species of CANNOT TELL, not of \"here is the answer\" \u2014 returning the\n        # lowest pid's would be a coin flip wearing a result, and the refusal path exists exactly\n        # so an undecidable case stops instead of guessing. Reachable with a nested codex or a\n        # codex sub-process, and it is how the brief's \"fd 52\" assumption would have failed.\n        return ID_UNKNOWN",
+  "new": "    if found:\n        return sorted(found)[0]",
+  "tests": [
+    "test/test_cxid.py::test_cxid_04_two_rollouts_in_one_tree_is_undecidable"
+  ],
+  "note": "Picks one of two open conversations and presents it as the answer. Real on the box this was written on - two distinct codex conversations were open at once - so this is a live coin flip, and its output is indistinguishable from a correct read.",
+  "unit": "CODEX-ID",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "reloc-01-exact-cwd-lost",
+  "unit": "RELOC",
+  "kind": "removal",
+  "file": "cct/relocate.py",
+  "old": "return cwd == old or cwd.startswith(old + os.sep)",
+  "new": "return cwd.startswith(old + os.sep)",
+  "tests": [
+    "test/test_relocate.py::test_reloc_01_exact_prefix_near_miss_dual_store_and_idempotency"
+  ],
+  "note": "Exact root mappings must move as well as descendants.",
+  "after": ""
+}

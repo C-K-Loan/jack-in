@@ -1,0 +1,13 @@
+{
+  "id": "calltwin-09-a-list-as-tool-ends-the-thread",
+  "unit": "CALLTWIN",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "        if not isinstance(tool, str):  # a list",
+  "new": "        if tool is None:  # a list",
+  "tests": [
+    "test/test_calls_toolsock.py::test_a_tool_name_that_is_no_text_does_not_end_a_clones_tools"
+  ],
+  "note": "A tool name that is no text is answered.",
+  "after": " or an object would end the serving thread"
+}

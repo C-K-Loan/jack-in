@@ -1,0 +1,13 @@
+{
+  "id": "kill-06-an-unmapped-session-is-killed-like-an-agent",
+  "unit": "KILL",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if not world.mapping(name):\n        return _kill_unmapped(",
+  "new": "    if False:\n        return _kill_unmapped(",
+  "tests": [
+    "test/test_kill_unmapped.py::test_kill_06_an_agent_cannot_kill_an_unmapped_session"
+  ],
+  "note": "Without the mapping check any agent kills a person's own tmux session.",
+  "after": "cfg, world, name, dry_run=dry_run)"
+}

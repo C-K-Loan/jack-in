@@ -1,0 +1,13 @@
+{
+  "id": "db-26-our-own-export-counts-as-a-hand-edit",
+  "unit": "DB-122",
+  "kind": "widening",
+  "file": "cct/db.py",
+  "old": "    foreign = cur_sha is not None and not mirror_is_ours(meta, \"orgs.json\", cur_sha)",
+  "new": "    foreign = cur_sha is not None  # mutant: the recorded sha is ignored",
+  "tests": [
+    "test/test_db.py::test_db_16_a_hand_edited_mirror_is_never_overwritten_until_adopted_or_forced"
+  ],
+  "note": "The recorded sha is what tells OUR last export apart from a hand edit. Without it every DB change behind a mirror we wrote reads as diverged, the mirror freezes and the dash reads stale orgs forever.",
+  "after": ""
+}

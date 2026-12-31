@@ -1,0 +1,13 @@
+{
+  "id": "mbr-05-a-members-name-lends-its-fleet-to-any-conversation",
+  "unit": "MBR",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "        if res.mode == \"resume\" and _same_conversation(sa.id_uuid, prev):",
+  "new": "        if True:",
+  "after": "",
+  "tests": [
+    "test/test_membership.py::test_mbr_29_a_record_speaks_only_for_its_own_conversation"
+  ],
+  "note": "`cct <stopped member> --id <own conversation>` was judged as the member itself, secret to secret, so an outsider's conversation became a member."
+}

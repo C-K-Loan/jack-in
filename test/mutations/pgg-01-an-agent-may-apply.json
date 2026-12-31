@@ -1,0 +1,13 @@
+{
+  "id": "pgg-01-an-agent-may-apply",
+  "unit": "PGG",
+  "kind": "removal",
+  "file": "cct/transcriptpurge.py",
+  "old": "    why = [w for w in (str(who), _not_private(cfg, fleet)) if w]\n",
+  "new": "    why = [w for w in (_not_private(cfg, fleet),) if w]\n",
+  "tests": [
+    "test/test_backupflag.py::test_bf_28_an_agent_may_not_apply_and_its_dry_run_is_free"
+  ],
+  "note": "Without the human check any agent deletes a private fleet's backup copies and index rows.",
+  "after": "    isolation._audit(  # noqa: SLF001 -- the one shared audit file"
+}

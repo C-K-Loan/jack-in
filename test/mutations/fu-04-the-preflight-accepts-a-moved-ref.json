@@ -1,0 +1,13 @@
+{
+  "id": "fu-04-the-preflight-accepts-a-moved-ref",
+  "unit": "FU",
+  "kind": "removal",
+  "file": "scripts/gate_preflight.py",
+  "old": "    if tip != full:\n",
+  "new": "    if tip != full and False:  # mutant: the branch moves under the gate again\n",
+  "tests": [
+    "test/test_gpf.py::test_gpf_02_a_ref_that_moved_is_refused_naming_both"
+  ],
+  "note": "#58: the whole reason for the script -- the RC branch moved under the architect's gate twice on 2026-11-03. GPF-02 commits past the requested sha and expects the refusal naming both.",
+  "after": "        return ("
+}

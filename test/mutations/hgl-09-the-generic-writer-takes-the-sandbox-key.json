@@ -1,0 +1,13 @@
+{
+  "id": "hgl-09-the-generic-writer-takes-the-sandbox-key",
+  "unit": "HGL",
+  "kind": "removal",
+  "file": "cct/isolation.py",
+  "old": "    \"sandbox\": \"cct org set-sandbox\",  # the vendor per-command sandbox (cct/sandbox.py)\n",
+  "new": "",
+  "tests": [
+    "test/test_settings_cell_gate.py::test_scg_01_generic_set_of_a_cell_key_is_refused"
+  ],
+  "note": "cct settings set sandbox would go round the gate.",
+  "after": "    \"private\": \"cct org set-private\","
+}

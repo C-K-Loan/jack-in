@@ -1,0 +1,15 @@
+{
+  "session_name": "cct-architect",
+  "identifier": "3f2a9c74-1b6e-4d8a-9e0f-5c7d2a4b8e1c",
+  "state": "working",
+  "reason": "gating RC2 on a frozen sha",
+  "updated_at": "2026-11-03T20:10:00Z",
+  "task": "RC2 gate",
+  "ref_type": "pr",
+  "ref": "28",
+  "started_at": "2026-11-03T19:40:00Z",
+  "tasks": [
+    {"task": "RC1 gate", "ref_type": "pr", "ref": "28", "started_at": "2026-11-03T16:00:00Z", "ended_at": "2026-11-03T17:23:00Z", "outcome": "green, deployed 69ffbe0"},
+    {"task": "RC2 gate", "ref_type": "pr", "ref": "28", "started_at": "2026-11-03T19:40:00Z"}
+  ]
+}

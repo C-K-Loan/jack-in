@@ -1,0 +1,13 @@
+{
+  "id": "prc-05-a-damaged-profile-is-parsed",
+  "unit": "PRC",
+  "kind": "removal",
+  "file": "cct/config.py",
+  "old": "            if \"\\0\" not in text and not text.startswith(\"\\ufeff\"):\n",
+  "new": "            if text is not None:\n",
+  "tests": [
+    "test/test_profile_closed.py::test_prc_14_a_readable_but_damaged_profile_refuses_too"
+  ],
+  "note": "NUL bytes hide every key and a byte-order mark hides the first: both must refuse.",
+  "after": "                return text"
+}

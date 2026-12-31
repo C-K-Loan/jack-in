@@ -1,0 +1,13 @@
+{
+  "id": "cxid-04-cannot-look-reads-as-nothing-open",
+  "kind": "widening",
+  "file": "cct/codexid.py",
+  "old": "    return \"\" if looked else ID_UNKNOWN",
+  "new": "    return \"\"",
+  "tests": [
+    "test/test_cxid.py::test_cxid_02_the_reader_is_tri_state"
+  ],
+  "note": "Collapses the tri-state: an unreadable process table reports the same as 'looked, nothing open'. The two license OPPOSITE actions - 'nothing open' may refuse a resume, 'could not look' must not - and conflating them is exactly what SND-ATTR-FALLBACK was about.",
+  "unit": "CODEX-ID",
+  "after": ""
+}

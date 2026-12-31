@@ -1,0 +1,20 @@
+# SYNTHETIC: made-up content in the layout of Gemini CLI 0.70.0's sign-in chooser (first start, no key)
+ Sample project
+
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                      │
+│ ? Get started                                                                                                        │
+│                                                                                                                      │
+│ How would you like to authenticate for this project?                                                                 │
+│                                                                                                                      │
+│ ● 1. Sign in with Google                                                                                             │
+│   2. Use Gemini API Key                                                                                              │
+│   3. Vertex AI                                                                                                       │
+│                                                                                                                      │
+│ (Use Enter to select)                                                                                                │
+│                                                                                                                      │
+│ Terms of Services and Privacy Notice for Gemini CLI                                                                  │
+│                                                                                                                      │
+│ https://example.com/terms                                                                                            │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯

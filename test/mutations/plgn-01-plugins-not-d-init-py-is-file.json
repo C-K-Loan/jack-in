@@ -1,0 +1,13 @@
+{
+  "id": "plgn-01-plugins-not-d-init-py-is-file",
+  "unit": "PLGN",
+  "kind": "removal",
+  "file": "cct/plugins.py",
+  "old": "    if not (d / \"__init__.py\").is_file()",
+  "new": "    if (not (d / \"__init__.py\").is_file()) and False",
+  "tests": [
+    "test/test_plg.py::test_plg_10b_a_disabled_plugin_with_a_broken_manifest_is_skipped_not_run"
+  ],
+  "note": "REMOVAL: the guard `not (d / \"__init__.py\").is_file()` never fires, so `return None` is skipped.",
+  "after": ":"
+}

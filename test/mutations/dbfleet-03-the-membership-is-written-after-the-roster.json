@@ -1,0 +1,24 @@
+{
+  "id": "dbfleet-03-the-membership-is-written-after-the-roster",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/fleet.py",
+  "old": "",
+  "new": "",
+  "tests": [
+    "test/test_db.py::test_db_28_register_org_refuses_an_unknown_org_before_and_after_the_roster"
+  ],
+  "note": "DB-28 ORDERING: with the DB on, the membership write goes BEFORE any roster row, so a primary that refuses (an org gone since the replica was pulled) leaves nothing to undo. Hunk 1 alone writes nothing (RED: no membership); hunk 2 alone writes twice (RED: two hops); together they move the write after the roster (RED: a roster row survives the refusal).",
+  "hunks": [
+    {
+      "old": "    if db.enabled(cfg, \"orgs\"):\n        orgs.add_fleet(cfg, org, register_fleet, create_org=create_org)\n    return register_fleet",
+      "new": "    if False:\n        orgs.add_fleet(cfg, org, register_fleet, create_org=create_org)\n    return register_fleet",
+      "after": ""
+    },
+    {
+      "old": "    if org and not db.enabled(cfg, \"orgs\"):  # DB on: already written by _org_membership",
+      "new": "    if org:  # mutant: written after the roster",
+      "after": ""
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+3 sessions  ·dormant 2  ◌unmanaged 1  |  2 fleets
+· {P}alpha-dev dormant     claude                  alpha          2d     - {ROOT}
+· {P}bravo-dev dormant     claude                  bravo          3d     - {ROOT}
+◌ {P}charlie-a unmanaged                                          5d     - {ROOT}
+[exit 0]

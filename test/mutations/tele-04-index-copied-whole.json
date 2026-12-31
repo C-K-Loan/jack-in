@@ -1,0 +1,13 @@
+{
+  "id": "tele-04-index-copied-whole",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "    out = {k: entry[k] for k in INDEX_KEYS if isinstance(entry.get(k), str | int | float | bool)}",
+  "new": "    out = dict(entry)",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_teleport_copies_marks_and_leaves_the_source_whole"
+  ],
+  "note": "server headers and approvals travel in the app entry"
+}

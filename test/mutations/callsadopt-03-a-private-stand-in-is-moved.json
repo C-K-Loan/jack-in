@@ -1,0 +1,13 @@
+{
+  "id": "callsadopt-03-a-private-stand-in-is-moved",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/adopt.py",
+  "old": "        privacy.refuse(cfg, name, \"calls adopt\")\n",
+  "new": "",
+  "tests": [
+    "test/test_calls_adopt.py::test_a_private_stand_in_is_not_touched"
+  ],
+  "note": "A private fleet's agent would be moved into the fleet's inbox identity.",
+  "after": "    project, fleet = _identity(cfg)"
+}

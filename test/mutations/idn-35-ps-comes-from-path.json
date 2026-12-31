@@ -1,0 +1,13 @@
+{
+  "id": "idn-35-ps-comes-from-path",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/procutil.py",
+  "old": "        [next(filter(os.path.exists, paths), paths[0]), *args],\n",
+  "new": "        [tool, *args],  # mutant: whichever is first in PATH\n",
+  "after": "        capture_output=True,",
+  "tests": [
+    "test/test_idn.py::test_idn_33_the_proof_is_asked_of_the_trusted_server_only"
+  ],
+  "note": "A ps of the caller's gives every process one session id, a tmux of the caller's names its pane: the proof must run the system's own."
+}

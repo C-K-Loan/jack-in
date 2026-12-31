@@ -1,0 +1,891 @@
+{
+ "dash/apiv1_chats.py": {
+  "F401": 2
+ },
+ "dash/apiv1_media.py": {
+  "F401": 1
+ },
+ "dash/apiv1_msgs.py": {
+  "F401": 2
+ },
+ "dash/app.py": {
+  "B007": 1,
+  "B905": 3,
+  "F841": 6,
+  "PLW1510": 16,
+  "PLW2901": 3
+ },
+ "dash/procusage.py": {
+  "F841": 1
+ },
+ "dash/profiles.py": {
+  "PLW1510": 1,
+  "PLW2901": 1
+ },
+ "dash/review.py": {
+  "PLW2901": 1
+ },
+ "dash/rmupdates.py": {
+  "B007": 1
+ },
+ "dash/smallstores.py": {
+  "PLW1510": 1
+ },
+ "dash/sshmux.py": {
+  "PLW1510": 2
+ },
+ "dash/tests/run_sharded.py": {
+  "PLW1509": 1
+ },
+ "dash/tests/test_afk.py": {
+  "F401": 2
+ },
+ "dash/tests/test_age_one_rule.py": {
+  "F401": 2
+ },
+ "dash/tests/test_apiv1_chats.py": {
+  "F401": 2
+ },
+ "dash/tests/test_apiv1_media.py": {
+  "F401": 1
+ },
+ "dash/tests/test_apiv1_stream.py": {
+  "B007": 1,
+  "F401": 1,
+  "F811": 1
+ },
+ "dash/tests/test_apiv1_voice.py": {
+  "B007": 1,
+  "PLW1510": 1
+ },
+ "dash/tests/test_ask_recipient.py": {
+  "F401": 1
+ },
+ "dash/tests/test_at_mention.py": {
+  "F401": 4
+ },
+ "dash/tests/test_banner_answer.py": {
+  "B023": 1,
+  "F401": 1
+ },
+ "dash/tests/test_bind.py": {
+  "F401": 1,
+  "PLW1510": 2
+ },
+ "dash/tests/test_box_stuck.py": {
+  "F401": 1
+ },
+ "dash/tests/test_cards.py": {
+  "F401": 1
+ },
+ "dash/tests/test_cct_features_cache.py": {
+  "F401": 2
+ },
+ "dash/tests/test_cells.py": {
+  "F401": 1
+ },
+ "dash/tests/test_cgroup_usage.py": {
+  "F401": 1,
+  "PLW1510": 1
+ },
+ "dash/tests/test_chat.py": {
+  "F401": 1
+ },
+ "dash/tests/test_chat_backoff.py": {
+  "B905": 1,
+  "F401": 1
+ },
+ "dash/tests/test_chat_bubbles.py": {
+  "F401": 1,
+  "F841": 1
+ },
+ "dash/tests/test_chat_codex_dormant.py": {
+  "F401": 1
+ },
+ "dash/tests/test_chat_compact.py": {
+  "F401": 1
+ },
+ "dash/tests/test_chat_fresh_transcript.py": {
+  "F401": 1
+ },
+ "dash/tests/test_chat_glyphs.py": {
+  "F401": 1,
+  "F841": 1
+ },
+ "dash/tests/test_chat_history.py": {
+  "F401": 1
+ },
+ "dash/tests/test_chat_images.py": {
+  "F401": 1
+ },
+ "dash/tests/test_chat_longpoll.py": {
+  "F401": 3
+ },
+ "dash/tests/test_chat_nits.py": {
+  "F401": 1
+ },
+ "dash/tests/test_chat_pane_fallback.py": {
+  "F401": 1
+ },
+ "dash/tests/test_chat_poll_forks.py": {
+  "B007": 1,
+  "F401": 1
+ },
+ "dash/tests/test_chat_search.py": {
+  "F401": 1
+ },
+ "dash/tests/test_chat_stale_copy.py": {
+  "F401": 1
+ },
+ "dash/tests/test_chat_theme.py": {
+  "B023": 1,
+  "F401": 1
+ },
+ "dash/tests/test_chat_url.py": {
+  "F401": 1,
+  "F841": 1
+ },
+ "dash/tests/test_human_last.py": {
+  "F401": 1,
+  "PLW1510": 1
+ },
+ "dash/tests/test_clear_filters.py": {
+  "B023": 1,
+  "F401": 1
+ },
+ "dash/tests/test_code_copy.py": {
+  "F401": 1,
+  "F841": 1
+ },
+ "dash/tests/test_collect_codex_path.py": {
+  "F401": 1
+ },
+ "dash/tests/test_composer_editable.py": {
+  "F401": 1
+ },
+ "dash/tests/test_composer_flat.py": {
+  "B023": 1,
+  "F401": 2
+ },
+ "dash/tests/test_composer_no_dup.py": {
+  "F401": 1
+ },
+ "dash/tests/test_composer_slim.py": {
+  "F401": 1
+ },
+ "dash/tests/test_config_dirs.py": {
+  "F401": 1
+ },
+ "dash/tests/test_continued_tail.py": {
+  "F401": 1
+ },
+ "dash/tests/test_convindex.py": {
+  "F401": 2
+ },
+ "dash/tests/test_copy_message.py": {
+  "F401": 1
+ },
+ "dash/tests/test_ctx_column.py": {
+  "F401": 1
+ },
+ "dash/tests/test_dash_contract_cct.py": {
+  "F401": 1
+ },
+ "dash/tests/test_dash_contract_provider.py": {
+  "F401": 2
+ },
+ "dash/tests/test_dash_origins.py": {
+  "F401": 1
+ },
+ "dash/tests/test_db_isolation.py": {
+  "PLW1510": 1
+ },
+ "dash/tests/test_declared.py": {
+  "F401": 1
+ },
+ "dash/tests/test_delta_lock.py": {
+  "F401": 1
+ },
+ "dash/tests/test_desktop_dl.py": {
+  "PLW1510": 1
+ },
+ "dash/tests/test_desktop_wa.py": {
+  "F401": 2
+ },
+ "dash/tests/test_device_label.py": {
+  "F401": 1
+ },
+ "dash/tests/test_digest.py": {
+  "F401": 1
+ },
+ "dash/tests/test_disk_junk.py": {
+  "F401": 2
+ },
+ "dash/tests/test_disk_lazy.py": {
+  "F401": 1
+ },
+ "dash/tests/test_disk_walk.py": {
+  "F401": 1
+ },
+ "dash/tests/test_dock_fit.py": {
+  "F401": 1
+ },
+ "dash/tests/test_dock_open.py": {
+  "F401": 1
+ },
+ "dash/tests/test_dock_search.py": {
+  "F401": 1
+ },
+ "dash/tests/test_done_archive.py": {
+  "F401": 1
+ },
+ "dash/tests/test_drafts.py": {
+  "F401": 1
+ },
+ "dash/tests/test_edit_mode.py": {
+  "F401": 1
+ },
+ "dash/tests/test_engview.py": {
+  "F401": 1
+ },
+ "dash/tests/test_errlog.py": {
+  "F401": 1
+ },
+ "dash/tests/test_etc_persist.py": {
+  "F401": 1
+ },
+ "dash/tests/test_failed_send.py": {
+  "F401": 1
+ },
+ "dash/tests/test_favicon.py": {
+  "F401": 1
+ },
+ "dash/tests/test_favs.py": {
+  "F401": 1
+ },
+ "dash/tests/test_fleet_headers.py": {
+  "F401": 1
+ },
+ "dash/tests/test_fleet_icons.py": {
+  "F401": 1
+ },
+ "dash/tests/test_fleet_no_report.py": {
+  "F401": 1
+ },
+ "dash/tests/test_fleet_profile.py": {
+  "F401": 1
+ },
+ "dash/tests/test_fleet_repos.py": {
+  "F401": 1
+ },
+ "dash/tests/test_fleetreports.py": {
+  "F401": 1
+ },
+ "dash/tests/test_font_subset.py": {
+  "F401": 1
+ },
+ "dash/tests/test_full_open_fail.py": {
+  "F401": 1
+ },
+ "dash/tests/test_fullscreen_tall.py": {
+  "F401": 1
+ },
+ "dash/tests/test_gemini_store.py": {
+  "F401": 1
+ },
+ "dash/tests/test_get_routes.py": {
+  "F401": 1
+ },
+ "dash/tests/test_guard.py": {
+  "F401": 1,
+  "PLW1510": 1
+ },
+ "dash/tests/test_gzip_etag.py": {
+  "F401": 2
+ },
+ "dash/tests/test_hardening25.py": {
+  "F401": 1
+ },
+ "dash/tests/test_harness_notes.py": {
+  "F401": 2
+ },
+ "dash/tests/test_hhmm_cache.py": {
+  "F401": 1,
+  "PLW1510": 1
+ },
+ "dash/tests/test_hidden.py": {
+  "F401": 1
+ },
+ "dash/tests/test_hidden_pause.py": {
+  "F401": 2
+ },
+ "dash/tests/test_hide_tools.py": {
+  "F401": 1
+ },
+ "dash/tests/test_hist_ages.py": {
+  "F401": 1
+ },
+ "dash/tests/test_host_asleep.py": {
+  "F401": 3
+ },
+ "dash/tests/test_hotkeys_mac.py": {
+  "F401": 1
+ },
+ "dash/tests/test_idle_kick.py": {
+  "F401": 1
+ },
+ "dash/tests/test_idle_traffic.py": {
+  "F401": 1
+ },
+ "dash/tests/test_inbound_policy.py": {
+  "F401": 1
+ },
+ "dash/tests/test_inbox.py": {
+  "F401": 1
+ },
+ "dash/tests/test_inbox_group.py": {
+  "F401": 1
+ },
+ "dash/tests/test_inbox_order.py": {
+  "F401": 1
+ },
+ "dash/tests/test_inbox_typed_followups.py": {
+  "B023": 2,
+  "F401": 1
+ },
+ "dash/tests/test_journal.py": {
+  "F401": 2
+ },
+ "dash/tests/test_journal_memo.py": {
+  "F401": 1
+ },
+ "dash/tests/test_kick_spread.py": {
+  "B018": 1,
+  "F401": 1
+ },
+ "dash/tests/test_label_consistency.py": {
+  "F401": 2
+ },
+ "dash/tests/test_lane_chat.py": {
+  "F401": 1
+ },
+ "dash/tests/test_live_frames.py": {
+  "F401": 1
+ },
+ "dash/tests/test_live_phone_status.py": {
+  "F401": 1
+ },
+ "dash/tests/test_live_reply.py": {
+  "F401": 1
+ },
+ "dash/tests/test_live_status.py": {
+  "F401": 1
+ },
+ "dash/tests/test_load_older_held.py": {
+  "F401": 2
+ },
+ "dash/tests/test_logs.py": {
+  "F401": 1
+ },
+ "dash/tests/test_logs_cache.py": {
+  "F401": 1
+ },
+ "dash/tests/test_long_send.py": {
+  "F401": 1
+ },
+ "dash/tests/test_m22_poll.py": {
+  "B023": 1,
+  "F401": 2
+ },
+ "dash/tests/test_md_cache.py": {
+  "F401": 2
+ },
+ "dash/tests/test_mem.py": {
+  "F401": 2
+ },
+ "dash/tests/test_mic_once.py": {
+  "F401": 2,
+  "F811": 1
+ },
+ "dash/tests/test_mic_visible.py": {
+  "F401": 1
+ },
+ "dash/tests/test_mini_dock.py": {
+  "F401": 1
+ },
+ "dash/tests/test_mobile_layout.py": {
+  "F401": 1
+ },
+ "dash/tests/test_mobile_r2.py": {
+  "B007": 1,
+  "F401": 1
+ },
+ "dash/tests/test_model_chip.py": {
+  "F401": 1
+ },
+ "dash/tests/test_model_switch.py": {
+  "F401": 1
+ },
+ "dash/tests/test_msg_age.py": {
+  "F401": 1
+ },
+ "dash/tests/test_msgts.py": {
+  "F401": 1
+ },
+ "dash/tests/test_nan_cells.py": {
+  "F401": 1
+ },
+ "dash/tests/test_needs_archive.py": {
+  "F401": 1
+ },
+ "dash/tests/test_new_fleet_kick.py": {
+  "F401": 2
+ },
+ "dash/tests/test_no_local_browser.py": {
+  "PLW1510": 1
+ },
+ "dash/tests/test_nofleet_nudge.py": {
+  "F401": 1
+ },
+ "dash/tests/test_nudge.py": {
+  "F401": 1
+ },
+ "dash/tests/test_nudge_quiet.py": {
+  "F401": 1
+ },
+ "dash/tests/test_nudge_reply.py": {
+  "B006": 1,
+  "F401": 1
+ },
+ "dash/tests/test_nudge_restart.py": {
+  "F401": 1
+ },
+ "dash/tests/test_open_readonly.py": {
+  "F401": 2
+ },
+ "dash/tests/test_org.py": {
+  "F401": 1
+ },
+ "dash/tests/test_org_assign.py": {
+  "F401": 1
+ },
+ "dash/tests/test_orgprefix.py": {
+  "F401": 1
+ },
+ "dash/tests/test_page_assets.py": {
+  "F401": 1,
+  "PLW1510": 2
+ },
+ "dash/tests/test_page_precompress.py": {
+  "F401": 1
+ },
+ "dash/tests/test_path_nav.py": {
+  "F401": 1
+ },
+ "dash/tests/test_pend_dialog.py": {
+  "F401": 1
+ },
+ "dash/tests/test_perf.py": {
+  "F401": 1
+ },
+ "dash/tests/test_phone_chat_fixes.py": {
+  "F401": 1
+ },
+ "dash/tests/test_phone_chat_polish.py": {
+  "F401": 1
+ },
+ "dash/tests/test_phone_composer.py": {
+  "F401": 1
+ },
+ "dash/tests/test_phone_dock_edges.py": {
+  "F401": 1
+ },
+ "dash/tests/test_phone_full_chat.py": {
+  "F401": 1
+ },
+ "dash/tests/test_phone_header.py": {
+  "F401": 1
+ },
+ "dash/tests/test_phone_header_min.py": {
+  "F401": 1,
+  "F811": 1
+ },
+ "dash/tests/test_phone_hint.py": {
+  "F401": 1
+ },
+ "dash/tests/test_phone_home.py": {
+  "F401": 1
+ },
+ "dash/tests/test_phone_mic.py": {
+  "F401": 1
+ },
+ "dash/tests/test_phone_recents.py": {
+  "F401": 1
+ },
+ "dash/tests/test_phone_targets.py": {
+  "F401": 2
+ },
+ "dash/tests/test_phone_vnbubble.py": {
+  "F401": 1
+ },
+ "dash/tests/test_pi_store.py": {
+  "F401": 1
+ },
+ "dash/tests/test_plain_names.py": {
+  "F401": 3
+ },
+ "dash/tests/test_plainlang.py": {
+  "F401": 1
+ },
+ "dash/tests/test_poll_lean.py": {
+  "F401": 1
+ },
+ "dash/tests/test_post_wake_grace.py": {
+  "F401": 1
+ },
+ "dash/tests/test_prewake.py": {
+  "F401": 1
+ },
+ "dash/tests/test_proc_remote.py": {
+  "F401": 1,
+  "PLW1510": 1
+ },
+ "dash/tests/test_proc_usage.py": {
+  "F401": 1
+ },
+ "dash/tests/test_production_switch.py": {
+  "F401": 1,
+  "PLW1510": 1
+ },
+ "dash/tests/test_prof_fullwidth.py": {
+  "F401": 1
+ },
+ "dash/tests/test_profiles.py": {
+  "F401": 1,
+  "PLW1510": 3
+ },
+ "dash/tests/test_profiles_view.py": {
+  "F401": 1
+ },
+ "dash/tests/test_prompts_ui.py": {
+  "F401": 1
+ },
+ "dash/tests/test_pull_poll.py": {
+  "F401": 1
+ },
+ "dash/tests/test_pwa.py": {
+  "F401": 1,
+  "PLW1510": 1
+ },
+ "dash/tests/test_queued_command.py": {
+  "F401": 1
+ },
+ "dash/tests/test_quiet_server.py": {
+  "F401": 1
+ },
+ "dash/tests/test_qwen_store.py": {
+  "F401": 1
+ },
+ "dash/tests/test_rc2_followups.py": {
+  "F401": 1
+ },
+ "dash/tests/test_reaper_not_activity.py": {
+  "F401": 1
+ },
+ "dash/tests/test_recent_hide.py": {
+  "F401": 1
+ },
+ "dash/tests/test_recent_paging.py": {
+  "B023": 2,
+  "F401": 1
+ },
+ "dash/tests/test_recent_race.py": {
+  "F401": 1
+ },
+ "dash/tests/test_recents_harness.py": {
+  "F401": 1
+ },
+ "dash/tests/test_recents_time.py": {
+  "F401": 1
+ },
+ "dash/tests/test_remote_chat_more.py": {
+  "F401": 1
+ },
+ "dash/tests/test_remote_chat_ttl.py": {
+  "F401": 1
+ },
+ "dash/tests/test_remote_fanout.py": {
+  "B023": 1,
+  "F401": 1
+ },
+ "dash/tests/test_remote_longpoll.py": {
+  "F401": 1,
+  "PLW1510": 1
+ },
+ "dash/tests/test_remote_meta_miss.py": {
+  "F401": 1
+ },
+ "dash/tests/test_reply_nudge.py": {
+  "F401": 1
+ },
+ "dash/tests/test_report_actions.py": {
+  "F401": 1
+ },
+ "dash/tests/test_report_since.py": {
+  "F401": 1
+ },
+ "dash/tests/test_report_snapshots.py": {
+  "F401": 3
+ },
+ "dash/tests/test_reportdb_memo.py": {
+  "F401": 1
+ },
+ "dash/tests/test_review.py": {
+  "F401": 2
+ },
+ "dash/tests/test_review_remote.py": {
+  "F401": 2
+ },
+ "dash/tests/test_review_small.py": {
+  "F401": 1
+ },
+ "dash/tests/test_review_small2.py": {
+  "F401": 2
+ },
+ "dash/tests/test_roadmap_btn.py": {
+  "F401": 2
+ },
+ "dash/tests/test_roadmap_updates.py": {
+  "B006": 1,
+  "F401": 2
+ },
+ "dash/tests/test_rollback_ui.py": {
+  "F401": 1,
+  "F841": 1
+ },
+ "dash/tests/test_run_sharded.py": {
+  "PLW1510": 2
+ },
+ "dash/tests/test_runner_chip.py": {
+  "F401": 2
+ },
+ "dash/tests/test_saved.py": {
+  "F401": 1
+ },
+ "dash/tests/test_section_memo.py": {
+  "F401": 1
+ },
+ "dash/tests/test_send_alias.py": {
+  "F401": 1,
+  "F841": 1
+ },
+ "dash/tests/test_send_async.py": {
+  "F401": 1
+ },
+ "dash/tests/test_send_dedupe.py": {
+  "F401": 1
+ },
+ "dash/tests/test_send_hostdown.py": {
+  "F401": 1
+ },
+ "dash/tests/test_send_path.py": {
+  "F401": 1,
+  "PLW1510": 1
+ },
+ "dash/tests/test_send_poll.py": {
+  "F401": 2
+ },
+ "dash/tests/test_send_queue.py": {
+  "F401": 1
+ },
+ "dash/tests/test_send_queue_ui.py": {
+  "F401": 1
+ },
+ "dash/tests/test_send_reconcile.py": {
+  "F401": 1
+ },
+ "dash/tests/test_send_revive.py": {
+  "F401": 3
+ },
+ "dash/tests/test_send_robust.py": {
+  "F401": 1
+ },
+ "dash/tests/test_send_timeout.py": {
+  "F401": 1
+ },
+ "dash/tests/test_send_ui.py": {
+  "F401": 1
+ },
+ "dash/tests/test_sendlog_rotate.py": {
+  "F401": 1
+ },
+ "dash/tests/test_sendq_waithost.py": {
+  "F401": 1
+ },
+ "dash/tests/test_server_timing.py": {
+  "F401": 2
+ },
+ "dash/tests/test_sessions_delta.py": {
+  "F401": 1
+ },
+ "dash/tests/test_sessions_etag.py": {
+  "F401": 2
+ },
+ "dash/tests/test_sidebar_toggle.py": {
+  "F401": 1
+ },
+ "dash/tests/test_sort_recent.py": {
+  "F401": 1
+ },
+ "dash/tests/test_sshmux.py": {
+  "F401": 1
+ },
+ "dash/tests/test_state.py": {
+  "F401": 1
+ },
+ "dash/tests/test_state_ages.py": {
+  "F401": 1
+ },
+ "dash/tests/test_state_body_memo.py": {
+  "F401": 1
+ },
+ "dash/tests/test_state_delta.py": {
+  "F401": 1
+ },
+ "dash/tests/test_state_link.py": {
+  "F401": 1
+ },
+ "dash/tests/test_state_page.py": {
+  "F401": 1
+ },
+ "dash/tests/test_state_ticks.py": {
+  "F401": 1
+ },
+ "dash/tests/test_status_stamp.py": {
+  "F401": 1
+ },
+ "dash/tests/test_stt_brokenpipe.py": {
+  "F401": 1
+ },
+ "dash/tests/test_stt_long.py": {
+  "F401": 1
+ },
+ "dash/tests/test_sub_fleets.py": {
+  "F401": 1
+ },
+ "dash/tests/test_summary.py": {
+  "F401": 1
+ },
+ "dash/tests/test_task_message.py": {
+  "F401": 1
+ },
+ "dash/tests/test_tasks_view.py": {
+  "F401": 1
+ },
+ "dash/tests/test_templates.py": {
+  "F401": 2
+ },
+ "dash/tests/test_tiles_fit.py": {
+  "F401": 1
+ },
+ "dash/tests/test_token.py": {
+  "F401": 1
+ },
+ "dash/tests/test_touch_send.py": {
+  "F401": 1
+ },
+ "dash/tests/test_tree_view.py": {
+  "F401": 1
+ },
+ "dash/tests/test_ui_suite.py": {
+  "F401": 1
+ },
+ "dash/tests/test_upload.py": {
+  "F401": 2
+ },
+ "dash/tests/test_upload_resize.py": {
+  "F401": 1
+ },
+ "dash/tests/test_verify.py": {
+  "F401": 1
+ },
+ "dash/tests/test_voice.py": {
+  "F401": 2,
+  "F821": 1
+ },
+ "dash/tests/test_voice_autosend.py": {
+  "F401": 2
+ },
+ "dash/tests/test_voice_bubble.py": {
+  "F401": 1
+ },
+ "dash/tests/test_voice_bubble_e2e.py": {
+  "F401": 1
+ },
+ "dash/tests/test_voice_chunks.py": {
+  "B007": 1,
+  "F401": 1
+ },
+ "dash/tests/test_voice_fire_forget.py": {
+  "F401": 5
+ },
+ "dash/tests/test_voice_keep.py": {
+  "F401": 1
+ },
+ "dash/tests/test_voice_keep_unit.py": {
+  "F401": 1,
+  "PLW1510": 2
+ },
+ "dash/tests/test_voice_live.py": {
+  "F401": 4
+ },
+ "dash/tests/test_voice_notes.py": {
+  "F401": 1
+ },
+ "dash/tests/test_voice_send.py": {
+  "F401": 2
+ },
+ "dash/tests/test_wake_on_send_ui.py": {
+  "B023": 1,
+  "F401": 1
+ },
+ "dash/tests/test_wedge.py": {
+  "B023": 3,
+  "F401": 2
+ },
+ "dash/tests/test_widget_chips.py": {
+  "F401": 1
+ },
+ "dash/tests/test_ws_dnd.py": {
+  "F401": 1
+ },
+ "dash/tests/test_ws_poll.py": {
+  "F401": 1,
+  "F541": 1
+ },
+ "dash/tests/test_ws_tabs.py": {
+  "F401": 1
+ },
+ "dash/tests/test_ws_tiles.py": {
+  "F401": 1
+ },
+ "dash/tools/age_compare.py": {
+  "PLW1510": 1
+ },
+ "dash/tools/bench_send.py": {
+  "F401": 1,
+  "F841": 1
+ },
+ "dash/tools/bench_tiles.py": {
+  "B023": 4
+ },
+ "dash/voice/stt_bench.py": {
+  "PLW1510": 1
+ },
+ "dash/voice/stt_service.py": {
+  "PLW1510": 2
+ },
+ "dash/voicenotes.py": {
+  "B007": 1
+ }
+}

@@ -1,0 +1,11 @@
+# systemctl --user enable --now cct-transcripts-backup.timer
+[Unit]
+Description=Back up this host's CCT transcripts every fifteen minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=15min
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

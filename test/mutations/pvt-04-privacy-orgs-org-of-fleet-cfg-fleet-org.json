@@ -1,0 +1,13 @@
+{
+  "id": "pvt-04-privacy-orgs-org-of-fleet-cfg-fleet-org",
+  "unit": "PVT",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "    if orgs.org_of_fleet(cfg, fleet) != org",
+  "new": "    if (orgs.org_of_fleet(cfg, fleet) != org) and False",
+  "tests": [
+    "test/test_privacy.py::test_pv_03_bad_input_and_the_dash_mirror"
+  ],
+  "note": "REMOVAL: the guard `orgs.org_of_fleet(cfg, fleet) != org` never fires, so `raise usage(f\"cct org set-private: fleet {fleet!r} is not in org {org} (cct org show)\")` is skipped.",
+  "after": ":"
+}

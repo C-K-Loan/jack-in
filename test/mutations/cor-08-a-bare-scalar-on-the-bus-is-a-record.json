@@ -1,0 +1,13 @@
+{
+  "id": "cor-08-a-bare-scalar-on-the-bus-is-a-record",
+  "unit": "COR",
+  "kind": "removal",
+  "file": "cct/peek.py",
+  "old": "            if isinstance(rec, dict):  # COR: a bare scalar parses but is not a record\n                yield rec",
+  "new": "            yield rec  # mutant: a bare number is handed to .get()",
+  "tests": [
+    "test/test_cor.py::test_cor_03_a_bare_scalar_on_the_bus_is_not_a_record"
+  ],
+  "note": "json.loads('12345') succeeds, and every reader of the bus then calls .get on an int. COR-03 seeds scalars between real rows and expects them skipped by peek, _recent_for and quiet_seconds.",
+  "after": ""
+}

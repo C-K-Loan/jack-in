@@ -1,0 +1,13 @@
+{
+  "id": "pud-09-a-loose-record-folder-is-the-hosts-own",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/hostcfg.py",
+  "old": "    refuse_loose_records(host)\n",
+  "new": "",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_40_a_profile_path_the_caller_fills_in_makes_no_member"
+  ],
+  "note": "CCT_MAP_DIR=$VAR, relative or blank in the account's profile lets the caller choose the host's own records.",
+  "after": "    return registries(host)[:-1]  # the last one is `host` again, in the caller's place"
+}

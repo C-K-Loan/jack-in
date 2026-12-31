@@ -1,0 +1,13 @@
+{
+  "id": "grw-06-a-reaped-agents-status-record-survives-it",
+  "unit": "GRW",
+  "kind": "removal",
+  "file": "cct/monitor.py",
+  "old": "        status_mod.drop(cfg, name, str(_m.get(\"uuid\") or \"\"))  # GRW\n",
+  "new": "        pass  # mutant: the reaper leaves the record\n",
+  "tests": [
+    "test/test_rp.py::test_rp_01_integration_reaps_idle_claude"
+  ],
+  "note": "The reap path is the one that runs unattended for weeks; a record it leaves behind is a ghost inbox item nobody typed `kill` for. RP-01 writes a HARD item before the reap and expects the record gone with the session.",
+  "after": "        log_message("
+}

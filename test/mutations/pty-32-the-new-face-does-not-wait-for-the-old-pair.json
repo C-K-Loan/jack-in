@@ -1,0 +1,13 @@
+{
+  "id": "pty-32-the-new-face-does-not-wait-for-the-old-pair",
+  "unit": "PTY",
+  "kind": "removal",
+  "file": "cct/ptyhost.py",
+  "old": "            self._wait_predecessor()\n            self._spawn_holder()\n            conn = self._wait_holder(hp)\n            reply, fds, rest = self._knock(conn, req)\n",
+  "new": "            self._spawn_holder()  # mutant: start at once, the old engine be damned\n            conn = self._wait_holder(hp)\n            reply, fds, rest = self._knock(conn, req)\n",
+  "tests": [
+    "test/test_pty.py::test_pty_31_a_face_of_a_newer_launch_waits_for_the_old_pair_then_starts_fresh"
+  ],
+  "note": "PTY-31's old engine ignores HUP and TERM, so it lives ~3 s into the holder's escalation. A face that starts fresh at once is live while the old engine still runs: the `not alive(engine1)` pin at new-pen-live time goes red, deterministically, not by a race.",
+  "after": "        if not reply.get(\"ok\"):"
+}

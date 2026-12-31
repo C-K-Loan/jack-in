@@ -1,0 +1,13 @@
+{
+  "id": "dbr-05-mirror-edit-is-overwritten",
+  "unit": "DBR",
+  "kind": "widening",
+  "file": "cct/dbreports.py",
+  "old": "        if edited and not force:\n",
+  "new": "        if edited and force:\n",
+  "tests": [
+    "test/test_dbreports.py::test_dbr_02_cli_hop_replica_show_and_mirror_guard"
+  ],
+  "note": "A manual card edit must survive an ordinary export and produce a candidate instead.",
+  "after": "            write_json_atomic(path + \".db-export\", rep, indent=2)"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "adopt-04-a-fake-tree-judges-a-launch-with-no-transcript",
+  "unit": "ADOPT-GUARD",
+  "kind": "removal",
+  "file": "cct/adopt.py",
+  "old": "judged = (jf,) if jf else (cwd, cfg.cct_dir)",
+  "new": "judged = (jf,) if jf else (cwd,)",
+  "tests": [
+    "test/test_adopt_live.py::test_without_a_transcript_a_fake_tree_needs_a_state_dir_outside_home"
+  ],
+  "note": "A move target on another disk has no transcript and a folder outside home; the test variables must not blind it.",
+  "after": ""
+}

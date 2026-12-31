@@ -1,0 +1,13 @@
+{
+  "id": "pvt-03-privacy-org-is-none",
+  "unit": "PVT",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "    if org is None",
+  "new": "    if (org is None) and False",
+  "tests": [
+    "test/test_privacy.py::test_pv_03b_set_private_refuses_an_unknown_org"
+  ],
+  "note": "REMOVAL: the guard `org is None` never fires, so `raise usage(f\"cct org set-private: no such org {rest[0]!r} (cct org ls)\")` is skipped.",
+  "after": ":"
+}

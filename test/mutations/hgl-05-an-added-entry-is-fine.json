@@ -1,0 +1,13 @@
+{
+  "id": "hgl-05-an-added-entry-is-fine",
+  "unit": "HGL",
+  "kind": "removal",
+  "file": "cct/sandbox.py",
+  "old": "        elif added := [x for x in new if x not in old]:",
+  "new": "        elif added := [x for x in new if x not in new]:",
+  "tests": [
+    "test/test_sandbox.py::test_sbx_12_lowering_is_human_only"
+  ],
+  "note": "A new net host, exclude command or write folder widens the box.",
+  "after": ""
+}

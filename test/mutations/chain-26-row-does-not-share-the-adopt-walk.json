@@ -1,0 +1,13 @@
+{
+  "id": "chain-26-row-does-not-share-the-adopt-walk",
+  "kind": "removal",
+  "file": "cct/fleet.py",
+  "old": "        _ls_json(\n            out,\n            cfg,\n            live,\n            dormant,\n            broken,\n            unscoped=unscoped,\n            memo=memo,\n            risks=risks,\n            errors=errors,\n            flt=flt,\n            paneless=paneless,\n            world=world,\n        )",
+  "new": "        _ls_json(\n            out,\n            cfg,\n            live,\n            dormant,\n            broken,\n            unscoped=unscoped,\n            risks=risks,\n            errors=errors,\n            flt=flt,\n            paneless=paneless,\n            world=world,\n        )",
+  "tests": [
+    "test/test_chain.py::test_chain_41_the_ls_verb_itself_shares_one_walk_per_chain"
+  ],
+  "note": "THE MEASURED REGRESSION RESTORED. Every row is still correct and every chain test stays green - the only symptom is that ls --all walks each mapping's chain three times instead of once, which the reviewer measured at +1.31s median / +22% on a six-second verb. It also removes the justification for the field: 'the read already computes it' is only true while the row REUSES that walk. Counted rather than timed, because a timing assertion on a shared box is a coin flip. RE-ANCHORED 2026-10-04 on the CODEX-ID rebase onto d1925ed: resolving the fleet.py conflict by UNION added risks=risks to this call, so the stored anchor matched zero times. A conflict resolution is a source edit like any other, and the post-edit anchor audit is what caught it. RE-ANCHORED 2026-11-03 (TRL): the memo is now created above the classifier and shared; the mutant still hands the renderer no memo, so the chain is walked again. RE-ANCHORED 2026-11-18 (ls filters): the call gained flt=flt. RE-ANCHORED 2026-12-21 (CALLS pane-less bucket): the call gained paneless=paneless. RE-ANCHORED 2026-12-22 (S5): the call gained world=world (the opencode footer read). RE-ANCHORED 2026-12-22 (codex start errors): the call gained errors=errors.",
+  "unit": "ROLLOVER-MEMO",
+  "after": ""
+}

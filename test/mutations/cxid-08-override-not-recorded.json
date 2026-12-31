@@ -1,0 +1,13 @@
+{
+  "id": "cxid-08-override-not-recorded",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "            if eng.name == \"codex\" and not session_uuid:",
+  "new": "            if False:",
+  "tests": [
+    "test/test_cxid.py::test_cxid_11_the_override_is_recorded_durably_through_a_real_spawn"
+  ],
+  "note": "The override still works and still prints its warning, and nothing durable records that this session was resumed by whatever conversation happened to be newest. The stderr line is gone by the time someone asks why the history looks wrong; resume_status is not.",
+  "unit": "CODEX-ID",
+  "after": ""
+}

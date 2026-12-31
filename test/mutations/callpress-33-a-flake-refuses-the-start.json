@@ -1,0 +1,13 @@
+{
+  "id": "callpress-33-a-flake-refuses-the-start",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "        return again(voice, tries)\n",
+  "new": "        return voice()\n",
+  "tests": [
+    "test/test_call_press.py::test_a_flake_may_pass_but_no_look_is_less_strict"
+  ],
+  "note": "One snow flake on the empty page would refuse the call.",
+  "after": "    rest(screen)"
+}

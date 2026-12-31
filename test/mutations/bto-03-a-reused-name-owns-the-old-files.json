@@ -1,0 +1,13 @@
+{
+  "id": "bto-03-a-reused-name-owns-the-old-files",
+  "unit": "BTO",
+  "kind": "widening",
+  "file": "cct/transcriptbackup.py",
+  "old": "if any(n == name or n.startswith(before) for n in off.agents):",
+  "new": "if any(n == name for n in off.agents):",
+  "tests": [
+    "test/test_backup_tooloutput.py::test_bto_05_names_links_and_empty_fleets_do_not_open_a_private_folder"
+  ],
+  "note": "an open agent that takes an archived private agent's name makes its files copyable",
+  "after": ""
+}

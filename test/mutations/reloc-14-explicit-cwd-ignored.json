@@ -1,0 +1,13 @@
+{
+  "id": "reloc-14-explicit-cwd-ignored",
+  "unit": "RELOC",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "cwd = _fresh_cwd(cfg, world, sa, \"\") if sa.cwd else res.cwd",
+  "new": "cwd = res.cwd",
+  "tests": [
+    "test/test_cov_life.py::test_life_resume_explicit_cwd_overrides_gone_record_and_is_saved"
+  ],
+  "note": "The explicit recovery cwd must reach the launched process and both mapping stores.",
+  "after": ""
+}

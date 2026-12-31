@@ -1,0 +1,13 @@
+{
+  "id": "cbr-30-view-of-a-running-root-cell",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/runnerplan.py",
+  "old": "    running/*) exit 65;;  # a root",
+  "new": "    running/*) ;;  # a root",
+  "tests": [
+    "test/test_runnerplan.py::test_rpl_72_view_is_never_for_a_root_or_devices_cell"
+  ],
+  "note": "The root marker can be gone while the container still runs as root.",
+  "after": " cell, or an answer nobody understands"
+}

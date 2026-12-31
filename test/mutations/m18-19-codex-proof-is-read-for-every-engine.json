@@ -1,0 +1,13 @@
+{
+  "id": "m18-19-codex-proof-is-read-for-every-engine",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    if (m or {}).get(\"engine\") != \"codex\":\n        return 0.0\n    if not engines.codex_holds(",
+  "new": "    if not engines.codex_holds(",
+  "tests": [
+    "test/test_cxq.py::test_cxq_07_without_the_block_or_for_another_engine_nothing_is_proven"
+  ],
+  "note": "A claude pane that quotes a codex-looking row must not be proven queued.",
+  "after": "obs.pane_text(), payload, rows_before):"
+}

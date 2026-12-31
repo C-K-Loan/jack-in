@@ -1,0 +1,13 @@
+{
+  "id": "pds-15-a-chip-send-waits-out-the-echo-window",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/ptyhost.py",
+  "old": "        if inj.echo == \"none\" and not chip and now - inj.written_at < inj.echo_timeout:\n",
+  "new": "        if inj.echo == \"none\" and now - inj.written_at < inj.echo_timeout:  # mutant\n",
+  "tests": [
+    "test/test_pds.py::test_pds_32_a_long_send_does_not_wait_out_the_echo_window"
+  ],
+  "note": "A chip never echoes its first line: every long send spent 1.5 s in the echo window with the keyboard held.",
+  "after": "            return"
+}

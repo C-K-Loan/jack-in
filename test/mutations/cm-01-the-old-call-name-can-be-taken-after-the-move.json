@@ -1,0 +1,13 @@
+{
+  "id": "cm-01-the-old-call-name-can-be-taken-after-the-move",
+  "unit": "CM",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "        if name not in legacy.names(\"call_names\"):\n",
+  "new": "        if True:\n",
+  "tests": [
+    "test/test_calls_adopt.py::test_the_old_name_stays_reserved_after_the_move"
+  ],
+  "note": "The old name is reserved once the call identity has moved: whoever took it would get the replies meant for the call (rev-sec FIX 4.1).",
+  "after": "            return"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "db-47-a-malformed-op-id-is-recorded",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if not isinstance(op.get(\"op_id\"), str) or len(op[\"op_id\"]) != 32:\n        raise failed(\"cct db: op without a 32-char op_id\")",
+  "new": "    if False:\n        raise failed(\"cct db: op without a 32-char op_id\")",
+  "tests": [
+    "test/test_db.py::test_db_25_a_foreign_contract_or_a_newer_op_format_is_refused_hard"
+  ],
+  "note": "The op_id is the replay key; a malformed one would be recorded and then never match its own resend.",
+  "after": ""
+}

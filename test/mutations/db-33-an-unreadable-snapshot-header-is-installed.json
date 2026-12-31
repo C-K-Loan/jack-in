@@ -1,0 +1,13 @@
+{
+  "id": "db-33-an-unreadable-snapshot-header-is-installed",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if not isinstance(header, dict):\n        raise failed(\"cct db pull: unreadable snapshot header \u2014 keeping the current replica\")",
+  "new": "    if False:\n        raise failed(\"cct db pull: unreadable snapshot header \u2014 keeping the current replica\")",
+  "tests": [
+    "test/test_db.py::test_db_12_a_bad_snapshot_never_replaces_the_replica"
+  ],
+  "note": "A primary that answers nonsense (rc 0, no header line) installs nothing and says so; the current replica stays.",
+  "after": ""
+}

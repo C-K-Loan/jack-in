@@ -1,0 +1,3 @@
+cct migrate-ids [--apply]
+  create v2 identity records for legacy mappings
+[exit 0]

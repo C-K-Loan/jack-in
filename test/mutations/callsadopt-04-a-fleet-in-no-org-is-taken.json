@@ -1,0 +1,13 @@
+{
+  "id": "callsadopt-04-a-fleet-in-no-org-is-taken",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/adopt.py",
+  "old": "    if orgs.org_of_fleet(cfg, fleet) is None:",
+  "new": "    if False:",
+  "tests": [
+    "test/test_calls_adopt.py::test_unusable_keys_say_which_and_change_nothing"
+  ],
+  "note": "A typo would register into a fleet that does not exist.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "mcp-02-an-unconfirmed-delivery-is-an-error",
+  "unit": "MCP",
+  "kind": "removal",
+  "file": "cct/mcp.py",
+  "old": "        \"isError\": not data[\"ok\"],\n",
+  "new": "        \"isError\": data[\"rc\"] != 0,  # mutant\n",
+  "tests": [
+    "test/test_mcp.py::test_mcp_02_the_protocol_handshake_and_errors"
+  ],
+  "note": "rc 5 is DELIVERED-UNCONFIRMED: flagged as an error, a model retries and duplicates the message the target already queued. MCP-02 drives rc 5 and expects isError False.",
+  "after": "    }"
+}

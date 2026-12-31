@@ -1,0 +1,13 @@
+{
+  "id": "voice-03-a-path-spelling-reads-a-private-card",
+  "unit": "VOICE",
+  "kind": "removal",
+  "file": "cct/mcp.py",
+  "old": " or os.path.basename(fleet) != fleet or not fleet.isascii():",
+  "new": " or not fleet.isascii():",
+  "tests": [
+    "test/test_voice.py::test_voice_05_a_private_fleets_card_reads_like_a_missing_one"
+  ],
+  "note": "The report file is <dir>/<fleet>.json, so ./hush opens the private card.",
+  "after": ""
+}

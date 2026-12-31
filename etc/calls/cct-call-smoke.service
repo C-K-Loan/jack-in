@@ -1,0 +1,14 @@
+# The nightly test call (docs/CALLS-BRIDGE.md, "The nightly test"). A system unit: root makes the one-time ticket and
+# hands it over through a pipe; cct, which agents can write, runs as the user of the calls and never as root.
+# The install fills in the names from root's config and refuses any that a shell could read as more than a word.
+[Unit]
+Description=cct calls: one test call
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c '/usr/local/libexec/cct-call-smoke-ticket | /usr/bin/setpriv --reuid=@CALL_USER@ --regid=@CALL_GROUP@ --init-groups --no-new-privs --inh-caps=-all /usr/bin/env -i HOME=@CALL_HOME@ PATH=@CALL_PATH@ LANG=C.UTF-8 @CALL_CCT@ calls smoke --nightly'
+WorkingDirectory=/
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_SETUID CAP_SETGID
+TimeoutStartSec=300

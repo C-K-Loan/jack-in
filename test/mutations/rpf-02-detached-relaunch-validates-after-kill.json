@@ -1,0 +1,13 @@
+{
+  "id": "rpf-02-detached-relaunch-validates-after-kill",
+  "unit": "RPF",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "    db_mapping = dbmappings.enabled(cfg)\n    launch = prepare_session(\n        cfg,\n        world,\n        res,\n        SpawnArgs(account=account, detach=True, pty=pty),\n        before_pane=functools.partial(_stop_after_mapping, world, name) if db_mapping else None,\n    )",
+  "new": "    db_mapping = dbmappings.enabled(cfg)\n    launch = lambda: create_session(cfg, world, res, SpawnArgs(account=account, detach=True, pty=pty))",
+  "tests": [
+    "test/test_restart_preflight.py::test_rpf_01_refused_launch_leaves_real_live_host_and_mapping_untouched[engine-_relaunch]"
+  ],
+  "note": "Unknown engines must refuse during shared launch preparation, before the host is killed. The cwd resolution remains upstream of this guard.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "clonepurge-06-a-wrong-time-is-believed",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "cct/transcriptpurge.py",
+  "old": "        ok = ok and last <= ts <= time.time() and ts not in ids._stamps(fleet)  # noqa: SLF001\n",
+  "new": "",
+  "tests": [
+    "test/test_backupflag.py::test_bf_37_a_time_that_cannot_be_right_keeps_the_folder"
+  ],
+  "note": "A clock step would give one fleet's line to another.",
+  "after": "        out.append((fleet, ts, master) if ok else None)"
+}

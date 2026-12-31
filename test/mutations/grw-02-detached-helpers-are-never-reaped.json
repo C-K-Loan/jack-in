@@ -1,0 +1,13 @@
+{
+  "id": "grw-02-detached-helpers-are-never-reaped",
+  "unit": "GRW",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    threading.Thread(target=proc.wait, daemon=True, name=f\"reap-{proc.pid}\").start()\n",
+  "new": "    pass  # mutant: nobody waits -> zombie until the caller exits\n",
+  "tests": [
+    "test/test_grw.py::test_grw_01_a_detached_helper_is_reaped_when_it_exits"
+  ],
+  "note": "Dropping the reaper thread reads as a no-op (short-lived CLIs never notice), and a long-lived host accumulates a zombie per finished helper. GRW-01 waits for the child to exit and expects the kernel to have no such child left.",
+  "after": "    return proc"
+}

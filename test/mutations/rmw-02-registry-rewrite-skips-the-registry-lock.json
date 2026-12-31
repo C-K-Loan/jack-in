@@ -1,0 +1,13 @@
+{
+  "id": "rmw-02-registry-rewrite-skips-the-registry-lock",
+  "unit": "RMW",
+  "kind": "removal",
+  "file": "cct/rename.py",
+  "old": "        with locked(path):  # RMW: registry.upsert holds this lock; a rename must too\n",
+  "new": "        if True:  # mutant: the rename rewrites the registry outside its lock\n",
+  "tests": [
+    "test/test_rmw.py::test_rmw_02_registry_rewrites_wait_for_the_registry_lock"
+  ],
+  "note": "A rename that rewrites a registry while `registry.upsert` holds its lock overwrites the registration in flight. RMW-02 holds the lock and expects the rename to wait.",
+  "after": "            d = read_json(path)"
+}

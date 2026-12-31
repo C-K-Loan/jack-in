@@ -1,0 +1,13 @@
+{
+  "id": "cdx-01-the-turn-row-above-the-prompt-is-never-consulted",
+  "kind": "removal",
+  "file": "cct/engines.py",
+  "old": "            if eng.turn_above_prompt and any(\n                m in r for r in _turn_window(rows, i) for m in busy_marks\n            ):\n                return \"cooking\"\n",
+  "new": "",
+  "tests": [
+    "test/test_dlg.py::test_cdx_01_a_busy_codex_pane_is_cooking_not_idle"
+  ],
+  "note": "THE LOAD-BEARING HALF, and I found that out by writing the other arm first and watching it SURVIVE. Reverting codex's ready_marker to 'Tip:' does NOT reproduce the defect while this window check exists, because the check finds the turn row above the Tip row too - so the two changes are not independent and THIS is the one that fixes the misread. Measured on host-b (codex-cli 0.162.1): 15 of 16 busy codex workers read 'idle' because the bottom-up scan stopped at a row BELOW the turn row. The killing case is the real capture, read from the fixture file rather than inlined. ANCHOR RE-AIMED at CODEX-QUEUED (017df04): the condition became three lines when the window expression moved to _turn_window(rows, i). The PROTECTED PROPERTY is unchanged -- removing the whole block still leaves the turn row above the prompt unconsulted, so the same BUSY capture still kills it. gr_11 is what caught the stale anchor; without it this arm would have failed to apply and scored a verdict on nothing.",
+  "unit": "CODEX-BUSY",
+  "after": "            idle_state = \"idle_bg\" if footer_busy else \"idle\""
+}

@@ -1,0 +1,14 @@
+{
+  "id": "idn-58-a-foreign-server-is-the-humans",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/provenance.py",
+  "old": "                doubt = doubt or session is None or not own\n",
+  "new": "                doubt = doubt or session is None  # mutant: any server's unknown session is the human's\n",
+  "after": "            else:",
+  "tests": [
+    "test/test_idn.py::test_idn_43_the_kernel_names_the_agent_the_environment_hides",
+    "test/test_idn.py::test_idn_57_a_foreign_servers_unknown_session_is_not_the_human"
+  ],
+  "note": "Anyone can start a tmux server; an unregistered session on it is no evidence of a person."
+}

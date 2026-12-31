@@ -1,0 +1,13 @@
+{
+  "id": "db-15-a-known-op-id-is-applied-again",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    found = _found(con, op[\"op_id\"])\n    if found is not None:\n        return found",
+  "new": "    found = _found(con, op[\"op_id\"])\n    if False:\n        return found",
+  "tests": [
+    "test/test_db.py::test_db_06_an_op_id_is_applied_once_and_found_forever_after"
+  ],
+  "note": "THE REPLAY INVARIANT: an op_id is applied once and answered `found` forever after. A drainer killed mid-hop re-sends; without this the primary applies (or crashes on) the duplicate.",
+  "after": ""
+}

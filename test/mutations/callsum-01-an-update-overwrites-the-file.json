@@ -1,0 +1,13 @@
+{
+  "id": "callsum-01-an-update-overwrites-the-file",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/summary.py",
+  "old": "    _append(file, row)\n    print(",
+  "new": "    open(file, \"w\", encoding=\"utf-8\").write(json.dumps(row) + \"\\n\")\n    print(",
+  "tests": [
+    "test/test_calls_summary.py::test_every_generation_stays_and_show_reads_the_newest"
+  ],
+  "note": "An update would destroy the earlier generations.",
+  "after": "f\"cct calls summary: {kinds[0]} kept for {master}{SUFFIX}\")"
+}

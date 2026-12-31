@@ -1,0 +1,13 @@
+{
+  "id": "inb-08-contradictory-wake-flags-are-both-honoured",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "    if opts.get(\"wake\", False) and opts.get(\"on_wake\", False):\n        # ONE LETTER APART, OPPOSITE MEANINGS: --wake resumes a dormant member and delivers\n        # now; --on-wake parks and refuses to resume. Taking both silently would have to pick\n        # one and would look like the other worked, so refuse and say which is which.\n        raise usage(\n            \"cct broadcast: --wake and --on-wake are opposites \u2014 --wake resumes dormant \"\n            \"members and delivers now, --on-wake parks the message and never resumes. Pick one.\"\n        )\n",
+  "new": "",
+  "tests": [
+    "test/test_inb.py::test_inb_09_broadcast_refuses_wake_and_on_wake_together"
+  ],
+  "note": "ONE LETTER APART, OPPOSITE MEANINGS: --wake resumes a dormant member and delivers NOW, --on-wake parks and refuses to resume. Honouring both has to pick one silently, and the outcome looks exactly like the other flag worked -- an operator who typed both to be safe would get a revive they were trying to avoid. The killing test also asserts nothing was parked, i.e. the refusal lands BEFORE any side effect.",
+  "unit": "ON-WAKE-INBOX",
+  "after": "    return broadcast.broadcast("
+}

@@ -1,0 +1,42 @@
+# SYNTHETIC: a turn that waits for an API retry: no spinner, a busy footer that names no shell
+  picked from a short neutral list the build step finished and wrote its summary
+  folder while the next check reads every sample row in order so that the made u
+  a steady shape for this test and nothing here comes from a live pane because
+  picked from a short neutral list the build step finished and wrot
+
+✻ Cooked for 3m 5s · done 10:02 PM
+
+❯ [from agent-b] to the scratch folder while the next check reads every sample ro
+  that the made up report keeps a steady shape for this test and nothing here com
+  pane because each word was picked from a short neutral list the build step fini
+  its summary to the scratch folder while the next check reads every sample r
+  so that the made up report keeps a steady shape for this test and nothing here c
+  live pane because each word was picked from a short neutral list the builds
+  and wrote its summary to the scratch folder while the next check reads every s
+  order so that the made up report keeps a steady shape for this test and nothin
+  from a live pane because each word was picked from a short neutral lis
+  - step finished and wrote its summary to the scratch folder while the nexts
+  every sample row in order so that the made up report keeps a steady shape for th
+  nothing here comes from a live pane because each word was picked from a sho
+  the build step finished and wrote its summary to the scratch folder while the
+  reads every sample row in order so that the made up report keeps a steady shapes
+  and nothing here comes from a live pane because each word was picked from
+  list the build step finished and wrote its summary to the scratch folder whiles
+  reads every sample row in order so that the mades
+
+● a steady shape for this test and nothing here comess
+  ⎿ pane because each word was picked from a short neutral list the build step finis
+     its s
+     scratch fol
+     next check reads every sample row in order so that the made up report keepss
+     for this t
+     here comes from a live pane because each word was picked from a short neutrals
+     step finished and wrote it
+     … +9 lines
+
+✻ waiting for api response · will retry in 2m 36s · check your network
+
+───────────────────────────────────────────────────────────────────────── agent-a ──
+❯ 
+────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ bypass permissions on (shift+tab to cycle) · esc to interrupt · ← 6 agents

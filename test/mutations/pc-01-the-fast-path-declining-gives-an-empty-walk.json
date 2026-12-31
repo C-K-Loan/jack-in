@@ -1,0 +1,13 @@
+{
+  "id": "pc-01-the-fast-path-declining-gives-an-empty-walk",
+  "unit": "PC",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    return _proc_chain(pid) or _ps_parents()\n",
+  "new": "    return _proc_chain(pid) or {}\n",
+  "tests": [
+    "test/test_proc_chain.py::test_the_helper_takes_the_whole_ps_table_when_the_fast_path_declines"
+  ],
+  "note": "A declining fast path must hand the WHOLE walk to ps; an empty table reads as 'cannot walk' (UNKNOWN) on every non-Linux host.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "mlq-05-switch-fleet-members-read-per-name",
+  "unit": "PERF",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "        if (listing.get(n) or {}).get(\"fleet\") == fleet and world.has_live(n)",
+  "new": "        if (mapping.load_listing(cfg, n) or {}).get(\"fleet\") == fleet and world.has_live(n)",
+  "tests": [
+    "test/test_mlq.py::test_mlq_05_switch_fleet_reads_the_listing_once_for_members_and_accounts"
+  ],
+  "note": "One SQLite open per name again.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "egb-19-egressbroker-tk-and-why-tk-expired",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "            if tk and (why := tk.expired())",
+  "new": "            if (tk and (why := tk.expired())) and False",
+  "tests": [
+    "test/test_egresslimits.py::test_elm_05_idle_and_lifetime_cut_and_are_logged"
+  ],
+  "note": "REMOVAL: the guard `tk and (why := tk.expired())` never fires, so its refusal is skipped.",
+  "after": ":"
+}

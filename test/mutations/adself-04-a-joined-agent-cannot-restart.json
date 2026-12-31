@@ -1,0 +1,13 @@
+{
+  "id": "adself-04-a-joined-agent-cannot-restart",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "cct/adoptself.py",
+  "old": "        if not adopt._outside_cct(table, pid, managed):  # noqa: SLF001\n",
+  "new": "        if False:\n",
+  "after": "            return",
+  "tests": [
+    "test/test_adoptself.py::test_a_claimant_inside_a_cct_session_does_not_block_its_own_restart"
+  ],
+  "note": "the agent's own engine blocks its restart"
+}

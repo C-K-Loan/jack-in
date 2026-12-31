@@ -1,0 +1,13 @@
+{
+  "id": "callpress-38-every-word-gets-the-soft-rule",
+  "unit": "CALLPRESS",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-press",
+  "old": "    tol = NEWCHAT_TOL if name == \"newchat\" else PIXEL_TOL\n",
+  "new": "    tol = NEWCHAT_TOL\n",
+  "tests": [
+    "test/test_call_press.py::test_the_softer_rule_is_only_for_new_chat"
+  ],
+  "note": "The composer and end checks would take a picture that only resembles theirs.",
+  "after": "    try:"
+}

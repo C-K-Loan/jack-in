@@ -1,0 +1,13 @@
+{
+  "id": "callfeed-02-the-argument-is-not-cut",
+  "unit": "CALLFEED",
+  "kind": "widening",
+  "file": "plugins/calls/feed.py",
+  "old": "if len(short) > ARG_MAX or",
+  "new": "if len(short) > ARG_MAX * 99 and",
+  "tests": [
+    "test/test_calls_feed.py::test_the_argument_is_one_short_line"
+  ],
+  "note": "A long command is shown whole.",
+  "after": " len(arg) > ARG_MAX * 2:"
+}

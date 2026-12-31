@@ -1,0 +1,11 @@
+# systemctl --user enable --now cct-reaper.timer   (journal: journalctl --user -u cct-reaper)
+[Unit]
+Description=Run the cct idle-agent reaper sweep every thirty minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=30min
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

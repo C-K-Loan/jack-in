@@ -1,0 +1,13 @@
+{
+  "id": "age-03-a-stale-index-hit-is-returned-unchecked",
+  "unit": "AGE",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "        if hit and os.path.exists(hit):\n            return hit",
+  "new": "        if hit:\n            return hit",
+  "tests": [
+    "test/test_age.py::test_age_03b_a_stale_index_entry_does_not_resolve"
+  ],
+  "note": "REMOVAL: the index is a SNAPSHOT, so a path deleted since it was taken would resolve just because it was there once. The existence check is what makes a snapshot safe to consult.",
+  "after": ""
+}

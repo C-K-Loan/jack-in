@@ -1,0 +1,13 @@
+{
+  "id": "callclick-24-nobody-is-told-after-a-start",
+  "unit": "CALLCLICK",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into",
+  "old": "        if \"app_error\" in done:\n            notice()\n",
+  "new": "        if \"app_error\" in done:\n",
+  "after": "            return",
+  "tests": [
+    "test/test_call_into.py::test_a_start_after_a_crash_in_a_call"
+  ],
+  "note": "the app has no sound and nobody knows why."
+}

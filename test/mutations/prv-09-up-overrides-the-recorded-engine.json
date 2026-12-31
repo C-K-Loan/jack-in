@@ -1,0 +1,13 @@
+{
+  "id": "prv-09-up-overrides-the-recorded-engine",
+  "unit": "PRV",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "        engine=opts.get(\"engine\", \"\"),\n        model=opts.get(\"model\", \"\"),\n        account=opts.get(\"account\", \"\"),\n        brief=opts.get(\"brief\", \"\"),",
+  "new": "        engine=opts.get(\"engine\", \"claude\"),\n        model=opts.get(\"model\", \"\"),\n        account=opts.get(\"account\", \"\"),\n        brief=opts.get(\"brief\", \"\"),",
+  "tests": [
+    "test/test_prv.py::test_prv_02_all_revive_routes_keep_the_conversation_and_opt_out"
+  ],
+  "note": "A plain up on an existing member must replay its engine; Claude is only the fresh-launch fallback.",
+  "after": ""
+}

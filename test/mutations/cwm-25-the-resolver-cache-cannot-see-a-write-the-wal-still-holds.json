@@ -1,0 +1,13 @@
+{
+ "id": "cwm-25-the-resolver-cache-cannot-see-a-write-the-wal-still-holds",
+ "unit": "CWM",
+ "kind": "removal",
+ "file": "cct/orgs.py",
+ "old": "        key = ((st.st_mtime_ns, st.st_size), _stat_key(src + \"-wal\"))",
+ "new": "        key = ((st.st_mtime_ns, st.st_size), (0, 0))",
+ "tests": [
+  "test/test_cwm.py::test_cwm_33_a_folder_written_under_a_warm_cache_is_the_one_that_answers"
+ ],
+ "note": "KIND=removal: this is the state the code SHIPPED in e8e37af, and cwm_33 was written before the fix and failed on it, so this arm is a reproduction and not a hypothesis. A primary commit lands in <db>-wal and reaches the database file only at a checkpoint, which cannot run while any reader connection is open -- the normal state of a long-lived agent process. Keyed on the database file alone, `cct org set-folder` is invisible to such a process: it keeps launching into the old folder with nothing wrong in the store to point at (reviewer D2).",
+ "after": ""
+}

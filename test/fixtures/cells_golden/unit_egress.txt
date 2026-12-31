@@ -1,0 +1,85 @@
+cct-egress-acme-lab.service
+[Unit]
+Description=cct egress broker for cell acme-lab (unix socket, no TCP)
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+Environment="CCT_DIR=<HOME>/.cct"
+ExecStart="<REPO>/bin/cct" "org" "egress-serve" "acme-lab"
+Restart=on-failure
+RestartSec=2
+Nice=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=<HOME>/.cct/egress <HOME>/.cct/egress-sock
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=default.target
+
+cct-egress-acme-lab--kiln.service
+[Unit]
+Description=cct egress broker for cell acme-lab fleet kiln (unix socket, no TCP)
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+Environment="CCT_DIR=<HOME>/.cct"
+ExecStart="<REPO>/bin/cct" "org" "egress-serve" "acme-lab" "--fleet" "kiln"
+Restart=on-failure
+RestartSec=2
+Nice=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=<HOME>/.cct/egress <HOME>/.cct/egress-sock
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=default.target
+
+[Unit]
+Description=cct egress broker for cell acme-lab fleet kiln (unix socket, no TCP)
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+Environment="CCT_DIR=<HOME>/.cct"
+ExecStart="<REPO>/bin/cct" "org" "egress-serve" "acme-lab" "--fleet" "kiln"
+Restart=on-failure
+RestartSec=2
+Nice=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=<HOME>/.cct/egress <CELLS>/acme-lab--kiln/sock
+RestrictAddressFamilies=AF_UNIX
+
+[Install]
+WantedBy=default.target
+
+[Unit]
+Description=cct egress broker for cell acme-lab (unix socket, no TCP)
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+Environment="CCT_DIR=<BASE>/a %%b \"c\""
+ExecStart="<REPO>/bin/cct" "org" "egress-serve" "acme-lab"
+Restart=on-failure
+RestartSec=2
+Nice=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=<BASE>/a %%b "c"/egress <BASE>/a %%b "c"/egress-sock
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=default.target

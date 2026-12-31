@@ -1,0 +1,13 @@
+{
+  "id": "cmcp-05-a-long-line-is-read-in-parts",
+  "unit": "CMCP",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "while part and not part.endswith(b\"\\n\"):",
+  "new": "while False:",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_04_a_bad_request_gets_one_error_and_the_next_one_works"
+  ],
+  "note": "the rest of a too long line is read as further requests",
+  "after": ""
+}

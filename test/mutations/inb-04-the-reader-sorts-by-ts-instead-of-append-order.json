@@ -1,0 +1,13 @@
+{
+  "id": "inb-04-the-reader-sorts-by-ts-instead-of-append-order",
+  "kind": "widening",
+  "file": "cct/inbox.py",
+  "old": "    except OSError:\n        return []\n    return out\n",
+  "new": "    except OSError:\n        return []\n    return sorted(out, key=lambda r: str(r.get(\"ts\") or \"\"))\n",
+  "tests": [
+    "test/test_inb.py::test_inb_05_rows_come_back_in_append_order_not_ts_order"
+  ],
+  "note": "SORTING BY ts LOOKS MORE CORRECT AND IS WORSE. ts has one-second resolution, so messages parked in the same second share a stamp and a sort reorders them arbitrarily -- destroying the one property USER named. The store is append-only, so file order IS the chronology and ts is for humans reading the file. The killing test asserts its own premise (all three rows share one ts) so it cannot pass for the wrong reason on a fast machine. THIS ARM SURVIVED ITS FIRST RUN and that is how the test got fixed: the original killing test parked three rows normally and ASSERTED they shared one ts, which is true and is exactly what made the mutation invisible -- `sorted` is STABLE, so sorting by equal keys is a no-op. Equal timestamps cannot falsify a claim about sorting. The test now writes rows whose stamps DESCEND while append order ascends, so ts order and file order disagree and the mutant must choose.",
+  "unit": "ON-WAKE-INBOX",
+  "after": ""
+}

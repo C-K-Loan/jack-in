@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Install cct's Claude Code skills (skills/cct-*) into ~/.claude/skills. Opt-in, run it by hand.
+
+Copies by default (--link makes symlinks to the checkout instead). A file or link already there that
+differs is left alone and reported; nothing is ever overwritten or removed.
+rc 1 if anything was refused.
+A skills folder that is itself a link is followed.
+"""
+
+import argparse
+import os
+import sys
+
+SOURCE = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))), "skills"
+)
+
+
+def install(source: str, target: str, link: bool) -> tuple[str, bool]:
+    """Install one skill folder; (what happened, whether it was refused)."""
+    if os.path.lexists(target):
+        if os.path.exists(target) and os.path.samefile(source, target):
+            return "unchanged (linked)", False
+        if link or os.path.islink(target) or not os.path.isdir(target):
+            return "REFUSED: something else is already there", True
+    if link:
+        os.symlink(source, target)
+        return "linked", False
+    os.makedirs(target, exist_ok=True)
+    wrote = []
+    for name in sorted(os.listdir(source)):
+        with open(os.path.join(source, name), "rb") as f:
+            want = f.read()
+        path = os.path.join(target, name)
+        if not os.path.lexists(path):
+            with open(path, "xb") as f:
+                f.write(want)
+            wrote.append(name)
+            continue
+        if os.path.islink(path) or not os.path.isfile(path):
+            return f"REFUSED: {name} is not a plain file", True
+        with open(path, "rb") as f:
+            if f.read() != want:
+                return (
+                    f"REFUSED: {name} differs from this version; move it aside and run again",
+                    True,
+                )
+    return ("copied " + ", ".join(wrote) if wrote else "unchanged"), False
+
+
+def main(argv: list[str]) -> int:
+    """Install every skill and report each; rc 1 if any was refused."""
+    parser = argparse.ArgumentParser(prog="install-skills", description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--link", action="store_true", help="symlink each skill folder instead of copying it"
+    )
+    parser.add_argument(
+        "--dest", default="~/.claude/skills", help="skills folder (default: %(default)s)"
+    )
+    args = parser.parse_args(argv)
+    dest = os.path.abspath(os.path.expanduser(args.dest))
+    os.makedirs(dest, exist_ok=True)
+    refused = False
+    for name in sorted(os.listdir(SOURCE)):
+        source = os.path.join(SOURCE, name)
+        if not name.startswith("cct-") or not os.path.isdir(source):
+            continue
+        target = os.path.join(dest, name)
+        what, bad = install(source, target, args.link)
+        refused = refused or bad
+        print(f"{target}: {what}")
+    return 1 if refused else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

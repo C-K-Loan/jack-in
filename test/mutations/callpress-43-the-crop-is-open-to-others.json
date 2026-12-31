@@ -1,0 +1,13 @@
+{
+  "id": "callpress-43-the-crop-is-open-to-others",
+  "unit": "CALLPRESS",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-press",
+  "old": "            os.fchmod(f.fileno(), 0o600)",
+  "new": "            os.fchmod(f.fileno(), 0o644)",
+  "tests": [
+    "test/test_call_press.py::test_a_picture_that_is_no_known_look_is_refused_and_kept_for_its_user"
+  ],
+  "note": "Pixels of the user's screen would be readable by every local user.",
+  "after": "  # one that was there may be open to others"
+}

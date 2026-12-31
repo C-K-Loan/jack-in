@@ -1,0 +1,23 @@
+{
+  "$comment": "~/.cct/orgs.json read by the dash and written by cct org verbs. File mode preserves unknown fields. DB import lists unsupported keys and requires --allow-unknown-keys for a real import that discards them; _what is commentary. folder is an optional org directory name under Agent, carried by DB schema v2.",
+  "type": "object",
+  "required": ["v", "orgs"],
+  "properties": {
+    "v": {"type": "integer", "enum": [1]},
+    "orgs": {"type": "array", "items": {
+      "type": "object",
+      "required": ["org", "fleets"],
+      "properties": {
+        "org": {"type": "string"},
+        "mission": {"type": "string"},
+        "fleets": {"type": "array", "items": {"type": "string"}},
+        "agent_prefixes": {"type": "array", "items": {"type": "string"}},
+        "folder": {"type": "string", "minLength": 1}
+      }
+    }},
+    "hidden": {"type": "object", "properties": {
+      "fleets": {"type": "array", "items": {"type": "string"}},
+      "agent_prefixes": {"type": "array", "items": {"type": "string"}}
+    }}
+  }
+}

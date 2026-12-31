@@ -1,0 +1,13 @@
+{
+  "id": "vfy-23-a-wrapped-paste-chip-queue-record-is-not-ours",
+  "unit": "VFY",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "    if not isinstance(content, str) or \"<pasted_content\" not in content:\n        return False\n",
+  "new": "    if True:  # mutant: equality only, the pre-fix reader\n        return False\n",
+  "tests": [
+    "test/test_vfy.py::test_vfy_23_a_queued_paste_chip_is_read_through_claudes_wrapper"
+  ],
+  "note": "claude records a paste-chip submission inside <pasted_content id=..>; with equality alone a long send to a busy pane is never seen as queued and the sender waits out the verify window for rc 5.",
+  "after": "    want = payload.strip(\"\\n\")"
+}

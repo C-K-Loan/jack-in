@@ -1,0 +1,220 @@
+vpn 8888 <HOME>/.cct/relay/vpn.sock
+[Unit]
+Description=cct fixed-target relay vpn (unix socket to 127.0.0.1:8888)
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+Environment="CCT_DIR=<HOME>/.cct"
+ExecStart="<REPO>/bin/cct" "org" "relay-serve" "vpn" "--port" "8888"
+Restart=on-failure
+RestartSec=2
+Nice=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=<HOME>/.cct/relay
+RestrictAddressFamilies=AF_UNIX AF_INET
+CapabilityBoundingSet=
+RestrictNamespaces=yes
+LockPersonality=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+
+[Install]
+WantedBy=default.target
+model 18793 <HOME>/.cct/relay/model.sock
+[Unit]
+Description=cct fixed-target relay model (unix socket to 127.0.0.1:18793)
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+Environment="CCT_DIR=<HOME>/.cct"
+ExecStart="<REPO>/bin/cct" "org" "relay-serve" "model" "--port" "18793"
+Restart=on-failure
+RestartSec=2
+Nice=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=<HOME>/.cct/relay
+RestrictAddressFamilies=AF_UNIX AF_INET
+CapabilityBoundingSet=
+RestrictNamespaces=yes
+LockPersonality=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+
+[Install]
+WantedBy=default.target
+report 8192 <HOME>/.cct/relay/report.sock
+[Unit]
+Description=cct fixed-target relay report (unix socket to 127.0.0.1:8192)
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+Environment="CCT_DIR=<HOME>/.cct"
+ExecStart="<REPO>/bin/cct" "org" "relay-serve" "report" "--port" "8192"
+Restart=on-failure
+RestartSec=2
+Nice=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=<HOME>/.cct/relay
+RestrictAddressFamilies=AF_UNIX AF_INET
+CapabilityBoundingSet=
+RestrictNamespaces=yes
+LockPersonality=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+
+[Install]
+WantedBy=default.target
+ctl 8001 <HOME>/.cct/relay/ctl.sock
+[Unit]
+Description=cct fixed-target relay ctl (unix socket to 127.0.0.1:8001)
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+Environment="CCT_DIR=<HOME>/.cct"
+ExecStart="<REPO>/bin/cct" "org" "relay-serve" "ctl" "--port" "8001"
+Restart=on-failure
+RestartSec=2
+Nice=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=<HOME>/.cct/relay
+RestrictAddressFamilies=AF_UNIX AF_INET
+CapabilityBoundingSet=
+RestrictNamespaces=yes
+LockPersonality=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+
+[Install]
+WantedBy=default.target
+[
+ "",
+ "target '192.0.2.1' is not in 127.0.0.0/8",
+ "target host 'x' is not an IP literal",
+ "target port 0 is not 1..65535"
+]
+$ ([],)
+rc 0
+# cct-relay-vpn.service  (nothing is written, started or dialled by `print`)
+[Unit]
+Description=cct fixed-target relay vpn (unix socket to 127.0.0.1:8888)
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+Environment="CCT_DIR=<HOME>/.cct"
+ExecStart="<REPO>/bin/cct" "org" "relay-serve" "vpn" "--port" "8888"
+Restart=on-failure
+RestartSec=2
+Nice=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=<HOME>/.cct/relay
+RestrictAddressFamilies=AF_UNIX AF_INET
+CapabilityBoundingSet=
+RestrictNamespaces=yes
+LockPersonality=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+
+[Install]
+WantedBy=default.target
+# then, as the human:
+#   cct org vpn-relay --service vpn --port 8888 install
+#   cct org vpn-relay --service vpn --port 8888 enable
+$ (['status'],)
+rc 0
+relay vpn: cct-relay-vpn.service
+  no unit; fixed target 127.0.0.1:8888
+  socket: MISSING <HOME>/.cct/relay/vpn.sock  (status dials nothing)
+$ (['enable'],)
+error 1: cct org vpn-relay enable: no unit yet (`cct org vpn-relay --service vpn --port 8888 install`)
+$ (['install'], 'ctl')
+rc 0
+cct org vpn-relay: wrote <HOME>/.config/systemd/user/cct-relay-ctl.service
+systemctl daemon-reload
+units ['cct-relay-ctl.service']
+$ (['status'], 'ctl')
+rc 0
+relay ctl: cct-relay-ctl.service
+  unit active; fixed target 127.0.0.1:8001
+  socket: MISSING <HOME>/.cct/relay/ctl.sock  (status dials nothing)
+systemctl is-active --quiet cct-relay-ctl.service
+units ['cct-relay-ctl.service']
+$ (['enable'], 'ctl')
+rc 0
+cct org vpn-relay: cct-relay-ctl.service enabled and started
+systemctl enable cct-relay-ctl.service --now
+units ['cct-relay-ctl.service']
+$ (['disable'], 'ctl')
+rc 0
+cct org vpn-relay: cct-relay-ctl.service disabled
+systemctl disable cct-relay-ctl.service --now
+units ['cct-relay-ctl.service']
+$ (['rm'], 'ctl')
+rc 0
+cct org vpn-relay: cct-relay-ctl.service removed
+systemctl disable cct-relay-ctl.service --now
+systemctl daemon-reload
+units []
+$ (['print'], 'model', '19000')
+rc 0
+# cct-relay-model.service  (nothing is written, started or dialled by `print`)
+[Unit]
+Description=cct fixed-target relay model (unix socket to 127.0.0.1:19000)
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+Environment="CCT_DIR=<HOME>/.cct"
+ExecStart="<REPO>/bin/cct" "org" "relay-serve" "model" "--port" "19000"
+Restart=on-failure
+RestartSec=2
+Nice=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=<HOME>/.cct/relay
+RestrictAddressFamilies=AF_UNIX AF_INET
+CapabilityBoundingSet=
+RestrictNamespaces=yes
+LockPersonality=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+
+[Install]
+WantedBy=default.target
+# then, as the human:
+#   cct org vpn-relay --service model --port 19000 install
+#   cct org vpn-relay --service model --port 19000 enable
+units []
+$ (['bad'],)
+error 1: cct org: cct org vpn-relay [--service vpn|model|report|ctl] [--port <n>] [print|install|enable|disable|status|rm]
+units []
+$ (['print'], 'vpn', '0')
+error 1: cct org vpn-relay: --port is a number from 1 to 65535
+units []

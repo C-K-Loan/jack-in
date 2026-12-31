@@ -1,0 +1,13 @@
+{
+  "id": "idn-33-a-split-store-vouches",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/tmuxctl.py",
+  "old": "    return recorded if store_vouches(cfg) else \"\"\n",
+  "new": "    return recorded  # mutant: a made-up store beside the real records is believed\n",
+  "after": "",
+  "tests": [
+    "test/test_idn.py::test_idn_32_a_server_the_caller_started_proves_no_name"
+  ],
+  "note": "CCT_DIR is the caller's too: a forged mapping plus CCT_STATUS_DIR at the real directory writes the victim's record."
+}

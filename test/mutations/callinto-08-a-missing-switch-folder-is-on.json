@@ -1,0 +1,13 @@
+{
+  "id": "callinto-08-a-missing-switch-folder-is-on",
+  "unit": "CALLINTO",
+  "kind": "widening",
+  "file": "plugins/calls/dash.py",
+  "old": "    if into.there(toolsock.OFF) or not os.path.isdir(os.path.dirname(toolsock.OFF)):",
+  "new": "    if into.there(toolsock.OFF):",
+  "tests": [
+    "test/test_calls_into.py::test_calls_off_ends_a_call_into_another_computer"
+  ],
+  "note": "a switch that cannot be read means off.",
+  "after": ""
+}

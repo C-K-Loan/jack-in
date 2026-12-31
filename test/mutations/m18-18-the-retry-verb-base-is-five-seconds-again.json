@@ -1,0 +1,13 @@
+{
+  "id": "m18-18-the-retry-verb-base-is-five-seconds-again",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/cli.py",
+  "old": "cfg.env.get(\"CCT_OUTBOX_RETRY_BASE\", \"0.3\")",
+  "new": "cfg.env.get(\"CCT_OUTBOX_RETRY_BASE\", \"5\")",
+  "tests": [
+    "test/test_netoutbox.py::test_net_29b_the_retry_verb_uses_the_short_base_unless_the_env_says_otherwise"
+  ],
+  "note": "The spawned retrier reads the base from the verb, not from retry_loop's default.",
+  "after": ")"
+}

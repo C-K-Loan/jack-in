@@ -1,0 +1,13 @@
+{
+  "id": "callnative-13-the-dashs-sender-stays",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/native.py",
+  "old": "\"CCT_SEND_ORIGIN\": caller, ",
+  "new": "",
+  "tests": [
+    "test/test_calls_native.py::test_cct_gets_its_words_as_they_are_with_no_shell"
+  ],
+  "note": "What the call sends has no sender.",
+  "after": "\"AI_AGENT\": \"cct-call\"}"
+}

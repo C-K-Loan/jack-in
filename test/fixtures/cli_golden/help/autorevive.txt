@@ -1,0 +1,3 @@
+cct autorevive [status | hold | tick]
+  the daemon revives live agents after an UNEXPECTED tmux death; `hold` first makes the next kill-server/deploy restart deliberate
+[exit 0]

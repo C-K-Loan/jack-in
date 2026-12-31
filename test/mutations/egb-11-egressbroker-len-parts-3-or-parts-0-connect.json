@@ -1,0 +1,13 @@
+{
+  "id": "egb-11-egressbroker-len-parts-3-or-parts-0-connect",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "        if len(parts) != 3 or parts[0] != \"CONNECT\"",
+  "new": "        if (len(parts) != 3 or parts[0] != \"CONNECT\") and False",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_06_only_connect_and_wellformed_targets"
+  ],
+  "note": "REMOVAL: the guard `len(parts) != 3 or parts[0] != \"CONNECT\"` never fires, so `return self._refuse(405, \"only CONNECT (https) goes through the broker\", line[:60])` is skipped.",
+  "after": ":"
+}

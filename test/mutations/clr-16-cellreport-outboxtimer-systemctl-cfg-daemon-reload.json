@@ -1,0 +1,13 @@
+{
+  "id": "clr-16-cellreport-outboxtimer-systemctl-cfg-daemon-reload",
+  "unit": "CLR",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "    if outboxtimer.systemctl(cfg, \"daemon-reload\")",
+  "new": "    if (outboxtimer.systemctl(cfg, \"daemon-reload\")) and False",
+  "tests": [
+    "test/test_cellreport.py::test_cr_23_inactive_unit_status"
+  ],
+  "note": "REMOVAL: the guard `outboxtimer.systemctl(cfg, \"daemon-reload\")` never fires, so `raise CctError(\"cct org cell-report: `systemctl --user daemon-reload` failed\", 1)` is skipped.",
+  "after": ":"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "frp-06-a-parents-write-takes-the-card-over",
+  "unit": "FRP",
+  "kind": "widening",
+  "file": "cct/fleetreport.py",
+  "old": "        return (who, node) if managers == [(who, cfg.host_label)] else (holder, at)",
+  "new": "        return (who, node) if managers == [(who, cfg.host_label)] else (who, at)",
+  "tests": [
+    "test/test_frp.py::test_frp_40_a_parent_fleets_manager_writes_the_sub_card_and_takes_nothing"
+  ],
+  "note": "The holder writes without a role check: a taken card would outlive the grant.",
+  "after": ""
+}

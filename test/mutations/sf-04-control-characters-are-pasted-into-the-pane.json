@@ -1,0 +1,13 @@
+{
+  "id": "sf-04-control-characters-are-pasted-into-the-pane",
+  "unit": "SEND-FILE",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    refuse_control_chars(msg)\n",
+  "new": "    # arm: the ONE control-character gate removed -- a positional body is pasted raw\n",
+  "tests": [
+    "test/test_sf.py::test_sf_12_a_positional_body_with_control_characters_is_refused_before_typing"
+  ],
+  "note": "The half that DECODING DOES NOT COVER, and the reason it needs its own arm: valid UTF-8 is not typeable text. utf-16le without a BOM is a sequence of valid UTF-8 bytes, so it decodes cleanly and the decode arm above never fires; a NUL-only file is not caught by the emptiness guard either, because \"\\x00\".strip() is truthy. ESC is the sharp one: the body is delivered inside a BRACKETED PASTE, so an ESC can close the paste early and leave the remainder to be interpreted as keystrokes in someone else's pane. If this arm survives, SF-10 has stopped testing the guard and is passing on the decode arm instead -- which is exactly how the utf-16 case hides, since WITH a BOM it raises and WITHOUT one it does not. RETARGETED 2026-11-03: the guard moved from the --file reader to the top of send() (every body, every path). The --file reader keeps its own call for the file-specific wording, so an arm on cli.py would now die of the general gate behind it and test nothing; the arm pins the general gate, and test_sf_12 (positional / --on-wake / broadcast) is what goes red.",
+  "after": "    return msg"
+}

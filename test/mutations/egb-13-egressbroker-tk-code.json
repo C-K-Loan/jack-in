@@ -1,0 +1,13 @@
+{
+  "id": "egb-13-egressbroker-tk-code",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "            if tk.code",
+  "new": "            if (tk.code) and False",
+  "tests": [
+    "test/test_egresslimits.py::test_elm_01_rate_limit_answers_429_with_retry_after_and_logs_it"
+  ],
+  "note": "REMOVAL: the guard `tk.code` never fires, so `return self._refuse(tk.code, tk.why, f\"{tk.host}:{port}\", tk.retry, tk)` is skipped.",
+  "after": ":"
+}

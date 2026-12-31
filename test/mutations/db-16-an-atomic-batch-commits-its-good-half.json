@@ -1,0 +1,13 @@
+{
+  "id": "db-16-an-atomic-batch-commits-its-good-half",
+  "unit": "DB-122",
+  "kind": "widening",
+  "file": "cct/db.py",
+  "old": "        if atomic and refused:\n            con.execute(\"ROLLBACK\")",
+  "new": "        if atomic and refused:\n            con.execute(\"COMMIT\")  # mutant",
+  "tests": [
+    "test/test_db.py::test_db_07_refusals_are_recorded_and_atomic_rolls_the_whole_batch_back"
+  ],
+  "note": "--atomic means all-or-nothing: an import with one bad row must leave the primary untouched (and record nothing).",
+  "after": ""
+}

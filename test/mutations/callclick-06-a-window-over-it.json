@@ -1,0 +1,13 @@
+{
+  "id": "callclick-06-a-window-over-it",
+  "unit": "CALLCLICK",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into-press",
+  "old": "                    raise Refused(\"another window lies over the app's\")",
+  "new": "                    pass",
+  "after": "",
+  "tests": [
+    "test/test_call_into_press.py::test_no_click[<lambda>-another window lies over]"
+  ],
+  "note": "something covers the app."
+}

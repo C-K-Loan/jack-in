@@ -1,0 +1,126 @@
+{
+  "$comment": "One element of the JSON array printed by `cct top --json` and `cct top --all --json` (cct/top.py snapshot()). Rows of other hosts, when `cct top` merges them, carry the same shape with `host` set. Readers: dash _remote_rows_once, usagemeter build_fleets.py, swarm-board build_fleet_index.py. `uuid` (additive, #57): the mapping uuid, '' for unmanaged rows and for rows of a host that predates it.",
+  "type": "object",
+  "required": [
+    "name",
+    "kind",
+    "state",
+    "engine",
+    "account",
+    "fleet",
+    "tags",
+    "age",
+    "last_activity_epoch",
+    "cwd",
+    "pid",
+    "rss_kb",
+    "host"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "live",
+        "dormant",
+        "unmanaged",
+        "adoptable",
+        "broken",
+        ""
+      ]
+    },
+    "state": {
+      "type": "string"
+    },
+    "engine": {
+      "type": "string"
+    },
+    "account": {
+      "type": "string"
+    },
+    "fleet": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "age": {
+      "type": "string"
+    },
+    "last_activity_epoch": {
+      "type": "number",
+      "minimum": 0
+    },
+    "cwd": {
+      "type": "string"
+    },
+    "pid": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rss_kb": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "host": {
+      "type": "string"
+    },
+    "uuid": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "inbound_policy": {
+      "type": "object",
+      "required": [
+        "value",
+        "source",
+        "config_home",
+        "errors",
+        "invalid"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "default",
+            "accept",
+            "hold",
+            "refuse",
+            "unknown"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "config_home": {
+          "type": "string"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "invalid": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

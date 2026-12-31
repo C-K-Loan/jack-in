@@ -1,0 +1,13 @@
+{
+  "id": "dbcli-02-a-db-only-flag-is-accepted-under-off",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbcli.py",
+  "old": "        if not db.enabled(cfg, \"orgs\") and (opts.keys() - {\"--create-org\", \"--parent\", \"--kind\"}):\n            raise usage(\n                \"cct: usage: cct org add-fleet <org> <fleet> [--parent <fleet> [--kind bench]]\"\n            )",
+  "new": "        if False:\n            raise usage(\n                \"cct: usage: cct org add-fleet <org> <fleet> [--parent <fleet> [--kind bench]]\"\n            )",
+  "tests": [
+    "test/test_db.py::test_db_17_off_is_byte_identical_to_the_file_store_and_db_verbs_refuse"
+  ],
+  "note": "DB-17: under OFF the surface is byte-identical to the pre-DB verb; `--queue` is refused with the old usage line.",
+  "after": ""
+}

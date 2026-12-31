@@ -1,0 +1,13 @@
+{
+  "id": "cdx-02-codex-ready-marker-back-to-the-tip-row",
+  "kind": "removal",
+  "file": "cct/engines.py",
+  "old": "        ready_marker=\"\u203a \",  # noqa: RUF001 load-bearing: codex's actual prompt glyph\n",
+  "new": "        ready_marker=\"Tip:\",  # mutant: a row only a RUNNING turn paints\n",
+  "tests": [
+    "test/test_rni.py::test_cdx_02_an_idle_codex_pane_takes_keys_so_the_titler_can_rename_it"
+  ],
+  "note": "'Tip:' was wrong in BOTH directions and this is the second one. An IDLE codex pane carries no Tip row at all, so _pane_takes_keys - which requires the ready_marker in the pane - returned False for every idle codex session, making them renameable ONLY while a turn was running, which is exactly when typing into them is least safe. The titler and cct rename both gate on that predicate. Note this arm needed its own killing test: the busy-capture case does NOT discriminate here, because the window check finds the turn row with either marker (see cdx-01's note).",
+  "unit": "CODEX-BUSY",
+  "after": "        busy_marker=\"esc to interrupt\","
+}

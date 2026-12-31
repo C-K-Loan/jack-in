@@ -1,0 +1,13 @@
+{
+  "id": "legn-04-the-reaper-guesses",
+  "unit": "LEGN",
+  "kind": "removal",
+  "file": "cct/reaper.py",
+  "old": "            return str(err)  #",
+  "new": "            return None  #",
+  "tests": [
+    "test/test_reaper.py::test_rpl_20_a_question_under_its_new_name_guards_too"
+  ],
+  "note": "An agent with an open question would be reaped.",
+  "after": " an open question may be in there: never reap on a guess"
+}

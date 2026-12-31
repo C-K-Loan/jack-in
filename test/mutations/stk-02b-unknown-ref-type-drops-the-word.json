@@ -1,0 +1,13 @@
+{
+  "id": "stk-02b-unknown-ref-type-drops-the-word",
+  "kind": "removal",
+  "file": "cct/status.py",
+  "old": "    return (kind, ident) if kind in REF_TYPES else (\"other\", raw.strip())\n",
+  "new": "    return (kind, ident) if kind in REF_TYPES else (\"other\", ident)\n",
+  "tests": [
+    "test/test_stk.py::test_stk_02b_unknown_type_is_other_and_keeps_the_whole_string"
+  ],
+  "note": "`notion:abc-123` would be stored as other + `abc-123`, losing the ONE word that says where to look. The spec says an unknown type is accepted as `other`; accepting it must not mean discarding half of what was typed.",
+  "after": "",
+  "unit": "SET-TASK"
+}

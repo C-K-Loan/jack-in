@@ -1,0 +1,13 @@
+{
+  "id": "crto-04-a-cells-agent-may-receive",
+  "unit": "CRTO",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "        return \"names the agent of a sandbox cell\", \"\"",
+  "new": "        return \"\", \"\"",
+  "tests": [
+    "test/test_cellreport.py::test_cr_30_no_cells_agent_receives_whatever_its_model"
+  ],
+  "note": "A typo in the config would open a channel from one cell into another.",
+  "after": ""
+}

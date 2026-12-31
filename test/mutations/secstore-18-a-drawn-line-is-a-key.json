@@ -1,0 +1,13 @@
+{
+  "id": "secstore-18-a-drawn-line-is-a-key",
+  "unit": "SECSTORE",
+  "kind": "removal",
+  "file": "cct/payloadgate.py",
+  "old": "pieces = [r for r in runs if \"://\" not in r and \"@\" not in r and len(set(r)) >= 8]",
+  "new": "pieces = [r for r in runs if \"://\" not in r and \"@\" not in r]",
+  "tests": [
+    "test/test_payloadgate.py::test_pgt_06m_a_drawn_line_in_a_stored_note_is_no_key"
+  ],
+  "note": "Every Markdown file with a long rule would be refused for good.",
+  "after": ""
+}

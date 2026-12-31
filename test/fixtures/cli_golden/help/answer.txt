@@ -1,0 +1,3 @@
+cct answer <name|host:name> --hash H (--pick N... | --text T | --keys K,...)
+  answer a waiting agent's prompt (human origin only; refused if the screen moved)
+[exit 0]

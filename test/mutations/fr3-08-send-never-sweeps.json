@@ -1,0 +1,13 @@
+{
+  "id": "fr3-08-send-never-sweeps",
+  "unit": "FR3",
+  "kind": "widening",
+  "file": "cct/cli.py",
+  "old": "        with errlog.swallow(cfg, \"cli\", \"queued-send sweep after a send failed\"):\n            queuewatch.sweep(cfg)\n",
+  "new": "        with errlog.swallow(cfg, \"cli\", \"queued-send sweep after a send failed\"):\n            pass\n",
+  "tests": [
+    "test/test_fr3.py::test_fr3_08_a_send_sweeps_for_dropped_queued_messages_after_its_own"
+  ],
+  "note": "a send reports earlier dropped queued messages.",
+  "after": ""
+}

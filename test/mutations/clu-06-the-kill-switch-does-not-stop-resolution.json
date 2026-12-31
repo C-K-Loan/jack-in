@@ -1,0 +1,13 @@
+{
+  "id": "clu-06-the-kill-switch-does-not-stop-resolution",
+  "unit": "CLU",
+  "kind": "removal",
+  "file": "cct/cluster.py",
+  "old": "    if not enabled(cfg):\n        return None\n\n    from . import remote\n\n    hosts = remote.peer_hosts(cfg)\n    if not hosts:\n        return None\n\n    cached = claims(cfg, name, hosts=hosts)",
+  "new": "    from . import remote\n\n    hosts = remote.peer_hosts(cfg)\n    if not hosts:\n        return None\n\n    cached = claims(cfg, name, hosts=hosts)",
+  "after": "",
+  "tests": [
+    "test/test_clu.py::test_clu_08_the_kill_switch_reverts_to_pure_local"
+  ],
+  "note": "A rollback that does not roll back. The knob is the design's single named rollback for the whole unit, so a kill-switch honoured in SOME paths is worse than none: it makes the revert look applied while routing keeps happening. Armed on route() because that is the path every verb reaches, and because `reroute_after_miss` checking the knob would make the gap look covered."
+}

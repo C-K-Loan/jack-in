@@ -1,0 +1,13 @@
+{
+  "id": "callpress-23-another-window-is-as-good",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "        if found != [self.window]:\n            return \"window\"\n",
+  "new": "",
+  "tests": [
+    "test/test_call_press.py::test_another_window_is_not_the_calls"
+  ],
+  "note": "The app's window is gone or a second one is there: it cannot be told.",
+  "after": "        if title != self.title:"
+}

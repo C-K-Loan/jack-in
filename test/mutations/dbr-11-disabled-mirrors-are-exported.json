@@ -1,0 +1,13 @@
+{
+  "id": "dbr-11-disabled-mirrors-are-exported",
+  "unit": "DBR",
+  "kind": "widening",
+  "file": "cct/db.py",
+  "old": "        if enabled(cfg, \"fleet_reports\"):\n            dbreports.export(",
+  "new": "        if enabled(cfg):\n            dbreports.export(",
+  "tests": [
+    "test/test_dbreports.py::test_dbr_07_exports_skip_disabled_and_old_schema_and_preserve_edits"
+  ],
+  "note": "A pull must never touch the file store of a disabled report store.",
+  "after": "cfg, meta, force=force, out=out)"
+}

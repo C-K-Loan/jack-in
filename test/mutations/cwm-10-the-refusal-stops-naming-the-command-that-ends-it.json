@@ -1,0 +1,13 @@
+{
+  "id": "cwm-10-the-refusal-stops-naming-the-command-that-ends-it",
+  "unit": "CWM",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        f\"    cct repoint {name} <dir> --apply   # record where this work belongs\\n\"",
+  "new": "        f\"    \"",
+  "tests": [
+    "test/test_cwm.py::test_cwm_19_the_refusal_prints_the_command_that_ends_it"
+  ],
+  "note": "KIND=removal: a refused revive stops telling the operator how to fix it, which for the 179 rows no derivation places is the only thing standing between a dormant session and a dead end (requirement (c)). RE-ANCHORED 2026-11-18 (cct-7): the line is now only built for a session with a record.",
+  "after": ""
+}

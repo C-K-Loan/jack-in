@@ -1,0 +1,13 @@
+{
+  "id": "pd-04-direct-restart-drops-the-override",
+  "unit": "PD",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "SpawnArgs(detach=True, pty=pty)",
+  "new": "SpawnArgs(detach=True)",
+  "tests": [
+    "test/test_pd.py::test_pd_03_restart_converts_both_directions_and_preserves_conversation"
+  ],
+  "note": "The named behavioral regression must reject this change to default/override/conversion semantics.",
+  "after": ","
+}

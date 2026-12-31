@@ -1,0 +1,13 @@
+{
+  "id": "callswitch-07-the-desk-comes-back-without-the-end",
+  "unit": "CALLSWITCH",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-into",
+  "old": "        if self.ended:\n            self.switch.give_back()",
+  "new": "        if True:\n            self.switch.give_back()",
+  "after": "",
+  "tests": [
+    "test/test_call_into.py::test_an_end_that_was_not_seen_keeps_the_app_parked"
+  ],
+  "note": "the room goes to a call that may still be on."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "db-41-near-duplicate-fleets-pass-unwarned",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    diff.near_duplicates(set(want[\"fleets\"]) | set(cur[\"fleets\"]))",
+  "new": "    pass  # mutant",
+  "tests": [
+    "test/test_db.py::test_db_09_import_dry_run_warns_and_writes_nothing_and_replace_is_opt_in"
+  ],
+  "note": "The live file has 'lib-nativ-contrib' AND 'lib-native-contrib'; the import names such pairs so the human sees the typo before it is canon.",
+  "after": ""
+}

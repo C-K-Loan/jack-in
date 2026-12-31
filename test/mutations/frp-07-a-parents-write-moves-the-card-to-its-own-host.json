@@ -1,0 +1,13 @@
+{
+  "id": "frp-07-a-parents-write-moves-the-card-to-its-own-host",
+  "unit": "FRP",
+  "kind": "widening",
+  "file": "cct/fleetreport.py",
+  "old": "        return (who, node) if managers == [(who, cfg.host_label)] else (holder, at)",
+  "new": "        return (who, node) if managers == [(who, cfg.host_label)] else (holder, node)",
+  "tests": [
+    "test/test_frp.py::test_frp_40_a_parent_fleets_manager_writes_the_sub_card_and_takes_nothing"
+  ],
+  "note": "The dash resolves the card's manager on the card's host: a parent on another host must not move it.",
+  "after": ""
+}

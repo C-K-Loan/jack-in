@@ -1,0 +1,13 @@
+{
+  "id": "plgn-02-plugins-not-real-dir-startswith-real-base-os-sep",
+  "unit": "PLGN",
+  "kind": "removal",
+  "file": "cct/plugins.py",
+  "old": "    if not real_dir.startswith(real_base + os.sep)",
+  "new": "    if (not real_dir.startswith(real_base + os.sep)) and False",
+  "tests": [
+    "test/test_plg.py::test_plg_23_a_symlinked_plugin_dir_is_refused_not_loaded"
+  ],
+  "note": "REMOVAL: the guard `not real_dir.startswith(real_base + os.sep)` never fires, so `raise CctError( f\"cct: plugin '{name}' at {d} resolves to {real_dir} \u2014 OUTSIDE the allowlisted \" f\"plugin dir {real_base` is skipped.",
+  "after": ":"
+}

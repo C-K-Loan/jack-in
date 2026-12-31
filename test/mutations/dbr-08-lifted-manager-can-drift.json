@@ -1,0 +1,13 @@
+{
+  "id": "dbr-08-lifted-manager-can-drift",
+  "unit": "DBR",
+  "kind": "widening",
+  "file": "cct/db.py",
+  "old": "  body TEXT NOT NULL CHECK (json_valid(body) AND fleet IS json_extract(body, '$.fleet')),\n  manager TEXT NOT NULL CHECK (manager IS json_extract(body, '$.manager')),",
+  "new": "  body TEXT NOT NULL CHECK (json_valid(body) AND fleet IS json_extract(body, '$.fleet')),\n  manager TEXT NOT NULL,",
+  "tests": [
+    "test/test_dbreports.py::test_dbr_06_primary_validation_and_snapshot_compatibility"
+  ],
+  "note": "Storage CHECKs independently prevent the lifted manager from disagreeing with body.",
+  "after": ""
+}

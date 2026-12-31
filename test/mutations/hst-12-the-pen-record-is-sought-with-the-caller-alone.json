@@ -1,0 +1,13 @@
+{
+  "id": "hst-12-the-pen-record-is-sought-with-the-caller-alone",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    more = [word for v in [*hosts, cfg] for word in words(v)]\n",
+  "new": "    more = words(cfg)  # mutant\n",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_21_a_bare_face_is_judged_by_its_holders_record_or_refused"
+  ],
+  "note": "The host's folder is not searched: with a caller's CCT_PTY_DIR the live engine's sandbox is not found.",
+  "after": "    pids = [pid for v in [*hosts, cfg] if ident and (pid := ptyhost.engine_pid(v, ident))]"
+}

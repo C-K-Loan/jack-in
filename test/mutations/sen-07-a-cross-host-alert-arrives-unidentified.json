@@ -1,0 +1,13 @@
+{
+  "id": "sen-07-a-cross-host-alert-arrives-unidentified",
+  "unit": "SEN",
+  "kind": "removal",
+  "file": "cct/alerts.py",
+  "old": "        return remote.send(\n            cfg, host, rname, body, from_origin=f\"{SENTINEL_NAME}@{cfg.host_label}\", fast=True\n        )",
+  "new": "        return remote.send(cfg, host, rname, body, fast=True)",
+  "tests": [
+    "test/test_sen.py::test_sen_12_a_cross_host_alert_claims_the_sentinel_identity"
+  ],
+  "note": "KIND=removal: the relay drops the sentinel's origin, so the alert arrives on the far side as an UNKNOWN sender and fires ITS sentinel, which DMs back. remote.send's surface is FROZEN (C8) and cannot carry `kind`, so the explicit origin is the only cross-host loop guard there is.",
+  "after": ""
+}

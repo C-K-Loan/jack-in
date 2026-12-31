@@ -1,0 +1,22 @@
+{
+  "id": "sbm-31-a-sandbox-org-in-another-case-is-not-found",
+  "kind": "removal",
+  "file": "cct/sandboxmodel.py",
+  "hunks": [
+    {
+      "old": ".casefold().split()",
+      "new": ".split()",
+      "after": ""
+    },
+    {
+      "old": "org.casefold() in orgs",
+      "new": "org in orgs",
+      "after": " and mode(cfg) != \"off\""
+    }
+  ],
+  "tests": [
+    "test/test_sandboxmodel.py::test_sbm_14_a_sandbox_org_is_found_in_any_case"
+  ],
+  "note": "CCT_SANDBOX_ORGS=Games with the org `games` left it on the host. Each half is one side of the comparison.",
+  "unit": "SBM"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callmem-17-the-memory-answer-has-no-style-head",
+  "unit": "CALLMEM",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "\"call_memory\": REMEMBERED",
+  "new": "\"call_memory\": DATA",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_18_the_memory_answer_has_the_data_head_and_names_the_style_exception"
+  ],
+  "note": "callmem-17-the-memory-answer-has-no-style-head",
+  "after": ", \"call_brief\": BRIEFED}  # the rest is DATA"
+}

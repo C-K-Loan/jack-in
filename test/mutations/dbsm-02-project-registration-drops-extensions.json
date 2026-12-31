@@ -1,0 +1,13 @@
+{
+  "id": "dbsm-02-project-registration-drops-extensions",
+  "unit": "DBSM",
+  "kind": "removal",
+  "file": "cct/dbtasks.py",
+  "old": "        **prior,\n        \"v\": 1,\n        \"name\": name,",
+  "new": "        \"v\": 1,\n        \"name\": name,",
+  "tests": [
+    "test/test_dbsmall.py::test_dbsm_02_project_merge_and_primary_org_validation"
+  ],
+  "note": "Register edits preserve the original extension values.",
+  "after": ""
+}

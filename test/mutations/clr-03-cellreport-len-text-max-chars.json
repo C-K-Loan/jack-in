@@ -1,0 +1,13 @@
+{
+  "id": "clr-03-cellreport-len-text-max-chars",
+  "unit": "CLR",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "        if len(text) > MAX_CHARS",
+  "new": "        if (len(text) > MAX_CHARS) and False",
+  "tests": [
+    "test/test_cellreport.py::test_cr_04_oversize_is_refused_not_cut"
+  ],
+  "note": "REMOVAL: the guard `len(text) > MAX_CHARS` never fires, so `return 413, f\"refused\\ttext over {MAX_CHARS} chars\"` is skipped.",
+  "after": ":"
+}

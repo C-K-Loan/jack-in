@@ -1,0 +1,3 @@
+cct paste <name|host:name> ["caption"] | --file <path> <target> | --install
+  send a clipboard image (or file) to a session, local or remote
+[exit 0]

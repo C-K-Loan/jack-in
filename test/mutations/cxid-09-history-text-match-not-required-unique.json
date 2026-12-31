@@ -1,0 +1,13 @@
+{
+  "id": "cxid-09-history-text-match-not-required-unique",
+  "kind": "widening",
+  "file": "cct/codexid.py",
+  "old": "    if len(found) == 1:\n        return found.pop()\n    return ID_UNKNOWN if found else \"\"",
+  "new": "    return sorted(found)[0] if found else \"\"",
+  "tests": [
+    "test/test_cxid.py::test_cxid_13_the_daemon_era_id_comes_from_our_own_injected_text"
+  ],
+  "note": "Attributes a REPEATED prompt to whichever session sorts first. 14 of 1,476 distinct texts on this box appear under more than one session, so this is reachable, and its output is indistinguishable from a correct read - a session bound to someone else's conversation because two agents were sent the same sentence.",
+  "unit": "CODEX-ID",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "relb-02-a-built-file-that-does-not-run-is-kept",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "scripts/build_pyz.py",
+  "old": "    if (said.get(\"version\"), said.get(\"commit\")) != (version, commit or \"unknown\"):",
+  "new": "    if False:",
+  "after": "",
+  "tests": [
+    "test/test_release_build.py::test_the_command_line_refuses_an_artifact_that_does_not_run"
+  ],
+  "note": "build_pyz exits 0 with a broken artifact"
+}

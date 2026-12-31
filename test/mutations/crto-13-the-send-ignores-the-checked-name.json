@@ -1,0 +1,13 @@
+{
+  "id": "crto-13-the-send-ignores-the-checked-name",
+  "unit": "CRTO",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "\"--file\", path, to]",
+  "new": "\"--file\", path, cfg.env.get(TO_KEY, to)]",
+  "tests": [
+    "test/test_cellreport.py::test_cr_19_the_childs_argv_names_the_configured_receiver"
+  ],
+  "note": "The name that was checked is the name sent to.",
+  "after": ""
+}

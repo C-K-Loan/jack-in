@@ -1,0 +1,14 @@
+{
+  "id": "hist-04-a-private-row-is-dropped-again",
+  "kind": "removal",
+  "file": "cct/inbox.py",
+  "old": "    append_lines(archive_path(cfg, name), raw)\n",
+  "new": "    raw = b\"\".join(x for x in raw.splitlines(keepends=True) if b'\"private_fleet\"' not in x)\n    append_lines(archive_path(cfg, name), raw)\n",
+  "tests": [
+    "test/test_bus_segments.py::test_seg_11_a_private_agents_delivered_text_is_kept_with_its_stamp",
+    "test/test_bus_segments.py::test_seg_26_every_row_is_kept_byte_for_byte_and_a_private_one_stays_hidden"
+  ],
+  "note": "Nothing is deleted, a private fleet's messages included.",
+  "unit": "BUS-HISTORY",
+  "after": ""
+}

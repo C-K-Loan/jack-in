@@ -1,0 +1,13 @@
+{
+  "id": "dbf-06-unknown-keys-are-not-listed",
+  "unit": "DBF",
+  "kind": "removal",
+  "file": "cct/dbcli.py",
+  "old": "    for key in unknown:\n",
+  "new": "    for key in []:\n",
+  "tests": [
+    "test/test_db_folder.py::test_dbf_06_unknown_keys_are_all_listed_and_real_import_requires_ack"
+  ],
+  "note": "Dry-run and actual import must name every unsupported top-level, per-org and hidden key.",
+  "after": "        print(f\"cct org import: WARNING unsupported {key} \u2014 not carried by the DB\", file=sys.stderr)"
+}

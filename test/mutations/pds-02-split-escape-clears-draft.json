@@ -1,0 +1,13 @@
+{
+  "id": "pds-02-split-escape-clears-draft",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/ptyhost.py",
+  "old": "                self._plain(b)\n\n    def _append",
+  "new": "                self._plain(b)\n        if self._seq == b\"\\x1b\":\n            self.clear()\n\n    def _append",
+  "after": "(self, data: bytes) -> None:",
+  "tests": [
+    "test/test_pds.py::test_pds_01_terminal_reports_are_chunk_independent_and_never_compose_text"
+  ],
+  "note": "An ESC at the end of a read must not discard the draft or leak the rest of the report."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cmcp-10-a-notification-is-answered",
+  "unit": "CMCP",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "if \"id\" not in req:",
+  "new": "if \"id\" in ():",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_01_a_session_as_the_app_opens_it"
+  ],
+  "note": "the app gets an error for a message that wants no reply",
+  "after": ""
+}

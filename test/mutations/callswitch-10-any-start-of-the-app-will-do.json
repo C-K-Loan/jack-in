@@ -1,0 +1,13 @@
+{
+  "id": "callswitch-10-any-start-of-the-app-will-do",
+  "unit": "CALLSWITCH",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-into",
+  "old": "        if not started_right(app[0][0]):",
+  "new": "        if False:",
+  "after": "",
+  "tests": [
+    "test/test_call_into.py::test_a_call_that_may_not_begin_presses_nothing"
+  ],
+  "note": "the app would record from the room."
+}

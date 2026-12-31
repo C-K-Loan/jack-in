@@ -1,0 +1,13 @@
+{
+  "id": "cwm-11-the-two-verbs-stop-being-reserved-words",
+  "unit": "CWM",
+  "kind": "removal",
+  "file": "cct/names.py",
+  "old": "RESERVED = commands.all_names() | frozenset(RETIRED)",
+  "new": "RESERVED = (commands.all_names() - {\"migrate-cwds\", \"repoint\"}) | frozenset(RETIRED)",
+  "tests": [
+    "test/test_cwm.py::test_cwm_20_the_two_verbs_are_reachable_and_argument_checked"
+  ],
+  "note": "KIND=removal: the two new verbs lose the reservation `migrate-ids` and `relocate` have, so either word can be taken as a SESSION NAME and the resolver then has a session and a subcommand with the same spelling (RES-21/UX-02's bug class) — `cct repoint` would reach an agent instead of the verb.",
+  "after": ""
+}

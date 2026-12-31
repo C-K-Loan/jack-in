@@ -1,0 +1,13 @@
+{
+  "id": "vfy-26-a-trimmed-queue-record-is-ours",
+  "unit": "VFY",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "    if content == payload or (isinstance(content, str) and content.strip() == payload.strip()):\n",
+  "new": "    if content == payload:\n",
+  "tests": [
+    "test/test_vfy.py::test_vfy_24_a_delivered_message_is_not_rc5_for_its_trimmed_or_absorbed_record"
+  ],
+  "note": "the queue record carries the trimmed prompt too; equality on the untrimmed payload never matched it.",
+  "after": "        return True"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callpress-16-each-event-is-told-twice",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "XI_MASTERS, GENERIC_EVENT = 1, 35",
+  "new": "XI_MASTERS, GENERIC_EVENT = 0, 35",
+  "tests": [
+    "test/test_call_press.py::test_a_call_starts_in_a_new_chat_and_never_types"
+  ],
+  "note": "The helper would take its own clicks for somebody else's.",
+  "after": ""
+}

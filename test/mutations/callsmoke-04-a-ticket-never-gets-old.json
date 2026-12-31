@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-04-a-ticket-never-gets-old",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/smoketicket.py",
+  "old": "        if not 0 <= time.time() - st.st_mtime <= MAX_AGE_S:",
+  "new": "        if False:",
+  "tests": [
+    "test/test_calls_smoke.py::test_a_ticket_is_good_for_a_minute"
+  ],
+  "note": "An old ticket starts a call.",
+  "after": ""
+}

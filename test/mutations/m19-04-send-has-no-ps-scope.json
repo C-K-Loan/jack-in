@@ -1,0 +1,13 @@
+{
+  "id": "m19-04-send-has-no-ps-scope",
+  "unit": "M19",
+  "kind": "widening",
+  "file": "cct/cli.py",
+  "old": "        with lifecycle.ps_snapshot():  # M19 #2: one `ps -e` scan for the whole send\n            rc = messaging.send(",
+  "new": "        if True:\n            rc = messaging.send(",
+  "tests": [
+    "test/test_fr3.py::test_fr3_13_a_send_runs_inside_a_ps_snapshot"
+  ],
+  "note": "send runs in a ps scope.",
+  "after": ""
+}

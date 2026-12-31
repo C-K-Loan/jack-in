@@ -1,0 +1,13 @@
+{
+  "id": "hdl-10-token-not-compared",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "        if not hmac.compare_digest(\n",
+  "new": "        if False and not hmac.compare_digest(\n",
+  "tests": [
+    "test/test_headless.py::test_hd_21_every_failed_proof_is_one_refusal"
+  ],
+  "note": "REMOVAL: token not compared",
+  "after": "            token.encode(\"utf-8\", \"replace\"), want.encode(\"utf-8\", \"replace\")"
+}

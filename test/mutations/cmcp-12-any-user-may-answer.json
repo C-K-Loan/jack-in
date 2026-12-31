@@ -1,0 +1,13 @@
+{
+  "id": "cmcp-12-any-user-may-answer",
+  "unit": "CMCP",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "cred)[1] != dash:",
+  "new": "cred)[1] == -1:",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_10_only_the_dashs_user_gets_a_question"
+  ],
+  "note": "Another user's program answers the app in the place of the dash.",
+  "after": ""
+}

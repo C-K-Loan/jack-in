@@ -1,0 +1,13 @@
+{
+  "id": "chain-12-send-auto-resume-uses-the-stale-uuid",
+  "unit": "FORK-COMPACT",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    res = _resume_res(cfg, m, target)",
+  "new": "    res = Resolution(\n        name=target, mode=\"resume\", uuid=m[\"uuid\"], cwd=m.get(\"cwd\") or cfg.agent_root\n    )",
+  "tests": [
+    "test/test_chain.py::test_chain_21_send_auto_resume_resolves_forward_too"
+  ],
+  "note": "THE CALL SITE THE UNIT MISSED, restored: cct send of a dormant rolled session revives it on the PRE-ROLL file and reports success. Found in review, not by me - confining the persist rule to resolve.py quietly confined the resolve with it.",
+  "after": ""
+}

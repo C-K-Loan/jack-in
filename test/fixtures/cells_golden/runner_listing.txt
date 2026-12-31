@@ -1,0 +1,91 @@
+rc 0
+cct org: org acme-lab runner: container
+rc 0
+cct org: fleet vault runner: scope (default: the host, cgroup-bounded when CCT_CGROUP=on)
+rc 0
+CCT_RUNNER_CONTAINER: on
+acme-lab             container, net allowlist api.example.com:443
+plain                scope (default: the host, cgroup-bounded when CCT_CGROUP=on)
+rc 0
+CCT_RUNNER_CONTAINER: on
+acme-lab             container, net allowlist api.example.com:443
+rc 0
+{"flag": true, "orgs": [{"org": "acme-lab", "runner": "container", "net": {"mode": "allowlist", "allow": ["api.example.com:443"]}}, {"org": "plain", "runner": "scope"}], "profiles": [{"org": "acme-lab", "fleet": "", "runner": "container", "enabled": true, "user": "cct-org-acme-lab", "image": "cct-org-agent", "engines": ["opencode", "claude"], "secrets": ["claude_token", "fetch_addr", "fetch_done_dir", "mistral_key", "openrouter_key", "torrent_token"], "state": "/home/cct-org-acme-lab/state", "folder": "/home/user/Agent/acme-lab", "net": {"mode": "allowlist", "allow": ["api.example.com:443"]}, "cell": "acme-lab", "limits": {"mem_max": 9448928051, "pids": 4000}}, {"org": "acme-lab", "fleet": "kiln", "runner": "container", "enabled": true, "user": "cct-org-acme-lab--kiln", "image": "cct-org-agent", "engines": ["opencode", "claude"], "secrets": ["claude_token", "fetch_addr", "fetch_done_dir", "mistral_key", "openrouter_key", "torrent_token"], "state": "/home/cct-org-acme-lab--kiln/state", "folder": "/home/user/Agent/acme-lab/kiln", "net": {"mode": "full", "allow": ["127.0.0.1:18793"]}, "cell": "acme-lab--kiln", "limits": {"mem_max": 9448928051, "pids": 4000}}]}
+[
+ "container, net allowlist api.example.com:443",
+ "scope"
+]
+[
+ {
+  "cell": "acme-lab",
+  "enabled": true,
+  "engines": [
+   "opencode",
+   "claude"
+  ],
+  "fleet": "",
+  "folder": "/home/user/Agent/acme-lab",
+  "image": "cct-org-agent",
+  "limits": {
+   "mem_max": 9448928051,
+   "pids": 4000
+  },
+  "net": {
+   "allow": [
+    "api.example.com:443"
+   ],
+   "mode": "allowlist"
+  },
+  "org": "acme-lab",
+  "runner": "container",
+  "secrets": [
+   "claude_token",
+   "fetch_addr",
+   "fetch_done_dir",
+   "mistral_key",
+   "openrouter_key",
+   "torrent_token"
+  ],
+  "state": "/home/cct-org-acme-lab/state",
+  "user": "cct-org-acme-lab"
+ },
+ {
+  "cell": "acme-lab--kiln",
+  "enabled": true,
+  "engines": [
+   "opencode",
+   "claude"
+  ],
+  "fleet": "kiln",
+  "folder": "/home/user/Agent/acme-lab/kiln",
+  "image": "cct-org-agent",
+  "limits": {
+   "mem_max": 9448928051,
+   "pids": 4000
+  },
+  "net": {
+   "allow": [
+    "127.0.0.1:18793"
+   ],
+   "mode": "full"
+  },
+  "org": "acme-lab",
+  "runner": "container",
+  "secrets": [
+   "claude_token",
+   "fetch_addr",
+   "fetch_done_dir",
+   "mistral_key",
+   "openrouter_key",
+   "torrent_token"
+  ],
+  "state": "/home/cct-org-acme-lab--kiln/state",
+  "user": "cct-org-acme-lab--kiln"
+ }
+]
+rc 0
+cct org: org acme-lab runner: container
+--- stderr
+warning: CCT_RUNNER_CONTAINER is off here; spawns will be REFUSED until it is on
+rc 0
+cct org: org acme-lab runner: scope (default: the host, cgroup-bounded when CCT_CGROUP=on)

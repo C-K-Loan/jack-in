@@ -1,0 +1,44 @@
+# SYNTHETIC: made-up text. Replaces a real capture; only the geometry and the escape codes follow it.
+# claude, 120 columns, an image chip after typed text; never submitted.
+# cursor: x=19 y=37
+---- capture WITH escapes ----
+
+[38;5;174m ▐[48;5;16m▛███▜[49m▌[39m   [1mClaude Code[0m[39m[49m [38;5;246mv2.1.300[39m
+[38;5;174m▝▜[48;5;16m█████[49m▛▘[39m  [38;5;246mSample model · sample plan[39m
+[38;5;174m  ▘▘ ▝▝  [39m  [38;5;246m/tmp/x[39m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[38;5;246m                  from a live pane because each word was picked from a short neutral list the build step finished ands[39m
+[38;5;244m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[39m❯ see it [Image #1]
+[38;5;244m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[39m  [38;5;220m⏵⏵ auto mode on[38;5;246m (shift+tab to cycle)[39m

@@ -1,0 +1,13 @@
+{
+  "id": "pds-07-entered-failure-rc3",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/ptydraft.py",
+  "old": "\"ok\": not bool(error) or bool(self.saved.get(\"entered\")),",
+  "new": "\"ok\": not bool(error),",
+  "after": "",
+  "tests": [
+    "test/test_pds.py::test_pds_10_empty_draft_still_holds_the_input_stream_and_partial_send_is_uncertain"
+  ],
+  "note": "After a possible Enter, an incomplete transaction cannot invite a duplicate with rc3."
+}

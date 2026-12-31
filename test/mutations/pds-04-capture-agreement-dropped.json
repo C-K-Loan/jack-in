@@ -1,0 +1,13 @@
+{
+  "id": "pds-04-capture-agreement-dropped",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/ptydraft.py",
+  "old": "            or not same_text(current, text)\n",
+  "new": "            or False\n",
+  "after": "            or \"[pasted text\" in text.lower()",
+  "tests": [
+    "test/test_pds.py::test_pds_03_unverifiable_capture_never_clears_or_sends"
+  ],
+  "note": "The screen must verify the exact tracked bytes before clearing."
+}

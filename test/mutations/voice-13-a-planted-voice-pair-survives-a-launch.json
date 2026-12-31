@@ -1,0 +1,13 @@
+{
+  "id": "voice-13-a-planted-voice-pair-survives-a-launch",
+  "unit": "VOICE",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "\"CCT_SEND_ID\", *_VOICE_ENV)",
+  "new": "\"CCT_SEND_ID\")",
+  "tests": [
+    "test/test_sendid_leak.py::test_sid_06_a_launch_strips_the_voice_pair_from_the_tmux_global_env"
+  ],
+  "note": "A server that already holds the pair must not hand it to a new agent.",
+  "after": ""
+}

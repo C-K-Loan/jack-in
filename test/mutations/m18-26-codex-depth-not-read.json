@@ -1,0 +1,13 @@
+{
+  "id": "m18-26-codex-depth-not-read",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/peek.py",
+  "old": "        return len(engines.codex_queued_rows(pane))",
+  "new": "        return None",
+  "tests": [
+    "test/test_qdp.py::test_qdp_06_peek_helper_is_none_for_engines_with_no_detectable_queue"
+  ],
+  "note": "codex depth comes from the pane block.",
+  "after": ""
+}

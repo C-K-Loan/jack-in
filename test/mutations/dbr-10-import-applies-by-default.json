@@ -1,0 +1,13 @@
+{
+  "id": "dbr-10-import-applies-by-default",
+  "unit": "DBR",
+  "kind": "widening",
+  "file": "cct/dbreports.py",
+  "old": "    if \"--apply\" not in opts:",
+  "new": "    if \"--dry-run\" in opts:",
+  "tests": [
+    "test/test_dbreports.py::test_dbr_03_import_preview_unknown_keys_and_verbatim_atomic_batch"
+  ],
+  "note": "Import defaults to preview; only explicit --apply can mutate the primary.",
+  "after": ""
+}

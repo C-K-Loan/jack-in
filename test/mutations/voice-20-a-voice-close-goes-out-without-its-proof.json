@@ -1,0 +1,13 @@
+{
+  "id": "voice-20-a-voice-close-goes-out-without-its-proof",
+  "unit": "VOICE",
+  "kind": "removal",
+  "file": "cct/mcp.py",
+  "old": "argv[:2] in ([\"inbox\", \"post\"], [\"inbox\", \"done\"])",
+  "new": "argv[:2] == [\"inbox\", \"post\"]",
+  "tests": [
+    "test/test_mcp.py::test_mcp_38_a_real_voice_server_closes_an_item_as_the_human"
+  ],
+  "note": "The human's own front end is then refused its own close.",
+  "after": ""
+}

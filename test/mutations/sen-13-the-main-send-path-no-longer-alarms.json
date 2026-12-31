@@ -1,0 +1,13 @@
+{
+  "id": "sen-13-the-main-send-path-no-longer-alarms",
+  "unit": "SEN",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    alerts.note_unknown_sender(\n        cfg, world, target=target, text=msg, sender=sender, provenance=prov, kind=kind\n    )\n",
+  "new": "",
+  "tests": [
+    "test/test_sen.py::test_sen_11_every_delivery_site_alarms"
+  ],
+  "note": "KIND=removal: the hook leaves the main local send path, which is the path the triggering incident used. Armed separately from the other two sites because the three are independent call sites and a refactor can drop any one of them silently.",
+  "after": "    attrib = ("
+}

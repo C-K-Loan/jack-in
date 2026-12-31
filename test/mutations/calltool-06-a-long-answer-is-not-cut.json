@@ -1,0 +1,13 @@
+{
+  "id": "calltool-06-a-long-answer-is-not-cut",
+  "unit": "CALLTOOL",
+  "kind": "removal",
+  "file": "plugins/calls/tools.py",
+  "old": "while len(_dump(answer)) > ANSWER_MAX:",
+  "new": "while False:",
+  "tests": [
+    "test/test_calls_tools.py::test_a_long_answer_is_cut_and_says_so"
+  ],
+  "note": "One answer can fill the app with agent text.",
+  "after": ""
+}

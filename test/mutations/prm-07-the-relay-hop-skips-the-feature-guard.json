@@ -1,0 +1,13 @@
+{
+  "id": "prm-07-the-relay-hop-skips-the-feature-guard",
+  "unit": "PRM",
+  "kind": "removal",
+  "file": "cct/remote.py",
+  "old": "        f\"if cct --version --json 2>/dev/null | grep -q '\\\"{feature}\\\"'; then {line}; \"",
+  "new": "        f\"if true; then {line}; \"",
+  "tests": [
+    "test/test_prm.py::test_prm_44_a_remote_answer_is_one_guarded_hop"
+  ],
+  "note": "An old peer must be refused: an unknown `answer` word on an old cct would spawn a session.",
+  "after": ""
+}

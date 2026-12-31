@@ -1,0 +1,13 @@
+{
+ "id": "callpress-07-no-check-after-the-move",
+ "unit": "CALLPRESS",
+ "kind": "removal",
+ "file": "etc/calls/cct-call-press",
+ "old": "            raise Refused(\"the app's window moved\")",
+ "new": "            pass",
+ "tests": [
+  "test/test_call_press.py::test_what_changes_under_the_pointer_is_not_clicked"
+ ],
+ "note": "A window that moved between the look and the click would be clicked.",
+ "after": ""
+}

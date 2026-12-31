@@ -1,0 +1,13 @@
+{
+  "id": "clu-15-pty-is-not-a-shaping-flag",
+  "unit": "CLU",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "    \"pty\",  # #112 PR-2: a supervised launch is an intent to create, never a route to a peer\n",
+  "new": "",
+  "tests": [
+    "test/test_clu.py::test_clu_13_every_spawn_shaping_field_turns_routing_off"
+  ],
+  "note": "A SpawnArgs field outside _SPAWN_SHAPING lets `cct <name> --pty` route to a peer host's session instead of creating. CLU-13 diffs the dataclass against the list and names the unclassified field.",
+  "after": "    \"ttl\",  # cct-ident: `cct <name> --ttl 2h` creates a time-boxed agent, never routes to a peer"
+}

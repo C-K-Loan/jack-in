@@ -1,0 +1,14 @@
+{
+  "id": "hbi-06-the-tombstone-clobbers-any-row",
+  "kind": "removal",
+  "file": "cct/heartbeat.py",
+  "old": "    if not _row_is_ours(base, pid, token):\n        return  # someone else's row (or none): never clobber what we do not own",
+  "new": "    if False:  # mutant: any row may be tombstoned\n        return",
+  "tests": [
+    "test/test_hb.py::test_hb_24_a_tombstone_is_written_only_over_its_own_row",
+    "test/test_hb.py::test_hb_12_status_arms_in_process"
+  ],
+  "note": "DEFECT 2, independent of the race (reachable from the UNMANAGED double-beat cct accepts on purpose): the survivor reaches its own end_ts and stamps expired_at over the REPLACEMENT's live row, dropping pid and token. Demonstrated end to end by the reviewer: --list read 'exprd ... pid=-' while that beater kicked, --stop printed success, unlinked the row, and left it running with no record anywhere. hb_12 catches the same deletion from the other side (a tombstone minted over NO row), which is the inverse assertion it now carries.",
+  "unit": "HBI",
+  "after": ""
+}

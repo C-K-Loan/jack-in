@@ -1,0 +1,13 @@
+{
+  "id": "pud-29-the-callers-row-makes-a-store-readable",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/opencodeid.py",
+  "old": "            or privacy.is_private(cfg, str(m.get(\"tmux_name\") or \"\"))  # by every view of the host\n",
+  "new": "",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_49_the_callers_mappings_hide_no_private_opencode_neighbour"
+  ],
+  "note": "A planted fleet would open a private agent's session.",
+  "after": "        )"
+}

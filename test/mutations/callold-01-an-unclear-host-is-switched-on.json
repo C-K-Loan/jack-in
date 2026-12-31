@@ -1,0 +1,13 @@
+{
+  "id": "callold-01-an-unclear-host-is-switched-on",
+  "unit": "CALLOLD",
+  "kind": "widening",
+  "file": "plugins/calls/oldhost.py",
+  "old": "    return uids is None or uids[0] != uids[1]",
+  "new": "    return uids is not None and uids[0] != uids[1]",
+  "tests": [
+    "test/test_calls_oldhost.py::test_when_it_is_not_clear_the_held_switch_counts"
+  ],
+  "note": "A missing or odd folder ignores the held switch.",
+  "after": ""
+}

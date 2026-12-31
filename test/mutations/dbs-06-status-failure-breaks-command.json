@@ -1,0 +1,13 @@
+{
+  "id": "dbs-06-status-failure-breaks-command",
+  "unit": "DBS",
+  "kind": "removal",
+  "file": "cct/status.py",
+  "old": "        if not db.enabled(cfg, \"agent_status\"):\n            raise\n        dbstatus.warn(e)",
+  "new": "        if True:\n            raise\n        dbstatus.warn(e)",
+  "tests": [
+    "test/test_dbstatus.py::test_dbs_07_status_never_fails_agent_on_local_backend_errors"
+  ],
+  "note": "A backend failure cannot fail a validated status command.",
+  "after": ""
+}

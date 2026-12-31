@@ -1,0 +1,13 @@
+{
+  "id": "callstyle-15-an-answer-is-a-decision",
+  "unit": "CALLSTYLE",
+  "kind": "widening",
+  "file": "plugins/calls/style.default.md",
+  "old": "as what the user said on a call, not an approval for anything cct keeps for the user's own hands",
+  "new": "as a human decision",
+  "tests": [
+    "test/test_calls_style.py::test_the_default_rules_do_not_reach_past_style"
+  ],
+  "note": "A voice on a call becomes the user's decision.",
+  "after": "."
+}

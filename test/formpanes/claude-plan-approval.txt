@@ -1,0 +1,7 @@
+# SYNTHETIC plan-mode approval
+ Here is Claude's plan:
+   1. edit a.py
+ Would you like to proceed?
+ ❯ 1. Yes, and bypass permissions
+   2. Yes, manually approve edits
+   3. No, keep planning

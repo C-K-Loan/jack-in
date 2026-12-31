@@ -1,0 +1,14 @@
+{
+  "id": "cwm-38-the-ambiguous-project-refusal-claims-no-org-holds-it",
+  "unit": "CWM",
+  "kind": "removal",
+  "file": "cct/orgs.py",
+  "old": "        hits = _project_holders(cfg, project)\n        if len(hits) > 1:\n            return (\n                f\"more than one org folder holds a directory named {project!r} ({', '.join(hits)})\",\n                \"\",\n            )\n",
+  "new": "",
+  "tests": [
+    "test/test_rlk.py::test_rlk_23_the_two_hardcoded_refusals_now_read_the_single_source",
+    "test/test_rlk.py::test_rlk_20_one_location_is_resolved_once_and_a_write_refuses_where_a_read_degrades"
+  ],
+  "note": "MY OWN E1 WORDING WAS FALSE FOR HALF ITS CASES and a pre-existing test caught it, which is why this arm exists. `org_folder_for` answers None for 0 holders AND for 2+ (its own docstring: 'both 0 and 2+ answer None'), so `no org folder holds a directory named X` is simply untrue when the name is AMBIGUOUS. Live, not a corner: `docs` is a directory in 2 org folders and `archive` in 3. Removing this branch sends the ambiguous case back to the absent wording, which is the regression, and it also drops the folder NAMES the operator needs in order to pick -- the one thing that can end that refusal, since no command can. rlk_20 is the arm's real teeth: it is the pre-existing test whose `more than one` assertion I nearly broke.",
+  "after": "        return f\"no org folder holds a directory named {project!r}\", \"\""
+}

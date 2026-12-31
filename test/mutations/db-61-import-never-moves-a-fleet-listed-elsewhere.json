@@ -1,0 +1,13 @@
+{
+  "id": "db-61-import-never-moves-a-fleet-listed-elsewhere",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "            if have_org is None:\n                self.op(\"add-fleet\", org=org, fleet=fleet)\n            elif have_org.casefold() != org.casefold():\n                self.op(\"move-fleet\", org=org, fleet=fleet)",
+  "new": "            if have_org is None:\n                self.op(\"add-fleet\", org=org, fleet=fleet)\n            elif False:\n                self.op(\"move-fleet\", org=org, fleet=fleet)",
+  "tests": [
+    "test/test_db.py::test_db_09_import_dry_run_warns_and_writes_nothing_and_replace_is_opt_in"
+  ],
+  "note": "A fleet the file lists under a different org than the one it is in is MOVED there (one move-fleet op), never silently left.",
+  "after": ""
+}

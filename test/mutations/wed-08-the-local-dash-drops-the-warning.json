@@ -1,0 +1,13 @@
+{
+  "id": "wed-08-the-local-dash-drops-the-warning",
+  "unit": "WED",
+  "kind": "removal",
+  "file": "dash/app.py",
+  "old": "            row[\"flags\"].extend(STATE.get(name, {}).get(\"warnings\", []))",
+  "new": "            pass",
+  "tests": [
+    "test/test_wedge.py::test_wed_06_dash_warning_surfaces"
+  ],
+  "note": "The named regression must detect this weakened WEDGED observation or public warning.",
+  "after": ""
+}

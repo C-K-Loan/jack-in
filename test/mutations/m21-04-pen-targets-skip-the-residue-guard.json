@@ -1,0 +1,14 @@
+{
+  "id": "m21-04-pen-targets-skip-the-residue-guard",
+  "unit": "M21",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "            _pty_residue(cfg, world, name, sock, engine_name, text)",
+  "new": "            pass",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_pty_inject_refuses_or_recovers_residue_like_the_keystroke_path",
+    "test/test_pts.py::test_pts_21_popped_text_in_a_penned_box_is_recovered_whatever_the_gap"
+  ],
+  "note": "the pen path must apply the same residue guard as the keystroke path.",
+  "after": ""
+}

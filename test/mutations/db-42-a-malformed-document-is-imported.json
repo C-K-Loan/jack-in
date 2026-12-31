@@ -1,0 +1,13 @@
+{
+  "id": "db-42-a-malformed-document-is-imported",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if not isinstance(doc, dict) or doc.get(\"v\") != 1 or not isinstance(doc.get(\"orgs\"), list):\n        raise usage('cct org import: not a v1 orgs document",
+  "new": "    if False:\n        raise usage('cct org import: not a v1 orgs document",
+  "tests": [
+    "test/test_db.py::test_db_09_import_dry_run_warns_and_writes_nothing_and_replace_is_opt_in"
+  ],
+  "note": "A document that is not {v: 1, orgs: [...]} is a usage refusal naming the shape, never a KeyError.",
+  "after": " ({\"v\": 1, \"orgs\": [...]})')"
+}

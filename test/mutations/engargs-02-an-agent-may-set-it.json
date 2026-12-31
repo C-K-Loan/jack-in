@@ -1,0 +1,13 @@
+{
+ "id": "engargs-02-an-agent-may-set-it",
+ "unit": "ENGARGS",
+ "kind": "widening",
+ "file": "cct/engineargs.py",
+ "old": "why = f\"only the human may set engine flags ({who})\" if who else _unfit(cfg, engine, fleet, cwd)",
+ "new": "why = _unfit(cfg, engine, fleet, cwd)",
+ "tests": [
+  "test/test_engineargs.py::test_ea_02_an_agent_can_neither_set_nor_clear_it"
+ ],
+ "note": "An agent opens itself to input from outside cct.",
+ "after": ""
+}

@@ -1,0 +1,17 @@
+{
+  "id": "cwm-33-the-preflight-skips-the-moved-tree-question",
+  "unit": "CWM",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "hunks": [
+    {
+      "old": "    _refuse_gone_cwd(recorded or cfg.agent_root)\n",
+      "new": "",
+      "after": "    cwd = _usable_cwd("
+    }
+  ],
+  "tests": [
+    "test/test_cwm.py::test_cwm_35_a_restart_asks_the_cwd_questions_before_it_kills_anything"
+  ],
+  "note": "KIND=removal: the two cwd questions have different repairs and the ORDER is what keeps them apart. Without this one a moved tree reaches the locked-root gate, which answers for it: the message stops naming `cct relocate <old> <new>` and either substitutes an org folder for a session whose files are somewhere else, or refuses with the wrong command and a different exit code."
+}

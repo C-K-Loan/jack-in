@@ -1,0 +1,13 @@
+{
+  "id": "spn-19-effort-is-silently-dropped-by-engines-that-cannot-honour-it",
+  "unit": "SPN",
+  "kind": "removal",
+  "file": "cct/engines.py",
+  "old": "        if effort and not self.supports_effort:\n            raise usage(\n                f\"cct: --effort is not supported by the {self.name} engine (no reasoning-effort \"\n                f\"concept); drop the flag, or spawn with --engine codex\"\n            )\n",
+  "new": "        return\n",
+  "after": "",
+  "tests": [
+    "test/test_spn.py::test_spn_19_effort_is_validated_refused_and_replayed"
+  ],
+  "note": "KIND=removal: the capability refusal goes and --effort becomes a no-op on every engine without a reasoning-effort concept. Nothing errors, nothing warns, and the spawn succeeds -- so the operator believes they changed how the model thinks while the argv is byte-identical to a spawn without the flag. That is the exact silent-drop class SND-24 is about, and it is worse here than for most flags because the effect is invisible rather than merely absent. The real version of this mutant already happened: my first cut put the check inside resume_argv's CODEX branch, so engines that cannot honour effort never reached it, and the test is what found it."
+}

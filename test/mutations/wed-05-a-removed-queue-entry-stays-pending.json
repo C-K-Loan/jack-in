@@ -1,0 +1,13 @@
+{
+  "id": "wed-05-a-removed-queue-entry-stays-pending",
+  "unit": "WED",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "        pending.pop(content, None)",
+  "new": "        pending.get(content)",
+  "tests": [
+    "test/test_wedge.py::test_wed_03_queue_lifecycle_and_incremental_reader"
+  ],
+  "note": "The named regression must detect this weakened WEDGED observation or public warning.",
+  "after": ""
+}

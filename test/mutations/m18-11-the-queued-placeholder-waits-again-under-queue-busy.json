@@ -1,0 +1,13 @@
+{
+  "id": "m18-11-the-queued-placeholder-waits-again-under-queue-busy",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "if queued and (skip_wait or queue_busy):",
+  "new": "if queued and skip_wait:",
+  "tests": [
+    "test/test_bfq.py::test_bfq_06_the_queued_placeholder_is_queued_into_not_waited_out"
+  ],
+  "note": "Under queue_busy the engine's queued-messages hint is waited out again: a busy target takes 11-70 s again.",
+  "after": ""
+}

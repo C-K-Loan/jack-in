@@ -1,0 +1,13 @@
+{
+  "id": "dpr-01-the-refusal-quotes-the-draft-again",
+  "unit": "DPR",
+  "kind": "removal",
+  "file": "cct/ptydraft.py",
+  "old": "        f\"pty compose: {probe.get('human_pending', '?')} byte(s), \"\n",
+  "new": "        f\"pty compose: {probe.get('human_pending', '?')} byte(s) {probe.get('human_hex')}, \"\n",
+  "tests": [
+    "test/test_draft_privacy.py::test_dpr_01_a_typed_token_reaches_no_log_bus_or_next_sender"
+  ],
+  "note": "Privacy: the refusal text reaches the bus, errors.jsonl and the next sender's stderr.",
+  "after": "        f\"exact={bool(probe.get('human_exact'))}, \""
+}

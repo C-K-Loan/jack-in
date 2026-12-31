@@ -1,0 +1,13 @@
+{
+  "id": "ckg-12-a-loop-is-read-once",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "and not frame.again:",
+  "new": "and False:",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "a cd at the end of a loop body moves the next pass into the checkout"
+}

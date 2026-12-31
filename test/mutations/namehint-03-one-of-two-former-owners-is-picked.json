@@ -1,0 +1,13 @@
+{
+  "id": "namehint-03-one-of-two-former-owners-is-picked",
+  "kind": "widening",
+  "file": "cct/namehint.py",
+  "old": "    if len(owners) != 1 or ",
+  "new": "    if not owners or ",
+  "tests": [
+    "test/test_namehint.py::test_two_former_owners_name_nobody"
+  ],
+  "note": "Two agents were both `a`: naming one sends the caller to the wrong one.",
+  "unit": "NAMEHINT",
+  "after": "privacy.hidden(cfg, (owners[0],)):"
+}

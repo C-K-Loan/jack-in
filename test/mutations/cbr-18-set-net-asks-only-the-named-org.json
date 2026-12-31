@@ -1,0 +1,13 @@
+{
+  "id": "cbr-18-set-net-asks-only-the-named-org",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "        for o in isolation.scope_orgs(cfg, org, fleet, \"set-net\"):\n",
+  "new": "        for o in [org]:\n",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_04b_set_net_asks_under_every_org_the_fleet_can_be_in"
+  ],
+  "note": "The row is stored by fleet name and is live at once.",
+  "after": "            cellbrowser.check_other(cfg, o, fleet, \"set-net\", new, net=new)"
+}

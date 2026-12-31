@@ -1,0 +1,164 @@
+{
+ "budget_file": {
+  "day": "<DATE>",
+  "down": 200,
+  "up": 60
+ },
+ "decisions": [
+  [
+   0,
+   "",
+   0
+  ],
+  [
+   0,
+   "",
+   0
+  ],
+  [
+   503,
+   "conns: 2 tunnels are open already",
+   0
+  ],
+  [
+   429,
+   "hostrate: more than 2/min for example.com (retry in 30s)",
+   30
+  ],
+  [
+   0,
+   "",
+   0
+  ],
+  [
+   429,
+   "rate: more than 3/min for the cell (retry in 20s)",
+   20
+  ],
+  [
+   "",
+   "up: daily budget of 50 bytes crossed; resets 00:00 UTC",
+   "down: daily budget of 100 bytes crossed; resets 00:00 UTC",
+   ""
+  ],
+  [
+   429,
+   "down: daily budget used up (200/100 bytes); resets 00:00 UTC",
+   82800
+  ]
+ ],
+ "names": [
+  "a.example.com:1",
+  "example.com",
+  "bbc.co.uk",
+  "192.0.2.9",
+  "one"
+ ],
+ "records": [
+  {
+   "agent": "cell",
+   "bytes_down": 0,
+   "bytes_up": 0,
+   "cell": "cell",
+   "host": "a.example.com",
+   "ip": "",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 443,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "ALLOW",
+   "why": ""
+  },
+  {
+   "agent": "cell",
+   "bytes_down": 0,
+   "bytes_up": 0,
+   "cell": "cell",
+   "host": "x.example.com",
+   "ip": "",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 443,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "DENY",
+   "why": "hostrate: more than 2/min for example.com (retry in 30s)"
+  },
+  {
+   "agent": "cell",
+   "bytes_down": 0,
+   "bytes_up": 0,
+   "cell": "cell",
+   "host": "d.example.org",
+   "ip": "",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 443,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "ALLOW",
+   "why": ""
+  },
+  {
+   "agent": "cell",
+   "bytes_down": 0,
+   "bytes_up": 0,
+   "cell": "cell",
+   "host": "e.example.net",
+   "ip": "",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 443,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "DENY",
+   "why": "rate: more than 3/min for the cell (retry in 20s)"
+  },
+  {
+   "agent": "cell",
+   "bytes_down": 200,
+   "bytes_up": 60,
+   "cell": "cell",
+   "host": "f.example.com",
+   "ip": "",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 443,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "CUT",
+   "why": "down: daily budget of 100 bytes crossed; resets 00:00 UTC"
+  },
+  {
+   "agent": "cell",
+   "bytes_down": 0,
+   "bytes_up": 0,
+   "cell": "cell",
+   "host": "b.example.com",
+   "ip": "",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 443,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "ALLOW",
+   "why": ""
+  },
+  {
+   "agent": "cell",
+   "bytes_down": 0,
+   "bytes_up": 0,
+   "cell": "cell",
+   "host": "g.example.com",
+   "ip": "",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 443,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "DENY",
+   "why": "down: daily budget used up (200/100 bytes); resets 00:00 UTC"
+  }
+ ]
+}

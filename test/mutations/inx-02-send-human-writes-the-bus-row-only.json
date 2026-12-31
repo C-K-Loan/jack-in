@@ -1,0 +1,13 @@
+{
+  "id": "inx-02-send-human-writes-the-bus-row-only",
+  "unit": "INX",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    rec = items.post(\n        cfg, world, \"fyi\", msg,\n        sender=real or sender, claimed=claimed, high=high, clip=True,\n    )  # fmt: skip\n    print(f\"cct: inbox item {rec['id']} posted\", file=sys.stderr)\n",
+  "new": "    print(\"cct: inbox item fyi-000000 posted\", file=sys.stderr)  # mutant: no item\n",
+  "tests": [
+    "test/test_inx.py::test_inx_05_send_human_posts_an_fyi_item_under_the_resolved_sender_and_nothing_else"
+  ],
+  "note": "With the notify hook and the relay gone, the typed item is the ONLY thing a human sees of a send-human; a bus row alone is the invisibility the unit replaces. INX-05 reads the items store, not stderr.",
+  "after": "    print(f\"cct: dm logged to '{channel}'\", file=sys.stderr)"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callstyle-10-read-unmasked",
+  "unit": "CALLSTYLE",
+  "kind": "widening",
+  "file": "plugins/calls/style.py",
+  "old": "return {**got, \"style\": self.mask(got[\"style\"])}",
+  "new": "return got",
+  "tests": [
+    "test/test_calls_style.py::test_a_key_another_program_wrote_is_masked_when_read"
+  ],
+  "note": "A key another program wrote reaches the app.",
+  "after": "  # others can write the file too"
+}

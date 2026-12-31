@@ -1,0 +1,14 @@
+{
+  "id": "db-07-an-unknown-org-is-created-as-a-side-effect",
+  "unit": "DB-122",
+  "kind": "widening",
+  "file": "cct/db.py",
+  "old": "    row = _org_row(con, org)\n    if row is None:\n        raise RefusedError(\n            f\"no org {org!r} \u2014 create it first",
+  "new": "    row = _org_row(con, org)\n    if row is None:\n        return org  # mutant: the auto-create\n    if False:\n        raise RefusedError(\n            f\"no org {org!r} \u2014 create it first",
+  "tests": [
+    "test/test_db.py::test_db_06_an_op_id_is_applied_once_and_found_forever_after",
+    "test/test_db.py::test_db_28_register_org_refuses_an_unknown_org_before_and_after_the_roster"
+  ],
+  "note": "R6: an org is never created as a side effect \u2014 that is how 'Web-App' and 'Web-App' both came to exist. The DDL belt still refuses the orphan row, but with a constraint text instead of the one naming `cct org add`.",
+  "after": " with `cct org add {org!r}` (an org is never \""
+}

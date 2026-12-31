@@ -1,0 +1,13 @@
+{
+  "id": "ckg-25-fetch-may-move-the-head-branch",
+  "unit": "CKG",
+  "kind": "widening",
+  "file": "cct/checkoutguard.py",
+  "old": "not any(map(_MOVES_HEAD.fullmatch, args))",
+  "new": "bool(args) or True",
+  "after": ",",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_every_other_verb_or_form_is_a_write"
+  ],
+  "note": "fetch --update-head-ok moves the branch the live checkout is on"
+}

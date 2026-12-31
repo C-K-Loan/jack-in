@@ -1,0 +1,13 @@
+{
+  "id": "cm-04-the-roster-row-keeps-the-old-fleet-for-good",
+  "unit": "CM",
+  "kind": "removal",
+  "file": "cct/rename.py",
+  "old": "tmux=new, fleet=fleet)",
+  "new": "tmux=new)",
+  "tests": [
+    "test/test_calls_adopt.py::test_a_stop_before_the_roster_row_is_written_leaves_it_whole"
+  ],
+  "note": "The roster row gets its new name and fleet in one write, so a stop before the last step cannot leave the old fleet behind (rev-sec FIX 4.4).",
+  "after": "  # in one write: no row is left half moved"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callsadopt-01-an-agent-registers",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/adopt.py",
+  "old": "    if who:\n        _audit",
+  "new": "    if False:\n        _audit",
+  "tests": [
+    "test/test_calls_adopt.py::test_an_agent_is_refused_and_nothing_changes"
+  ],
+  "note": "An agent could take the call master's name and fleet.",
+  "after": "(cfg, name, who, \"refused\", {})"
+}

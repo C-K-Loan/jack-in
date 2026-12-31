@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-13-a-public-server-is-asked",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/smokepeer.py",
+  "old": "lib[\"RTCConfiguration\"](iceServers=[])",
+  "new": "lib[\"RTCConfiguration\"]()",
+  "tests": [
+    "test/test_calls_smokepeer.py::test_a_call"
+  ],
+  "note": "The caller asks a public STUN server.",
+  "after": ")  # none: else a public one"
+}

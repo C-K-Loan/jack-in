@@ -1,0 +1,13 @@
+{
+  "id": "callclick-23-a-hang-up-forgets-the-start",
+  "unit": "CALLCLICK",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into",
+  "old": "            self.no_voice = H.pressed(self.start)[\"app\"] == \"refused\"\n",
+  "new": "            H.pressed(self.start)\n",
+  "after": "            self.starting = False",
+  "tests": [
+    "test/test_call_into.py::test_a_hang_up_during_a_refused_start_presses_no_end"
+  ],
+  "note": "the end press would hit the human's own call."
+}

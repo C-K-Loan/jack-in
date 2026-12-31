@@ -1,0 +1,13 @@
+{
+  "id": "fhf-05-rollback-knob-ignored",
+  "kind": "removal",
+  "file": "cct/branch.py",
+  "old": "    if (cfg.env.get(\"CCT_FORK_FULL_HISTORY\") or \"\").strip().lower() == \"off\":\n        return _declined_here(\"CCT_FORK_FULL_HISTORY=off\")  # rollback: the legacy path stays whole\n",
+  "new": "",
+  "tests": [
+    "test/test_fhf.py::test_fhf_08_declines_for_a_different_cwd_and_for_the_rollback_knob"
+  ],
+  "note": "The knob is the whole rollback story for a deep behaviour change in a user-facing verb while one acceptance criterion is still unmeasured (whether a full copy of a COMPACTED parent reconstructs the parent's context or replays the file). Without it a field surprise costs a revert and a redeploy instead of an env var. RE-ANCHORED 2026-10-11 (FHF-FIXES): same condition, decline now named.",
+  "after": "    if bcwd != (m.get(\"cwd\") or \"\"):",
+  "unit": "FULL-HISTORY"
+}

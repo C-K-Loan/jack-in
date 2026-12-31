@@ -1,0 +1,13 @@
+{
+  "id": "callnative-22-an-open-end-is-called-not-delivered",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/native.py",
+  "old": "fails = code in NOT_SENT",
+  "new": "fails = code not in SENT",
+  "tests": [
+    "test/test_calls_native.py::test_only_an_undelivered_request_may_be_sent_again"
+  ],
+  "note": "A message that may have arrived goes out twice.",
+  "after": ""
+}

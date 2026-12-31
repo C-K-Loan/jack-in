@@ -1,0 +1,13 @@
+{
+  "id": "drf-11-a-second-recovery-overwrites-the-first",
+  "unit": "DRF",
+  "kind": "removal",
+  "file": "cct/drafts.py",
+  "old": "    path = base + \".json\"\n    n = 1\n    while os.path.exists(path):\n        n += 1\n        path = f\"{base}-{n}.json\"\n    return path\n",
+  "new": "    return base + \".json\"  # mutant: same second, same file\n",
+  "tests": [
+    "test/test_drf.py::test_drf_11_a_second_recovery_never_overwrites_the_first"
+  ],
+  "note": "Two recoveries inside one second (a retry loop) land on one path and the first draft is gone, the loss #18 names. DRF-11 freezes the clock and expects both files.",
+  "after": ""
+}

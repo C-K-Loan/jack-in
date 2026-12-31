@@ -1,0 +1,13 @@
+{
+  "id": "brc-05-the-bus-row-loses-its-typing-time",
+  "unit": "BRC",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "        msg,\n        party=real,\n        target_state=target_state,\n        typed_ts=typed_ts,",
+  "new": "        msg,\n        party=real,\n        target_state=target_state,",
+  "after": "",
+  "tests": [
+    "test/test_brc.py::test_brc_02_distinct_panes_do_not_pay_each_others_gap"
+  ],
+  "note": "KIND=removal: the success row stops carrying typed_ts, so the only TYPING-time stamp on the bus is gone and test_brc_02 has nothing to measure injection spacing on. It would fall back to `ts`, a COMPLETION time whose spread carries each send's verify duration and can be NEGATIVE -- which is the original defect (`assert 1.0 >= 2` on untouched code, ~33% in a small-suite lane). The arm is deterministic where the defect was not: the field is simply absent. (#99 PR-2 renamed and INVERTED BRC-02 -- distinct panes no longer pay each other's gap -- but it still reads every row's typed_ts and bounds it, so it stays this arm's pin.)"
+}

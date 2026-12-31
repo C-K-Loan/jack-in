@@ -1,0 +1,13 @@
+{
+  "id": "callmem-02-the-open-promises-grow-without-a-cap",
+  "unit": "CALLMEM",
+  "kind": "removal",
+  "file": "plugins/calls/memory.py",
+  "old": "            \"open_promises\": pending[-OPEN_SHOWN:],",
+  "new": "            \"open_promises\": pending,",
+  "tests": [
+    "test/test_calls_memory.py::test_the_bundle_is_capped_whatever_the_history_is"
+  ],
+  "note": "The start bundle shows at most OPEN_SHOWN promises.",
+  "after": ""
+}

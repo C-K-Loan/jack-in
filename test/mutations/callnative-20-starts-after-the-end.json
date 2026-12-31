@@ -1,0 +1,13 @@
+{
+  "id": "callnative-20-starts-after-the-end",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/native.py",
+  "old": "if over():  # it may",
+  "new": "if False:  # it may",
+  "tests": [
+    "test/test_calls_native.py::test_a_call_that_ends_during_the_first_check_starts_nothing"
+  ],
+  "note": "A command starts after a hang-up that came while the caller was checked.",
+  "after": " have ended while the caller was checked: then nothing starts"
+}

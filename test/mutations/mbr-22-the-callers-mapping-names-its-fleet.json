@@ -1,0 +1,13 @@
+{
+  "id": "mbr-22-the-callers-mapping-names-its-fleet",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    return privacy.proven_fleet(cfg)\n",
+  "new": "    m = mapping.load_listing(cfg, privacy.proven_caller(cfg))\n    return str((m or {}).get(\"fleet\") or \"\")\n",
+  "tests": [
+    "test/test_membership.py::test_mbr_36_the_callers_own_mappings_make_nobody_a_member"
+  ],
+  "note": "A proven outsider with a CCT_MAP_DIR of its own would open the private fleet.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "prv-08-remote-attach-drops-the-explicit-mode",
+  "unit": "PRV",
+  "kind": "removal",
+  "file": "cct/remote.py",
+  "old": "        args.append(\"--pty\" if pty else \"--no-pty\")",
+  "new": "        pass",
+  "tests": [
+    "test/test_prv.py::test_prv_06_remote_attach_forwards_explicit_overrides"
+  ],
+  "note": "The real remote command must carry either explicit override to the peer.",
+  "after": ""
+}

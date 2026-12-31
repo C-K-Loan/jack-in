@@ -1,0 +1,41 @@
+# REAL capture: pi 1.6.0 on a test host, 120x40 tmux pane, loopback fake model, 2026-12-08 (busy). Paths anonymised.
+
+ ▀▀█  v1.6.0
+ █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+ Press ctrl+o to show full startup help and loaded resources.
+
+ Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+
+
+ ripgrep not found. Downloading...
+ ripgrep installed to /SCRATCH/home/.pi/agent/bin/rg
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Update Available
+ New version 1.8.0 is available. Run pi update
+ Changelog: https://pi.dev/changelog
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+ say hello please
+
+
+ fake reply
+
+
+
+
+
+
+
+
+
+
+
+
+
+── ⠧ Working ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+/SCRATCH/ws
+1.0%/128k (auto)                                                                                              fake-model

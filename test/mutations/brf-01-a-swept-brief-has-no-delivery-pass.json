@@ -1,0 +1,13 @@
+{
+  "id": "brf-01-a-swept-brief-has-no-delivery-pass",
+  "kind": "removal",
+  "file": "cct/rename.py",
+  "old": "        if pending_brief(cfg, m, new):\n            _defer_rename(cfg, new)\n        else:",
+  "new": "        if False:  # mutant: the swept brief is left for nobody to deliver\n            _defer_rename(cfg, new)\n        else:",
+  "tests": [
+    "test/test_nam.py::test_nam_20_a_brief_pending_at_rename_time_is_delivered_not_stranded"
+  ],
+  "note": "THE DATA-LOSS HALF. pending_brief has exactly ONE caller in the product (the rename-when-ready titler), so a brief the sweep moves under the new name has no delivery pass at all: the titler launched at spawn is addressed by the OLD name and its own NAM-RACE identity guard returns without typing. The brief then sits on disk forever, and that stranded state is what nam_10 asserted as CORRECT until this unit. NAM-20 forces the stranding ordering deterministically (it waits for the spawn titler to EXIT before seeding), so this arm cannot pass by catching the other ordering.",
+  "unit": "BRF-RACE",
+  "after": ""
+}

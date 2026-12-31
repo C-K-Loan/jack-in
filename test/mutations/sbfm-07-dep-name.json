@@ -1,0 +1,13 @@
+{
+  "id": "sbfm-07-dep-name",
+  "unit": "SBM",
+  "kind": "widening",
+  "file": "plugins/sbie/sbiecfg.py",
+  "old": "PRINTABLE.fullmatch(name)",
+  "new": "PRINTABLE.match(name)",
+  "tests": [
+    "test/test_sbie_fullmatch.py::test_a_dependency_with_a_last_newline_is_left_out"
+  ],
+  "note": "A dependency name keeps a newline.",
+  "after": ""
+}

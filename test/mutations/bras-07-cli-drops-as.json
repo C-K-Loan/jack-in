@@ -1,0 +1,15 @@
+{
+  "id": "bras-07-cli-drops-as",
+  "unit": "BRANCH-AS",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "            \"--as\": \"as_name\",\n",
+  "new": "            \"--as-NOT-A-FLAG\": \"as_name\",\n",
+  "tests": [
+    "test/test_bras.py::test_ba_01_as_names_mapping_and_tmux_from_birth",
+    "test/test_bras.py::test_ba_01b_as_pins_the_in_tui_title_to_the_final_name",
+    "test/test_bras.py::test_ba_04_the_one_liner_clone"
+  ],
+  "note": "the CLI stops parsing --as, so it falls through into <question>.",
+  "after": "        },"
+}

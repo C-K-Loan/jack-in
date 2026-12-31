@@ -1,0 +1,13 @@
+{
+  "id": "tele-06-grants-travel",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "_GRANTS = (\"settings.local.json\", \".mcp.json\")",
+  "new": "_GRANTS = ()",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_teleport_copies_marks_and_leaves_the_source_whole"
+  ],
+  "note": "grants and server tokens travel"
+}

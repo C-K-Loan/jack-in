@@ -1,0 +1,14 @@
+{
+  "id": "tg-01-gate-back-to-denylist",
+  "unit": "TITLER-GUARD",
+  "kind": "widening",
+  "file": "cct/rename.py",
+  "old": "    return engines.on_screen(eng.name, pane, state, empty) == \"idle\"",
+  "new": "    return engines.on_screen(eng.name, pane, state, empty) != \"cooking\"",
+  "tests": [
+    "test/test_tg.py::test_tg_01_a_dialog_pane_is_refused_even_though_it_carries_the_ready_marker",
+    "test/test_tg.py::test_tg_02_a_human_draft_is_refused_because_our_enter_would_submit_it"
+  ],
+  "note": "WIDENING back to the shipped denylist-of-one. The picker carries the ready marker and is not cooking, so the titler injects and its Enter confirms the DEFAULT row - the in-the-wild summary-resume.",
+  "after": ""
+}

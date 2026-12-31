@@ -1,0 +1,13 @@
+{
+  "id": "callview-03",
+  "unit": "CALLVIEW",
+  "kind": "removal",
+  "file": "cct/daemon.py",
+  "old": "_KEY_ENV_NAMES = (\"AI_AGENT\", \"HOME\",",
+  "new": "_KEY_ENV_NAMES = (\"HOME\",",
+  "tests": [
+    "test/test_callview.py::test_the_daemon_never_answers_a_call_from_a_normal_callers_cache"
+  ],
+  "note": "A call gets a cached normal listing.",
+  "after": " \"PATH\", \"USER\", \"LANG\", \"LC_ALL\", \"TERM\", \"COLUMNS\", \"LINES\")"
+}

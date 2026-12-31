@@ -1,0 +1,13 @@
+{
+  "id": "egb-20-egressbroker-tk-and-why-tk-charge-len-data-s-is-down",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "                    if tk and (why := tk.charge(len(data), s is down))",
+  "new": "                    if (tk and (why := tk.charge(len(data), s is down))) and False",
+  "tests": [
+    "test/test_egresslimits.py::test_elm_03_a_tunnel_is_cut_mid_pipe_when_the_day_budget_is_crossed"
+  ],
+  "note": "REMOVAL: the guard `tk and (why := tk.charge(len(data), s is down))` never fires, so `return self.server.log(\"CUT\", f\"{tk.host}:{tk.port}\", why)` is skipped.",
+  "after": ":  # before it is forwarded"
+}

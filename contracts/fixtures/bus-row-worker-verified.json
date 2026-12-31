@@ -1,0 +1,10 @@
+{
+  "ts": "2026-11-10T22:00:00Z",
+  "from": "demo-benching",
+  "to": "demo-phone-master",
+  "project": "demo-phone",
+  "priority": "normal",
+  "kind": "send",
+  "text": "finished this shard",
+  "provenance": "worker-verified"
+}

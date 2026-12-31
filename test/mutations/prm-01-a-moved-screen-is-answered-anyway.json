@@ -1,0 +1,13 @@
+{
+  "id": "prm-01-a-moved-screen-is-answered-anyway",
+  "unit": "PRM",
+  "kind": "removal",
+  "file": "cct/promptcli.py",
+  "old": "    if prompts.screen_hash(rows) != a[\"hash\"]:",
+  "new": "    if False:",
+  "tests": [
+    "test/test_prm.py::test_prm_21_a_moved_screen_is_refused_with_rc3_and_nothing_pressed"
+  ],
+  "note": "The hash is the proof the human saw THIS screen; without it a stale answer lands on a new prompt.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cmcp-01-any-tool-name-runs-it",
+  "unit": "CMCP",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "if not isinstance(name, str) or name not in TOOLS:\n            raise RpcError(-32602, \"unknown tool\")",
+  "new": "if not isinstance(name, str) or name not in TOOLS:\n            name = \"call_status\"",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_04_a_bad_request_gets_one_error_and_the_next_one_works"
+  ],
+  "note": "a tool that does not exist is answered as if it were call_status",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "egb-05-egressbroker-not-addrs",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    if not addrs",
+  "new": "    if (not addrs) and False",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_quiet_the_cell_cannot_tell_an_internal_name_from_no_name"
+  ],
+  "note": "REMOVAL: the guard `not addrs` never fires, so `return [], f\"{host} does not resolve\"` is skipped.",
+  "after": ":"
+}

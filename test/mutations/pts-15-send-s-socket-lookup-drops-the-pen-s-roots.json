@@ -1,0 +1,13 @@
+{
+  "id": "pts-15-send-s-socket-lookup-drops-the-pen-s-roots",
+  "unit": "IPC",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    ipc_sock = ipc.socket_for(cfg, world, target, pty_roots) if ipc_mode else None\n",
+  "new": "    ipc_sock = ipc.socket_for(cfg, world, target) if ipc_mode else None  # mutant: pane tree only\n",
+  "tests": [
+    "test/test_pts.py::test_pts_15_auto_takes_the_pen_over_a_live_socket_and_ipc_finds_the_engine_via_the_pen"
+  ],
+  "note": "After a face respawn `CCT_SEND_TRANSPORT=ipc` to a pen must still find the engine's socket through the recorded engine pid. PTS-15's last send pins it. (The resumed re-check passes the same roots; on a revive they are [] by construction -- the dead pen's record is gone -- so that pass-through is shape, not a guard.)",
+  "after": "    # `require` on a JUST-REVIVED target is judged after the settle wait below, once the engine"
+}

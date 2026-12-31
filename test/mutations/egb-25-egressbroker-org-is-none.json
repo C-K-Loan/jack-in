@@ -1,0 +1,13 @@
+{
+  "id": "egb-25-egressbroker-org-is-none",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    if org is None",
+  "new": "    if (org is None) and False",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_02_bad_input_refuses"
+  ],
+  "note": "REMOVAL: the guard `org is None` never fires, so `raise usage(f\"cct org set-net: no such org {rest[0]!r} (cct org ls)\")` is skipped.",
+  "after": ":"
+}

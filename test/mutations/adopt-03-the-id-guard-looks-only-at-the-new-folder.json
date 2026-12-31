@@ -1,0 +1,13 @@
+{
+  "id": "adopt-03-the-id-guard-looks-only-at-the-new-folder",
+  "unit": "ADOPT-GUARD",
+  "kind": "removal",
+  "file": "cct/adopt.py",
+  "old": "            folders += [field or \"\", transcripts.derive_resume_cwd(cfg, jf, field)]\n",
+  "new": "            pass\n",
+  "tests": [
+    "test/test_adopt_live.py::test_guard_bind_also_looks_in_the_conversations_own_folder"
+  ],
+  "note": "`--id --cwd <elsewhere>` must still see the engine running in the conversation's own folder.",
+  "after": "    holder = _transcript_holder(jf, _proc_root(cfg, jf)) if jf else None"
+}

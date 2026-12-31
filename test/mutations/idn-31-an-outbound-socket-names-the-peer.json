@@ -1,0 +1,13 @@
+{
+  "id": "idn-31-an-outbound-socket-names-the-peer",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/provenance.py",
+  "old": "            if f[1].rpartition(\":\")[2] not in accepting:\n",
+  "new": "            if False:  # mutant: a connection the process opened itself counts\n",
+  "after": "                continue  # a connection this process OPENED says nothing about where it came from",
+  "tests": [
+    "test/test_idn.py::test_idn_16_the_peer_decode_is_pinned_against_known_proc_bytes"
+  ],
+  "note": "An agent can connect out to any registered host; only an accepted connection says where a hop came from."
+}

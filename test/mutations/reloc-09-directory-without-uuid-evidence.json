@@ -1,0 +1,13 @@
+{
+  "id": "reloc-09-directory-without-uuid-evidence",
+  "unit": "RELOC",
+  "kind": "widening",
+  "file": "cct/relocate.py",
+  "old": "if mapped(src, uuids) or _moved_before(cfg, src, dst, uuids)",
+  "new": "",
+  "tests": [
+    "test/test_relocate.py::test_reloc_13_uuid_proof_missing_target_and_new_root_errors"
+  ],
+  "note": "A lossy encoded name alone is not proof that a transcript directory belongs to this mapping.",
+  "after": ""
+}

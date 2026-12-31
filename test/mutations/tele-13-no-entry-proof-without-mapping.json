@@ -1,0 +1,13 @@
+{
+  "id": "tele-13-no-entry-proof-without-mapping",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "    if not mapped and (len(found) != 1 or str(found[0][1].get(\"cwd\") or \"\") != cwd):",
+  "new": "    if False:",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_without_a_mapping_each_thing_that_must_be_there"
+  ],
+  "note": "any unregistered talk can be sent"
+}

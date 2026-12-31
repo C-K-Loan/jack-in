@@ -1,0 +1,13 @@
+{
+ "id": "notesync-03-a-second-hard-link-is-sent",
+ "unit": "NOTESYNC",
+ "kind": "removal",
+ "file": "etc/notes-sync/notes-sync",
+ "old": "        if st.st_nlink > 1:",
+ "new": "        if False:",
+ "tests": [
+  "test/test_notes_sync.py::test_a_refused_file_is_named_and_the_others_go"
+ ],
+ "note": "A hard link to any file of the user would be copied.",
+ "after": ""
+}

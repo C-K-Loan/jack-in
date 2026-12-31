@@ -1,0 +1,26 @@
+# Flake quarantine — one pytest node id per line, each with a DATE and an OWNER.
+#
+# A quarantine entry is a holding pattern with a deadline, never a graveyard. A test that
+# flaked in two separate gate runs within 7 days goes here until it is deterministic.
+#   * `make cov` (the train gate) and the dash runner still RUN listed tests, apart: a failure
+#     prints `QUARANTINED FAIL <id>` and is not red, and their coverage is kept;
+#   * a listed python step that dies (no result, no coverage, crash, safety guard) is red;
+#   * the nightly `flakefull` leg runs every entry 20x and prints a pass rate each
+#     (scripts/quarantine.py flake);
+#   * 20/20 green on two consecutive nights removes the entry;
+#   * anything under 20/20 for 14 days stops being a quarantine entry and becomes a BUG
+#     TICKET with an owner. Flaky = bug (TEST_SPEC deprecation-gate rule 1).
+#
+# The `q-NN` in each line is its row in the lanes follow-up list (cause and fix needed).
+#
+# Format:  <node id>   # YYYY-MM-DD  <owner>  <one-line why>
+#
+test/test_codexstart.py::test_a_codex_spawn_with_effort_launches_the_profile   # 2026-12-24  lanes: engines  q-01 detached launch not done within a 10 s real-time wait under load
+test/test_revive_engine.py::test_rev_08_a_revive_whose_pane_never_appears_is_failed   # 2026-12-24  lanes: revive  q-03 1 s real-time confirm window, a slow pane death counts as revived
+dash/tests/test_favicon.py   # 2026-12-24  lanes: dash  q-05 icon read with no wait for the redraw
+dash/tests/test_send_queue.py   # 2026-12-24  lanes: dash  q-06 fixed sleeps stand in for the send worker finishing
+dash/tests/test_dock_open.py   # 2026-12-24  lanes: dash  q-07 10 s browser wait for a pasted upload
+dash/tests/test_box_stuck.py   # 2026-12-24  lanes: dash  q-08 5 s browser wait for the stuck badge
+dash/tests/test_etc_persist.py   # 2026-12-24  lanes: dash  q-09 fixed 800 ms wait before reading the request log
+dash/tests/test_prompts_ui.py   # 2026-12-24  lanes: dash  q-10 30 s browser wait for an answered card
+dash/tests/test_chat_backoff.py   # 2026-12-24  lanes: dash  q-11 counts polls in real 2.6 to 16 s windows

@@ -1,0 +1,13 @@
+{
+  "id": "spn-33-a-resume-never-waits-for-the-old-engine",
+  "unit": "SPN",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if wait_ident and res.mode == \"resume\" and not _wait_pty_engine_gone(cfg, wait_ident):\n",
+  "new": "    if False:  # mutant: a resume never waits for the previous launch's engine\n",
+  "tests": [
+    "test/test_spn.py::test_spn_31_a_resume_waits_for_the_old_pty_engine_and_warns_at_the_bound"
+  ],
+  "note": "The holder unlinks its record LAST, after the engine is dead, so a live record pid means the old engine is still going down. Cut the wait and `cct <name>` right after a kill launches a second engine on the same transcript \u2014 SPN-31's wait recorder stays empty and no WARN is printed.",
+  "after": "        # the previous launch's engine may still be going down (an abnormal end: the holder"
+}

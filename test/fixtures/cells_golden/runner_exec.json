@@ -1,0 +1,39 @@
+{
+ "calls": [
+  {
+   "cmd": [
+    "/fake/hop",
+    "sudo",
+    "-n",
+    "true"
+   ],
+   "env_is_child_env": true,
+   "kwargs": {
+    "capture_output": true,
+    "check": false,
+    "cwd": "/",
+    "text": true,
+    "timeout": 120
+   }
+  },
+  {
+   "cmd": [
+    "/fake/hop",
+    "boom"
+   ],
+   "env_is_child_env": true,
+   "kwargs": {
+    "capture_output": true,
+    "check": false,
+    "cwd": "/",
+    "text": true,
+    "timeout": 120
+   }
+  }
+ ],
+ "failed": [
+  127,
+  "no sudo here"
+ ],
+ "no_hop": "error 2: cct: container runner: no container host under test mode"
+}

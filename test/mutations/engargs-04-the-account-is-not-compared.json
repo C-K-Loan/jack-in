@@ -1,0 +1,13 @@
+{
+ "id": "engargs-04-the-account-is-not-compared",
+ "unit": "ENGARGS",
+ "kind": "widening",
+ "file": "cct/engineargs.py",
+ "old": "if not why and rec.get(\"account\") != _login(account):",
+ "new": "if False:",
+ "tests": [
+  "test/test_engineargs.py::test_ea_06_what_a_launch_leaves_out_it_says"
+ ],
+ "note": "The session opens to a login the human never saw.",
+ "after": ""
+}

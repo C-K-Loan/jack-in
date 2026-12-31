@@ -1,0 +1,13 @@
+{
+  "id": "dbsm-04-export-writes-a-disabled-store",
+  "unit": "DBSM",
+  "kind": "removal",
+  "file": "cct/dbsmall.py",
+  "old": "        if not db.enabled(cfg, store):\n            continue\n        if store == \"tasks\":",
+  "new": "        if store == \"tasks\":",
+  "tests": [
+    "test/test_dbsmall.py::test_dbsm_05_replica_pull_guards_typed_edits_and_off_store"
+  ],
+  "note": "A pull for settings cannot overwrite a disabled fleet repos file.",
+  "after": ""
+}

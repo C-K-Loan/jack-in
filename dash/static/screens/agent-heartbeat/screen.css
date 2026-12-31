@@ -1,0 +1,6 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #05060b; color: #d6f3ff; }
+body { font-family: sans-serif; }
+header { display: flex; align-items: center; height: 7.4vh; padding: 0 1.5vw; border-bottom: 1px solid #17203a; }
+h1 { margin: 0; font-size: 3vh; color: #19f0ff; }
+p { margin: 0 0 0 auto; font-size: 1.8vh; color: #6c84a8; }
+canvas { display: block; width: 100vw; height: 92vh; }

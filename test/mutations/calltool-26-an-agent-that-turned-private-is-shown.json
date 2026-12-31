@@ -1,0 +1,13 @@
+{
+  "id": "calltool-26-an-agent-that-turned-private-is-shown",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/tools.py",
+  "old": "    if name not in _still_visible(cfg, agents):",
+  "new": "    if name not in agents:",
+  "tests": [
+    "test/test_calls_tools.py::test_an_agent_that_turns_private_while_cct_looks_is_unknown"
+  ],
+  "note": "The state of an agent whose fleet turned private during the look is read out.",
+  "after": ""
+}

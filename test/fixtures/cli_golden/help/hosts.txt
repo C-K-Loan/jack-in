@@ -1,0 +1,3 @@
+cct hosts check
+  check reachability of configured remote hosts
+[exit 0]

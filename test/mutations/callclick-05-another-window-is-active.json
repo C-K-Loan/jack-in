@@ -1,0 +1,13 @@
+{
+  "id": "callclick-05-another-window-is-active",
+  "unit": "CALLCLICK",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into-press",
+  "old": "            raise Refused(\"the app's window is not the active one\")",
+  "new": "            pass",
+  "after": "",
+  "tests": [
+    "test/test_call_into_press.py::test_no_click[<lambda>-not the active0]"
+  ],
+  "note": "a click would give the app the keyboard while somebody types a password."
+}

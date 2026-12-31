@@ -1,0 +1,13 @@
+{
+  "id": "db-34-a-snapshot-of-the-wrong-length-passes",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if size != header.get(\"bytes\"):\n        raise failed(\n            f\"cct db pull: snapshot is {size} bytes, header says",
+  "new": "    if False:\n        raise failed(\n            f\"cct db pull: snapshot is {size} bytes, header says",
+  "tests": [
+    "test/test_db.py::test_db_12_a_bad_snapshot_never_replaces_the_replica"
+  ],
+  "note": "A truncated or padded body is named as a length mismatch (the ssh stream broke) before the sha is even computed.",
+  "after": " {header.get('bytes')} \u2014 \""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "secstore-17-json-line-breaks-do-not-split",
+  "unit": "SECSTORE",
+  "kind": "removal",
+  "file": "cct/payloadgate.py",
+  "old": "lines = value.replace(\"\\\\n\", \"\\n\")",
+  "new": "lines = value",
+  "tests": [
+    "test/test_payloadgate.py::test_pgt_06j_the_key_lines_out_of_a_json_key_file_are_found"
+  ],
+  "note": "The key lines of a JSON key file start after a written line break.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cxid-05-drift-heals-by-overwriting",
+  "kind": "widening",
+  "file": "cct/codexid.py",
+  "old": "        if str(m.get(\"codex_id_drift\") or \"\") != observed:\n            mapping_mod.set_fields(cfg, name, codex_id_drift=observed, journal_op=\"codex-id-drift\")\n        return stored, f\"codex id drift (stored {stored[:8]}, pane {observed[:8]})\"",
+  "new": "        mapping_mod.set_fields(cfg, name, uuid=observed, journal_op=\"codex-id\")\n        return observed, \"\"",
+  "tests": [
+    "test/test_cxid.py::test_cxid_06_persist_once_verify_forever_drift_flagged_not_healed"
+  ],
+  "note": "'Healing' the drift by repointing the stored id. Looks like self-correction and is a silent repoint: the stored id is what every resume has already been promised, so the next resume lands somewhere else with nothing in the output to say why. Flag it, do not fix it.",
+  "unit": "CODEX-ID",
+  "after": ""
+}

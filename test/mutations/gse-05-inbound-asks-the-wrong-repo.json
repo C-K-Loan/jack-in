@@ -1,0 +1,13 @@
+{
+  "id": "gse-05-inbound-asks-the-wrong-repo",
+  "unit": "GSE",
+  "kind": "removal",
+  "file": "cct/inbound.py",
+  "old": "            env=clean_env(),",
+  "new": "            env=dict(os.environ),",
+  "after": "",
+  "tests": [
+    "test/test_gitsafe.py::test_the_other_local_git_calls_act_on_the_named_repo"
+  ],
+  "note": "the settings root of a session comes from another repo"
+}

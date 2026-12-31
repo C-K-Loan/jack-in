@@ -1,0 +1,173 @@
+{"verified": true, "why": "", "exit": "93.184.216.2", "region": "InventedLand", "at": 5000.0}
+exit guard: verified exit 93.184.216.2 InventedLand (10s ago)
+{"verified": false, "why": "control server refused the API key (401)", "exit": "", "region": "", "at": 5000.0}
+exit guard: FROZEN, all web-vpn refused: control server refused the API key (401) (10s ago)
+{"verified": false, "why": "control server answered 500", "exit": "", "region": "", "at": 5000.0}
+exit guard: FROZEN, all web-vpn refused: control server answered 500 (10s ago)
+{"verified": false, "why": "control server gave no exit IP", "exit": "", "region": "", "at": 5000.0}
+exit guard: FROZEN, all web-vpn refused: control server gave no exit IP (10s ago)
+{"verified": false, "why": "exit IP equals the home IP (the VPN is not carrying the traffic)", "exit": "", "region": "", "at": 5000.0}
+exit guard: FROZEN, all web-vpn refused: exit IP equals the home IP (the VPN is not carrying the traffic) (10s ago)
+{"verified": false, "why": "exit IP is not a public address", "exit": "", "region": "", "at": 5000.0}
+exit guard: FROZEN, all web-vpn refused: exit IP is not a public address (10s ago)
+{"verified": false, "why": "control server unreachable or timed out (is the ctl relay up?)", "exit": "", "region": "", "at": 5000.0}
+exit guard: FROZEN, all web-vpn refused: control server unreachable or timed out (is the ctl relay up?) (10s ago)
+{"verified": false, "why": "exit check failed unexpectedly", "exit": "", "region": "", "at": 5000.0}
+exit guard: FROZEN, all web-vpn refused: exit check failed unexpectedly (10s ago)
+""
+
+exit guard: STALE, last pass 4000s ago (broker not running?)
+exit guard: no verdict yet (the broker has not run a check)
+{"verified": false, "why": "home IP not set (CCT_EGRESS_HOME_IP)", "exit": "", "region": "", "at": 5000.0}
+{"verified": false, "why": "CCT_EGRESS_HOME_IP is not an IP address list", "exit": "", "region": "", "at": 5000.0}
+{"verified": false, "why": "secret invented_key_name not configured: set CCT_SECRET_CMD or CCT_SECRET_INVENTED_KEY_NAME", "exit": "", "region": "", "at": 5000.0}
+[
+ [
+  "key",
+  "vpn_control_apikey"
+ ],
+ [
+  "fetch",
+  "<HOME>/.cct/relay/ctl.sock",
+  "invented-guard-key"
+ ],
+ [
+  "GUARD",
+  "exit",
+  "verified exit 93.184.216.2 InventedLand"
+ ],
+ [
+  "key",
+  "vpn_control_apikey"
+ ],
+ [
+  "fetch",
+  "<HOME>/.cct/relay/ctl.sock",
+  "invented-guard-key"
+ ],
+ [
+  "GUARD",
+  "exit",
+  "FROZEN: control server refused the API key (401)"
+ ],
+ [
+  "key",
+  "vpn_control_apikey"
+ ],
+ [
+  "fetch",
+  "<HOME>/.cct/relay/ctl.sock",
+  "invented-guard-key"
+ ],
+ [
+  "GUARD",
+  "exit",
+  "FROZEN: control server answered 500"
+ ],
+ [
+  "key",
+  "vpn_control_apikey"
+ ],
+ [
+  "fetch",
+  "<HOME>/.cct/relay/ctl.sock",
+  "invented-guard-key"
+ ],
+ [
+  "GUARD",
+  "exit",
+  "FROZEN: control server gave no exit IP"
+ ],
+ [
+  "key",
+  "vpn_control_apikey"
+ ],
+ [
+  "fetch",
+  "<HOME>/.cct/relay/ctl.sock",
+  "invented-guard-key"
+ ],
+ [
+  "GUARD",
+  "exit",
+  "FROZEN: exit IP equals the home IP (the VPN is not carrying the traffic)"
+ ],
+ [
+  "key",
+  "vpn_control_apikey"
+ ],
+ [
+  "fetch",
+  "<HOME>/.cct/relay/ctl.sock",
+  "invented-guard-key"
+ ],
+ [
+  "GUARD",
+  "exit",
+  "FROZEN: exit IP is not a public address"
+ ],
+ [
+  "key",
+  "vpn_control_apikey"
+ ],
+ [
+  "fetch",
+  "<HOME>/.cct/relay/ctl.sock",
+  "invented-guard-key"
+ ],
+ [
+  "GUARD",
+  "exit",
+  "FROZEN: control server unreachable or timed out (is the ctl relay up?)"
+ ],
+ [
+  "key",
+  "vpn_control_apikey"
+ ],
+ [
+  "fetch",
+  "<HOME>/.cct/relay/ctl.sock",
+  "invented-guard-key"
+ ],
+ [
+  "GUARD",
+  "exit",
+  "FROZEN: exit check failed unexpectedly"
+ ],
+ [
+  "key",
+  "vpn_control_apikey"
+ ],
+ [
+  "fetch",
+  "<HOME>/.cct/relay/ctl.sock",
+  "invented-guard-key"
+ ],
+ [
+  "GUARD",
+  "exit",
+  "verified exit 93.184.216.2 InventedLand"
+ ],
+ [
+  "GUARD",
+  "exit",
+  "FROZEN: home IP not set (CCT_EGRESS_HOME_IP)"
+ ],
+ [
+  "GUARD",
+  "exit",
+  "FROZEN: CCT_EGRESS_HOME_IP is not an IP address list"
+ ],
+ [
+  "key",
+  "invented_key_name"
+ ],
+ [
+  "GUARD",
+  "exit",
+  "FROZEN: secret invented_key_name not configured: set CCT_SECRET_CMD or CCT_SECRET_INVENTED_KEY_NAME"
+ ]
+]
+
+(200, b'hi')
+b'GET /v1/publicip/ip HTTP/1.1\r\nHost: 127.0.0.1:8001\r\nAccept-Encoding: identity\r\nX-Api-Key: invented-guard-key\r\nConnection: close\r\n\r\n'

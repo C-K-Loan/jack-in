@@ -1,0 +1,13 @@
+{
+  "id": "ibg-04-idle-bg-collapsed-into-idle",
+  "kind": "widening",
+  "file": "cct/engines.py",
+  "old": "            idle_state = \"idle_bg\" if footer_busy else \"idle\"",
+  "new": "            idle_state = \"idle\"",
+  "tests": [
+    "test/test_ibg.py::test_ibg_05_the_reaper_never_touches_an_idle_bg_session"
+  ],
+  "note": "The sub-state collapsed, which is the change that LOOKS harmless and is the dangerous one: monitor's reap gate is state == 'idle', so a session with a LIVE background shell becomes reap-eligible and a gate watcher or dashboard server gets killed mid-run. The separate name is what makes it unreapable by construction; the test's tmux double raises if the reaper ever reaches kill_session.",
+  "unit": "IDLE-BG",
+  "after": ""
+}

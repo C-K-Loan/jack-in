@@ -1,0 +1,16 @@
+{
+  "id": "attr-01-ancestry-walk-removed",
+  "unit": "SND-ATTR-FALLBACK",
+  "kind": "removal",
+  "file": "cct/provenance.py",
+  "old": "    name, verdict = _self_by_ancestry(world)",
+  "new": "    name, verdict = \"\", \"\"  # arm: the ancestry walk removed",
+  "tests": [
+    "test/test_attr.py::test_attr_01_resolved_by_ancestry_without_any_env",
+    "test/test_attr.py::test_attr_07_stale_or_junk_pane_falls_to_the_walk_not_to_the_human",
+    "test/test_attr.py::test_attr_09_agent_with_real_ancestry_never_stamps_as_the_human",
+    "test/test_attr.py::test_attr_10_self_restart_survives_a_stripped_env"
+  ],
+  "note": "THE BUG ITSELF, restored: no rung 2, and a failed env read reported as proven-bare. This is exactly the deployed behaviour that let an agent stamp as the human. RE-ANCHORED 2026-10-11: the VORG unit replaced the bare `return _self_by_ancestry(world)` tail with the floor that turns BARE into UNDECIDABLE when an uncorroborated origin is present, so the original anchor no longer exists in the file. The MUTATION is unchanged in meaning - delete the ancestry walk and claim positive bareness - and it stays distinct from vorg-02, which keeps the walk and only downgrades the floor verdict.  RE-AIMED 2026-10-20 (IDN): the ladder became ancestry-primary and this arm's anchor moved with the code it pins. The BEHAVIOUR is unchanged, so the arm was re-aimed rather than retired. It now runs inside provenance.gather; removing it there is the same defect, and ancestry is PRIMARY now so the blast radius is larger, not smaller.",
+  "after": ""
+}

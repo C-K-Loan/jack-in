@@ -1,0 +1,13 @@
+{
+  "id": "db-49-an-op-without-args-crashes-instead-of-refusing",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if not isinstance(op.get(\"args\"), dict):\n        raise failed(f\"cct db: op {op['op_id']} has no args object\")",
+  "new": "    if False:\n        raise failed(f\"cct db: op {op['op_id']} has no args object\")",
+  "tests": [
+    "test/test_db.py::test_db_25_a_foreign_contract_or_a_newer_op_format_is_refused_hard"
+  ],
+  "note": "args must be an object before any handler touches it.",
+  "after": ""
+}

@@ -1,0 +1,50 @@
+{
+  "name": "fetch",
+  "version": "1",
+  "description": "A sandbox cell's download-queue helper for legal files: the proxy route, its token secret and the agent brief.",
+  "requires": {
+    "python": {
+      "stdlib": true
+    },
+    "host": {
+      "os": [
+        "linux"
+      ]
+    },
+    "credentials": [
+      {
+        "name": "sandbox_fetch_token",
+        "from": "secret-provider",
+        "config": "CCT_SANDBOX_FETCH_KEY",
+        "hard": false,
+        "what": "the queue proxy's token"
+      }
+    ],
+    "config": [
+      {
+        "key": "CCT_SANDBOX_FETCH_KEY",
+        "default": "sandbox_fetch_token",
+        "what": "secret NAME of the proxy token"
+      },
+      {
+        "key": "CCT_SANDBOX_FETCH_ADDR",
+        "default": null,
+        "required": true,
+        "what": "ip:port of the queue proxy; unset: no route, and the cell does not start"
+      }
+    ],
+    "network": [
+      {
+        "kind": "outbound",
+        "address": "CCT_SANDBOX_FETCH_ADDR",
+        "scope": "lan",
+        "config": "CCT_SANDBOX_FETCH_ADDR",
+        "what": "the cell's only route to the queue proxy"
+      }
+    ]
+  },
+  "unverified": [
+    "The queue proxy is a separate service on the queue host; its presence is not checked here.",
+    "The cells that use this run under the core container runner (podman, root provisioning)."
+  ]
+}

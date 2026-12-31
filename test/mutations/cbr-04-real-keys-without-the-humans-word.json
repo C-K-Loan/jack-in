@@ -1,0 +1,13 @@
+{
+  "id": "cbr-04-real-keys-without-the-humans-word",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/cellbrowser.py",
+  "old": "    if keys and eff[\"browser_key\"] != \"own-capped\":\n",
+  "new": "    if False:\n",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_07_real_keys_need_the_humans_word"
+  ],
+  "note": "A real key in reach of any page.",
+  "after": "        out.append("
+}

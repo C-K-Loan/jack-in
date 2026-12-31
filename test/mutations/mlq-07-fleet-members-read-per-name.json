@@ -1,0 +1,13 @@
+{
+  "id": "mlq-07-fleet-members-read-per-name",
+  "unit": "PERF",
+  "kind": "widening",
+  "file": "cct/rename.py",
+  "old": "        if (listing.get(n) or {}).get(\"fleet\") == fleet:",
+  "new": "        if (mapping_mod.load_listing(cfg, n) or {}).get(\"fleet\") == fleet:",
+  "tests": [
+    "test/test_mlq.py::test_mlq_02_rename_fleet_members_and_retag_read_the_listing_once"
+  ],
+  "note": "One SQLite open per name again.",
+  "after": ""
+}

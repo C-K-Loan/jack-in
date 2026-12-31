@@ -1,0 +1,3 @@
+cct rollback <name> [--turns N | --to <msg-uuid>] [--why TEXT] [--dry-run | --apply] [--wait-idle] [--json]
+  cut a claude chat back N turns into a NEW session; the old one is kept, superseded
+[exit 0]

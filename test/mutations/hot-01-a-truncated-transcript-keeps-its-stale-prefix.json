@@ -1,0 +1,13 @@
+{
+  "id": "hot-01-a-truncated-transcript-keeps-its-stale-prefix",
+  "unit": "HOT",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "        or size < st.offset\n",
+  "new": "        or False  # mutant: a shorter file is read from the stale offset\n",
+  "tests": [
+    "test/test_hot.py::test_hot_01_incremental_readers_track_appends_torn_tails_truncation_and_rotation"
+  ],
+  "note": "An incremental reader that ignores truncation answers from a prefix that no longer exists: a rewritten transcript keeps the old count and the old payload verdict. HOT-01 truncates and expects the fresh answers.",
+  "after": "        or (size == st.offset and fst.st_mtime_ns != st.mtime_ns)"
+}

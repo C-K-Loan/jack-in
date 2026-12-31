@@ -1,0 +1,13 @@
+{
+  "id": "ar-10-step-budget-hardcoded",
+  "unit": "AUTO-RESUME",
+  "kind": "widening",
+  "file": "cct/autoresume.py",
+  "old": "_MAX_STEPS = len(_OPTION_LABELS) + 1",
+  "new": "_MAX_STEPS = 2",
+  "tests": [
+    "test/test_ar.py::test_ar_02b_summary_costs_a_full_lap_because_liveness_is_not_free"
+  ],
+  "note": "AR3: the real picker WRAPS, so reaching a row can cost a full lap plus the liveness move. A literal budget held only by arithmetic coincidence on a three-option list.",
+  "after": ""
+}

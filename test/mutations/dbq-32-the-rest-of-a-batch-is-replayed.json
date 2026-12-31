@@ -1,0 +1,13 @@
+{
+  "id": "dbq-32-the-rest-of-a-batch-is-replayed",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "    if len(rows) != rows[0][\"batch_n\"]:",
+  "new": "    if False:  # mutant",
+  "tests": [
+    "test/test_dbq_commit.py::test_part_of_a_batch_is_never_shipped"
+  ],
+  "note": "Fewer rows than the batch had: never sent, or already answered. Shipping them applies half a batch.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "hdl-16-private-sender-shown",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "    return not mcp._voice_target_hidden(",
+  "new": "    return True or not mcp._voice_target_hidden(",
+  "tests": [
+    "test/test_headless.py::test_hd_27_old_unread_rows_are_named_and_private_senders_stay_hidden"
+  ],
+  "note": "REMOVAL: private sender shown",
+  "after": "cfg, str(sender or privacy.UNPLACED))  # noqa: SLF001"
+}

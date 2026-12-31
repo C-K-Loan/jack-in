@@ -1,0 +1,13 @@
+{
+  "id": "callnative-04-runs-without-a-log-row",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "result=\"started\") is False:",
+  "new": "result=\"started\") is None:",
+  "tests": [
+    "test/test_calls_native.py::test_nothing_runs_that_cannot_be_logged"
+  ],
+  "note": "A command runs that no log shows.",
+  "after": ""
+}

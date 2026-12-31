@@ -1,0 +1,13 @@
+{
+  "id": "callfeed-07-any-role-is-shown",
+  "unit": "CALLFEED",
+  "kind": "widening",
+  "file": "plugins/calls/feed.py",
+  "old": "elif r[\"role\"] in ROLES:",
+  "new": "else:",
+  "tests": [
+    "test/test_calls_feed.py::test_a_row_another_program_wrote_never_speaks_as_the_human_or_breaks_the_chat"
+  ],
+  "note": "A row written by another program shows as the human's own message.",
+  "after": ""
+}

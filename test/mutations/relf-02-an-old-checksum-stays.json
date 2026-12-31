@@ -1,0 +1,13 @@
+{
+  "id": "relf-02-an-old-checksum-stays",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "scripts/release_file.py",
+  "old": "        old.unlink(missing_ok=True)",
+  "new": "        pass",
+  "after": "  # never an old hash beside a new or a failed build",
+  "tests": [
+    "test/test_release_file.py::test_a_failed_build_leaves_no_checksum"
+  ],
+  "note": "a failed build leaves the previous SHA256SUMS"
+}

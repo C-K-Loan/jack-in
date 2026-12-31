@@ -1,0 +1,13 @@
+{
+  "id": "sbfm-08-dep-version",
+  "unit": "SBM",
+  "kind": "widening",
+  "file": "plugins/sbie/sbiecfg.py",
+  "old": "PRINTABLE.fullmatch(ver)",
+  "new": "PRINTABLE.match(ver)",
+  "tests": [
+    "test/test_sbie_fullmatch.py::test_a_dependency_with_a_last_newline_is_left_out"
+  ],
+  "note": "A dependency version keeps a newline.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "eid-04-recycled-engine-is-accepted-after-reply",
+  "unit": "EID",
+  "kind": "removal",
+  "file": "cct/workerid.py",
+  "old": "            and _proc_start(pid) == start\n",
+  "new": "",
+  "tests": [
+    "test/test_workerid.py::test_eid_04_candidate_records_never_suffice_without_all_proof"
+  ],
+  "after": "        )",
+  "note": "The engine incarnation must still match after the authenticated face response."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "prv-03-up-replaces-a-dormant-conversation",
+  "unit": "PRV",
+  "kind": "removal",
+  "file": "cct/fleet.py",
+  "old": "            if world.mapping(name)\n",
+  "new": "            if False\n",
+  "tests": [
+    "test/test_prv.py::test_prv_02_all_revive_routes_keep_the_conversation_and_opt_out"
+  ],
+  "note": "Restore the former up fresh-launch path: the existing UUID and explicit opt-out are replaced.",
+  "after": "            else Resolution("
+}

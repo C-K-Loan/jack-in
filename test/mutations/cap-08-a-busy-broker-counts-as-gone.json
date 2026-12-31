@@ -1,0 +1,13 @@
+{
+  "id": "cap-08-a-busy-broker-counts-as-gone",
+  "unit": "CAP",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "        except OSError:\n            return True\n    return True",
+  "new": "        except OSError:\n            return False\n    return True",
+  "tests": [
+    "test/test_egressunit.py::test_egu_22_a_broker_too_busy_to_answer_still_holds_its_cell"
+  ],
+  "note": "A cell can fill the queue of its own broker.",
+  "after": ""
+}

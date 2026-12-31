@@ -1,0 +1,13 @@
+{
+  "id": "callcheck-04-the-sign-in-page-is-a-wrong-picture",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "plugins/calls/check.py",
+  "old": "if refs.get(\"signin\", {}).get(\"ok\"):",
+  "new": "if False:",
+  "tests": [
+    "test/test_calls_check.py::test_a_signed_out_app_is_said_as_that"
+  ],
+  "note": "After a reboot the alert would tell the human to take new pictures.",
+  "after": ""
+}

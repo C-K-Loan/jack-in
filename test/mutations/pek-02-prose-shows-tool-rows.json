@@ -1,0 +1,13 @@
+{
+  "id": "pek-02-prose-shows-tool-rows",
+  "unit": "PEK",
+  "kind": "removal",
+  "file": "cct/peekprose.py",
+  "old": "if i[\"role\"] == \"assistant\" and (text",
+  "new": "if (text",
+  "tests": [
+    "test/test_peekprose.py::test_claude_default_is_prose_and_full_is_the_terminal"
+  ],
+  "note": "The default view is the agent's own messages: a filter that keeps every row shows tool calls and output.",
+  "after": " := strip_code(i[\"text\"]))"
+}

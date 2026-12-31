@@ -1,0 +1,13 @@
+{
+  "id": "callstyle-03-a-line-overwrites",
+  "unit": "CALLSTYLE",
+  "kind": "widening",
+  "file": "plugins/calls/style.py",
+  "old": "os.O_RDWR | os.O_APPEND",
+  "new": "os.O_RDWR",
+  "tests": [
+    "test/test_calls_style.py::test_it_only_appends_to_the_users_file"
+  ],
+  "note": "A new line writes over the user's own.",
+  "after": ")"
+}

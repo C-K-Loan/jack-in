@@ -1,0 +1,13 @@
+{
+  "id": "ask-08-any-identified-agent-is-the-owner",
+  "unit": "ASKLEDGER",
+  "kind": "widening",
+  "file": "cct/askledger.py",
+  "old": "return bool(ident) and ident == a[\"owner_id\"]",
+  "new": "return bool(ident)",
+  "tests": [
+    "test/test_askledger.py::test_only_the_owner_the_master_and_the_human_change_a_row"
+  ],
+  "note": "Any identified agent counts as the owner.",
+  "after": ""
+}

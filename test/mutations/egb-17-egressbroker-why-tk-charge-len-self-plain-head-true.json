@@ -1,0 +1,13 @@
+{
+  "id": "egb-17-egressbroker-why-tk-charge-len-self-plain-head-true",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "                if why := tk.charge(len(self.plain.head), True)",
+  "new": "                if (why := tk.charge(len(self.plain.head), True)) and False",
+  "tests": [
+    "test/test_httpfwd.py::test_hfw_31_a_head_over_the_up_budget_is_cut_before_it_is_sent"
+  ],
+  "note": "REMOVAL: the guard `why := tk.charge(len(self.plain.head), True)` never fires, so `return self.server.log(\"CUT\", target, why)` is skipped.",
+  "after": ":  # counted: it is upload too"
+}

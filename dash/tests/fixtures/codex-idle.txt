@@ -1,0 +1,6 @@
+# SYNTHETIC: an idle codex after a finished turn
+  word was picked from a short neutral list the build step finished and wrote
+  to the scratch fo
+─ Worked for 2m 57s ──────────────────────────────────────────────────────────
+› Ask Codex to do anything
+  gpt-5.5 medium · /tmp/x

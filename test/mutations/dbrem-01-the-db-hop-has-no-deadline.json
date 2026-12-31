@@ -1,0 +1,13 @@
+{
+  "id": "dbrem-01-the-db-hop-has-no-deadline",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/remote.py",
+  "old": "    argv = ssh_argv(cfg, host, remote_args)\n    try:\n        return subprocess.run(\n            argv,\n            env=cfg.child_env(),\n            input=input,\n            capture_output=True,\n            check=False,\n            timeout=deadline or None,  # 0 = unbounded, as for run()",
+  "new": "    argv = ssh_argv(cfg, host, remote_args)\n    try:\n        return subprocess.run(\n            argv,\n            env=cfg.child_env(),\n            input=input,\n            capture_output=True,\n            check=False,\n            timeout=None,  # mutant",
+  "tests": [
+    "test/test_db.py::test_db_20_through_unreachable_is_rc3_and_queue_returns_at_once"
+  ],
+  "note": "Every DB hop has a sender-side deadline (CCT_DB_DEADLINE): a primary that accepts the connection and stalls returns a loud rc 3 naming the knob, not a verb that hangs.",
+  "after": ""
+}

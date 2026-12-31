@@ -1,0 +1,13 @@
+{
+  "id": "callpress-40-a-set-is-not-exact",
+  "unit": "CALLPRESS",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-press",
+  "old": "    if not any(matches(seen, rgb, exact, tol) for rgb in known):\n",
+  "new": "    if not any(matches(seen, rgb, False, tol) for rgb in known):\n",
+  "tests": [
+    "test/test_call_press.py::test_another_word_may_have_looks_too_and_the_empty_page_stays_exact"
+  ],
+  "note": "The empty page would be confirmed with pixels off, and a voice call could start in a chat.",
+  "after": "        raise NotShown(\"the screen does not show the button there\")"
+}

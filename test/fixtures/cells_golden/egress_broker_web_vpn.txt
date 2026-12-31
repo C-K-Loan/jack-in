@@ -1,0 +1,242 @@
+{
+ "answers": [
+  "HTTP/1.1 200 OK\r\n\r\nbody",
+  "HTTP/1.1 101 Switching\r\n\r\n",
+  "HTTP/1.1 200 OK\r\n\r\nbody",
+  "HTTP/1.1 400 cct-egress\r\nContent-Length: 72\r\n\r\ncct egress: https goes by CONNECT; this broker forwards plain http here\n",
+  "HTTP/1.1 403 cct-egress\r\nContent-Length: 65\r\n\r\ncct egress: port 80 is plain http: send the request, not CONNECT\n",
+  "HTTP/1.1 403 cct-egress\r\nContent-Length: 57\r\n\r\ncct egress: port 443 is TLS: use CONNECT, not plain http\n",
+  "HTTP/1.1 503 cct-egress\r\nContent-Length: 56\r\n\r\ncct egress: vpn-frozen: vpn exit not verified: invented\n",
+  "HTTP/1.1 200 Connection established\r\n\r\n",
+  "HTTP/1.1 200 Connection established\r\n\r\nlocal",
+  "HTTP/1.1 503 cct-egress\r\nContent-Length: 43\r\n\r\ncct egress: report-down: report relay down\n"
+ ],
+ "asked": [
+  [
+   "open",
+   "site.example.com",
+   80,
+   [
+    80,
+    443
+   ]
+  ],
+  [
+   "open",
+   "switch.example.com",
+   80,
+   [
+    80,
+    443
+   ]
+  ],
+  [
+   "open",
+   "refused.example.com",
+   80,
+   [
+    80,
+    443
+   ]
+  ],
+  [
+   "open",
+   "frozen.example.com",
+   443,
+   [
+    80,
+    443
+   ]
+  ],
+  [
+   "open",
+   "site.example.com",
+   443,
+   [
+    80,
+    443
+   ]
+  ],
+  [
+   "local",
+   "model"
+  ],
+  [
+   "local",
+   "report"
+  ]
+ ],
+ "heard": [
+  "GET /p?q=1 HTTP/1.1\r\nHost: site.example.com\r\nAccept: */*\r\nConnection: close\r\n\r\n",
+  "GET /ws HTTP/1.1\r\nHost: switch.example.com\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n\r\n",
+  "GET /ws HTTP/1.1\r\nHost: refused.example.com\r\nUpgrade: ws\r\nConnection: Upgrade\r\n\r\n",
+  "",
+  "hello"
+ ],
+ "log": [
+  "<TIME> ALLOW site.example.com:80 -> 93.184.216.34 (web-vpn GET)",
+  "<TIME> ALLOW switch.example.com:80 -> 93.184.216.34 (web-vpn GET)",
+  "<TIME> ALLOW refused.example.com:80 -> 93.184.216.34 (web-vpn GET)",
+  "<TIME> CUT refused.example.com:80 upgrade refused by the origin",
+  "<TIME> DENY GET https goes by CONNECT; this broker forwards plain http here",
+  "<TIME> DENY site.example.com:80 port 80 is plain http: send the request, not CONNECT",
+  "<TIME> DENY site.example.com:443 port 443 is TLS: use CONNECT, not plain http",
+  "<TIME> DENY frozen.example.com:443 vpn-frozen: vpn exit not verified: invented",
+  "<TIME> ALLOW site.example.com:443 -> 93.184.216.34 (web-vpn)",
+  "<TIME> CUT site.example.com:443 non-TLS on 443",
+  "<TIME> ALLOW 127.0.0.1:18793 -> model relay (host-local)",
+  "<TIME> DENY 127.0.0.1:8192 report-down: report relay down"
+ ],
+ "requests": [
+  {
+   "agent": "acme-lab",
+   "bytes_down": 23,
+   "bytes_up": 79,
+   "cell": "acme-lab",
+   "host": "site.example.com",
+   "ip": "93.184.216.34",
+   "kind": "HTTP",
+   "method": "GET",
+   "port": 80,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "ALLOW",
+   "why": ""
+  },
+  {
+   "agent": "acme-lab",
+   "bytes_down": 26,
+   "bytes_up": 87,
+   "cell": "acme-lab",
+   "host": "switch.example.com",
+   "ip": "93.184.216.34",
+   "kind": "HTTP",
+   "method": "GET",
+   "port": 80,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "ALLOW",
+   "why": ""
+  },
+  {
+   "agent": "acme-lab",
+   "bytes_down": 23,
+   "bytes_up": 81,
+   "cell": "acme-lab",
+   "host": "refused.example.com",
+   "ip": "93.184.216.34",
+   "kind": "HTTP",
+   "method": "GET",
+   "port": 80,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "ALLOW",
+   "why": ""
+  },
+  {
+   "agent": "acme-lab",
+   "bytes_down": 0,
+   "bytes_up": 0,
+   "cell": "acme-lab",
+   "host": "-",
+   "ip": "",
+   "kind": "HTTP",
+   "method": "GET",
+   "port": 0,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "DENY",
+   "why": "https goes by CONNECT; this broker forwards plain http here"
+  },
+  {
+   "agent": "acme-lab",
+   "bytes_down": 0,
+   "bytes_up": 0,
+   "cell": "acme-lab",
+   "host": "site.example.com",
+   "ip": "",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 80,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "DENY",
+   "why": "port 80 is plain http: send the request, not CONNECT"
+  },
+  {
+   "agent": "acme-lab",
+   "bytes_down": 0,
+   "bytes_up": 0,
+   "cell": "acme-lab",
+   "host": "site.example.com",
+   "ip": "",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 443,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "DENY",
+   "why": "port 443 is TLS: use CONNECT, not plain http"
+  },
+  {
+   "agent": "acme-lab",
+   "bytes_down": 0,
+   "bytes_up": 0,
+   "cell": "acme-lab",
+   "host": "frozen.example.com",
+   "ip": "",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 443,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "DENY",
+   "why": "vpn-frozen: vpn exit not verified: invented"
+  },
+  {
+   "agent": "acme-lab",
+   "bytes_down": 0,
+   "bytes_up": 0,
+   "cell": "acme-lab",
+   "host": "site.example.com",
+   "ip": "93.184.216.34",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 443,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "CUT",
+   "why": "non-TLS on 443"
+  },
+  {
+   "agent": "acme-lab",
+   "bytes_down": 5,
+   "bytes_up": 5,
+   "cell": "acme-lab",
+   "host": "127.0.0.1",
+   "ip": "127.0.0.1",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 18793,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "ALLOW",
+   "why": ""
+  },
+  {
+   "agent": "acme-lab",
+   "bytes_down": 0,
+   "bytes_up": 0,
+   "cell": "acme-lab",
+   "host": "127.0.0.1",
+   "ip": "",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 8192,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "DENY",
+   "why": "report-down: report relay down"
+  }
+ ]
+}

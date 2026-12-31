@@ -1,0 +1,13 @@
+{
+  "id": "hdl-20-control-characters-pass",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "if c == \"\\t\" or not unicodedata.category(c).startswith(\"C\"))",
+  "new": "if c)",
+  "tests": [
+    "test/test_headless.py::test_hd_25_read_and_mark_from_a_shell"
+  ],
+  "note": "REMOVAL: control characters pass",
+  "after": ""
+}

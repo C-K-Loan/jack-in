@@ -1,0 +1,13 @@
+{
+  "id": "relf-03-the-private-old-names-are-released",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "scripts/release_file.py",
+  "old": "    if build_pyz._git(root, \"ls-tree\", \"--name-only\", \"HEAD\", \"--\", LEGACY):  # noqa: SLF001",
+  "new": "    if False:  # noqa: SLF001",
+  "after": "",
+  "tests": [
+    "test/test_release_file.py::test_a_tree_with_the_private_old_names_is_refused_and_one_without_builds"
+  ],
+  "note": "a release built from our own checkout packs and checksums the private old names"
+}

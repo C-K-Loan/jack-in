@@ -1,0 +1,13 @@
+{
+  "id": "chain-03-pointer-rewritten-while-live",
+  "unit": "FORK-COMPACT",
+  "kind": "widening",
+  "file": "cct/resolve.py",
+  "old": "    if stored and stored != res.uuid and not world.has_live(name):",
+  "new": "    if stored and stored != res.uuid:",
+  "tests": [
+    "test/test_chain.py::test_chain_07_a_live_session_pointer_is_not_rewritten"
+  ],
+  "note": "THE FIX BECOMING THE BUG: publishing the hot uuid while the session is live is an invitation for something else to open it - the second-writer hazard this unit exists to prevent.",
+  "after": ""
+}

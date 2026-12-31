@@ -1,0 +1,14 @@
+# Install in ~/.config/systemd/user/. Requires cct on both source and destination.
+# Enable CCT_DB=on, set CCT_DB_PRIMARY, and add transcripts to CCT_DB_STORES in ~/.cct/config
+# on each source AND the DB primary/destination. Run `cct db migrate` on the primary first.
+[Unit]
+Description=Append-aware CCT transcript backup (index only in the DB)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/cct transcripts backup
+Nice=10
+IOSchedulingClass=idle
+UMask=0077
+# A stuck network transfer is interrupted; the next run verifies and resumes the partial.
+TimeoutStartSec=14min

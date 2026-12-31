@@ -1,0 +1,13 @@
+{
+  "id": "sid-01-degenerate-sid-counts-as-a-match",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "                if mine is not None and theirs is not None and mine != \"0\" and mine == theirs:\n",
+  "new": "                if mine is not None and theirs is not None and mine == theirs:\n",
+  "tests": [
+    "test/test_attr.py::test_attr_35_a_degenerate_sid_table_is_undecidable_not_resolved"
+  ],
+  "note": "THE GUARD AS SHIPPED IN d02a24a, which the reviewer measured INERT on macOS: `ps -e -o pid=,sess=` exits 0 there and answers 0 for EVERY row (768/768), so both lookups succeed, `mine == theirs` is trivially true for any pair, the undecidable path never fires, and a recycled pty resolves to whichever session owns that number now - the confident wrong answer the guard exists to prevent, on a whole host, while every linux test stayed green. A guard that cannot fail on the platform you test on is not a guard there.",
+  "unit": "SID-MAC",
+  "after": "                    return sess, SELF_RESOLVED"
+}

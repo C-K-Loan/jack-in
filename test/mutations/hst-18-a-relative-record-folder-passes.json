@@ -1,0 +1,13 @@
+{
+  "id": "hst-18-a-relative-record-folder-passes",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/hostcfg.py",
+  "old": " if _VAR.search(v) or not os.path.isabs(v)]\n",
+  "new": " if _VAR.search(v)]\n",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_25_a_profile_path_the_caller_fills_in_refuses_the_switch"
+  ],
+  "note": "A relative path in the profile starts in the caller's working folder.",
+  "after": "        if loose:"
+}

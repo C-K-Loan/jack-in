@@ -1,0 +1,13 @@
+{
+  "id": "callhost-15-an-ok-lets-newer-sound-through",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-host",
+  "old": "        self.mic += self.new_mic[:mic]\n        del self.new_mic[:mic]\n",
+  "new": "        self.mic += self.new_mic\n        self.new_mic.clear()\n",
+  "tests": [
+    "test/test_call_host.py::test_sound_moves_on_only_after_an_ok_asked_after_it_came"
+  ],
+  "note": "Sound that came after the question was never checked.",
+  "after": "        for at in range(0, tap, FRAME):"
+}

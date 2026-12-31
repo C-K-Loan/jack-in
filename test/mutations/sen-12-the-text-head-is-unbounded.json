@@ -1,0 +1,13 @@
+{
+  "id": "sen-12-the-text-head-is-unbounded",
+  "unit": "SEN",
+  "kind": "widening",
+  "file": "cct/alerts.py",
+  "old": "    return one if len(one) <= TEXT_HEAD else one[: TEXT_HEAD - 1] + \"…\"",
+  "new": "    return one",
+  "tests": [
+    "test/test_sen.py::test_sen_01b_the_row_carries_the_forensics"
+  ],
+  "note": "KIND=widening: the record keeps the whole message body, so alerts.jsonl becomes a second copy of the bus -- and a storm of long payloads is written twice, on a box already under that storm.",
+  "after": ""
+}

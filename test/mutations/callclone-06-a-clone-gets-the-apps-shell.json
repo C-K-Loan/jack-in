@@ -1,0 +1,13 @@
+{
+  "id": "callclone-06-a-clone-gets-the-apps-shell",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "plugins/calls/dash.py",
+  "old": "    if _app_is_ours():\n        return None, CLONES_OFF\n",
+  "new": "",
+  "tests": [
+    "test/test_calls_toolsock.py::test_no_clone_where_the_app_has_the_users_shell"
+  ],
+  "note": "The app's own shell does not pass the tool socket, which holds a clone's limits.",
+  "after": "    env = {k: v for k, v in os.environ.items() if k not in (\"TMUX\", \"TMUX_PANE\")}"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "frp-08-the-one-stored-manager-is-not-named",
+  "unit": "FRP",
+  "kind": "widening",
+  "file": "cct/fleetreport.py",
+  "old": "    if len(managers) == 1:",
+  "new": "    if False:",
+  "tests": [
+    "test/test_frp.py::test_frp_50_two_writers_in_turn_never_move_the_manager_from_the_stored_one"
+  ],
+  "note": "The card must name the manager `cct role` set, not an earlier writer.",
+  "after": ""
+}

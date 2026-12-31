@@ -1,0 +1,13 @@
+{
+  "id": "vfy-14-the-ordering-guard-is-dropped",
+  "unit": "VFY",
+  "kind": "widening",
+  "file": "test/test_vfy.py",
+  "old": "        elif seen and rec.get(\"type\") == \"assistant\":\n            return True",
+  "new": "        elif rec.get(\"type\") == \"assistant\":\n            return True",
+  "tests": [
+    "test/test_vfy.py::test_vfy_13_turn_completed_requires_an_assistant_record_after_the_payload"
+  ],
+  "note": "THE MUTANT THAT CORRESPONDS TO THE DEFECT, which the arm set was missing (cct-rev-lastact). vfy-13 is 'return True unconditionally', and case 1 kills that on its own -- so the ordering property, which is the ENTIRE POINT of the helper, was pinned only by a test and never demonstrated by an arm. Dropping `seen` makes the helper answer True on the SPAWN's own completion: the dummy appends its assistant record when the busy loop ends, strictly BEFORE the resend's user record, so without the ordering guard every call returns True immediately and the settled condition degrades to no condition at all. Killed by VFY-13 case 3 ([done, said] -> False).",
+  "after": ""
+}

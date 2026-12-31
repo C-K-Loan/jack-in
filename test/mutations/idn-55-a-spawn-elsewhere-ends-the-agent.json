@@ -1,0 +1,13 @@
+{
+  "id": "idn-55-a-spawn-elsewhere-ends-the-agent",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if home := live_elsewhere(cfg, name, prev):\n",
+  "new": "    if home := \"\":  # mutant: start it here as well\n",
+  "after": "        # the launch would take the agent's engine and pty over, and so end the real one",
+  "tests": [
+    "test/test_idn.py::test_idn_55_a_spawn_elsewhere_refuses_while_the_agent_lives"
+  ],
+  "note": "The second start took the pty over and ended the real session and engine."
+}

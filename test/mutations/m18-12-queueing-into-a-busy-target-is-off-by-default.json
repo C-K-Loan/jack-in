@@ -1,0 +1,13 @@
+{
+  "id": "m18-12-queueing-into-a-busy-target-is-off-by-default",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/config.py",
+  "old": "    send_wait_idle: bool = False\n",
+  "new": "    send_wait_idle: bool = True\n",
+  "tests": [
+    "test/test_bfq.py::test_bfq_08_the_config_default_queues_and_the_env_opts_out"
+  ],
+  "note": "The dataclass default is the second site of the default.",
+  "after": "    # BUSY-FAST: seconds a send keeps polling after the target's record PROVES it is queued,"
+}

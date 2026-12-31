@@ -1,0 +1,13 @@
+{
+  "id": "egb-31-egressbroker-row-key-setting-key-and-row-scope-kind-r",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "        if (\n            row[\"key\"] == SETTING_KEY\n            and (row[\"scope_kind\"], row[\"scope\"]) != me\n            and isinstance(val, dict)\n            and val.get(\"mode\") == \"web-vpn\"",
+  "new": "        if (\n            (row[\"key\"] == SETTING_KEY\n            and (row[\"scope_kind\"], row[\"scope\"]) != me\n            and isinstance(val, dict)\n            and val.get(\"mode\") == \"web-vpn\") and False",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_nw_a_second_web_vpn_cell_is_refused_after_the_gate"
+  ],
+  "note": "REMOVAL: the guard `row[\"key\"] == SETTING_KEY and (row[\"scope_kind\"], row[\"scope\"]) != me and isinstance(val, dict) and val.get(\"mode\") == \"` never fires, so `raise usage( f\"cct org set-net: {row['scope_kind']} {row['scope']} is already the web-vpn cell\" \" (one at a time: the ex` is skipped.",
+  "after": ""
+}

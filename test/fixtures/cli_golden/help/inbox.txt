@@ -1,0 +1,7 @@
+cct inbox [--all] [--name n] [--json] | post --q|--review|--hard|--fyi "<text>" [--artifact p] | done <id> | --headless <name> [done <seq>]
+  typed items for the human (q/review/hard/fyi) + open Q:/REVIEW:/HARD segments
+cct: usage: cct inbox [--all] [--name <n>] [--json]
+       cct inbox post --q|--review|--hard|--fyi "<text>" [--artifact <abs-path>]... [--on human|agent|machine|other] [--name <n>] [--json]
+       cct inbox done <id> [--host <poster-host>] [--answer "<text>"] [--json]
+       cct inbox --headless <name> [--since <seq>] [--json] | done <seq>
+[exit 0]

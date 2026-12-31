@@ -1,0 +1,13 @@
+{
+  "id": "hpr-02-the-root-helper-takes-the-callers-python",
+  "unit": "HPR",
+  "kind": "widening",
+  "file": "scripts/cct_human_proof.py",
+  "old": "#!/usr/bin/python3 -I\n",
+  "new": "#!/usr/bin/env python3\n",
+  "tests": [
+    "test/test_humanproof.py::test_hp_14_helper_runs_nothing_the_caller_planted"
+  ],
+  "note": "The root program takes whatever python3 and modules the caller's environment names.",
+  "after": "\"\"\"cct_human_proof.py, installed as /usr/local/sbin/cct-human-proof by cct-master (root-owned)."
+}

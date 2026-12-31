@@ -1,0 +1,47 @@
+{
+  "name": "cellclaude",
+  "version": "1",
+  "description": "The host side of a claude in an isolation cell: a proxy per cell that holds the model key, checks each request and keeps a daily budget.",
+  "requires": {
+    "python": {
+      "stdlib": true
+    },
+    "host": {
+      "os": [
+        "linux"
+      ]
+    },
+    "binaries": [
+      {
+        "name": "systemctl",
+        "hard": false,
+        "what": "runs the two printed units"
+      }
+    ],
+    "credentials": [
+      {
+        "name": "cellclaude_key_<cell>",
+        "from": "secret-provider",
+        "hard": false,
+        "what": "the vendor API key of one cell, host side only"
+      }
+    ],
+    "config": [
+      {
+        "key": "CCT_PLUGIN_CELLCLAUDE_HIDE",
+        "default": null,
+        "what": "colon list of more folders the proxy must not read (the secret provider's own store)"
+      }
+    ],
+    "network": [
+      {
+        "kind": "outbound",
+        "address": "api.anthropic.com:443",
+        "scope": "internet"
+      }
+    ]
+  },
+  "unverified": [
+    "The two user units per cell (cct-claude-key-<cell>.service, cct-claude-<cell>.service): their names depend on the cell. `cct sandbox-model claude-unit <org> <fleet>` prints them."
+  ]
+}

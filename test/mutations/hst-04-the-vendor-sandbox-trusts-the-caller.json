@@ -1,0 +1,13 @@
+{
+  "id": "hst-04-the-vendor-sandbox-trusts-the-caller",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    argv = sandbox.apply(host, ",
+  "new": "    argv = sandbox.apply(cfg, ",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_03_nor_the_vendor_sandbox_or_the_resource_scope"
+  ],
+  "note": "The vendor sandbox setting is read from the same store as the runner: read through the caller's configuration, CCT_DB=off drops the confinement flags.",
+  "after": "eng.name, argv, org, fleet, len(eng.command(cfg)))"
+}

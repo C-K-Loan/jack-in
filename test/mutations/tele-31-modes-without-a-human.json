@@ -1,0 +1,13 @@
+{
+  "id": "tele-31-modes-without-a-human",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "    if who:\n        return _NOT_HUMAN",
+  "new": "    if False:\n        return _NOT_HUMAN",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_an_agent_run_teleport_carries_nothing"
+  ],
+  "note": "an agent carries the human's modes to another host"
+}

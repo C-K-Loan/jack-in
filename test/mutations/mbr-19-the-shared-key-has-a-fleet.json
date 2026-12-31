@@ -1,0 +1,13 @@
+{
+  "id": "mbr-19-the-shared-key-has-a-fleet",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if owner and owner != fleet:",
+  "new": "    if owner != fleet:",
+  "after": "  # '' = the shared key, or a model that needs none",
+  "tests": [
+    "test/test_membership.py::test_mbr_42_a_key_of_no_fleet_is_never_judged"
+  ],
+  "note": "With an unreadable private list every fleet name may count as private, '' too: the shared key must not be judged."
+}

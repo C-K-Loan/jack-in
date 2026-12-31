@@ -1,0 +1,14 @@
+{
+  "id": "idn-32-any-tmux-server-proves-a-name",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        if _walk_to_pane(by_tty, by_pid) != (name, SELF_RESOLVED):\n",
+  "new": "        if False:  # mutant: whatever the configured server says\n",
+  "after": "            return \"\", SELF_UNKNOWN",
+  "tests": [
+    "test/test_idn.py::test_idn_32_a_server_the_caller_started_proves_no_name",
+    "test/test_idn.py::test_idn_35_a_tmux_and_a_ps_of_the_callers_prove_no_name"
+  ],
+  "note": "The caller picks the server and the tmux program by environment, so it can own the one that names its pane."
+}

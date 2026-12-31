@@ -1,0 +1,13 @@
+{
+  "id": "relb-05-a-checkout-git-cannot-read-ships-its-working-tree",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "scripts/build_pyz.py",
+  "old": "    if commit or any((d / \".git\").exists() for d in (here, *here.parents)):",
+  "new": "    if commit:",
+  "after": "",
+  "tests": [
+    "test/test_release_build.py::test_a_checkout_that_git_will_not_read_is_refused"
+  ],
+  "note": "uncommitted files ship as a release"
+}

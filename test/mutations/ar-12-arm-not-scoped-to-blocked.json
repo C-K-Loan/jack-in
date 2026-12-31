@@ -1,0 +1,13 @@
+{
+  "id": "ar-12-arm-not-scoped-to-blocked",
+  "unit": "AUTO-RESUME",
+  "kind": "widening",
+  "file": "cct/monitor.py",
+  "old": "        if state in (\"blocked\", \"wedged\"):\n            # AUTO-RESUME (MON-11)",
+  "new": "        if True:\n            # AUTO-RESUME (MON-11)",
+  "tests": [
+    "test/test_ar.py::test_ar_09_the_arm_fires_only_on_blocked"
+  ],
+  "note": "W1/W4: only blocked and its wedged health overlay may reach the picker handler; unrelated input-busy panes must remain untouched.",
+  "after": ": a dormant revive lands on the resume picker and sits"
+}

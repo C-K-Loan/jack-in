@@ -1,0 +1,3 @@
+cct verify chain [--deep]
+  check the journal + comm-ledger history is intact (read-only)
+[exit 0]

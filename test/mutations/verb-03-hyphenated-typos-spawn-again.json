@@ -1,0 +1,13 @@
+{
+  "id": "verb-03-hyphenated-typos-spawn-again",
+  "unit": "RES-29",
+  "kind": "widening",
+  "file": "cct/cli.py",
+  "old": "if force_new or word in _KNOWN_SUBCOMMANDS:",
+  "new": "if force_new or word in _KNOWN_SUBCOMMANDS or \"-\" in word:",
+  "tests": [
+    "test/test_verbtrap.py::test_res_29_verb_traps_refuse_without_spawning[send-humn]"
+  ],
+  "note": "The near-verb guard must refuse accidental verbs and honor explicit creation.",
+  "after": ""
+}

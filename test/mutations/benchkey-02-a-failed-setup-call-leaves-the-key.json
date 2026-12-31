@@ -1,0 +1,13 @@
+{
+  "id": "benchkey-02-a-failed-setup-call-leaves-the-key",
+  "unit": "BENCH-KEY",
+  "kind": "removal",
+  "file": "bench/live_vibe.py",
+  "old": "    finally:\n        sandbox_down()\n",
+  "new": "    finally:\n        pass\n",
+  "tests": [
+    "test/test_vibe_live.py::test_the_live_vibe_key_is_removed_when_a_setup_call_raises"
+  ],
+  "note": "An org call that raises leaves the API key in a folder no later run visits.",
+  "after": "    q1 = quota()"
+}

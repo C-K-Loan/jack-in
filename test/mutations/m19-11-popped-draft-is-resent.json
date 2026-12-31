@@ -1,0 +1,13 @@
+{
+  "id": "m19-11-popped-draft-is-resent",
+  "unit": "M19",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "                if _popped_text_may_be_in_box(world.tmux, target, engine_name, msg):\n                    break\n                print(\n                    f\"cct send: '{target}' popped",
+  "new": "                if False:\n                    break\n                print(\n                    f\"cct send: '{target}' popped",
+  "tests": [
+    "test/test_fr3.py::test_fr3_20_a_popped_payload_sitting_in_the_human_draft_is_reported_not_resent"
+  ],
+  "note": "a payload in the human draft is never re-sent.",
+  "after": " the queued message (popAll) and it is not in \""
+}

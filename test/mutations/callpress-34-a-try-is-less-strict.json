@@ -1,0 +1,14 @@
+{
+  "id": "callpress-34-a-try-is-less-strict",
+  "unit": "CALLPRESS",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-press",
+  "old": "    return seen == rgb if exact else differing(seen, rgb, tol) <= MAX_DIFF",
+  "new": "    return differing(seen, rgb, tol) <= MAX_DIFF",
+  "tests": [
+    "test/test_call_press.py::test_one_wrong_pixel_of_the_empty_page_picture_refuses",
+    "test/test_call_press.py::test_a_flake_may_pass_but_no_look_is_less_strict"
+  ],
+  "note": "The empty page would be confirmed by a picture that only resembles it.",
+  "after": ""
+}

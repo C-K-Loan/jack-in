@@ -1,0 +1,13 @@
+{
+  "id": "egb-29-egressbroker-not-all-p-isdigit-and-0-int-p-65536-for",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    if not all(_is_num(p) and 0 < int(p) < 65536 for p in items)",
+  "new": "    if (not all(_is_num(p) and 0 < int(p) < 65536 for p in items)) and False",
+  "tests": [
+    "test/test_vpnrules.py::test_vpn_10_bad_ports_and_options_are_refused[args3-comma list]"
+  ],
+  "note": "REMOVAL: the guard `not all(_is_num(p) and 0 < int(p) < 65536 for p in items)` never fires, so its refusal is skipped.",
+  "after": ":"
+}

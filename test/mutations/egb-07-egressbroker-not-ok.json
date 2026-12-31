@@ -1,0 +1,13 @@
+{
+  "id": "egb-07-egressbroker-not-ok",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "resolves to our own home address\"\n    if not ok",
+  "new": "resolves to our own home address\"\n    if (not ok) and False",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_full_mode_never_dials_the_home_address"
+  ],
+  "note": "REMOVAL: the guard `not ok` never fires, so its refusal is skipped.",
+  "after": ":"
+}

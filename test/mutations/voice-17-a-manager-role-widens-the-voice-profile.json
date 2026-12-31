@@ -1,0 +1,13 @@
+{
+  "id": "voice-17-a-manager-role-widens-the-voice-profile",
+  "unit": "VOICE",
+  "kind": "removal",
+  "file": "cct/mcp.py",
+  "old": "        if self._base in (\"full\", VOICE):",
+  "new": "        if self._base == \"full\":",
+  "tests": [
+    "test/test_voice.py::test_voice_41_no_role_widens_the_voice_profile"
+  ],
+  "note": "A server under a manager's tree would list every tool.",
+  "after": "  # voice is the human's: no role widens it"
+}

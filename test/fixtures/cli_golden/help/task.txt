@@ -1,0 +1,8 @@
+cct task add "<title>" [--project p] | status <id> <word> | ls [--open] | show <id>
+  the cct task store (one file per project)
+cct: usage: cct task add "<title>" [--project p] [--priority critical|high|medium|low|backlog] [--assign <name>] [--role r] [--ref t:id] [--desc "<text>"] [--depends 1,2] [--json]
+       cct task status <id> <word> [--note "<text>"] [--assign <name>] [--project p] [--json]
+       cct task ls [--project p | --all] [--status s] [--assigned n] [--open] [--json]
+       cct task show <id> [--project p] [--json]
+       (every task verb takes --name <as-agent> to act as another session)
+[exit 0]

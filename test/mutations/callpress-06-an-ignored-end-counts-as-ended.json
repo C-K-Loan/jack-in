@@ -1,0 +1,13 @@
+{
+ "id": "callpress-06-an-ignored-end-counts-as-ended",
+ "unit": "CALLPRESS",
+ "kind": "removal",
+ "file": "etc/calls/cct-call-press",
+ "old": "            return gone(screen, title, name, points, refs)",
+ "new": "            return",
+ "tests": [
+  "test/test_call_press.py::test_an_end_click_the_app_ignores_is_said_and_not_repeated"
+ ],
+ "note": "A voice call that stays on would be reported as ended.",
+ "after": ""
+}

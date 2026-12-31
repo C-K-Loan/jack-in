@@ -1,0 +1,142 @@
+{
+ "answers": {
+  "exit": [
+   [],
+   "example.com: 93.184.216.2 is our own home or VPN exit address"
+  ],
+  "home": [
+   [],
+   "example.com: 93.184.216.1 is our own home or VPN exit address"
+  ],
+  "junk": [
+   [],
+   "example.com: 'nope' is not an IP address"
+  ],
+  "mixed": [
+   [],
+   "example.com: 127.0.0.1 is not a public address"
+  ],
+  "none": [
+   [],
+   "example.com does not resolve"
+  ],
+  "public": [
+   [
+    "93.184.216.33",
+    "93.184.216.34"
+   ],
+   ""
+  ],
+  "v6": [
+   [],
+   "example.com: 2606:4700::1 is not IPv4 (IPv6 is not carried)"
+  ]
+ },
+ "clean_ports": [
+  [
+   80,
+   443
+  ],
+  []
+ ],
+ "hosts": {
+  "127.0.0.1": [
+   "127.0.0.1",
+   [
+    "93.184.216.33",
+    "93.184.216.34"
+   ],
+   ""
+  ],
+  "127.1": [
+   "127.1",
+   [],
+   "127.1: numeric last label (a legacy IPv4 spelling)"
+  ],
+  "169.254.0.1": [
+   "169.254.0.1",
+   [
+    "93.184.216.33",
+    "93.184.216.34"
+   ],
+   ""
+  ],
+  "93.184.216.34": [
+   "93.184.216.34",
+   [
+    "93.184.216.33",
+    "93.184.216.34"
+   ],
+   ""
+  ],
+  "Example.com.": [
+   "example.com",
+   [
+    "93.184.216.33",
+    "93.184.216.34"
+   ],
+   ""
+  ],
+  "[::1]": [
+   "[::1]",
+   [],
+   "IPv6 is not carried by web-vpn"
+  ],
+  "a.lan": [
+   "a.lan",
+   [],
+   "a.lan: a local name (.local .lan .internal .home.arpa .ts.net)"
+  ],
+  "bad_name.com": [
+   "bad_name.com",
+   [],
+   "bad_name.com: not a plain DNS name"
+  ],
+  "b\u00fccher.de": [
+   "b\u00fccher.de",
+   [],
+   "b\u00fccher.de: not a plain DNS name"
+  ],
+  "example.com": [
+   "example.com",
+   [
+    "93.184.216.33",
+    "93.184.216.34"
+   ],
+   ""
+  ],
+  "router": [
+   "router",
+   [],
+   "router: single-label name (a local name)"
+  ],
+  "x.ts.net": [
+   "x.ts.net",
+   [],
+   "x.ts.net: a local name (.local .lan .internal .home.arpa .ts.net)"
+  ]
+ },
+ "ports": {
+  "22": "port 22 is not allowed (web-vpn ports: [80, 443])",
+  "25": "port 25 is not allowed (web-vpn ports: [80, 443])",
+  "80": "",
+  "True": "port True is not allowed (web-vpn ports: [80, 443])"
+ },
+ "unlearned": [
+  [],
+  "home or exit IP not known yet (the exit guard has not learned them)"
+ ],
+ "vet": [
+  [
+   [
+    "93.184.216.33",
+    "93.184.216.34"
+   ],
+   ""
+  ],
+  [
+   [],
+   "example.com does not resolve (OSError)"
+  ]
+ ]
+}

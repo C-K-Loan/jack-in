@@ -1,0 +1,13 @@
+{
+  "id": "mdl-05-a-dormant-session-is-woken",
+  "unit": "MDL",
+  "kind": "removal",
+  "file": "cct/modelswitch.py",
+  "old": "    if not world.has_live(target):",
+  "new": "    if False:",
+  "tests": [
+    "test/test_mdl.py::test_mdl_06_a_dormant_session_is_not_woken"
+  ],
+  "note": "A model switch never starts a session.",
+  "after": ""
+}

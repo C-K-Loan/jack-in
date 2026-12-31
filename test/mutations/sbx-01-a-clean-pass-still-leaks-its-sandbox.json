@@ -1,0 +1,13 @@
+{
+  "id": "sbx-01-a-clean-pass-still-leaks-its-sandbox",
+  "unit": "SBX",
+  "kind": "removal",
+  "file": "test/conftest.py",
+  "old": "    shutil.rmtree(path, onerror=lambda _fn, p, _exc: stuck.append(p))",
+  "new": "    return",
+  "after": "",
+  "tests": [
+    "test/test_cov_harness.py::test_retire_sandbox_decides_from_exitstatus_hard_and_the_callers_expectation"
+  ],
+  "note": "THE LEAK AS SHIPPED. `tempfile.mkdtemp` does not clean up and nothing else did, so every pytest PROCESS left its sandbox: ~2150 dirs / 11 GB / 2.86M inodes in 24h, ~90/hour, unbounded (tmpfiles `D /tmp` has no age field, so the daily timer sweeps nothing by age; only a reboot bounded it). Removing the rmtree restores exactly that behaviour while leaving the retain-on-failure branch intact, so the arm isolates the CLEAN-pass half -- which is the half with the growth rate, since failures are rare. Killed by the clean-pass assertion, not by the printed path. RE-AIMED 2026-10-21: the structural blast-radius guard renamed the target to a local `path`, so the old anchor (`shutil.rmtree(X07.sandbox, ...)`) matched 0x -- my own edit invalidating my own arm, the bf-04 shape repeating inside the same unit. The apply-time `count == 1` assert refused rather than reporting a false KILLED, which is the three-outcome rule earning its keep: the failure to APPLY got its own outcome instead of passing as green. RE-AIMED AGAIN 2026-10-21: should-fix B replaced `ignore_errors=True` with an `onerror` collector on the SAME line, so the anchor matched 0x a second time -- my own edit breaking my own arm three times now (bf-04, the guard rename, this). The preflight caught it and named the remedy (RE-AIM, not --record-context), which is why that checker runs in step 0: an anchor pinned to one exact call line is re-aimed by any refactor of that call, and the cost of that is one preflight rather than a lost lane. TEST REFERENCE FIXED 2026-10-21: the 7-arc rework RENAMED the killing test, and I updated sbx-02/sbx-03 (written fresh with the new name) while leaving THIS arm pointing at the old one. Two symptoms from one stale string: gr_03 'names live tests' FAILED make check in both legs, and mutate scored the arm rc 4 UNSCORED on a pytest usage error for an unmatched id -- so it read as a harness problem rather than a typo. Name now derived from the file."
+}

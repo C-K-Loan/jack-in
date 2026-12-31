@@ -1,0 +1,13 @@
+{
+  "id": "sbfm-02-quarantine-control",
+  "unit": "SBM",
+  "kind": "widening",
+  "file": "plugins/sbie/sbieroots.py",
+  "old": "        or not part.isprintable()\n",
+  "new": "",
+  "tests": [
+    "test/test_sbie_fullmatch.py::test_a_quarantine_with_a_control_character_is_refused"
+  ],
+  "note": "A quarantine part holds a control character.",
+  "after": "        or \"/\" in part"
+}

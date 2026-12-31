@@ -1,0 +1,14 @@
+{
+  "id": "vorg-03-pane-rung-trusts-an-empty-answer",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "    return r.stdout.strip() if r.returncode == 0 else \"\"",
+  "new": "    return r.stdout if r.returncode == 0 else \"\"  # arm: an EMPTY answer is trusted",
+  "tests": [
+    "test/test_attr.py::test_attr_33_a_frozen_origin_naming_a_live_session_still_refuses_a_write_verb",
+    "test/test_idn.py::test_idn_07_a_dead_pane_is_not_a_disagreement"
+  ],
+  "note": "MEASURED TMUX BEHAVIOUR, and the reason this rung tests OUTPUT rather than exit code: `tmux display-message -p -t %8 '#{session_name}'` for a DEAD pane answers rc 0 with EMPTY stdout, not a non-zero code. Trusting rc alone resolves a frozen TMUX_PANE to the empty name with a RESOLVED verdict, which is worse than refusing: '' compares unequal to every session, so kill/restart silently take the non-self path while believing they identified themselves. RE-ANCHORED 2026-10-20 (IDN): the pane rung moved into `env_pane_name` so ONE implementation serves both the ladder and the provenance predicate. The arm now drops the .strip(), which is the same defect in the new shape: a dead pane's rc-0 empty answer becomes a TRUTHY name, and under the ancestry-primary predicate a truthy bogus env name is a DISAGREEMENT that refuses a legitimate send. A second test was added that targets the moved code directly.",
+  "after": "",
+  "unit": "ORIGIN-VALID"
+}

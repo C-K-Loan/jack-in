@@ -1,0 +1,13 @@
+{
+  "id": "dbf-05-api-accepts-unknown-keys",
+  "unit": "DBF",
+  "kind": "widening",
+  "file": "cct/db.py",
+  "old": "    if unknown and not allow_unknown_keys:\n",
+  "new": "    if False:\n",
+  "tests": [
+    "test/test_db_folder.py::test_dbf_06_unknown_keys_are_all_listed_and_real_import_requires_ack"
+  ],
+  "note": "The planning API itself refuses unsupported fields unless the caller explicitly acknowledges loss.",
+  "after": "        raise usage("
+}

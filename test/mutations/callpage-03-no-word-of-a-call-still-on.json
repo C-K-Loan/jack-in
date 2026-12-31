@@ -1,0 +1,13 @@
+{
+ "id": "callpage-03-no-word-of-a-call-still-on",
+ "unit": "CALLINTO",
+ "kind": "removal",
+ "file": "plugins/calls/dash.py",
+ "old": "        return {**({\"held\": self.held} if self.held else {}), **err, **({\"maybe\": True} if self.into and err else {})}",
+ "new": "        return {**({\"held\": self.held} if self.held else {}), **err}",
+ "after": "",
+ "tests": [
+  "test/test_calls_into.py::test_a_far_call_whose_end_nobody_said_is_flagged"
+ ],
+ "note": "the page keeps its own notice for an end nobody said."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dj-01-an-alert-is-journaled-too",
+  "unit": "DJ",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    if (queued or popped) and kind != \"alert\":",
+  "new": "    if queued or popped:",
+  "tests": [
+    "test/test_fr3.py::test_fr3_06e_an_alert_about_a_lost_message_is_not_itself_journaled"
+  ],
+  "note": "alerts are not watched.",
+  "after": "  # an alert about a lost message is not watched"
+}

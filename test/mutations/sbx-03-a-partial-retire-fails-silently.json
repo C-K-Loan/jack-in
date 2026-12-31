@@ -1,0 +1,13 @@
+{
+  "id": "sbx-03-a-partial-retire-fails-silently",
+  "unit": "SBX",
+  "kind": "removal",
+  "file": "test/conftest.py",
+  "old": "    stuck = []\n    shutil.rmtree(path, onerror=lambda _fn, p, _exc: stuck.append(p))",
+  "new": "    stuck = []\n    shutil.rmtree(path, ignore_errors=True)",
+  "after": "",
+  "tests": [
+    "test/test_cov_harness.py::test_retire_sandbox_decides_from_exitstatus_hard_and_the_callers_expectation"
+  ],
+  "note": "`ignore_errors=True` is SILENT on partial failure, demonstrated by the reviewer with a chmod 0500 subdir: the sandbox SURVIVED and nothing was written, so the leak this unit exists to stop returns unnoticed and the growth rate quietly resumes. Reverting to ignore_errors leaves `stuck` empty, so the warning never fires and the arm dies on the PARTIALLY-retired assertion. Collect-and-warn rather than raise, because a cleanup that reddens a green run is worse than the litter."
+}

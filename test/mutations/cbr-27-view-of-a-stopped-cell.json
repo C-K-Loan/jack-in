@@ -1,0 +1,13 @@
+{
+  "id": "cbr-27-view-of-a-stopped-cell",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/runnerplan.py",
+  "old": "    *) exit 69;;  # not running",
+  "new": "    *) ;;  # not running",
+  "tests": [
+    "test/test_runnerplan.py::test_rpl_73_view_needs_a_running_provisioned_cell"
+  ],
+  "note": "A view never starts or enters a stopped cell.",
+  "after": ": a view never starts a cell"
+}

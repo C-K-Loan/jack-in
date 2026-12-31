@@ -1,0 +1,13 @@
+{
+  "id": "db-09-rm-drops-an-org-that-still-has-members",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if n or m:\n        raise RefusedError(\n            f\"org {org!r} still has",
+  "new": "    if False:\n        raise RefusedError(\n            f\"org {org!r} still has",
+  "tests": [
+    "test/test_db.py::test_db_04_org_names_are_case_insensitive_and_keep_their_authored_spelling"
+  ],
+  "note": "rm of a populated org is refused with the counts; the belt would catch it too, but as a constraint text that names no fix.",
+  "after": " {n} fleet(s) and {m} prefix(es) \u2014 move or remove them first\""
+}

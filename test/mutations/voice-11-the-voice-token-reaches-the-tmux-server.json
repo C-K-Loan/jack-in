@@ -1,0 +1,13 @@
+{
+  "id": "voice-11-the-voice-token-reaches-the-tmux-server",
+  "unit": "VOICE",
+  "kind": "removal",
+  "file": "cct/config.py",
+  "old": "        process_env.pop(\"CCT_VOICE_TOKEN\", None)\n",
+  "new": "",
+  "tests": [
+    "test/test_sendid_leak.py::test_sid_05_the_tmux_server_a_voice_send_starts_never_gets_the_token"
+  ],
+  "note": "A tmux server started by the send keeps its environment as every later pane's.",
+  "after": "        process_env.pop(\"CCT_VOICE_VIA\", None)"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "reloc-20-resume-verify-interleaved",
+  "unit": "RELOC",
+  "kind": "removal",
+  "file": "cct/relocate.py",
+  "old": "            launched[name] = {**m, **(after or {})}  # the flags the launch itself recorded\n            print(f\"resumed {name}: {m['uuid']}\", file=out)",
+  "new": "            _verify(cfg, world, name, m)\n            launched[name] = {**m, **(after or {})}  # the flags the launch itself recorded\n            print(f\"resumed {name}: {m['uuid']}\", file=out)",
+  "tests": [
+    "test/test_relocate.py::test_reloc_27_failed_first_verify_does_not_strand_later_session"
+  ],
+  "note": "Removing the launch/verify phase boundary lets the first unready pane strand later stopped sessions.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbcli-03-the-detached-drainer-runs-with-the-switch-off",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbcli.py",
+  "old": "    if not db.enabled(cfg):\n        return EXIT_USAGE\n    try:\n        dbq.drain(cfg)",
+  "new": "    if False:\n        return EXIT_USAGE\n    try:\n        dbq.drain(cfg)",
+  "tests": [
+    "test/test_db.py::test_db_20_through_unreachable_is_rc3_and_queue_returns_at_once"
+  ],
+  "note": "A drainer spawned into an environment where the DB is off exits 1 and touches nothing.",
+  "after": ""
+}

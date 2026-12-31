@@ -1,0 +1,14 @@
+{
+  "id": "mbr-06-any-id-counts-as-a-move",
+  "unit": "MBR",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "    return fleet in [\n",
+  "new": "    return bool(privacy.host_views(cfg)) or fleet in [\n",
+  "tests": [
+    "test/test_membership.py::test_mbr_30_a_true_move_is_known_by_its_record_in_the_db",
+    "test/test_membership.py::test_mbr_31_without_the_db_a_move_into_a_private_fleet_is_refused"
+  ],
+  "note": "The target of a move accepts only the conversation the DB records in that fleet; otherwise `--id <anything>` is the way in.",
+  "after": "        orgs.after_pull(v, functools.partial(dbmappings.moving_fleet, v, name, sa.id_uuid))[0]"
+}

@@ -1,0 +1,10 @@
+{
+  "hint": "5 invented apps",
+  "items": [
+    {"name": "plant-log", "state": "ok", "status": "live", "desc": "Watering dates and a photo for each plant", "stack": "python", "updated": "updated today"},
+    {"name": "recipe-box", "state": "ok", "status": "live", "desc": "Family recipes with a weekly meal plan", "stack": "typescript", "updated": "updated 2 days ago"},
+    {"name": "chore-wheel", "state": "warn", "status": "beta", "desc": "Rotates the weekly chores between Ada and friends", "stack": "go", "updated": "updated 4 days ago"},
+    {"name": "trip-list", "state": "ok", "status": "live", "desc": "Reusable lists for short trips", "stack": "python", "updated": "updated 1 week ago"},
+    {"name": "budget-sheet", "state": "down", "status": "paused", "desc": "Monthly totals from hand-entered rows", "stack": "rust", "updated": "updated 3 weeks ago"}
+  ]
+}

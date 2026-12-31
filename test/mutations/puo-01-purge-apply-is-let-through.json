@@ -1,0 +1,14 @@
+{
+  "id": "puo-01-purge-apply-is-let-through",
+  "unit": "PUO",
+  "kind": "removal",
+  "file": "cct/transcriptstore.py",
+  "old": "    raise CctError(\n        f\"cct transcripts purge: {APPLY_OFF}\",",
+  "new": "    return\n    raise CctError(\n        f\"cct transcripts purge: {APPLY_OFF}\",",
+  "tests": [
+    "test/test_purge_off.py::test_puo_01_apply_refuses_with_every_gate_open",
+    "test/test_purge_off.py::test_puo_04_every_other_way_in_refuses_too"
+  ],
+  "note": "`purge --apply` refuses for every caller and setting (USER 12-26).",
+  "after": ""
+}

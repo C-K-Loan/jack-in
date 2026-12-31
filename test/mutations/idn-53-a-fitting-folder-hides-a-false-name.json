@@ -1,0 +1,13 @@
+{
+  "id": "idn-53-a-fitting-folder-hides-a-false-name",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    if tree is None or not claim or (prov == provenance_mod.ESTABLISHED and not tree):\n",
+  "new": "    if tree is None or not claim or (prov != provenance_mod.CLAIMED and not tree):\n",
+  "tests": [
+    "test/test_idn.py::test_idn_46e_another_agents_name_is_marked"
+  ],
+  "note": "CCT_TMUX_SOCKET=x and the claimed agent's folder: the name is graded validated and was not marked.",
+  "after": "        return \"\""
+}

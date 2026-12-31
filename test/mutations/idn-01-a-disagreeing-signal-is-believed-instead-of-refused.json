@@ -1,0 +1,14 @@
+{
+  "id": "idn-01-a-disagreeing-signal-is-believed-instead-of-refused",
+  "unit": "IDENTITY",
+  "kind": "removal",
+  "file": "cct/provenance.py",
+  "old": "        if sig.env_name and sig.env_name != sig.ancestry_name:\n            raise usage(\n                f\"cct: refusing an identity this process cannot demonstrate — the process tree \"\n                f\"says '{sig.ancestry_name}' and TMUX_PANE says '{sig.env_name}'. The process \"\n                f\"tree cannot be chosen by the sender, so it wins. Drop the TMUX_PANE override, \"\n                f\"or fix the relay that set it.\"\n            )",
+  "new": "        # arm: the env-pane disagreement refusal removed -- a forged pane is believed",
+  "tests": [
+    "test/test_idn.py::test_idn_02_a_disagreeing_env_pane_is_refused_naming_both",
+    "test/test_idn.py::test_idn_10_a_forged_pane_is_refused_at_the_ladder_so_write_verbs_are_covered"
+  ],
+  "note": "THE WHOLE UNIT. Without this refusal, TMUX_PANE=<another agent's pane> returns that agent's identity at verdict=RESOLVED -- measured from a live pane -- and because the fix is at the SIGNAL SOURCE that reaches agent-status, the rename self-checks, fleet, broadcast's sender, the tracker session header and heartbeat, i.e. a write into another agent's RECORD. The third named test is the write-verb channel specifically, so the arm cannot be killed by the send path alone.  NARROWED 2026-10-20 after the gate caught that refusing a disagreeing CLAIM breaks #46 RELAY-ATTR's in-tmux relayer. The refusal now covers only the ENV PANE, which has no legitimate disagreeing shape, so test_idn_03 no longer raises and was dropped from this arm's named tests -- an arm naming a test that can no longer fail it is an arm that cannot be killed.",
+  "after": ""
+}

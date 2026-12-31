@@ -1,0 +1,13 @@
+{
+  "id": "lost-03-an-interrupted-revive-is-not-recorded",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "        if not answered:\n",
+  "new": "        if False:\n",
+  "tests": [
+    "test/test_lost_send.py::test_lost_04_an_interrupt_in_the_revive_keeps_the_row"
+  ],
+  "note": "The operator who pressed Ctrl-C would re-send by hand and double the message.",
+  "unit": "LOST-SEND",
+  "after": "            outbox.interrupted(cfg, ob_id)"
+}

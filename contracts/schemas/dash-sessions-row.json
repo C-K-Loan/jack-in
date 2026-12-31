@@ -1,0 +1,26 @@
+{
+  "$comment": "One element of `rows` in GET /api/sessions of the cct dash (dash/app.py collect()). PROVIDER: cct-dashboard-dev. Readers: swarm-board reduce_to_cards.py load_cct_dash_sessions (joins by the four *_uuid keys, then reads acct|account, cwd, name, model, fleet) and build_timeline_hierarchy.py. Promised: the keys in `required` always exist; an unknown value is \"\" (or null for engine), never an absent key. The uuid and acct keys are OPTIONAL (absent on rows with no mapping, e.g. a failed create): join on whichever exist. ACCOUNT RULE: use `acct` (the running session's account letter) when non-empty, else `account` (the mapping's). Every other key the dash emits (flags, why, org_*, age_*, tx_*, procs, ...) is the dash's own display data and NOT part of this contract. The envelope is {generated:int, counts:object, rows:[row]}; `map_dir` is not promised.",
+  "type": "object",
+  "required": ["name", "engine", "cwd", "fleet", "account", "tags", "model", "state", "flags", "loc", "org", "junk"],
+  "properties": {
+    "name": {"type": "string"},
+    "engine": {"type": ["string", "null"]},
+    "cwd": {"type": "string"},
+    "fleet": {"type": "string"},
+    "account": {"type": "string"},
+    "acct": {"type": "string"},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "model": {"type": "string"},
+    "state": {"type": "string"},
+    "flags": {"type": "array", "items": {"type": "string"}},
+    "loc": {"type": "string"},
+    "org": {"type": "string"},
+    "junk": {"type": "boolean"},
+    "mapping_uuid": {"type": "string"},
+    "cct_uuid": {"type": "string"},
+    "v2_uuid": {"type": "string"},
+    "live_uuid": {"type": "string"},
+    "msg_ts": {"type": "number", "minimum": 0},
+    "remote": {"type": "boolean"}
+  }
+}

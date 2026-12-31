@@ -1,0 +1,13 @@
+{
+  "id": "lost-07-the-revive-uses-the-old-mapping",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "        return _revive_dormant(cfg, world, target, now)\n",
+  "new": "        return _revive_dormant(cfg, world, target, m)\n",
+  "tests": [
+    "test/test_lost_send.py::test_lost_06_the_revive_uses_the_conversation_the_target_has_after_the_wait"
+  ],
+  "note": "The mapping read before a 90 s wait can name another conversation.",
+  "unit": "LOST-SEND",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "rlk-04-a-gone-cwd-skips-the-org-folder-and-takes-the-root",
+  "unit": "RLK",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    try:\n        p = orgs.org_dir(cfg, fleet=fleet, project=project)\n    except CctError:\n        p = \"\"\n",
+  "new": "    p = \"\"\n",
+  "tests": [
+    "test/test_rlk.py::test_rlk_09_a_gone_cwd_falls_back_to_the_org_folder_not_the_root"
+  ],
+  "note": "KIND=removal: the org folder is never consulted, so a session whose recorded cwd is gone falls back to the agent root as it did before the lock. The fleet names a real directory the work belongs in; the root is write-locked, so reviving there hands the engine a dead end.",
+  "after": "    if p and os.path.isdir(p):"
+}

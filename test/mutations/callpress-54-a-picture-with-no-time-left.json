@@ -1,0 +1,13 @@
+{
+  "id": "callpress-54-a-picture-with-no-time-left",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "        if time_left() < LAST_S:\n            return None\n",
+  "new": "",
+  "tests": [
+    "test/test_call_press.py::test_a_slow_compare_stops_the_search_before_the_next_place[likeliest]"
+  ],
+  "note": "The search for a picture would run into the deadline and lose the message.",
+  "after": "        crop = closest(screen, title, at, refs[name], 0)"
+}

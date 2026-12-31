@@ -1,0 +1,13 @@
+{
+  "id": "callcheck-03-empty-in-a-chat-is-fine",
+  "unit": "CALLCHECK",
+  "kind": "removal",
+  "file": "plugins/calls/check.py",
+  "old": "elif name == \"empty\" and ok:",
+  "new": "elif False:",
+  "tests": [
+    "test/test_calls_check.py::test_what_is_wrong_on_a_page"
+  ],
+  "note": "A picture that every chat shows lets a call start in an old chat.",
+  "after": ""
+}

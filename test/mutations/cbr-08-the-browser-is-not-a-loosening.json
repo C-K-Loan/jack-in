@@ -1,0 +1,13 @@
+{
+  "id": "cbr-08-the-browser-is-not-a-loosening",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/isolation.py",
+  "old": "    out += cellbrowser.loosens(before, after)\n",
+  "new": "",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_02_loosening_is_the_humans_and_tightening_is_free"
+  ],
+  "note": "An agent could give itself a browser.",
+  "after": "    out += ["
+}

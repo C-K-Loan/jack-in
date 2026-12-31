@@ -1,0 +1,13 @@
+{
+  "id": "rpf-04-monitor-loses-the-shared-escape-reader",
+  "unit": "RPF",
+  "kind": "widening",
+  "file": "cct/monitor.py",
+  "old": "    empty = _input_empty(world.tmux, name, eng)",
+  "new": "    empty = engines.input_is_empty(eng, pane, world.tmux.cursor(name))",
+  "tests": [
+    "test/test_restart_preflight.py::test_rpf_04_real_captured_panes_agree_for_draft_monitor_and_conversion[suggestion]"
+  ],
+  "note": "Reverting to the cursor-only call marks the real dim-suggestion fixture input_busy.",
+  "after": ""
+}

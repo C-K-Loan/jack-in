@@ -1,0 +1,13 @@
+{
+  "id": "dbcli-06-the-file-read-gets-a-replica-note",
+  "unit": "DB-122",
+  "kind": "widening",
+  "file": "cct/dbcli.py",
+  "old": "    if facts.get(\"role\") != \"file\":\n        age = facts.get(\"replica_age_s\")",
+  "new": "    if True:\n        age = facts.get(\"replica_age_s\")",
+  "tests": [
+    "test/test_db.py::test_db_17_off_is_byte_identical_to_the_file_store_and_db_verbs_refuse"
+  ],
+  "note": "Under OFF `cct org ls` reads the file and prints no read note: stderr stays empty, byte-identical to the file store.",
+  "after": ""
+}

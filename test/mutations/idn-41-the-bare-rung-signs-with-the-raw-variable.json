@@ -1,0 +1,13 @@
+{
+  "id": "idn-41-the-bare-rung-signs-with-the-raw-variable",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "        return human_cli(cfg), provenance_mod.CLAIMED\n",
+  "new": "        return cfg.env.get(\"CCT_HUMAN\") or \"human-cli\", provenance_mod.CLAIMED\n",
+  "tests": [
+    "test/test_idn.py::test_idn_40_the_environment_does_not_choose_the_human"
+  ],
+  "note": "Another agent's name or a line break became the sender.",
+  "after": "    # UNDECIDABLE. Never CCT_HUMAN: an agent that cannot identify itself is not the human."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callfirst-02-an-old-code-gets-the-brief",
+  "unit": "CALLFIRST",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-mcp",
+  "old": " or CODED.fullmatch(code or \"\"):",
+  "new": ":",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_23_the_code_of_an_earlier_call_gets_no_brief"
+  ],
+  "note": "A code of an earlier call keeps its refusal.",
+  "after": ""
+}

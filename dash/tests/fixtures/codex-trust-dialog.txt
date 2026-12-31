@@ -1,0 +1,10 @@
+# codex's own trust dialog: the engine's wording, a made-up folder
+> You are in /tmp/x
+  Note: You’re in a subdirectory of a Git project. Trusting will apply to the
+  repository root: /tmp/x
+  Do you trust the contents of this directory? Working with untrusted contents
+  comes with higher risk of prompt injection. Trusting the directory allows
+  project-local config, hooks, and exec policies to load.
+› 1. Yes, continue
+  2. No, quit
+  Press enter to continue

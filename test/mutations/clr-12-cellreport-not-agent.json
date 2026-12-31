@@ -1,0 +1,13 @@
+{
+  "id": "clr-12-cellreport-not-agent",
+  "unit": "CLR",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "    if not agent",
+  "new": "    if (not agent) and False",
+  "tests": [
+    "test/test_cellreport.py::test_cr_25_usage_errors"
+  ],
+  "note": "REMOVAL: the guard `not agent` never fires, so `raise usage(\"cct org cell-report: --agent <the cell agent's session name> is required\")` is skipped.",
+  "after": ":"
+}

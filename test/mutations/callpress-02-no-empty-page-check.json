@@ -1,0 +1,13 @@
+{
+  "id": "callpress-02-no-empty-page-check",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "        look(screen, title, points[\"empty\"], refs[\"empty\"], exact=True)\n",
+  "new": "",
+  "tests": [
+    "test/test_call_press.py::test_one_wrong_pixel_of_the_empty_page_picture_refuses"
+  ],
+  "note": "The voice button is pressed without the new chat page being confirmed.",
+  "after": "        if shown(screen, title, ends, refs):"
+}

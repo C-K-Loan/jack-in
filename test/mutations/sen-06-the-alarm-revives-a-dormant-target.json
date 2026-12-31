@@ -1,0 +1,13 @@
+{
+  "id": "sen-06-the-alarm-revives-a-dormant-target",
+  "unit": "SEN",
+  "kind": "widening",
+  "file": "cct/alerts.py",
+  "old": "    return \"park\" if world.mapping(dest) else \"\"",
+  "new": "    return \"live\" if world.mapping(dest) else \"\"",
+  "tests": [
+    "test/test_sen.py::test_sen_06_the_alarm_never_spawns_a_session"
+  ],
+  "note": "KIND=widening: a dormant alert target is routed to the sending leg, and messaging.send REVIVES a dormant target via create_session -- so an unauthenticated third party's unidentified send causes process creation on this box, and the alarm fires inside the test suite where every detached iso.run('send') resolves to unknown-agent.",
+  "after": ""
+}

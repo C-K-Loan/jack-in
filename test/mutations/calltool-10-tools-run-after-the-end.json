@@ -1,0 +1,13 @@
+{
+  "id": "calltool-10-tools-run-after-the-end",
+  "unit": "CALLTOOL",
+  "kind": "removal",
+  "file": "plugins/calls/toolsock.py",
+  "old": "elif self.gone():\n            answer",
+  "new": "elif False:\n            answer",
+  "tests": [
+    "test/test_calls_toolsock.py::test_no_tool_runs_once_the_call_is_over"
+  ],
+  "note": "A tool still runs after `cct calls off` or when the helper is dead.",
+  "after": " = {\"error\": \"no call is up\"}"
+}

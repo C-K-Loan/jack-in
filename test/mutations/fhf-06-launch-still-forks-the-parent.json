@@ -1,0 +1,14 @@
+{
+  "id": "fhf-06-launch-still-forks-the-parent",
+  "kind": "removal",
+  "file": "cct/branch.py",
+  "old": "    if cloned:\n        return [*eng.command(cfg), \"--resume\", buuid]\n",
+  "new": "",
+  "tests": [
+    "test/test_fhf.py::test_fhf_07_argv_resumes_the_clone_or_falls_back_verbatim",
+    "test/test_br.py::test_br_01_fork_resumes_its_own_full_history_clone"
+  ],
+  "note": "The clone is written and then IGNORED: the launch forks the parent's context window as before, so the full file sits on disk unused and the fork looks exactly as wrong as it did. The clone file is keyed to the branch uuid, so a --fork-session launch also writes a SECOND file for the same session id.",
+  "after": "    return [*eng.command(cfg), \"--resume\", puuid, \"--fork-session\", \"--session-id\", buuid]",
+  "unit": "FULL-HISTORY"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ask-13-checks-use-the-stored-owner-name",
+  "unit": "ASKLEDGER",
+  "kind": "widening",
+  "file": "cct/askledger.py",
+  "old": "\"owner\": now or a[\"owner\"], \"active\"",
+  "new": "\"owner\": a[\"owner\"], \"active\"",
+  "tests": [
+    "test/test_askledger.py::test_a_renamed_owner_moved_to_a_private_fleet_gets_no_words"
+  ],
+  "note": "A renamed owner moved into a private fleet may write words.",
+  "after": ": bool(now)}"
+}

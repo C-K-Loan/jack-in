@@ -1,0 +1,13 @@
+{
+  "id": "sbm-24-a-listenaddress-port-is-missed",
+  "unit": "SBM",
+  "kind": "removal",
+  "file": "cct/provenance.py",
+  "old": "    found += re.findall(r'(?im)^\\s*ListenAddress[\\s=]+\"?(?:\\[[^\\]\\s]*\\]|[^\\s:\"]+):(\\d+)', text)\n",
+  "new": "",
+  "tests": [
+    "test/test_settings_cell_gate.py::test_scg_12_an_ssh_from_this_host_to_itself_is_seen"
+  ],
+  "note": "sshd listens there with no Port line.",
+  "after": "    return {22, *(int(p) for p in found)}"
+}

@@ -1,0 +1,40 @@
+{
+ "v": 1,
+ "_what": "EXPORT of the cct DB org registry (`cct org ls --json` is the source). Hand edits are adopted with `cct org import <this file>`, never kept silently.",
+ "orgs": [
+  {
+   "org": "Org-Beta",
+   "mission": "second sample org, with prefixes",
+   "fleets": [
+    "b-one",
+    "b-two",
+    "b-three"
+   ],
+   "agent_prefixes": [
+    "b-",
+    "bb-"
+   ],
+   "folder": "beta"
+  },
+  {
+   "org": "ORGA",
+   "mission": "first sample org",
+   "fleets": [
+    "orga",
+    "a-one",
+    "a-two"
+   ],
+   "folder": "orga"
+  }
+ ],
+ "hidden": {
+  "fleets": [
+   "h-one",
+   "h-two"
+  ],
+  "agent_prefixes": [
+   "h-",
+   "hh-"
+  ]
+ }
+}

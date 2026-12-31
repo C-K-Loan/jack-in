@@ -1,0 +1,14 @@
+{
+  "id": "inx-03-done-closes-with-the-wrong-word",
+  "unit": "INX",
+  "kind": "widening",
+  "file": "cct/items.py",
+  "old": "    rec[\"status\"] = \"answered\" if answer else \"done\"\n",
+  "new": "    rec[\"status\"] = \"answered\"  # mutant: a bare done reads as answered\n",
+  "tests": [
+    "test/test_inx.py::test_inx_04_done_closes_once_answered_or_done_and_the_listing_drops_it",
+    "test/test_ctr.py::test_ctr_09_inbox_item_records_meet_the_contract"
+  ],
+  "note": "answered and done are two outcomes the dash history shows differently (an answer exists or it does not). INX-04 closes one item each way and reads the status words back.",
+  "after": "    rec[\"answer\"] = answer"
+}

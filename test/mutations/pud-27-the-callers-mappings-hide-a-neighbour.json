@@ -1,0 +1,13 @@
+{
+  "id": "pud-27-the-callers-mappings-hide-a-neighbour",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/opencodeid.py",
+  "old": "for view in privacy.views(cfg) for row in",
+  "new": "for view in (cfg,) for row in",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_49_the_callers_mappings_hide_no_private_opencode_neighbour"
+  ],
+  "note": "CCT_MAP_DIR would hide the private agent whose store is shared.",
+  "after": " _all_rows(view)]"
+}

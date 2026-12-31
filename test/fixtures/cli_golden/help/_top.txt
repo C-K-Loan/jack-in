@@ -1,0 +1,152 @@
+cct {VERSION} — host coding agents in tmux. Name-first.
+
+SPAWN / ATTACH
+  cct                        project from $PWD, role=dev
+  cct <role>                 project from $PWD, given role
+  cct <project> <role>       explicit (cwd = ~/Agent/<project> if it exists)
+  cct <name>                 smart resolve: role > live > dormant > fresh
+  cct <name> --id <uuid>     force-resume a specific conversation under <name>
+
+FLAGS (spawn)
+  --engine <e>  -m/--model <model>  --project <repo>  --cwd <abs>  --fleet <f>
+  --ttl <dur|none>  --test   kill+archive after <dur> (test/sandbox names default to 2h)
+  -a/--account <x>  --new (alias --fresh)  --yolo  --detach (-d)  --brief "<msg>"  --tag <t>
+  --force-new-identity  with --new: a second identity on an ARCHIVED name (else `cct unarchive`)
+  --effort <e>      reasoning effort for the session (engine-specific values)
+  --last            codex: resume its newest conversation when no id is known (can cross sessions)
+  --allow-topdir    human override: allow --cwd at ~/Agent/<name> when <name> is not an org
+  --bench           a benchmark job: throwaway role docs, lands in the fleet's bench sub-fleet
+  --role <r>        docs a NEW agent reads first: dev (default) | master | research | empty
+                    (bench/test spawns: empty); see `cct roles`. Not the roster filter or `cct up`.
+  --worktree        with --new: own git worktree + branch (<repo>/../wt/<name>); copies the
+                    files `.worktreeinclude` lists; --base <ref> branches from <ref>
+  --mcp             give the new claude session cct's tools (see cct mcp install)
+  --engine-arg <f>  human only, a NEW claude agent: --remote-control[=<name>], kept on resume
+                    (see `cct engine-args`)
+  --host <alias>    spawn a NEW agent on that host (default: CCT_SPAWN_HOST); --local = here
+                    (with a hosts registry, an unregistered alias is refused)
+  --host auto       with --new: the awake host with the most headroom (says why; wakes none)
+  --pty / --no-pty  override supervision; --no-pty records a durable opt-out
+  --no-accept-inbound  skip the Claude inbound settings update for this launch
+  CCT_PTY_DEFAULT=on|off (default on; fresh agents and legacy revives without a pty key)
+
+COORDINATE
+  cct send [--high] [--fast] [--on-wake] [--file f] [--from s] [--as-worker-of <parent>] [--dedup-key k] <name> <msg>verified delivery (see SEND EXIT CODES: 0/5/9 are not retried)
+  cct send-human [--high] [--fyi] "<msg>"     DM the human (--fyi: projects/FYI feed)  (alias: dm)
+  cct broadcast [--high] [--wake] [--on-wake] [--fleet f|--all|--tag t|<name>...] [--file f] [--dedup-key k] [--json] [--] <msg>message every member of a fleet
+  cct peek <name> [lines] [--full] [--json]   show what a session said (--full: its terminal)
+  cct paste <name|host:name> ["caption"] | --file <path> <target> | --installsend a clipboard image (or file) to a session, local or remote
+  cct model [--why <text>] <name|host:name> <model-id> | --log [<name>] [--json]switch a live claude session's model (human only; audited, --log shows it)
+  cct compact [--timeout s] <name|host:name> ["keep text"]type /compact into an IDLE claude session (refused while busy or a draft is open)
+  cct prompts [--json] [--local]              agents waiting on input (any host): kind, screen tail, parsed options, screen hash
+  cct answer <name|host:name> --hash H (--pick N... | --text T | --keys K,...)answer a waiting agent's prompt (human origin only; refused if the screen moved)
+  cct log [n] [project] [--json]              recent fleet activity log
+  cct bus import [<file>] [--dry-run|--apply] [--skip-invalid]backfill the DB bus
+  cct monitor [--once] [--auto] [--reap] [--dry] [--heal-dry] [--interval s] [interval]live fleet monitor pane (--dry only prints; --heal-dry logs what a healer would fix)
+  cct idle [--days N] [--json]                multi-day idle sessions + reaper plan
+  cct sweep [--apply] [--json]                dry-run (or --apply) reap of leaked dmypy daemons, test orphans and test tmux servers
+  cct budget [--json]                         weekly quota % and agents over the daily cap
+  cct inbox [--all] [--name n] [--json] | post --q|--review|--hard|--fyi "<text>" [--artifact p] | done <id> | --headless <name> [done <seq>]typed items for the human (q/review/hard/fyi) + open Q:/REVIEW:/HARD segments
+  cct ask ls [--all] [--json] | add <owner> | set|note|answer|done|drop|hand <id> ...the ask ledger: every ask of USER's has an owner, a done-when and a state
+  cct push ls | rm <id> | rotate              phone push devices of the dash: list, remove a lost phone, renew the key
+  cct outbox [--name <n>] [--json] [--flush] [--timer on|off]in-flight send journal (#99): what a killed sender left behind, replayed on next idle
+  cct handoff <file|dir> [--note <text>] [--to <org>/<fleet>] [--max-mb <n>] [--force-path]hand a file to the human for review (handoff tree + inbox notice, not ~/Downloads); 'handoff ls' lists recent ones
+  cct digest [--hours N] [--post] [--quiet] [--timer on|off]write today's one-page digest (done / in flight / needs the human); --post to the dash inbox
+  cct fleet-report set [--fresh] [--cooking "<t>"] [--roadmap-add i[=state]] [--lane l:a,b] [--needs-human i] [--needs-agent i=s] [--needs-yn i] | show | view [--watch s] | tmux-keyswrite (managers) or show the fleet's board card, validated against the contract
+  cct mcp [install [--desktop [--merge FILE]]] [--profile core|full|voice] [--require-identity]MCP server on stdio: the fleet verbs as typed tool calls (identity = the process); voice = the human's reduced, token-gated profile; install --desktop prints the Claude Desktop entry
+  cct human-log [--since ISO] [--until ISO] [--all] [--json]when the human typed to an agent here (metadata only; bench/harness need --all)
+  cct widget allow <origin> <agent> [--label l] [--mic] | rm <origin> | ls [--json]which private web apps may show one agent's chat (allow is human-only)
+  cct org add <org> | add-fleet <org> <fleet> | move-fleet <fleet> <org> | ls|show <org> | [--queue] | ...the org registry: list / assign fleets to organizations (`cct org` lists every subverb)
+
+INSPECT
+  cct errors [-n N] [--by-signature] [--since 24h] [--component c] [--json]this host's structured error log (errors.jsonl): the last N, or grouped by signature
+  cct transcripts backup [--dry-run] [--host h] | find <name|uuid> | restore <uuid> --to <path> [--dry-run] | purge --fleet <org>/<fleet> (a dry run; --apply is switched off)append-aware transcript backups and the DB pointer index (opt-in store; `restore` here is a backup restore, not `cct restore`)
+  cct who [target] [--tag t] [--host h] [--json]list managed sessions (live/dormant, warnings)
+  cct ls [--all [--unscoped] | --archived] [--json [--groups]] [--table|--plain] | --names [--json] | [--role r] [--active] [--host h] [--org o] [--fleet f]list live + dormant + adoptable (all engines)
+  cct draft <name> [--recover|--restore]      inspect draft; --recover saves/clears, --restore retries a PTY stash
+  cct top [--fleet f] [--tag t] [--host h] [--all] [--interval s] [--json] [--full]live resource view of managed sessions
+  cct grid <fleet>                            open a tmux grid of a fleet's panes
+  cct hosts check                             check reachability of configured remote hosts
+  cct init [--human NAME] [--root DIR] [--yes]first run: check this host, write a profile
+  cct uninstall [--apply]                     take cct off this account, your data kept (lists only without --apply)
+  cct doctor [tmux-cgroup | --json]           read-only host checks; tmux-cgroup: rc 1 if tmux sits in a service cgroup
+  cct selfcheck                               start, message and stop a fake agent in a throwaway folder: GREEN or RED
+  cct plugins [check <name> [--json]]         list plugins, or check one's declared requirements
+  cct engines [engine] [--json]               is each engine installed and signed in, and why a spawn would fail (local, read-only)
+  cct roles                                   list the spawn role profiles (`cct <name> --role r`)
+  cct agent-status <state> [reason] [--on <target>] [--name <n>]record this agent's state: working|waiting|blocked|idle|done
+  cct set-task "<text>" [--ref t:id] [--done "<outcome>"] [--clear] [--name n]record what this agent is working on (no args: show it)
+
+LIFECYCLE
+  cct up <project> [--engine e -m|--model model -a|--account acct --fleet f --brief msg --cwd dir --host h] [--pty|--no-pty] <role>...spawn a fleet of roles for a project
+  cct restart <name> [--pty|--no-pty] [--fresh] [--dry-run]resume the SAME conversation; PTY conversion requires a ready pane; --fresh stops an orphaned (pane-less) engine instead of reattaching it
+  cct sandbox-model [show | usage | brief | template <org> | box-proxy[-unit] | box-allow | claude-proxy|claude-key|claude-unit <org> <fleet>]the sandbox orgs' model (OpenRouter or local): settings, and the key's own USD budget
+  cct refresh-env [--apply] [--max N] [--json]restart IDLE, unattached claude agents that still carry a stale SSH env (dry run first)
+  cct rollback <name> [--turns N | --to <msg-uuid>] [--why TEXT] [--dry-run | --apply] [--wait-idle] [--json]cut a claude chat back N turns into a NEW session; the old one is kept, superseded
+  cct gate-route [--dry-run] [--max N] [--stats] [--json]tell the owning dev when the merge train turns their PR red (CCT_GATE_ROUTE=1; default off)
+  cct wait --children [--any|--all] [--timeout S] [--idle] [--fresh | --since-turn N] [--name <me>] [--json] | --idle <name>... [--any|--all] [--timeout S] | --orphansblock until the sessions I spawned report done, or any named peer goes idle (rc 0 done, 20 needs answer, 21 timeout, 22 refused, 23 no signal, 24 peer gone); --orphans lists live children whose spawner is gone
+  cct switch <name> <account> [--dry-run] [--drop-limits] | --fleet <f> <account> [--force]move to another account, lossless append
+  cct restore <fleet> | --tag <t> [--dry-run] resume every dormant member of a fleet (one agent: `cct <name>`; after a crash: `cct recover`)
+  cct recover [<name>...] [--apply] [--include-exited] [--since <hours>]after a crash: list what was live, clear stale pty debris, revive (dry-run by default; a fleet: `cct restore`)
+  cct autorevive [status | hold | tick]       the daemon revives live agents after an UNEXPECTED tmux death; `hold` first makes the next kill-server/deploy restart deliberate
+  cct adopt [<uuid|title> --as <name> [--i-quit-it] | --self --as <name> [--fleet <f>]]bring an unmanaged session under cct
+  cct kill <name> [--dry-run]                 kill the tmux host, keep the mapping (resumable); --dry-run only says what would happen
+  cct move <name> <host> | --many a,b,c <host> | --fleet <fleet> <host> [--apply] [--force] [--yolo] [--wait-idle[=SECS]] [--mark] [--big] [--force-preflight] [--dormant] [--set-fleet f] [--exclude pat]... [--merge | --no-copy | --to-cwd path | --cwd-map name=path...]move an agent or a whole fleet (cwd + transcript + mapping) to another host; dry-run unless --apply; refreshes the replica + TAB cache on both ends
+  cct teleport <name> <host> | <name> --back [--apply] [--force] [--desktop] [--no-cwd] [--session id [--cwd path]] [--to-cwd path] [--merge] [--big]take an agent's conversation to another of your own hosts (CCT_TELEPORT_HOSTS), copy only; --back brings it home; dry-run unless --apply; private fleets refused
+  cct rollout [--apply] [<name>...]           live pty faces still on pre-deploy code; --apply reloads idle ones (engine untouched); exit 3 unless every face is proven current (stale, hung, missing, commit unknown)
+  cct pty-host --ident <id> --launch <token> -- <engine argv>run an engine under cct's PTY supervisor (default for new agents; not for direct use)
+  cct archive <name>... [--why text] [--moved-to host] [--dry-run] | --broken|--unplaced|--older-than days [--apply]move stale mappings into the reversible archive (selectors preview by default)
+  cct unarchive <name>... [--why text]        bring archived mappings back; never touches transcripts (backups: `cct transcripts restore`)
+  cct worktree-clean <name> [--base <ref>] [--cwd <repo>]move a merged agent's worktree aside (refuses with uncommitted work; never deletes)
+  cct run --fleet <f> --name <lane> [--project p] [--engine e] -- <cmd...>register a headless engine run under a fleet (uuid -> lane), run it; `run ls` lists
+
+NAME & TAG
+  cct rename <old> <new> [--dry-run]          rename a session (identity-preserving)
+  cct relocate <old-dir> <new-dir> [--dry-run] [--restart-live] [--recent-seconds N]repair sessions after moving a project directory
+  cct rename-fleet <old-fleet> <new-fleet> [--dry-run]rename every member of a fleet
+  cct tag <name> [+tag -tag ...] [--dry-run]  add / remove tags on a session
+  cct role <name> [<role>] [--no-tell]        show or change an agent's role without a restart (manager = all MCP tools + the fleet report; a change that adds rights is human-only)
+  cct engine-args <name> [--set <flag>|--clear]Remote Control for an agent (--set --remote-control[=name]: the Claude app can read AND type into it); human-only, kept across resumes
+  cct set-fleet <name|host:name> <fleet>      relabel an agent's fleet (the fleet must belong to an org); live, dormant or remote (not `cct account set-fleet`)
+  cct branch <topic> ["<question>"] [--from <p>] [--cwd d] [--allow-topdir] [--as <name>] [--no-brief] [--new] [--pty|--no-pty]fork a child conversation off a parent (inherits its account + fleet)
+
+CONFIG
+  cct account ls | add <x> [--engine e] | set-fleet <fleet> <x> | keep-historymanage engine accounts (`set-fleet` here sets a FLEET's account; an agent's fleet: `cct set-fleet`)
+  cct yolo forever|off|status                 persist skip-permissions for all spawns
+  cct register "<desc>" [--project p --fleet f --org o --name s --also n --create-org --engine e -m|--model m] | --headless --name s --project p [--fleet f]register this agent (or --name <s>) in the fleet roster; --headless: a pane-less identity (kind=call) whose sends are stored in its inbox
+
+TASKS
+  cct task add "<title>" [--project p] | status <id> <word> | ls [--open] | show <id>the cct task store (one file per project)
+  cct pr open [<branch>] --body-file <f> | ready [<branch>] | status [<branch>]GitHub PR of this worktree's branch via gh: draft by default; never merges
+  cct project register --project <p> [--fleet f --tier t] | ls | show <p>register / list projects (cct-native, #65)
+  cct settings get <key> | set <key> <value> [--json] | ls [scope]read or set global, fleet, org or account settings
+
+MAINTENANCE
+  cct heartbeat "<msg>" <interval> <duration> | --stop | --list | status [name]run / manage a session heartbeat
+  cct migrate-ids [--apply]                   create v2 identity records for legacy mappings
+  cct migrate-cwds [--apply] [--out <file>]   classify stored cwds the root lock made unusable; repoint the derivable ones
+  cct repoint <name> <dir> [--apply]          point ONE session's recorded cwd elsewhere (records only; moved a tree? relocate)
+  cct journal reconcile [--apply] | compact | rotate | prune [--keep N]identity-journal maintenance (FED-E)
+  cct backup [--dest <path>]                  snapshot the cct store
+  cct db status [--json] | pull | drain [<store>] [--guarded] | init | import <store> [--apply] | ...the central DB (#122): replica status / pull / queue drain; primary-only init + apply
+  cct verify chain [--deep]                   check the journal + comm-ledger history is intact (read-only)
+
+  cct --help | --version
+
+SEND EXIT CODES — 0 AND 5 BOTH MEAN DELIVERED
+  0  delivered, turn verified against the target's own transcript — or QUEUED: the target's
+     own queue provably holds it (DELIVERED-QUEUED on stderr; it runs, or is merged into the
+     running turn, when the engine gets to it). DO NOT RETRY: re-sending duplicates the message.
+  5  delivered, turn UNCONFIRMED — typed and Enter pressed, nothing proves it ran or queued.
+     DO NOT RETRY: re-sending duplicates the message.
+  2  blocked (dialog / usage-capped / rate-limited)   3  failed — nothing delivered
+  4  needs login                                      6  contested — a human was typing
+  8  HELD by the target's inbound gate — reached its harness, NOT Claude; a re-send is held too
+  9  QUEUED on the sender — the host is unreachable; delivered later, in order, exactly once.
+     DO NOT RETRY: a re-send queues a second copy.
+  12 (--dedup-key) the first send with this key is still running: ask again later with the
+     SAME key. A key covers target and message only: adding --high or --fast changes nothing.
+  7  (verify chain only) the history was tampered with; a send never returns it
+  11 (any verb) the host profile (~/.cct/config) exists but cannot be read — nothing was done
+
+[exit 0]

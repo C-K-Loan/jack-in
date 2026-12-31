@@ -1,0 +1,13 @@
+{
+  "id": "pst-03-a-relays-own-stamp-gets-its-message-reflowed",
+  "kind": "removal",
+  "old": "    if claim.group(1) == attrib:\n        return _one_header(msg)  # a relay's own true stamp: never doubled\n",
+  "new": "",
+  "tests": [
+    "test/test_pst.py::test_pst_03b_a_true_stamp_is_passed_through_byte_for_byte"
+  ],
+  "note": "NOT REDUNDANT, though it looks it: for canonical text the replace path below re-renders a matching claim into the IDENTICAL string, so removing this branch changes nothing visible in the ordinary case. What it loses is byte-for-byte fidelity -- the replace path collapses the whitespace after the stamp to a single space, so a relay's message would arrive REFLOWED rather than as the relay wrote it. The killing test is therefore the non-canonical-spacing one; pst-03 (the plain relay case) cannot discriminate and would survive, which is why the arm is pointed at pst_03b.",
+  "file": "cct/messaging.py",
+  "unit": "PANE-STAMP",
+  "after": "    body = msg[claim.end() :]"
+}

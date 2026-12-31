@@ -1,0 +1,13 @@
+{
+  "id": "age-07-the-sort-reads-the-rendered-string-again",
+  "unit": "AGE",
+  "kind": "removal",
+  "file": "cct/top.py",
+  "old": "        return (-_recency_of(row, now), row[\"name\"])  # freshest first, names A->Z",
+  "new": "        return (_age_seconds(row[\"age\"]), row[\"name\"])",
+  "tests": [
+    "test/test_age.py::test_age_07_the_sort_reads_the_numeric_not_the_rendered_bucket"
+  ],
+  "note": "REMOVAL: back to the REAL shipped expression, sorting on the floor-rounded RENDERED age. 538 of 570 rows (94%) share a bucket under that key and the largest is 33 rows all rendering \"64d\", ordered among themselves by name rather than by recency. This arm first SURVIVED, against a fixture whose two row names happened to sort in the same order as their recency -- so the assertion held under either key. The fixture is now anti-correlated, which is the only way the case can discriminate. RE-AIMED 2026-10-20: the single-clock-read fix changed this line's signature (`_recency_of(row, now)`), so the anchor matched 0x -- anchor GONE, the re-aim class, not a trailing-context drift. Property unchanged.",
+  "after": ""
+}

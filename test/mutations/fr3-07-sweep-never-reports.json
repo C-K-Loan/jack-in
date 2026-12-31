@@ -1,0 +1,13 @@
+{
+  "id": "fr3-07-sweep-never-reports",
+  "unit": "FR3",
+  "kind": "widening",
+  "file": "cct/queuewatch.py",
+  "old": "        elif verdict in (\"dropped\", \"popped\") and _claim(cfg, fname):",
+  "new": "        elif False:",
+  "tests": [
+    "test/test_fr3.py::test_fr3_04_sweep_tells_the_original_sender_once"
+  ],
+  "note": "sweep reports drops.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "spn-30-the-launch-is-never-wrapped-in-the-face",
+  "unit": "SPN",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if pty_ident and not contained:\n",
+  "new": "    if False and pty_ident and not contained:  # mutant: --pty launches the bare engine\n",
+  "tests": [
+    "test/test_spn.py::test_spn_30_pty_opt_in_wraps_the_launch_in_the_face_and_replays_on_resume"
+  ],
+  "note": "The wrap in _launch_pane IS the feature: without it `--pty` records a rider and launches exactly what a plain spawn launches \u2014 no face, no holder, no record, no socket. SPN-30 waits for the holder's record and reads the pane command.",
+  "after": "        # #112 PR-2: the engine runs under cct's PTY supervisor. The pane command is the FACE's"
+}

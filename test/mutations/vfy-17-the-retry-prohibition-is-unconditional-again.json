@@ -1,0 +1,19 @@
+{
+  "id": "vfy-17-the-retry-prohibition-is-unconditional-again",
+  "unit": "VFY",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "hunks": [
+    {
+      "old": "            f\"turn ends. DO NOT RETRY BLIND: while the queue holds it, re-sending would \"\n            f\"duplicate it. If the target DISCARDS it instead, cct re-sends only while \"",
+      "new": "            f\"turn ends. DO NOT RETRY: re-sending would duplicate it. If the target \"\n            f\"DISCARDS it instead, cct re-sends only while \"",
+      "after": ""
+    }
+  ],
+  "old": "",
+  "new": "",
+  "tests": [
+    "test/test_vfy.py::test_vfy_04_queued_is_reported_from_the_targets_own_record"
+  ],
+  "note": "THE CONTRADICTION THE BOUNDARY INTRODUCED. vfy-16 protects the boundary (after exit NOTHING re-sends); this arm protects the SCOPING of the prohibition, and they are different properties on the same sentence - which is why vfy-16's four assertions would all still pass with the prohibition unconditional. 'DO NOT RETRY' is true only WHILE the queue holds the payload; in the after-exit-discard branch the line itself documents, nothing is left to duplicate and re-sending is the only remedy, so the unconditional form forbids the one correct action in the first clause an operator reads. Found by cct-rev-lastact as the operator who actually hits this line: every rc 5 today was resolved by peeking the pane, and that habit is the only reason no messages went missing while the grace bug was live. Killed by vfy-04's POSITIVE assertions on the scoped form and the remedy, not by the old phrase's absence - the same argument that chose positive pins for vfy-16, applied one level down: a CORRECT BOUNDARY is satisfied by a line that still misdirects."
+}

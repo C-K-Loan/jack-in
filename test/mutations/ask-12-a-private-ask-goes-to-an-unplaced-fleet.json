@@ -1,0 +1,13 @@
+{
+  "id": "ask-12-a-private-ask-goes-to-an-unplaced-fleet",
+  "unit": "ASKLEDGER",
+  "kind": "widening",
+  "file": "cct/askledger.py",
+  "old": "same = len(there) == 1 and there == privacy.fleets_of(cfg, a[\"owner\"]) != {privacy.UNPLACED}",
+  "new": "same = bool(_fleet_of(cfg, new) & _fleet_of(cfg, a[\"owner\"]))",
+  "tests": [
+    "test/test_askledger.py::test_a_private_ask_is_handed_only_to_exactly_one_placed_fleet"
+  ],
+  "note": "A second unreadable mapping passes the hand-over.",
+  "after": ""
+}

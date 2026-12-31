@@ -1,0 +1,16 @@
+{
+ "builder_script_sha256": "d3c19caaab6be4611a75d2761846b664c8158794427313de22fc64b301284402",
+ "enter_script_sha256": "1c0c68c2913d088e1ec420803490ee2864b172428c2a8b53606be1e109d0b2d8",
+ "lockdown_source": "<REPO>/plugins/devices/lockdown.py",
+ "paths": [
+  "/usr/local/bin/cct-enter",
+  "v22",
+  "/usr/local/bin/cct-devices-lockdown",
+  "# devices-lockdown v4",
+  "/srv/cct-org-images",
+  "cct-imgbuild",
+  "/usr/local/libexec/cct-image-publish",
+  "/etc/sudoers.d/cct-imgbuild",
+  "/var/lib/cct-imgbuild"
+ ]
+}

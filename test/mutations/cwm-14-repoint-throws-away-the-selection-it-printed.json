@@ -1,0 +1,13 @@
+{
+ "id": "cwm-14-repoint-throws-away-the-selection-it-printed",
+ "unit": "CWM",
+ "kind": "widening",
+ "file": "cct/cwdmig.py",
+ "old": "        done = registry.repoint_cwds(reg, {who: (old, t) for r, who in rows if r == reg})",
+ "new": "        done = registry.repoint_cwds(reg, {old: (old, t)})",
+ "tests": [
+  "test/test_cwm.py::test_cwm_29_one_eligible_row_authorises_itself_and_nothing_else"
+ ],
+ "note": "KIND=widening: `_rows_matching` selects THIS session's rows and the command prints them; keying the write on the shared cwd string instead discards that selection, so a hand-run verb whose docstring promises it 'changes ONE session's record' rewrote other sessions' rows while reporting one (reviewer C1, the instance that is worse in kind because this is the command the launch refusal hands to every blocked operator).",
+ "after": ""
+}

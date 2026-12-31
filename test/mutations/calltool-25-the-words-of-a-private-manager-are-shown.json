@@ -1,0 +1,13 @@
+{
+  "id": "calltool-25-the-words-of-a-private-manager-are-shown",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/tools.py",
+  "old": "    hushed = bool(manager) and _sender_hidden(cfg, manager)",
+  "new": "    hushed = False",
+  "tests": [
+    "test/test_calls_tools.py::test_the_words_of_a_private_manager_are_not_shown"
+  ],
+  "note": "The headline that a private manager wrote is read out.",
+  "after": "  # its words go with its name"
+}

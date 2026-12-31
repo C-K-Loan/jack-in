@@ -1,0 +1,13 @@
+{
+  "id": "sbfm-03-cell-set",
+  "unit": "SBM",
+  "kind": "widening",
+  "file": "plugins/sbie/sbieroots.py",
+  "old": "m = CELL.fullmatch(box)",
+  "new": "m = CELL.match(box)",
+  "tests": [
+    "test/test_sbie_fullmatch.py::test_a_box_name_with_a_last_newline_or_other_digits_is_in_no_set"
+  ],
+  "note": "A box name with a newline gets a root set.",
+  "after": ""
+}

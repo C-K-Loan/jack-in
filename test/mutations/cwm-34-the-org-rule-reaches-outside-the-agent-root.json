@@ -1,0 +1,13 @@
+{
+ "id": "cwm-34-the-org-rule-reaches-outside-the-agent-root",
+ "unit": "CWM",
+ "kind": "widening",
+ "file": "cct/cwdmig.py",
+ "old": "    root = os.path.realpath(cfg.agent_root.rstrip(\"/\"))\n    if not real.startswith(root + os.sep):\n        return \"\"\n",
+ "new": "    root = os.path.realpath(cfg.agent_root.rstrip(\"/\"))\n",
+ "tests": [
+  "test/test_cwm.py::test_cwm_32_a_destination_nobody_could_create_is_withheld_and_the_row_says_why"
+ ],
+ "note": "KIND=widening: the root lock is a rule about ONE namespace. Without this guard a destination outside the agent root is measured against the org folders too, so a tree a human deliberately put elsewhere loses its destination and the plan reports an org question nobody asked. It also makes `first` the first component of a path that is not under `root` at all, which is not a component of anything.",
+ "after": "    folders = orgs.folders(cfg)"
+}

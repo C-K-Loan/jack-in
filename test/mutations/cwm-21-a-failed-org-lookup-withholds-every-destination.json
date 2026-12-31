@@ -1,0 +1,13 @@
+{
+  "id": "cwm-21-a-failed-org-lookup-withholds-every-destination",
+  "unit": "CWM",
+  "kind": "widening",
+  "file": "cct/cwdmig.py",
+  "old": "    folders = orgs.folders(cfg)\n    if not folders:\n        return \"\"\n",
+  "new": "    folders = orgs.folders(cfg)\n",
+  "tests": [
+    "test/test_cwm.py::test_cwm_06_a_cwd_whose_realpath_is_gone_is_reported_and_left_alone"
+  ],
+  "note": "KIND=widening: with the degradation gone, a host whose resolver names NO org folders (no registry, unreachable DB, a sandbox that never wrote one) withholds EVERY destination, so the plan reports the lookup failing as though it were a fact about each path. A guard is only as wide as the region its sensor reads, and this one's sensor can come back empty.",
+  "after": "    first = real[len(root) + 1 :].split(os.sep, 1)[0]"
+}

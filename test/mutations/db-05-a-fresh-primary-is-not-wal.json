@@ -1,0 +1,13 @@
+{
+  "id": "db-05-a-fresh-primary-is-not-wal",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "            con.execute(\"PRAGMA journal_mode = WAL\")  # persistent in the file; litestream needs it",
+  "new": "            pass  # mutant: rollback journal",
+  "tests": [
+    "test/test_db.py::test_db_01_init_creates_the_primary_and_is_idempotent_unless_wiped"
+  ],
+  "note": "Litestream replicates the WAL; a primary in rollback-journal mode is silently unreplicated.",
+  "after": ""
+}

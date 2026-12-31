@@ -1,0 +1,13 @@
+{
+  "id": "callnative-24-on-its-way-without-a-row",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "if waited >= ROUTE_S and self.noted == [True]:",
+  "new": "if waited >= ROUTE_S:",
+  "tests": [
+    "test/test_calls_native.py::test_an_order_is_on_its_way_only_when_it_is_known_to_be_noted"
+  ],
+  "note": "The answer tells a private agent from none, or promises an outcome that nobody can tell.",
+  "after": ""
+}

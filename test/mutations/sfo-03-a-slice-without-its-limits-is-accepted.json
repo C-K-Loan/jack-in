@@ -1,0 +1,13 @@
+{
+  "id": "sfo-03-a-slice-without-its-limits-is-accepted",
+  "unit": "SFO",
+  "kind": "removal",
+  "file": "cct/limits.py",
+  "old": "    if missing or bad:",
+  "new": "    if missing:",
+  "tests": [
+    "test/test_limits.py::test_lim_08_a_failing_systemctl_refuses_and_names_every_slice"
+  ],
+  "note": "systemctl failed and the agent joined an unlimited slice.",
+  "after": ""
+}

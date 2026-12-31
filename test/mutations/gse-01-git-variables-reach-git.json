@@ -1,0 +1,15 @@
+{
+  "id": "gse-01-git-variables-reach-git",
+  "unit": "GSE",
+  "kind": "removal",
+  "file": "cct/gitsafe.py",
+  "old": " if not k.startswith(\"GIT_\")",
+  "new": "",
+  "after": "}",
+  "tests": [
+    "test/test_gitsafe.py::test_run_acts_on_the_named_repo_whatever_the_environment_says",
+    "test/test_gitsafe.py::test_the_other_local_git_calls_act_on_the_named_repo",
+    "test/test_gitsafe.py::test_a_new_worktree_of_a_leaves_what_is_staged_in_b"
+  ],
+  "note": "the whole rule: the caller GIT_DIR names the repo that is reset"
+}

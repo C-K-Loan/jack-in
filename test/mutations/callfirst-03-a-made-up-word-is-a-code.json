@@ -1,0 +1,13 @@
+{
+  "id": "callfirst-03-a-made-up-word-is-a-code",
+  "unit": "CALLFIRST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "CODED = re.compile(r\"[0-9a-fA-F]{12}\")",
+  "new": "CODED = re.compile(r\".+\")",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_21_the_first_tool_result_brings_the_brief_once"
+  ],
+  "note": "Only 12 hex signs look like a code.",
+  "after": ""
+}

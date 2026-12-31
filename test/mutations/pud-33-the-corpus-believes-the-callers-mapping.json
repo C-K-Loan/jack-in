@@ -1,0 +1,13 @@
+{
+  "id": "pud-33-the-corpus-believes-the-callers-mapping",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/shadow.py",
+  "old": "privacy.is_private(cfg, name)",
+  "new": "privacy.is_private_fleet(cfg, str(m.get(\"fleet\") or \"\"))",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_54_the_corpus_and_the_digest_ask_every_view"
+  ],
+  "note": "A planted mapping would store a private screen.",
+  "after": ":"
+}

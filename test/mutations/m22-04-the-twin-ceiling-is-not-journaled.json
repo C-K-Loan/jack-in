@@ -1,0 +1,13 @@
+{
+  "id": "m22-04-the-twin-ceiling-is-not-journaled",
+  "unit": "M22",
+  "kind": "removal",
+  "file": "cct/outbox.py",
+  "old": "        _append(cfg, name, {\"op\": OP_TWIN, \"id\": other[\"id\"], \"t\": now}, sync=False)\n",
+  "new": "        pass\n",
+  "tests": [
+    "test/test_m22_twin.py::test_m22b_the_ceiling_outlives_the_pass_that_set_it"
+  ],
+  "note": "the ceiling lived only in memory: a later pass lost it (M22 B).",
+  "after": "        other[\"twin_t\"] = min(now, other.get(\"twin_t\") or now)"
+}

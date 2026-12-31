@@ -1,0 +1,13 @@
+{
+  "id": "grw-05-a-killed-control-client-is-left-a-zombie",
+  "unit": "GRW",
+  "kind": "removal",
+  "file": "cct/control.py",
+  "old": "            with contextlib.suppress(OSError, subprocess.TimeoutExpired):\n                self.proc.wait(timeout=2)  # GRW: a killed client is reaped, never a zombie\n",
+  "new": "            pass  # mutant: killed but never waited on\n",
+  "tests": [
+    "test/test_grw.py::test_grw_02b_close_reaps_a_client_it_had_to_kill"
+  ],
+  "note": "close() kills a client whose detach stalled and, without the wait, leaves it a zombie in a long-lived sender. GRW-02b stands in a client that never detaches and expects the process reaped when close() returns.",
+  "after": "        try:"
+}

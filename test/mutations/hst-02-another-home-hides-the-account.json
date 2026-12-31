@@ -1,0 +1,13 @@
+{
+  "id": "hst-02-another-home-hides-the-account",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/hostcfg.py",
+  "old": "    return _config_of(cfg, account)\n",
+  "new": "    return None  # mutant: HOME decides whose registry is asked\n",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_01_no_setting_of_the_caller_starts_a_contained_agent_on_the_host"
+  ],
+  "note": "HOME=/tmp/x moves the sessions and the profile away; the org folder the agent works in is still this account's, so its registry must be asked.",
+  "after": ""
+}

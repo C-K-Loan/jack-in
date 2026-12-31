@@ -1,0 +1,13 @@
+{
+  "id": "callpage-08-a-call-that-was-up-did-not-start",
+  "unit": "CALLINTO",
+  "kind": "removal",
+  "file": "plugins/calls/dash.py",
+  "old": "case=\"ended\" if case == \"failed\" and old.up else case",
+  "new": "case=case",
+  "after": ", **({\"maybe\": True} if \"app_error\" in ended else {}))  # it was up: it did start",
+  "tests": [
+    "test/test_calls_into.py::test_a_call_that_was_up_did_start"
+  ],
+  "note": "it did start."
+}

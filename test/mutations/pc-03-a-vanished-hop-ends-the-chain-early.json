@@ -1,0 +1,13 @@
+{
+  "id": "pc-03-a-vanished-hop-ends-the-chain-early",
+  "unit": "PC",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        except (OSError, ValueError, IndexError):\n            return None\n",
+  "new": "        except (OSError, ValueError, IndexError):\n            break\n",
+  "tests": [
+    "test/test_proc_chain.py::test_a_vanished_ancestor_or_garbage_falls_back_whole"
+  ],
+  "note": "A pid that exits mid-walk must not yield a HALF chain (it would read as a shorter, wrong ancestry); the whole walk goes to ps.",
+  "after": "        major, minor = (tty_nr >> 8) & 0xFFF, (tty_nr & 0xFF) | ((tty_nr >> 12) & 0xFFF00)"
+}

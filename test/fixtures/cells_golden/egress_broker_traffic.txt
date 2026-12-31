@@ -1,0 +1,100 @@
+{
+ "answers": [
+  [
+   "mode",
+   "0o666"
+  ],
+  "HTTP/1.1 200 Connection established\r\n\r\npong",
+  "HTTP/1.1 502 cct-egress\r\nContent-Length: 30\r\n\r\ncct egress: could not connect\n",
+  "HTTP/1.1 403 cct-egress\r\nContent-Length: 76\r\n\r\ncct egress: not a public address or name (the host's decision log says why)\n",
+  "HTTP/1.1 403 cct-egress\r\nContent-Length: 58\r\n\r\ncct egress: other.example.com:443 is not on the allowlist\n",
+  "HTTP/1.1 400 cct-egress\r\nContent-Length: 31\r\n\r\ncct egress: bad CONNECT target\n",
+  "HTTP/1.1 405 cct-egress\r\nContent-Length: 57\r\n\r\ncct egress: only CONNECT (https) goes through the broker\n",
+  "HTTP/1.1 403 cct-egress\r\nContent-Length: 57\r\n\r\ncct egress: egress is off for this org (cct org set-net)\n"
+ ],
+ "dialled": [
+  [
+   "93.184.216.34",
+   443
+  ],
+  [
+   "93.184.216.35",
+   443
+  ]
+ ],
+ "heard": [
+  "ping"
+ ],
+ "log": [
+  "<TIME> ALLOW ok.example.com:443 -> 93.184.216.34 (allowlist)",
+  "<TIME> DENY down.example.com:443 could not connect",
+  "<TIME> DENY lo.example.com:443 lo.example.com resolves to a non-public address (loopback/LAN/tailnet are refused)",
+  "<TIME> DENY other.example.com:443 other.example.com:443 is not on the allowlist",
+  "<TIME> DENY bad bad CONNECT target",
+  "<TIME> DENY GET http://ok.example.com/ HTTP/1.1 only CONNECT (https) goes through the broker",
+  "<TIME> DENY ok.example.com:443 egress is off for this org (cct org set-net)"
+ ],
+ "request_log_mode": "0o600",
+ "requests": [
+  {
+   "agent": "acme-lab",
+   "bytes_down": 4,
+   "bytes_up": 4,
+   "cell": "acme-lab",
+   "host": "ok.example.com",
+   "ip": "93.184.216.34",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 443,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "ALLOW",
+   "why": ""
+  },
+  {
+   "agent": "acme-lab",
+   "bytes_down": 0,
+   "bytes_up": 0,
+   "cell": "acme-lab",
+   "host": "down.example.com",
+   "ip": "",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 443,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "DENY",
+   "why": "could not connect"
+  },
+  {
+   "agent": "acme-lab",
+   "bytes_down": 0,
+   "bytes_up": 0,
+   "cell": "acme-lab",
+   "host": "lo.example.com",
+   "ip": "",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 443,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "DENY",
+   "why": "lo.example.com resolves to a non-public address (loopback/LAN/tailnet are refused)"
+  },
+  {
+   "agent": "acme-lab",
+   "bytes_down": 0,
+   "bytes_up": 0,
+   "cell": "acme-lab",
+   "host": "other.example.com",
+   "ip": "",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 443,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "DENY",
+   "why": "other.example.com:443 is not on the allowlist"
+  }
+ ]
+}

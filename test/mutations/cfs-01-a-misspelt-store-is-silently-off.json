@@ -1,0 +1,13 @@
+{
+  "id": "cfs-01-a-misspelt-store-is-silently-off",
+  "kind": "removal",
+  "file": "cct/config.py",
+  "old": "    if db_on and unknown:",
+  "new": "    if False:  # mutant: an unknown store is dropped",
+  "tests": [
+    "test/test_cfg.py::test_cfg_21_a_store_that_does_not_exist_is_refused_with_the_db_on"
+  ],
+  "note": "CCT_DB_STORES=orgs,setting read settings from an absent file: no isolation row, nobody private.",
+  "unit": "CFS",
+  "after": ""
+}

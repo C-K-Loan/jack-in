@@ -1,0 +1,13 @@
+{
+  "id": "ask-04-only-the-tail-of-the-file-is-read",
+  "unit": "ASKLEDGER",
+  "kind": "removal",
+  "file": "cct/askledger.py",
+  "old": "for raw in f:  # line by line: the file only grows",
+  "new": "for raw in list(f)[-1000:]:  # line by line: the file only grows",
+  "tests": [
+    "test/test_askledger.py::test_an_old_open_ask_is_listed_behind_a_megabyte_of_newer_rows"
+  ],
+  "note": "The oldest open ask falls out of the list.",
+  "after": ""
+}

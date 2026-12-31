@@ -1,0 +1,49 @@
+# SYNTHETIC: made-up text. Replaces a real capture; only the geometry and the escape codes follow it.
+# claude, 162 columns, state: cooking, empty input box
+# cursor: x=2 y=42
+# ---- capture WITH escapes ----
+[1m  check reads every sample[0m row in order so[39m that the made up[49m report keeps a steady[38;5;153m shape for this test[39m and nothing here comes[38;5;153m from a live pane because each word w[39m
+  a short neutral list the build step finished and wrote i
+
+[1m  the scratch folder while the next check reads every sample[0m row in order so that the made up report keeps[39m a steady shape for this test and nothing here comes fro[49m
+[1m  because each word was[0m picked from a short[39m neutral list the build[49m step finished and wrote[38;5;153m its summary to the[39m scratch folder while the[38;5;153m next check reads every s[39m
+  order so that the made up report keeps a steady shape for this test and nothing here comes from a live pane because each word was picked from a short neutrals
+  step finished and wrote itss
+
+  scratch folder while the next check reads every sample row in order so that the made up report keeps a steady shape for this tests
+
+[38;5;246m✻[39m [38;5;246mCooked for 9s[39m
+
+[38;5;239m[48;5;237m❯ [38;5;231mhere comes from a live pane because eac[39m
+
+[38;5;231m● from a short[49m neutral list the[39m build step finished[1m and wrote its[38;5;153m summary to the[39m scratch folder while[0m the next check[39m reads every sample row in order so that thes[49m
+  keeps a steady shape for
+
+[38;5;246m  nothing here comes froms[39m
+
+[38;5;239m[48;5;237m❯ [38;5;231mbecause each word was picked from a short neutral list the build step finishe[39m
+[49m
+[38;5;246m  its summary to the scrat[39m
+
+[38;5;231m● the next check[39m reads every sample[38;5;153m row in order[39m so that the[1m made up report[0m keeps a steady[39m shape for this[49m test and nothing[38;5;153m here comes from a live pane because ea[39m
+  picked from a short neutral list the build step finished and wrote its summary to the scratch folder while the next ch
+
+  sample row in order so that the made up report keeps a steady shape for this test and nothing here comes from a live pane because each word was picked from
+  list the b
+
+  [38;5;246mRan [1m2[0m[38;5;246m[49m shell commands[39m
+
+[38;5;231m● and wrote its summary to the scratch folder while the[39m next check reads every sample row in order so that[38;5;153m the made up report keeps a steady shape for this test a[39m
+[1m  comes from a live pane because each[0m word was picked from a short neutral[39m list the build step finished and wrote its summary tos[49m
+
+[38;5;246m●[39m [1mRunning[0m[39m[49m a shell step…
+[38;5;246m  ⎿ folder while the next check reads every sample row in order so that the made up report keeps[39m
+[38;5;246m     for this test and nothing here comes from a live pane because each word was picked from a short neutral list the build st[39m
+[38;5;246m     and wrote its summary to the scratch folder while the next check reads every sample ro[39m
+
+[38;5;220m✢ Working… [38;5;246m(2m 41s · ↓ 7.4k tokens)[39m
+
+[38;5;37m───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[38;5;16m[48;5;37m agent-b [38;5;37m[49m──
+[38;5;246m❯ [39m
+[38;5;37m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[39m  [38;5;211m⏵⏵ bypass permissions on[38;5;246m (shift+tab to cycle) · esc to interrupt · ← 6 agents[39m

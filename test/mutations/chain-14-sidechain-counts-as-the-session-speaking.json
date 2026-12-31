@@ -1,0 +1,13 @@
+{
+  "id": "chain-14-sidechain-counts-as-the-session-speaking",
+  "unit": "FORK-COMPACT",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "            and d.get(\"type\") in (\"user\", \"assistant\")\n            and not d.get(\"isSidechain\")\n        ):\n            return None  # the session SPOKE after rolling",
+  "new": "            and d.get(\"type\") in (\"user\", \"assistant\")\n        ):\n            return None  # the session SPOKE after rolling",
+  "tests": [
+    "test/test_chain.py::test_chain_16d_a_sidechain_turn_after_the_marker_is_not_speech"
+  ],
+  "note": "A SUB-AGENT turn read as the session coming back. Sidechain rows carry a timestamp and the user/assistant type, so without this check a perfectly good marker is superseded by work the session did not do itself.",
+  "after": ": it came back, marker superseded"
+}

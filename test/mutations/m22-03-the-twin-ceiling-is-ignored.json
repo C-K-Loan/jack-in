@@ -1,0 +1,13 @@
+{
+  "id": "m22-03-the-twin-ceiling-is-ignored",
+  "unit": "M22",
+  "kind": "removal",
+  "file": "cct/outbox.py",
+  "old": "    until = float(row.get(\"twin_t\") or 0.0)",
+  "new": "    until = 0.0",
+  "tests": [
+    "test/test_m22_twin.py::test_m22b_two_identical_parked_messages_are_both_typed"
+  ],
+  "note": "found ignores the replay ceiling (M22 B).",
+  "after": "  # M22 B: nothing a twin's replay typed counts"
+}

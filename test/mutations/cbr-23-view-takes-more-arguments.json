@@ -1,0 +1,13 @@
+{
+  "id": "cbr-23-view-takes-more-arguments",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/runnerplan.py",
+  "old": "\"--view\" ]; then\n  [ \"$#\" = 1 ] || exit 64\n",
+  "new": "\"--view\" ]; then\n",
+  "tests": [
+    "test/test_runnerplan.py::test_rpl_71_view_takes_nothing_from_the_caller"
+  ],
+  "note": "One fixed command, nothing from the caller.",
+  "after": "  [ \"$strict\" = 1 ] || exit 65"
+}

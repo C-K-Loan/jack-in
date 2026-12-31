@@ -1,0 +1,13 @@
+{
+  "id": "cbr-07-another-engine-gets-the-browser",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/cellbrowser.py",
+  "old": "    if engine != \"opencode\":\n",
+  "new": "    if False:\n",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_10_every_launch_checks_again"
+  ],
+  "note": "No claude engine with a browser in v1.",
+  "after": "        why.append(f\"only opencode gets a browser in this version, not {engine}\")"
+}

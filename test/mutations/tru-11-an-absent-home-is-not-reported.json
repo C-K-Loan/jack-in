@@ -1,0 +1,13 @@
+{
+  "id": "tru-11-an-absent-home-is-not-reported",
+  "unit": "TRU",
+  "kind": "removal",
+  "file": "test/conftest.py",
+  "old": "    # ...and HOME must be SET, because an absent one resolves the engine's default-account config\n    # back to the REAL `~/.claude.json` through `os.path.expanduser` in cct's own fallback.\n    if not env.get(\"HOME\"):\n        problems.append(\"HOME must be SET and sandboxed in the harness env (SPAWN-TRUST)\")\n",
+  "new": "",
+  "after": "    return problems",
+  "tests": [
+    "test/test_tru.py::test_tru_11b_the_pre_flight_gate_refuses_an_unsandboxed_home"
+  ],
+  "note": "KIND=removal: an absent HOME is no longer reported, and absence is not harmless -- cct's own resolution falls back to `os.path.expanduser('~')` when `cfg.env` carries no HOME, so an unset value lands on the REAL config exactly like a real one. The sibling arm tru-10 covers the outside-the-roots case; this covers the missing case, and they are separate guards rather than one."
+}

@@ -1,0 +1,3 @@
+cct role <name> [<role>] [--no-tell]
+  show or change an agent's role without a restart (manager = all MCP tools + the fleet report; a change that adds rights is human-only)
+[exit 0]

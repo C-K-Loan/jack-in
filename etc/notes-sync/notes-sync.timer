@@ -1,0 +1,10 @@
+[Unit]
+Description=cct notes sync every 10 minutes
+
+[Timer]
+OnBootSec=2min
+OnActiveSec=1min
+OnUnitActiveSec=10min
+
+[Install]
+WantedBy=timers.target

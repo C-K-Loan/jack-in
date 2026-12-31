@@ -1,0 +1,13 @@
+{
+  "id": "gse-06-version-names-the-wrong-commit",
+  "unit": "GSE",
+  "kind": "removal",
+  "file": "cct/version.py",
+  "old": "            env=clean_env(),",
+  "new": "            env=dict(os.environ),",
+  "after": "",
+  "tests": [
+    "test/test_gitsafe.py::test_the_other_local_git_calls_act_on_the_named_repo"
+  ],
+  "note": "cct --version prints the commit of the repo GIT_DIR names"
+}

@@ -1,0 +1,5 @@
+# SYNTHETIC (cannot be triggered live)
+ Approaching rate limits
+ Switch to a cheaper model?
+ ❯ 1. Switch to gpt-mini
+   2. Keep current model

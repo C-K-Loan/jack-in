@@ -1,0 +1,13 @@
+{
+  "id": "callhost-02-a-second-client-gets-in",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-host",
+  "old": "        if self.call:\n            return self.refuse",
+  "new": "        if self.stop:\n            return self.refuse",
+  "tests": [
+    "test/test_call_host.py::test_a_second_client_is_refused_and_the_first_keeps_its_call"
+  ],
+  "note": "The single listener is gone: a second client would take the running call's slot.",
+  "after": "(conn, \"another program holds the call audio\")"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "db-18-a-snapshot-with-the-wrong-sha-is-installed",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if sha != header.get(\"sha256\"):\n        raise failed(\"cct db pull: snapshot sha256 mismatch \u2014 keeping the current replica\")",
+  "new": "    if False:\n        raise failed(\"cct db pull: snapshot sha256 mismatch \u2014 keeping the current replica\")",
+  "tests": [
+    "test/test_db.py::test_db_12_a_bad_snapshot_never_replaces_the_replica"
+  ],
+  "note": "The header's sha256 is verified before any byte of a snapshot is installed; a same-length corruption is caught here and nowhere else for certain.",
+  "after": ""
+}

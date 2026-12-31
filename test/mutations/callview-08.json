@@ -1,0 +1,13 @@
+{
+  "id": "callview-08",
+  "unit": "CALLVIEW",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "        callview.gate(cfg, World(cfg), \"draft\", name, argv)",
+  "new": "        pass",
+  "tests": [
+    "test/test_callview_readers.py::test_a_private_name_and_an_unknown_one_answer_alike"
+  ],
+  "note": "draft tells a private name apart.",
+  "after": ""
+}

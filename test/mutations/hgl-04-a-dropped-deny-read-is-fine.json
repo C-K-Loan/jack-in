@@ -1,0 +1,13 @@
+{
+  "id": "hgl-04-a-dropped-deny-read-is-fine",
+  "unit": "HGL",
+  "kind": "removal",
+  "file": "cct/sandbox.py",
+  "old": "            if gone := [x for x in old if x not in new]:",
+  "new": "            if gone := [x for x in old if x not in old]:",
+  "tests": [
+    "test/test_sandbox.py::test_sbx_12_lowering_is_human_only"
+  ],
+  "note": "A folder taken off deny_read becomes readable.",
+  "after": ""
+}

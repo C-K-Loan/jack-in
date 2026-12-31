@@ -1,0 +1,13 @@
+{
+  "id": "snc-01-the-snapshot-has-no-time-limit",
+  "unit": "SNC",
+  "kind": "removal",
+  "file": "cct/transcriptbackup.py",
+  "old": "            timeout=limit,",
+  "new": "            timeout=limit * 6,",
+  "tests": [
+    "test/test_cell_snapshot.py::test_snc_01_a_fifo_swapped_in_stops_only_that_cell"
+  ],
+  "note": "a boxed agent that swaps a fifo in keeps the backup of every cell waiting",
+  "after": ""
+}

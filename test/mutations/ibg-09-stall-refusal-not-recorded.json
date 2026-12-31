@@ -1,0 +1,13 @@
+{
+  "id": "ibg-09-stall-refusal-not-recorded",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "            raise _bounced(\n                failed(\n                    \"cct send: target stalled (no pane/transcript progress \"\n                    f\"for {self.cfg.send_settle_timeout:.0f}s); NOT delivered\"\n                ),\n                \"settle-timeout\",\n            )",
+  "new": "            raise failed(\n                \"cct send: target stalled (no pane/transcript progress \"\n                f\"for {self.cfg.send_settle_timeout:.0f}s); NOT delivered\"\n            )",
+  "tests": [
+    "test/test_ibg.py::test_ibg_09_a_settle_timeout_is_marked_as_a_bounce_so_it_is_recorded_somewhere"
+  ],
+  "note": "HALF OF BLOCKER 1'S FIX, UNDONE. The STALL refusal is a different branch from the hard total timeout: tick() tests t0 first, so every state with an expired t0 lands in branch 1 and the stall path is reachable only inside the 30s gap the shipped timeouts leave (no progress for 120s while total elapsed is under 150s). cct-rev-lastact stripped the mark from THIS raise alone, ran the 22 test files mentioning messaging/_Progress/settle, and the mutant SURVIVED with zero named failures - the original defect's shape re-created in the half nobody tested. Pinned now by IBG-09, which asserts WHICH branch each state reaches rather than only that something refused.",
+  "unit": "IDLE-BG",
+  "after": ""
+}

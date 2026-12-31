@@ -1,0 +1,13 @@
+{
+  "id": "mbr-25-a-guess-takes-the-login-file",
+  "unit": "MBR",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "owner not in privacy.private_fleets(cfg)",
+  "new": "not privacy.is_private_fleet(cfg, owner)",
+  "tests": [
+    "test/test_membership.py::test_mbr_46_a_key_that_is_private_only_as_a_guess_stays_with_its_agent"
+  ],
+  "note": "While the list is lost, a refused restart would take the login file of a running agent.",
+  "after": ":"
+}

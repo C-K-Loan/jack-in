@@ -1,0 +1,13 @@
+{
+  "id": "run-01-claude-never-learns-the-minted-uuid",
+  "unit": "RUN",
+  "kind": "removal",
+  "file": "cct/runs.py",
+  "old": "    if eng in ENGINES_WITH_SESSION_ID and \"--session-id\" not in argv:\n",
+  "new": "    if eng in ENGINES_WITH_SESSION_ID and \"--session-id\" not in argv and False:  # mutant\n",
+  "tests": [
+    "test/test_run.py::test_run_02_claude_gets_the_minted_uuid_as_session_id_others_do_not"
+  ],
+  "note": "Without --session-id the transcript carries claude's own uuid and the run record's uuid names nothing burn can find: the record exists but joins to no row, which is the 291-unnamed-rows symptom with one more file. RUN-02 echoes argv and expects the minted uuid.",
+  "after": "        argv = [*argv, \"--session-id\", run_uuid]  # the transcript carries OUR uuid"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ar-09-liveness-not-required",
+  "unit": "AUTO-RESUME",
+  "kind": "widening",
+  "file": "cct/autoresume.py",
+  "old": "        if proven_live and want == marked:",
+  "new": "        if want == marked:",
+  "tests": [
+    "test/test_ar.py::test_ar_02c_a_picture_of_the_dialog_is_never_confirmed"
+  ],
+  "note": "AR2 half two, and the one that gets Enter sent at a PICTURE: being on the target row is enough, so a static pane - this source in an editor, a transcript quoting the dialog - collects a confirm. A picture cannot move; that is the whole guarantee.",
+  "after": ""
+}

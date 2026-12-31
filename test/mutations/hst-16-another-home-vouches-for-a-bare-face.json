@@ -1,0 +1,13 @@
+{
+  "id": "hst-16-another-home-vouches-for-a-bare-face",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "for v in ([account] if account else own) for word",
+  "new": "for v in own for word",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_24_a_planted_pty_record_does_not_vouch_for_a_bare_face"
+  ],
+  "note": "With HOME elsewhere the first host view is the caller's own home: a record planted there then vouches.",
+  "after": " in words(v)]"
+}

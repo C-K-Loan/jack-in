@@ -1,0 +1,13 @@
+{
+  "id": "m21e-04-flag-outlives-the-text",
+  "unit": "M21e",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    boxstuck.clear(cfg, name)\n    # ONE box copy",
+  "new": "    # ONE box copy",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_refusal_is_cleared_once_the_box_is_clear_again"
+  ],
+  "note": "the flag ends when the box is clear or provably ours again.",
+  "after": " is ONE message: identical journaled payloads are duplicates (two identical"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "lgn-01-a-taken-name-is-replaced",
+  "unit": "LGN",
+  "kind": "removal",
+  "file": "cct/errlog.py",
+  "old": "os.O_CREAT | os.O_EXCL | os.O_WRONLY",
+  "new": "os.O_CREAT | os.O_WRONLY",
+  "tests": [
+    "test/test_log_generations.py::test_lg_04_two_writers_that_both_saw_it_big_lose_nothing"
+  ],
+  "note": "Without O_EXCL the second writer renames over the first one's generation.",
+  "after": ", 0o600))"
+}

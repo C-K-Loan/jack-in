@@ -1,0 +1,13 @@
+{
+  "id": "hist-08-the-send-ledger-is-in-no-snapshot",
+  "kind": "removal",
+  "file": "cct/backup.py",
+  "old": "            os.path.join(cfg.cct_dir, \"sends\"),  # the send ledger and its archive\n",
+  "new": "",
+  "tests": [
+    "test/test_bkp.py::test_bkp_08b_the_pane_less_inboxes_and_the_send_ledger_are_taken"
+  ],
+  "note": "Records past 14 days live only in sends/archive.",
+  "unit": "BUS-HISTORY",
+  "after": "        )"
+}

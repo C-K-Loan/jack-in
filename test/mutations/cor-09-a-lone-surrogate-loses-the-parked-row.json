@@ -1,0 +1,13 @@
+{
+  "id": "cor-09-a-lone-surrogate-loses-the-parked-row",
+  "unit": "COR",
+  "kind": "removal",
+  "file": "cct/inbox.py",
+  "old": "    except UnicodeEncodeError:\n        line = json.dumps(row) + \"\\n\"  # ASCII-escaped: the row survives; json.loads gives it back",
+  "new": "    except UnicodeEncodeError:\n        raise  # mutant: the park fails after the sender was told its message was parked",
+  "tests": [
+    "test/test_cor.py::test_cor_02_a_lone_surrogate_in_a_parked_row_survives_the_round_trip"
+  ],
+  "note": "A non-UTF-8 byte in argv arrives as a lone surrogate (surrogateescape) and ensure_ascii=False cannot write it; the row was lost with a traceback. COR-02 parks such a text and reads it back.",
+  "after": ""
+}

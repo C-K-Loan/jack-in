@@ -1,0 +1,13 @@
+{
+  "id": "m18-03-a-ticket-ignores-who-is-ahead",
+  "unit": "M18",
+  "kind": "removal",
+  "file": "cct/throttle.py",
+  "old": "        for name in (n for n in names if n < mine):",
+  "new": "        for name in (n for n in names if n > mine):",
+  "tests": [
+    "test/test_cov_unit.py::test_a_ticket_waits_for_every_earlier_live_ticket_and_only_those"
+  ],
+  "note": "Waiting on LATER tickets instead of earlier ones inverts the queue: the oldest sender waits for everyone behind it and the newest goes first.",
+  "after": "  # only tickets taken before ours"
+}

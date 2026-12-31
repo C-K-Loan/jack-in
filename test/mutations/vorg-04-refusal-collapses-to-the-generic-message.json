@@ -1,0 +1,13 @@
+{
+  "id": "vorg-04-refusal-collapses-to-the-generic-message",
+  "kind": "removal",
+  "file": "cct/status.py",
+  "old": "    if origin:\n        return (\n            f\"cct {verb}: CCT_SEND_ORIGIN names '{origin}' and nothing corroborates it — this\"\n            f\" process does not descend from that session. A name in the environment must not write\"\n            f\" a record (any process can set it, and a shared engine daemon freezes its first\"\n            f\" caller's). {way_out}.\"\n        )\n",
+  "new": "",
+  "tests": [
+    "test/test_attr.py::test_attr_34_the_write_refusal_names_the_uncorroborated_origin"
+  ],
+  "note": "A codex worker gets told 'not inside a tmux session' when it IS inside one and can even send - two different failures wearing one message. The population that hits this cannot act on the generic text: the fix is a per-call --name, and nothing in the generic message says so.",
+  "after": "    return f\"cct {verb}: not inside a tmux session (pass --name, or run from a cct-hosted agent)\"",
+  "unit": "ORIGIN-VALID"
+}

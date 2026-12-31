@@ -1,0 +1,13 @@
+{
+  "id": "chain-10-missing-transcript-breaks-the-lookup",
+  "unit": "FORK-COMPACT",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "        jf = find_transcript(cfg, cur)\n        if not jf:\n            return cur, hops",
+  "new": "        jf = find_transcript(cfg, cur)\n        if not jf:\n            return \"\", hops",
+  "tests": [
+    "test/test_chain.py::test_chain_02_resolving_forward_can_never_break_a_working_lookup"
+  ],
+  "note": "Resolving forward must never convert a working lookup into a failure - an empty answer turns a resumable session into #44 rot.",
+  "after": ""
+}

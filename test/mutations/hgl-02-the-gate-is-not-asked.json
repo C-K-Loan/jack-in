@@ -1,0 +1,13 @@
+{
+  "id": "hgl-02-the-gate-is-not-asked",
+  "unit": "HGL",
+  "kind": "removal",
+  "file": "cct/sandbox.py",
+  "old": "        isolation.gate(cfg, label, \"set-sandbox\", new or \"clear\", lowers)\n",
+  "new": "",
+  "tests": [
+    "test/test_sandbox.py::test_sbx_12_lowering_is_human_only"
+  ],
+  "note": "No refusal and no audit row.",
+  "after": "        settings.set_value(cfg, kind, scope, SETTING_KEY, new)"
+}

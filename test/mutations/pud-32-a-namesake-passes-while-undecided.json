@@ -1,0 +1,13 @@
+{
+  "id": "pud-32-a-namesake-passes-while-undecided",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/where.py",
+  "old": " or privacy.undecided(cfg):",
+  "new": ":",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_53_a_namesake_without_a_fleet_is_refused_while_the_list_is_lost"
+  ],
+  "note": "A private agent's message could leave for a namesake.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "labdisk-05-a-bulk-host-without-a-root-is-ignored",
+  "unit": "LABDISK",
+  "kind": "removal",
+  "file": "cct/move.py",
+  "old": "    if root is None:\n",
+  "new": "    if False:\n",
+  "tests": [
+    "test/test_move.py::test_move_80_default_target_on_a_bulk_host_is_the_bulk_ssd"
+  ],
+  "note": "The tree would land on the root disk of the bulk host without a word.",
+  "after": "        raise usage("
+}

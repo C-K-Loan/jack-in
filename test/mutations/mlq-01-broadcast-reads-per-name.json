@@ -1,0 +1,13 @@
+{
+  "id": "mlq-01-broadcast-reads-per-name",
+  "unit": "PERF",
+  "kind": "widening",
+  "file": "cct/broadcast.py",
+  "old": "        m = listing.get(n) or {}\n        if fleet",
+  "new": "        m = mapping_mod.load_listing(cfg, n) or {}\n        if fleet",
+  "tests": [
+    "test/test_mlq.py::test_mlq_01_broadcast_selection_reads_the_listing_once"
+  ],
+  "note": "One SQLite open per name again.",
+  "after": " and m.get(\"fleet\") != fleet:"
+}

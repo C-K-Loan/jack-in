@@ -1,0 +1,13 @@
+{
+  "id": "callstyle-04-the-file-is-replaced",
+  "unit": "CALLSTYLE",
+  "kind": "widening",
+  "file": "plugins/calls/style.py",
+  "old": "os.link(new.name, path)  # never replaces",
+  "new": "os.replace(new.name, path)",
+  "tests": [
+    "test/test_calls_style.py::test_a_file_that_appears_meanwhile_is_not_replaced"
+  ],
+  "note": "The user's file is replaced by the default.",
+  "after": ""
+}

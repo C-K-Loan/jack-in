@@ -1,0 +1,13 @@
+{
+  "id": "namehint-02-a-hidden-rename-is-told",
+  "kind": "widening",
+  "file": "cct/namehint.py",
+  "old": "    if len(owners) != 1 or privacy.hidden(cfg, (owners[0],)):\n",
+  "new": "    if len(owners) != 1:\n",
+  "tests": [
+    "test/test_namehint.py::test_a_hidden_name_reads_exactly_as_an_unknown_one"
+  ],
+  "note": "'was renamed' alone says a private agent was there.",
+  "unit": "NAMEHINT",
+  "after": "        return \"\""
+}

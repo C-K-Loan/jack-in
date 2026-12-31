@@ -1,0 +1,13 @@
+{
+  "id": "m21e-05-a-popped-sender-is-told-twice",
+  "unit": "M21e",
+  "kind": "widening",
+  "file": "cct/queuewatch.py",
+  "old": "    if rec.get(\"popped\"):\n        return\n",
+  "new": "    if False:\n        return\n",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_a_popped_entrys_sender_is_told_once_not_again_on_recovery"
+  ],
+  "note": "the recovery path ignored the popped flag and told a sender already told rc 5.",
+  "after": "    first = \" \".join(str(rec[\"payload\"]).split())[:120]"
+}

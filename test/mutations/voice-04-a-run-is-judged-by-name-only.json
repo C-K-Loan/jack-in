@@ -1,0 +1,13 @@
+{
+  "id": "voice-04-a-run-is-judged-by-name-only",
+  "unit": "VOICE",
+  "kind": "removal",
+  "file": "cct/mcp.py",
+  "old": "cfg, row, (), (fleet or privacy.UNPLACED,), caller=\"\"",
+  "new": "cfg, row, (), (), caller=\"\"",
+  "tests": [
+    "test/test_voice.py::test_voice_10_ls_shows_no_private_row_in_any_section"
+  ],
+  "note": "A headless run has no mapping; only its recorded fleet says it is private.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callclick-10-an-old-look",
+  "unit": "CALLCLICK",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into-press",
+  "old": "            raise Refused(\"the computer was too slow between the look and the click\")",
+  "new": "            pass",
+  "after": "",
+  "tests": [
+    "test/test_call_into_press.py::test_too_slow_between_the_look_and_the_click"
+  ],
+  "note": "what was seen is gone by then."
+}

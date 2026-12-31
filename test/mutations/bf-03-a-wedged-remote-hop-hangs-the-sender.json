@@ -1,0 +1,13 @@
+{
+  "id": "bf-03-a-wedged-remote-hop-hangs-the-sender",
+  "kind": "removal",
+  "file": "cct/remote.py",
+  "old": "            timeout=deadline or None,\n",
+  "new": "",
+  "tests": [
+    "test/test_rmt.py::test_bf_03_a_wedged_remote_hop_returns_a_loud_rc_not_a_hang"
+  ],
+  "note": "Part C. Without the cap the local caller inherits the remote's whole budget - measured past 100 s, where the operator's own `timeout 100` turned it into exit 124, which is neither delivered, queued nor refused and destroys the rc contract every fleet script reads. The killing case uses a stub that SLEEPS rather than one that errors: a stub that exits non-zero tests the error path, only a stub that never answers tests the deadline.",
+  "unit": "BUSY-FAST",
+  "after": "        )"
+}

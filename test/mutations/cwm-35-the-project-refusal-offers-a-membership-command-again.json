@@ -1,0 +1,14 @@
+{
+  "id": "cwm-35-the-project-refusal-offers-a-membership-command-again",
+  "unit": "CWM",
+  "kind": "widening",
+  "file": "cct/orgs.py",
+  "old": "    if not fleet:\n        # E1: membership is not what resolves a project, so no membership command can end this.\n        # AND THE MEASUREMENT HAS TWO FAILURE SHAPES, which `org_folder_for` merges into one None\n        # by its own docstring (\"both 0 and 2+ answer None\"). My E1 wording named only the absent\n        # one, so it was FALSE whenever the name was AMBIGUOUS -- the live case, not a corner:\n        # `docs` is a directory in 2 org folders and `archive` in 3. A pre-existing test caught\n        # it. Neither shape has a command: nothing to pick, or a choice only a human can make.\n        hits = _project_holders(cfg, project)\n        if len(hits) > 1:\n            return (\n                f\"more than one org folder holds a directory named {project!r} ({', '.join(hits)})\",\n                \"\",\n            )\n        return f\"no org folder holds a directory named {project!r}\", \"\"\n    return f\"no org folder is known for fleet {fleet!r}\", f\"cct org add-fleet <Org> {fleet}\"",
+  "new": "    who = f\"fleet {fleet!r}\" if fleet else f\"project {project!r}\"  # arm: one rung for both\n    return f\"no org folder is known for {who}\", f\"cct org add-fleet <Org> {fleet or project}\"",
+  "tests": [
+    "test/test_cwm.py::test_cwm_34_the_refusal_names_the_command_that_ends_this_failure",
+    "test/test_rlk.py::test_rlk_18_a_junk_row_an_empty_org_and_an_empty_project_are_handled_not_crashed"
+  ],
+  "note": "THE SHAPE THIS REVERTS TO IS THE ONE THAT SHIPPED IN d3dc691, so this is a fix-revert and not a hypothetical. reviewer E1: `org_folder_for` resolves a FLEET through membership and a PROJECT only by MEASUREMENT -- one org folder already holding a directory by that name -- and never consults membership for a project. The shared rung therefore told a project-only session to run `cct org add-fleet <Org> <project>`, which the project branch never reads. Driven by the reviewer: after the offered command verifiably landed, org_folder_for(project=P) was still None, while the control org_folder_for(fleet=P) resolved -- the rung is right for a fleet and wrong for a project. 10 of 180 live refusals, and the harm is not inertness: following it records a project name as a FLEET MEMBERSHIP in the central DB and leaves a false row behind. Armed with BOTH tests because the fix has two halves (name the measurement, offer nothing) and this mutant breaks both at once -- cwm_34 reads the helper's tuple and the refusal, test_rlk_18 reads the project refusal's own words. CONTEXT REFRESHED when the ambiguity branch landed (G1): the rung it reverts to is unchanged, but `old` had to grow with the code it anchors on.",
+  "after": ""
+}

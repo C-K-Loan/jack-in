@@ -1,0 +1,13 @@
+{
+  "id": "crto-05-only-sandbox-model-cells-count",
+  "unit": "CRTO",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": " or (org and isolation.enabled(cfg, org, fleet))",
+  "new": "",
+  "tests": [
+    "test/test_cellreport.py::test_cr_30_no_cells_agent_receives_whatever_its_model"
+  ],
+  "note": "A cell with any other model is a cell too.",
+  "after": ":"
+}

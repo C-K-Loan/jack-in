@@ -1,0 +1,15 @@
+{
+  "id": "bras-08-cli-drops-no-brief",
+  "unit": "BRANCH-AS",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "            \"--no-brief\": \"no_brief\",\n",
+  "new": "            \"--no-brief-NOT-A-FLAG\": \"no_brief\",\n",
+  "tests": [
+    "test/test_bras.py::test_ba_03_no_brief_delivers_nothing_into_the_fork",
+    "test/test_bras.py::test_ba_03d_no_brief_suppresses_a_question_that_was_given",
+    "test/test_bras.py::test_ba_04_the_one_liner_clone"
+  ],
+  "note": "the CLI stops parsing --no-brief. Test list re-audited TWICE. Before SND-TERM it reds ONE of four: ba_03/ba_03b/ba_04 were green because the dash-leading question was written, unlinked and then REFUSED BY TMUX, producing an end state byte-identical to the feature's. After SND-TERM the brief actually arrives, so ba_03 and ba_04 RED and are restored here. ba_03b stays out - it asserts only that no question is needed, which the mutation does not disturb.",
+  "after": "            \"--new\": \"force_new\","
+}

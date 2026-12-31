@@ -1,0 +1,13 @@
+{
+  "id": "age-06-top-json-drops-the-numeric-recency",
+  "unit": "AGE",
+  "kind": "removal",
+  "file": "cct/top.py",
+  "old": "                \"last_activity_epoch\": r.recency,",
+  "new": "",
+  "tests": [
+    "test/test_age.py::test_age_06_top_json_exposes_the_numeric_recency"
+  ],
+  "note": "REMOVAL: the additive TOP-09 field withdrawn, leaving cct-dashboard-dev to reverse-engineer recency from the floor-rounded string again -- 567 distinct epochs through 107 buckets.",
+  "after": ""
+}

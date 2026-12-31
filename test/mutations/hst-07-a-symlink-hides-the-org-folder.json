@@ -1,0 +1,13 @@
+{
+  "id": "hst-07-a-symlink-hides-the-org-folder",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/containerrunner.py",
+  "old": "        if _within(os.path.realpath(at), real):\n",
+  "new": "        if _within(at, said):  # mutant: the path as written only\n",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_13_a_path_that_leads_into_an_org_folder_is_in_that_org"
+  ],
+  "note": "A symlink (or link/..) into a contained org's folder, without a fleet, then names no org or another one and the agent starts on the host.",
+  "after": "            really.append(org)"
+}

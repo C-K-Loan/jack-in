@@ -1,0 +1,40 @@
+
+  >_ OpenAI Codex (v0.179.0)
+     /tmp/cxlive-fakeroot/work/proj
+
+
+› LIMIT please
+
+
+■ You’ve hit your usage limit. Try again later.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+› Ask Codex to do anything
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  fake-m default · /tmp/cxlive-fakeroot/work/proj · LIMIT please
+  ← for agents · ? for shortcuts                                           ⚠ 1 warning · f2 to view

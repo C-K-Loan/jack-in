@@ -1,0 +1,13 @@
+{
+  "id": "secstore-07-the-caller-switches-the-check-off",
+  "unit": "SECSTORE",
+  "kind": "removal",
+  "file": "cct/payloadgate.py",
+  "old": "for e in (env, own))",
+  "new": "for e in (env,))",
+  "tests": [
+    "test/test_payloadgate.py::test_pgt_06g_either_side_may_ask_for_the_check_and_the_caller_cannot_switch_it_off"
+  ],
+  "note": "The account's own config asks, whatever the caller says.",
+  "after": ""
+}

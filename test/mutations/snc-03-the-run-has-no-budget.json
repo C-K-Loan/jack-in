@@ -1,0 +1,13 @@
+{
+  "id": "snc-03-the-run-has-no-budget",
+  "unit": "SNC",
+  "kind": "removal",
+  "file": "cct/transcriptbackup.py",
+  "old": "limit = min(own, left)",
+  "new": "limit = own",
+  "tests": [
+    "test/test_cell_snapshot.py::test_snc_06_one_budget_for_all_cells_and_the_copy_still_runs"
+  ],
+  "note": "several stuck cells add up past the unit's timeout and nothing is copied",
+  "after": ""
+}

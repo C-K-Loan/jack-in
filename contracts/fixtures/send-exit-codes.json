@@ -1,0 +1,88 @@
+{
+  "codes": [
+    {
+      "rc": 0,
+      "name": "EXIT_OK",
+      "meaning": "delivered and the turn confirmed",
+      "retry": false,
+      "family": "send"
+    },
+    {
+      "rc": 1,
+      "name": "EXIT_USAGE",
+      "meaning": "bad arguments; nothing attempted",
+      "retry": false,
+      "family": "send"
+    },
+    {
+      "rc": 2,
+      "name": "EXIT_BLOCKED",
+      "meaning": "refused by a guard (attended pane, human typing, policy); nothing typed",
+      "retry": false,
+      "family": "send"
+    },
+    {
+      "rc": 3,
+      "name": "EXIT_FAILED",
+      "meaning": "nothing delivered (target missing, tmux/ssh failure, draft in the way); safe to retry",
+      "retry": true,
+      "family": "send"
+    },
+    {
+      "rc": 4,
+      "name": "EXIT_NEEDS_LOGIN",
+      "meaning": "target engine needs a login; nothing typed",
+      "retry": false,
+      "family": "send"
+    },
+    {
+      "rc": 5,
+      "name": "EXIT_UNCONFIRMED",
+      "meaning": "delivered, turn not confirmed in the window; NEVER retry (would double-send)",
+      "retry": false,
+      "family": "send"
+    },
+    {
+      "rc": 6,
+      "name": "EXIT_CONTESTED",
+      "meaning": "a human was typing in the target; nothing typed",
+      "retry": false,
+      "family": "send"
+    },
+    {
+      "rc": 7,
+      "name": "EXIT_TAMPER",
+      "meaning": "`cct verify chain` found a broken chain, a seq gap or a hard truncation; NOT a send code, the ledger is wrong, never retry (#59)",
+      "retry": false,
+      "family": "verify"
+    },
+    {
+      "rc": 8,
+      "name": "EXIT_HELD",
+      "meaning": "HELD by the target's inbound gate (#129): the line reached the target's harness over its socket and Claude never saw it; a re-send is held the same way, so it is neither a delivery nor a duplicate. The receiver's human reviews it in that pane; NEVER retry",
+      "retry": false,
+      "family": "send"
+    },
+    {
+      "rc": 9,
+      "name": "EXIT_QUEUED",
+      "meaning": "cross-host send could not reach the host (ssh link down): durably QUEUED on the sender (`cct outbox`) and delivered later, in order, exactly once (receiver dedupes by message id). Not delivered YET and not a failure; NEVER re-send (a second copy would queue too) (cct-15)",
+      "retry": false,
+      "family": "send"
+    },
+    {
+      "rc": 11,
+      "name": "EXIT_PROFILE",
+      "meaning": "the host profile (~/.cct/config) exists but cannot be read; nothing was done (any verb). Not retried by itself: repair the file, then send again",
+      "retry": false,
+      "family": "send"
+    },
+    {
+      "rc": 12,
+      "name": "EXIT_IN_PROGRESS",
+      "meaning": "--dedup-key: the first send with this key is still running and has no verdict yet. Nothing was typed by this call; ask again later with the SAME key to get the first send's verdict. Also cct broadcast's code when nothing failed but a member is still running. NEVER re-send without the key (that would type a second copy)",
+      "retry": false,
+      "family": "send"
+    }
+  ]
+}

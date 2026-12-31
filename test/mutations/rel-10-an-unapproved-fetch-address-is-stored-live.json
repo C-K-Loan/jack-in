@@ -1,0 +1,13 @@
+{
+  "id": "rel-10-an-unapproved-fetch-address-is-stored-live",
+  "unit": "REL",
+  "kind": "widening",
+  "file": "cct/sandboxmodel.py",
+  "old": "    if why:\n        title += \" (NOT run here: check the address,",
+  "new": "    if not why:\n        title += \" (NOT run here: check the address,",
+  "tests": [
+    "test/test_isolation_cells.py::test_cel_10b_the_proxy_address_secret_is_live_only_when_the_human_approved_it"
+  ],
+  "note": "an address from a setting any agent can edit must never be a live line of the script.",
+  "after": " then run it by hand)\""
+}

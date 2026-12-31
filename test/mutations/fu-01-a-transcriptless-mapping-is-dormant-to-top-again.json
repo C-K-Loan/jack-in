@@ -1,0 +1,14 @@
+{
+  "id": "fu-01-a-transcriptless-mapping-is-dormant-to-top-again",
+  "unit": "FU",
+  "kind": "widening",
+  "file": "cct/picker.py",
+  "old": "    return \"dormant\" if transcripts.locate(cfg, m, memo=memo) else \"broken\"\n",
+  "new": "    return \"dormant\"  # mutant: top and ls disagree again\n",
+  "tests": [
+    "test/test_ctr.py::test_ctr_01_top_json_rows_meet_the_contract",
+    "test/test_top.py::test_top_09_json_snapshot"
+  ],
+  "note": "#56: a consumer joining ls-json and top-row got two verdicts for one row. CTR-01 and TOP-09 write a mapping with no transcript and expect `broken` from top.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "db-56-a-failed-litestream-restore-leaves-its-tmp",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "            f\"{(r.stderr or r.stdout).strip()[-400:]}\"\n        )\n    try:\n        return _install_primary(cfg, tmp)\n    except BaseException:\n        with contextlib.suppress(OSError):\n            os.unlink(tmp)\n        raise",
+  "new": "            f\"{(r.stderr or r.stdout).strip()[-400:]}\"\n        )\n    try:\n        return _install_primary(cfg, tmp)\n    except BaseException:\n        raise",
+  "tests": [
+    "test/test_db.py::test_db_13b_restore_from_litestream_runs_the_tool_and_installs_its_output"
+  ],
+  "note": "A litestream output that fails the database check is refused and its temp file removed; the live primary is untouched and the db dir carries no debris.",
+  "after": ""
+}

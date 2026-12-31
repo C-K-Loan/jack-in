@@ -1,0 +1,13 @@
+{
+  "id": "lost-04-archived-is-not-asked-after-the-wait",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    with spawnlock.spawn_lock(cfg, target, wait=wait, verb=\"send\"):\n        mapping_mod.refuse_archived(cfg, target)\n",
+  "new": "    with spawnlock.spawn_lock(cfg, target, wait=wait, verb=\"send\"):\n",
+  "tests": [
+    "test/test_lost_send.py::test_lost_05_what_changed_during_the_lock_wait_is_asked_again"
+  ],
+  "note": "An agent archived during the 90 s wait would be woken.",
+  "unit": "LOST-SEND",
+  "after": "        _refuse_voice_to_private(cfg, target, from_override)"
+}

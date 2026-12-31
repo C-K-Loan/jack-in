@@ -1,0 +1,3 @@
+cct send-human [--high] [--fyi] "<msg>"
+  DM the human (--fyi: projects/FYI feed)
+[exit 0]

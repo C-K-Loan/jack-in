@@ -1,0 +1,13 @@
+{
+  "id": "dbop-03-operator-alert-enters-human-channel",
+  "unit": "DBOP",
+  "kind": "removal",
+  "file": "cct/dbalerts.py",
+  "old": "value.lower() in (\"\", \"human\", \"off\")",
+  "new": "value.lower() in (\"\", \"off\")",
+  "tests": [
+    "test/test_dbops.py::test_dbop_03_operator_only_alerts_and_persistent_content_dedupe"
+  ],
+  "note": "Even an explicit human alert target cannot route generated DB alerts into Telegram.",
+  "after": " else value"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ckg-08-an-and-list-forgets-its-early-failure",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "            self.flow = _Flow(ok, before.bad, bad)",
+  "new": "            self.flow = _Flow(ok, last=bad)",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "cd X && ls; git merge under bash -e: the failed first step does not stop the script"
+}

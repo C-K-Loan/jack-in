@@ -1,0 +1,15 @@
+{
+  "id": "bras-06-question-always-required",
+  "unit": "BRANCH-AS",
+  "kind": "removal",
+  "file": "cct/branch.py",
+  "old": "    if not question and not no_brief:\n",
+  "new": "    if not question:\n",
+  "tests": [
+    "test/test_bras.py::test_ba_03_no_brief_delivers_nothing_into_the_fork",
+    "test/test_bras.py::test_ba_03b_no_brief_needs_no_question",
+    "test/test_bras.py::test_ba_04_the_one_liner_clone"
+  ],
+  "note": "<question> stays required even under --no-brief, so the idle clone cannot be forked.",
+  "after": "        # BRANCH-AS: a question is required UNLESS the fork is meant to sit idle."
+}

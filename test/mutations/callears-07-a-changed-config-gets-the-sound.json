@@ -1,0 +1,13 @@
+{
+  "id": "callears-07-a-changed-config-gets-the-sound",
+  "unit": "CALLEARS",
+  "kind": "widening",
+  "file": "plugins/calls/dash.py",
+  "old": ", to=(where, got[1]))",
+  "new": ")",
+  "tests": [
+    "test/test_calls_ears.py::test_a_call_keeps_to_the_address_it_checked"
+  ],
+  "note": "The sound follows a config that changed after the check.",
+  "after": ", self._keep, self.over)"
+}

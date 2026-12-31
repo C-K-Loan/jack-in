@@ -1,0 +1,87 @@
+# The org agent image (cct container runner): the three engines cct runs in a container plus node,
+# nothing else an agent needs to reach the host. Built by the ORG user (rootless): see
+# `cct org provision-runner <org>`.
+#   podman build -t cct-org-agent -f etc/org-agent/Containerfile etc/org-agent  (needs cct-fwd.js, cct-fetch.js, cct-box.js)
+# Engine versions are PINNED (bump them here, deliberately, then rebuild): a container agent must
+# not drift from what the fleet's tests and the burn parser were written against.
+# The base image is pinned by digest (the multi-arch index), so two builds of one commit start from the same
+# bytes. Debian fixes arrive only by a bump here. The new digest is the sha256 of the raw index:
+# `skopeo inspect --raw docker://docker.io/library/node:22-bookworm-slim | sha256sum`
+FROM docker.io/library/node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
+ARG OPENCODE_VERSION=1.19.6
+ARG CLAUDE_CODE_VERSION=2.1.337
+# The tools of the cell's `tools=` setting arrive as build args made by cct from its fixed catalog
+# (`cct org provision-runner` prints the build line); they are never free text. Empty = no tools.
+ARG CCT_APT=""
+ARG CCT_PIP=""
+ARG CCT_NPM=""
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends git ca-certificates curl ripgrep ${CCT_APT} \
+ && rm -rf /var/lib/apt/lists/* \
+ && if [ -n "${CCT_PIP}" ]; then pip3 install --no-cache-dir --break-system-packages ${CCT_PIP}; fi \
+ && npm install -g "opencode-ai@${OPENCODE_VERSION}" "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" ${CCT_NPM} \
+ && npm cache clean --force
+# P1 cell tools (ONE contiguous block, one apt layer): python3 + pip (pip reaches the net only through the cell's
+# proxy env; nothing is pip-installed at build time), jq, unzip, file, ffmpeg (brings ffprobe), mediainfo, and
+# p7zip-full + p7zip-rar so `7z` lists/extracts zip/rar/7z/iso. Debian 12 (bookworm) p7zip-full cannot read rar;
+# its rar codec is the separate p7zip-rar, which lives in `non-free`, so that component is enabled only for this
+# install and switched off again in the same layer (a build that fails to enable it stops).
+RUN sed -i 's/^Components: main$/Components: main non-free/' /etc/apt/sources.list.d/debian.sources \
+ && grep -q '^Components: main non-free$' /etc/apt/sources.list.d/debian.sources \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends python3 python3-pip python3-venv jq p7zip-full p7zip-rar unzip zip file ffmpeg mediainfo \
+ && sed -i 's/^Components: main non-free$/Components: main/' /etc/apt/sources.list.d/debian.sources \
+ && rm -rf /var/lib/apt/lists/*
+# A browser for cells with `browser=` only (CCT_BROWSER = the epoch of cct/toolscatalog.py, part of
+# the image key; empty = nothing is installed). Chromium comes from Debian; Playwright from the
+# committed lockfile, with no install script run and no browser download.
+ARG CCT_BROWSER=""
+# on = a full Chromium and an X server too (`browser=desktop`), only on top of CCT_BROWSER
+ARG CCT_DESKTOP=""
+COPY browser-package.json /usr/local/lib/cct-browser/package.json
+COPY browser-package-lock.json /usr/local/lib/cct-browser/package-lock.json
+COPY browser-policy.json cct-browser.js /usr/local/lib/cct-browser/
+COPY cct-browser-guard cct-view /usr/local/bin/
+RUN chmod 0755 /usr/local/bin/cct-browser-guard /usr/local/bin/cct-view /usr/local/lib/cct-browser/cct-browser.js \
+ && if [ -n "${CCT_BROWSER}" ]; then \
+      apt-get update \
+      && apt-get install -y --no-install-recommends chromium-headless-shell fonts-liberation fonts-noto-color-emoji \
+           ${CCT_DESKTOP:+chromium tigervnc-standalone-server} \
+      && rm -rf /var/lib/apt/lists/* \
+      && cd /usr/local/lib/cct-browser \
+      && npm ci --ignore-scripts --omit=dev --no-audit --no-fund \
+      && npm cache clean --force \
+      && mkdir -p /etc/chromium/policies/managed \
+      && cp browser-policy.json /etc/chromium/policies/managed/cct.json \
+      && ln -s /usr/local/lib/cct-browser/cct-browser.js /usr/local/bin/cct-browser \
+      && printf '%s\n' "${CCT_BROWSER}" > epoch \
+      && if [ -n "${CCT_DESKTOP}" ]; then touch desktop; fi; \
+    fi
+# RUNTIME package-manager config, written AFTER the build-time installs (the build has direct
+# network; the proxy only exists inside a running cell). Everything goes through the cell's broker
+# (the cct-fwd forwarder on 127.0.0.1:3128). The broker takes CONNECT only in allowlist mode, so
+# apt speaks https (deb.debian.org serves /debian and /debian-security, so no other host).
+# git over ssh never works; https only.
+RUN sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources \
+ && printf 'Acquire::http::Proxy "http://127.0.0.1:3128";\nAcquire::https::Proxy "http://127.0.0.1:3128";\n' \
+      > /etc/apt/apt.conf.d/90cct-proxy \
+ && printf '[global]\nproxy = http://127.0.0.1:3128\n' > /etc/pip.conf \
+ && if command -v pip3 >/dev/null; then printf 'break-system-packages = true\n' >> /etc/pip.conf; fi \
+ && printf 'proxy=http://127.0.0.1:3128\nhttps-proxy=http://127.0.0.1:3128\n' > /usr/local/etc/npmrc \
+ && printf '[http]\n\tproxy = http://127.0.0.1:3128\n' > /etc/gitconfig
+ENV HOME=/state XDG_CONFIG_HOME=/state/.config XDG_DATA_HOME=/state/.local/share
+COPY cct-fwd.js /usr/local/lib/cct-fwd.js
+# the sandbox torrent-queue helper (add / status only; the org's allowlist decides if it can reach the proxy)
+COPY cct-fetch.js /usr/local/bin/cct-fetch
+RUN chmod 0755 /usr/local/bin/cct-fetch
+# the Sandboxie wrapper tool (talks only to cct-boxproxy through the egress broker; the allowlist row is a human step)
+COPY cct-box.js /usr/local/bin/cct-box
+RUN chmod 0755 /usr/local/bin/cct-box
+# the Flipper Zero client of the devices plugin (DEVICES-PLUGIN): cli passthrough, storage,
+# screen, over the official protobuf RPC. The pyserial/protobuf/flipperzero-protobuf deps
+# come from the cell's tools=flipper row (CCT_PIP), NOT from this image's build.
+COPY cct-flipper /usr/local/bin/cct-flipper
+COPY flipper_rpc.py /usr/local/bin/flipper_rpc.py
+RUN chmod 0755 /usr/local/bin/cct-flipper
+# PID 1 runs the egress forwarder (the only way out); agents are `podman exec`ed in by cct-enter
+ENTRYPOINT ["node", "/usr/local/lib/cct-fwd.js"]

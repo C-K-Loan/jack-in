@@ -1,0 +1,13 @@
+{
+  "id": "stk-15b-registry-blurb-outranks-the-live-task",
+  "kind": "removal",
+  "file": "cct/fleet.py",
+  "old": "        said = {\"text\": status_mod.summary(rec) or e.get(\"working_on\", \"\")}\n",
+  "new": "        said = {\"text\": e.get(\"working_on\", \"\") or status_mod.summary(rec)}\n",
+  "tests": [
+    "test/test_stk.py::test_stk_15_ls_and_who_json_carry_task_and_state"
+  ],
+  "note": "`working_on` is written ONCE at register time; the task is updated per unit. Letting the registry blurb win means `cct who` shows what an agent was hired to do rather than what it is doing, forever, and the fresher field is the one that goes unseen.",
+  "after": "        said = privacy.blank(cfg, said, (\"text\",), (nm,), (e.get(\"fleet\"),))",
+  "unit": "SET-TASK"
+}

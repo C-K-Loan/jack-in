@@ -1,0 +1,13 @@
+{
+  "id": "relv-04-a-peer-writes-to-the-terminal",
+  "unit": "RELV",
+  "kind": "removal",
+  "file": "cct/remote.py",
+  "old": "if c.isprintable())[:limit]",
+  "new": "if c)[:limit]",
+  "tests": [
+    "test/test_rmt.py::test_rmt_06_what_a_peer_sends_is_printed_without_terminal_codes"
+  ],
+  "note": "The version string of another host could run terminal codes here.",
+  "after": ""
+}

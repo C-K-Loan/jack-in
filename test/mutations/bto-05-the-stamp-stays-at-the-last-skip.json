@@ -1,0 +1,13 @@
+{
+  "id": "bto-05-the-stamp-stays-at-the-last-skip",
+  "unit": "BTO",
+  "kind": "widening",
+  "file": "cct/transcriptbackup.py",
+  "old": "        if row and not row[\"off\"]:",
+  "new": "        if row:",
+  "tests": [
+    "test/test_backup_tooloutput.py::test_bto_06_after_the_private_agent_is_gone_only_newer_files_are_copied"
+  ],
+  "note": "text a private agent wrote between the last skipped run and its removal is copied",
+  "after": ""
+}

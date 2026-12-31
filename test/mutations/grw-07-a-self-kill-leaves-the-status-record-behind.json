@@ -1,0 +1,13 @@
+{
+  "id": "grw-07-a-self-kill-leaves-the-status-record-behind",
+  "unit": "GRW",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        status_mod.drop(cfg, name, uuid)\n",
+  "new": "        pass  # mutant: a self-killed agent keeps its record\n",
+  "tests": [
+    "test/test_grw.py::test_grw_03b_a_self_kill_drops_the_record_so_recover_does_not_revive_it"
+  ],
+  "note": "The detached side of a SELF-kill (`kill_exec`) must drop the record like `kill` (grw-01): left behind, `cct recover` lists the agent as 'was live before the crash' and --apply revives it, and its items stay in `cct inbox --all`.",
+  "after": "            _log_killed(cfg, name, m)"
+}

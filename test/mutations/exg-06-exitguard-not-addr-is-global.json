@@ -1,0 +1,13 @@
+{
+  "id": "exg-06-exitguard-not-addr-is-global",
+  "unit": "EXG",
+  "kind": "removal",
+  "file": "cct/exitguard.py",
+  "old": "    if not addr.is_global",
+  "new": "    if (not addr.is_global) and False",
+  "tests": [
+    "test/test_exitguard.py::test_exg_09_judge_table"
+  ],
+  "note": "REMOVAL: the guard `not addr.is_global` never fires, so `return \"\", \"\", \"exit IP is not a public address\"` is skipped.",
+  "after": ":"
+}

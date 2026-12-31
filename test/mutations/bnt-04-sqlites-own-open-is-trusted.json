@@ -1,0 +1,13 @@
+{
+  "id": "bnt-04-sqlites-own-open-is-trusted",
+  "unit": "BNT",
+  "kind": "removal",
+  "file": "cct/beneath.py",
+  "old": "if main not in opened or opened - {main, *rest}:",
+  "new": "if False:",
+  "tests": [
+    "test/test_beneath.py::test_bnt_08_sqlite_itself_following_a_swapped_link_is_caught"
+  ],
+  "note": "a db link present only while sqlite opens it hands over another database",
+  "after": ""
+}

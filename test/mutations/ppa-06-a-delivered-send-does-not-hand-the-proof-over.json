@@ -1,0 +1,13 @@
+{
+  "id": "ppa-06-a-delivered-send-does-not-hand-the-proof-over",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "        best_effort=best_effort,\n        real=real,\n",
+  "new": "        best_effort=best_effort,\n",
+  "tests": [
+    "test/test_proven_party.py::test_ppa_07_a_delivered_send_from_a_private_pane_in_another_name"
+  ],
+  "note": "The usual send: delivered at once.",
+  "unit": "PRIVACY",
+  "after": "    )"
+}

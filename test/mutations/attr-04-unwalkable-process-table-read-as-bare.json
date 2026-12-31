@@ -1,0 +1,13 @@
+{
+  "id": "attr-04-unwalkable-process-table-read-as-bare",
+  "unit": "SND-ATTR-FALLBACK",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "        return \"\", SELF_UNKNOWN  # cannot walk -> undecidable, NEVER bare",
+  "new": "        return \"\", SELF_BARE  # cannot walk -> undecidable, NEVER bare",
+  "tests": [
+    "test/test_attr.py::test_attr_14_an_unwalkable_process_table_is_unknown_never_bare"
+  ],
+  "note": "A walk that could not RUN reported as evidence of bareness - the same conflation one level down from the tmux one.",
+  "after": ""
+}

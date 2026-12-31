@@ -1,0 +1,13 @@
+{
+  "id": "prc-01-an-unreadable-profile-is-no-profile",
+  "unit": "PRC",
+  "kind": "removal",
+  "file": "cct/config.py",
+  "old": "            if e.errno not in _PROFILE_TRANSIENT:\n                break\n",
+  "new": "            if e.errno not in _PROFILE_TRANSIENT:\n                return \"\"\n",
+  "tests": [
+    "test/test_profile_closed.py::test_prc_01_every_read_error_refuses_and_names_file_and_errno"
+  ],
+  "note": "EACCES or EIO on the profile must refuse; as '' every protection in it vanishes.",
+  "after": "            if left:"
+}

@@ -1,0 +1,9 @@
+[Unit]
+Description=cct calls: the nightly test call
+
+[Timer]
+OnCalendar=*-*-* 04:40
+Persistent=no
+
+[Install]
+WantedBy=timers.target

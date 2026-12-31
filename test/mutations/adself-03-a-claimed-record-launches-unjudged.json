@@ -1,0 +1,13 @@
+{
+  "id": "adself-03-a-claimed-record-launches-unjudged",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if own and not prev.get(\"claim\"):",
+  "new": "    if own:",
+  "after": "",
+  "tests": [
+    "test/test_adoptself.py::test_a_claimed_record_is_a_first_bind_until_proven"
+  ],
+  "note": "a claimed conversation launches beside the process that claimed it"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "gate-07-dash-x-returns-under-xdist",
+  "unit": "GATE",
+  "kind": "removal",
+  "file": "_scripts/mutate.py",
+  "old": "    if workers:\n        cmd += [\"-n\", str(workers)]\n    else:\n        cmd.append(\"-x\")",
+  "new": "    if workers:\n        cmd += [\"-n\", str(workers)]\n    cmd.append(\"-x\")",
+  "after": "",
+  "tests": [
+    "test/test_gate.py::test_gr_15_the_mutation_runner_never_combines_dash_x_with_xdist"
+  ],
+  "note": "THE DEFECT AS SHIPPED, restored: `-x` appended unconditionally so it rides alongside `-n`. Under xdist that turns FAILED into INTERRUPTED (rc 2), and scoring reads anything outside (0,1) as UNSCORED -- so `mutate --workers 4` reported EVERY KILLED ARM as UNSCORED, and a reviewer's leg printed '12 arm(s) NOT killed' while all 12 mutants had failed. Fixed in b0902f3 and then left UNENFORCED BY ALL THREE MECHANISMS (cct-rev-lastact): 0 arms added, no test on the exclusivity, and mutate.py is in test_qa's _SCRIPTS_ALLOWED so the 100% floor skips it. Same hole gate.sh's ssh probe had before GR-14, same remedy. Note a SERIAL reviewer leg cannot catch this -- it never passes --workers -- which is why the repo needs the arm rather than a lane's control."
+}

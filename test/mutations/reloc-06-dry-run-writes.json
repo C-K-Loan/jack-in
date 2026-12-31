@@ -1,0 +1,13 @@
+{
+  "id": "reloc-06-dry-run-writes",
+  "unit": "RELOC",
+  "kind": "widening",
+  "file": "cct/relocate.py",
+  "old": "    if dry_run:\n        print(\"cct relocate: dry-run; nothing changed\", file=out)",
+  "new": "    if False:\n        print(\"cct relocate: dry-run; nothing changed\", file=out)",
+  "tests": [
+    "test/test_relocate.py::test_reloc_06_dry_run_prints_full_plan_and_writes_nothing"
+  ],
+  "note": "A dry-run must not mint ids, move files, change mappings or create a journal or lock.",
+  "after": ""
+}

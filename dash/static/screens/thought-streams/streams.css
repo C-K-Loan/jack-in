@@ -1,0 +1,12 @@
+body { margin: 0; padding: 2vh 3vw; background: #05060b; color: #d6f3ff; font: 16px ui-monospace, monospace; }
+header { display: flex; justify-content: space-between; align-items: baseline; }
+h1 { margin: 0; color: #fff; letter-spacing: 6px; text-shadow: 3px 0 #ff2bd6, -3px 0 #19f0ff; }
+#note { color: #6c84a8; }
+main { display: flex; gap: 2vw; }
+canvas { width: 60%; height: auto; align-self: flex-start; }
+section { flex: 1; border-left: 4px solid #19f0ff; padding-left: 1vw; }
+h2 { margin: 0; color: #19f0ff; }
+ol { list-style: none; padding: 0; max-height: 70vh; overflow: auto; }
+li { padding: .8vh .8vw; color: #7f92b3; }
+li.lit { background: #ffffff14; color: #fff; font-size: 1.4em; }
+li b { display: block; font-size: 14px; color: #ffe600; }

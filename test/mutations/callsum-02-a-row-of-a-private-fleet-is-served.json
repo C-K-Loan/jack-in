@@ -1,0 +1,13 @@
+{
+  "id": "callsum-02-a-row-of-a-private-fleet-is-served",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/summary.py",
+  "old": "            and not privacy.is_private_fleet(cfg, row[\"fleet\"])\n",
+  "new": "",
+  "tests": [
+    "test/test_calls_summary.py::test_a_row_of_a_private_time_is_never_served"
+  ],
+  "note": "Text written in a fleet that is private would reach a call.",
+  "after": "        ):"
+}

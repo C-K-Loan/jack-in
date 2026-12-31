@@ -1,0 +1,13 @@
+{
+  "id": "hst-17-the-caller-fills-in-the-record-folder",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    hostcfg.refuse_loose_records(cfg)\n",
+  "new": "    # mutant: not asked\n",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_25_a_profile_path_the_caller_fills_in_refuses_the_switch"
+  ],
+  "note": "CCT_PTY_DIR=$XDG_RUNTIME_DIR/x in the profile: the caller picks the folder whose records count as the host's.",
+  "after": "    account = hostcfg.account_view(cfg)"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "clonepurge-02-a-public-masters-clone-is-removed",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "cct/transcriptpurge.py",
+  "old": "            if ids.now(now) not in mine:\n",
+  "new": "            if False:\n",
+  "tests": [
+    "test/test_backupflag.py::test_bf_35_a_renamed_master_is_found_by_its_session"
+  ],
+  "note": "The clone of a master that is not private would be deleted.",
+  "after": "                return f\"its master is in fleet {now or '(none)'} now; not removed\""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "pd-06-a-working-turn-can-be-converted",
+  "unit": "PD",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "    if state not in (\"idle\", \"idle_bg\"):",
+  "new": "    if False:",
+  "tests": [
+    "test/test_pd.py::test_pd_04_busy_conversion_refuses_without_kill_or_mapping_write"
+  ],
+  "note": "The named behavioral regression must reject this change to default/override/conversion semantics.",
+  "after": ""
+}

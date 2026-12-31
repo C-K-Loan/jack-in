@@ -1,0 +1,13 @@
+{
+  "id": "pds-01-control-report-counted",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/ptyhost.py",
+  "old": "        elif b >= 0x20:\n",
+  "new": "        elif b >= 0x20 or b == 0x0C:\n",
+  "after": "            self._append(bytes([b]))",
+  "tests": [
+    "test/test_pds.py::test_pds_01_terminal_reports_are_chunk_independent_and_never_compose_text"
+  ],
+  "note": "Ctrl-L must not create the reported phantom one-byte draft."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ar-06-monitor-arm-removed",
+  "unit": "AUTO-RESUME",
+  "kind": "removal",
+  "file": "cct/monitor.py",
+  "old": "        if state in (\"blocked\", \"wedged\"):\n            # AUTO-RESUME (MON-11)",
+  "new": "        if False:\n            # AUTO-RESUME (MON-11)",
+  "tests": [
+    "test/test_ar.py::test_ar_07_the_monitor_arm_answers_a_blocked_picker"
+  ],
+  "note": "the answerer exists but nothing ever calls it: sessions sit on the picker exactly as before.",
+  "after": ": a dormant revive lands on the resume picker and sits"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "db-36-pull-debris-survives-a-refused-install",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "            return meta\n    except BaseException:\n        with contextlib.suppress(OSError):\n            os.unlink(tmp)\n        raise",
+  "new": "            return meta\n    except BaseException:\n        raise",
+  "tests": [
+    "test/test_db.py::test_db_12_a_bad_snapshot_never_replaces_the_replica"
+  ],
+  "note": "A refused candidate (bad quick_check, rewind, newer schema) leaves no .pull.<pid>.sqlite behind in the db dir.",
+  "after": ""
+}

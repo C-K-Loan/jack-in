@@ -1,0 +1,13 @@
+{
+  "id": "kill-08-the-executor-kills-an-unmapped-session",
+  "unit": "KILL",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if not m:  # KILL-06: any caller",
+  "new": "    if False:  # KILL-06: any caller",
+  "tests": [
+    "test/test_kill_unmapped.py::test_kill_06_the_detached_executor_never_kills_an_unmapped_session"
+  ],
+  "note": "`cct _kill-exec` is reachable by any caller, so the check in `kill` alone is not enough.",
+  "after": " can run this verb, and here nobody can prove to be the human"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "kgn-02-the-shim-forgets-the-pairs",
+  "unit": "KGN",
+  "kind": "removal",
+  "file": "cct/killguard.py",
+  "old": "            kill = kill or m and re.compile(b, re.I)",
+  "new": "            kill = kill or None and re.compile(b, re.I)",
+  "after": ".search(line, m.end())\\n\"",
+  "tests": [
+    "test/test_killguard.py::test_kg_shim_without_a_whole_guard_copy_denies_git_and_kill"
+  ],
+  "note": "without a guard copy fuser -k and systemctl stop would run"
+}

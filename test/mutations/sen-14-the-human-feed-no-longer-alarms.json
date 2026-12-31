@@ -1,0 +1,13 @@
+{
+  "id": "sen-14-the-human-feed-no-longer-alarms",
+  "unit": "SEN",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    alerts.note_unknown_sender(\n        cfg, world, target=channel, text=msg, sender=sender, provenance=prov, kind=\"dm\"\n    )\n",
+  "new": "",
+  "tests": [
+    "test/test_sen.py::test_sen_11_every_delivery_site_alarms"
+  ],
+  "note": "KIND=removal: an unidentified sender can post to the human feed -- the one surface USER reads directly -- and leave no record.",
+  "after": "    real = _claimant(cfg, world, sender, prov, origin, \"\")  # the card answers to the real poster"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbf-07-set-folder-reports-no-write",
+  "unit": "DBF",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    con.execute(\"UPDATE orgs SET folder = ? WHERE org = ?\", (folder, org))\n",
+  "new": "    pass\n",
+  "tests": [
+    "test/test_db_folder.py::test_dbf_04_set_folder_reaches_primary_replica_mirror_and_is_idempotent"
+  ],
+  "note": "A successful set-folder result must represent an actual primary update reflected in the replica and mirrors.",
+  "after": "    return APPLIED"
+}

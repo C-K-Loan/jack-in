@@ -1,0 +1,13 @@
+{
+  "id": "dbs-02-pending-read-ignored",
+  "unit": "DBS",
+  "kind": "removal",
+  "file": "cct/dbstatus.py",
+  "old": "        if local and not _outcome(con, local[\"op\"]):\n            return _body(local[\"op\"])",
+  "new": "        if False:\n            return _body(local[\"op\"])",
+  "tests": [
+    "test/test_dbstatus.py::test_dbs_03_queue_before_network_and_pending_overlay_survives_stale_pull"
+  ],
+  "note": "A stale replica must not hide the latest queued value.",
+  "after": ""
+}

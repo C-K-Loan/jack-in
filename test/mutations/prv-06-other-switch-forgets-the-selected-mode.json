@@ -1,0 +1,13 @@
+{
+  "id": "prv-06-other-switch-forgets-the-selected-mode",
+  "unit": "PRV",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    world.tmux.respawn_pane(name, cmd, cwd=scwd)\n    mapping.set_fields(cfg, name, account=record, pty=supervised)",
+  "new": "    world.tmux.respawn_pane(name, cmd, cwd=scwd)\n    mapping.set_fields(cfg, name, account=record)",
+  "tests": [
+    "test/test_prv.py::test_prv_04_in_place_switch_uses_default_and_persists_mode"
+  ],
+  "note": "The non-self account commit must record the actual carrier as well as the account.",
+  "after": ""
+}

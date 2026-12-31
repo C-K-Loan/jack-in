@@ -1,0 +1,13 @@
+{
+  "id": "dbm-04-retry-lost-primary-answer",
+  "unit": "DBM",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "        # A transport error can follow COMMIT. Ask for the same receipt once.\n        return _ship(cfg, ops, atomic=atomic, out=out)",
+  "new": "        raise failed(\"the answer was lost\")",
+  "tests": [
+    "test/test_dbmappings.py::test_dbm_05_replica_reads_receipts_after_lost_answer_and_large_snapshot"
+  ],
+  "note": "An unconfirmed transport must reuse the original op_id and recover its post-image.",
+  "after": ""
+}

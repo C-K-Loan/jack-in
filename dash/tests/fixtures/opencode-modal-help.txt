@@ -1,0 +1,15 @@
+# SYNTHETIC (opencode 1.19.6 source, packages/tui ui/dialog.tsx chrome): the 'Help' overlay over an idle session; the box stays drawn behind it.
+
+     ▣  Build · Fake Model
+
+  ┃
+  ┃
+  ┃  Build · Fake Model
+  ╹▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+   /tmp/fake-proj                                       7.7K (6%) · $0.00  ctrl+p commands
+
+      Help                                                 esc
+
+      Press ctrl+p to see all available actions and commands in any context.
+      
+      ok

@@ -1,0 +1,13 @@
+{
+  "id": "mbr-13-a-refused-spawn-moves-the-old-store",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    judged = fleet\n",
+  "new": "    judged = fleet\n    opencodeid.leftover_aside(cfg, name)\n",
+  "after": "",
+  "tests": [
+    "test/test_membership.py::test_mbr_36_a_refused_opencode_spawn_leaves_the_old_store_as_it_was"
+  ],
+  "note": "A refused spawn changes nothing: the fleet its key file gives is judged before the earlier holder's opencode store is moved aside or its auth.json is written."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "reloc-15-post-stop-preflight-omitted",
+  "unit": "RELOC",
+  "kind": "removal",
+  "file": "cct/relocate.py",
+  "old": "    _check_dirs(g, stopped, recent_seconds)  # check ALL roots after the final append\n",
+  "new": "",
+  "tests": [
+    "test/test_relocate.py::test_reloc_22_collision_created_during_final_append_refuses_move"
+  ],
+  "note": "Recheck every root before the first move so a final-append collision in the second root cannot leave the first moved.",
+  "after": "    for src, dst in g.dirs:"
+}

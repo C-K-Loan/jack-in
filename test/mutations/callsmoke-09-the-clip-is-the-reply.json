@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-09-the-clip-is-the-reply",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/smoke.py",
+  "old": "            if smokeproof.OWN.search(self.text):",
+  "new": "            if False:",
+  "tests": [
+    "test/test_calls_smoke.py::test_our_own_clip_is_no_reply"
+  ],
+  "note": "The clip coming back passes the test.",
+  "after": ""
+}

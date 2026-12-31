@@ -1,0 +1,13 @@
+{
+  "id": "callmem-11-a-line-is-cut-before-it-is-masked",
+  "unit": "CALLMEM",
+  "kind": "removal",
+  "file": "plugins/calls/memory.py",
+  "old": "_short(self.mask(str(row[\"text\"])), LINE_MAX)",
+  "new": "self.mask(_short(str(row[\"text\"]), LINE_MAX))",
+  "tests": [
+    "test/test_calls_memory.py::test_a_line_is_masked_before_it_is_cut"
+  ],
+  "note": "Mask, then cut: a cut cannot leave the start of a token.",
+  "after": "  # masked before it is cut"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cwm-37-the-project-dir-refusal-builds-its-own-advice-again",
+  "unit": "CWM",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "        subject, fix = orgs.folder_gap(cfg, fleet=fleet, project=repo)\n        fix_line = f\"    {fix}\\n\" if fix else \"\"\n        raise failed(\n            f\"cct: cannot create the project directory {target} for {repo!r} \"\n            f\"({e.strerror}). The agent root holds only org folders now, so a new project \"\n            f\"needs an org: {subject}.\\n\"\n            f\"  Fix, any one of:\\n\"\n            f\"{fix_line}\"\n            f\"    re-spawn with --cwd <dir>{note}\"\n        ) from e",
+  "new": "        raise failed(\n            f\"cct: cannot create the project directory {target} for {repo!r} \"\n            f\"({e.strerror}). The agent root holds only org folders now, so a new project \"\n            f\"needs an org: `cct org add-fleet <Org> {fleet or repo}`, or pass --cwd.\"\n        ) from e",
+  "tests": [
+    "test/test_rlk.py::test_rlk_23_the_two_hardcoded_refusals_now_read_the_single_source",
+    "test/test_qa.py::test_no_refusal_site_builds_its_own_org_folder_advice"
+  ],
+  "note": "REVIEWER G1, second of the two sites the single-source rule did not reach, and also a fix-revert to shipped code. `_ensure_repo_dir` hardcoded `add-fleet <Org> {fleet or repo}`. Less harmful than the registry one because it also offers `--cwd`, which WORKS whichever name failed, which is exactly why it survived review twice: the sentence contained a usable answer next to the useless one. rlk_23 pins that the project case names the measurable fact and offers no membership command while KEEPING `--cwd`; the census pins that the advice string cannot come back anywhere.",
+  "after": ""
+}

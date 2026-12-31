@@ -1,0 +1,13 @@
+{
+  "id": "callclone-05-a-private-clone-is-served",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/clones.py",
+  "old": "    if held is None or privacy.is_private(cfg, clone):\n        raise CctError(NOBODY",
+  "new": "    if held is None:\n        raise CctError(NOBODY",
+  "tests": [
+    "test/test_calls_clones.py::test_a_private_clone_of_a_public_master_is_refused"
+  ],
+  "note": "A clone in a private fleet would be called.",
+  "after": ", EXIT_BLOCKED)"
+}

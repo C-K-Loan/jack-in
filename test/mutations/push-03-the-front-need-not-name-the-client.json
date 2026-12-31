@@ -1,0 +1,13 @@
+{
+  "id": "push-03-the-front-need-not-name-the-client",
+  "unit": "PUSH",
+  "kind": "widening",
+  "file": "dash/app.py",
+  "old": "            why = embed.stranger(self, sys.modules[__name__])\n",
+  "new": "            why = \"\" if peer_is_owner(self) else \"only for the owner's own devices\"\n",
+  "tests": [
+    "test/test_webpush_dash.py::test_the_dash_push_routes_and_sender"
+  ],
+  "note": "Behind the front, everybody who reaches it would pass as this machine.",
+  "after": "            ok = not why"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ckg-44-a-crash-opens-the-checkout",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/killguard.py",
+  "old": "        return [_GIT_CRASHED] if named else []",
+  "new": "        return []",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_hook_crash_refuses_git_and_is_logged"
+  ],
+  "note": "one bug in the guard would let git write in the live checkout"
+}

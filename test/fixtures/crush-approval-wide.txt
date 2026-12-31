@@ -1,0 +1,41 @@
+# REAL capture: Crush 0.102.0 on a test host, tmux pane, loopback fake model, 2026-12-08 (120x40 pane: the same modal with the sidebar, which fills the last 6 rows). Paths anonymised.
+
+ │ RUNTOOL please                                                                       ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱
+                                                                                        ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱
+   ● Bash touch cct-dialog-probe.txt (took=20s)                                          Charm™              v0.102.0
+                                                                                        ▄▀▀▀▀ █▀▀▀▄ █   █ ▄▀▀▀▀ █   █
+     touch cct-dialog-probe.txt                                                         █     █▀▀▀▄ █   █ ▀▀▀▀█ █▀▀▀█
+                                                                                         ▀▀▀▀ ▀   ▀  ▀▀▀  ▀▀▀▀  ▀   ▀
+   Requesting permission... 20s                                                         ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱
+
+                                                                                        fake reply from the loopback
+                                                                                        model . done
+
+                        ╭──────────────────────────────────────────────────────────────────────╮
+                        │  Permission Required ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱  │ude-
+                        │                                                                      │47221138933/scratchpa
+                        │ Tool bash                                                            │ns/crush-172915/ws
+                        │ Path /SCRATCH//crush-      │
+                        │     172915/ws                                                        │odel via Fake
+                        │ Desc touch cct-dialog-probe.txt                                      │ $0.00
+                        │                                                                      │
+                        │                                                                      │ Files ──────────────
+                        │   touch cct-dialog-probe.txt                                         │
+                        │                                                                      │
+                        │                                                                      │
+                        │                             Allow      Allow for Session      Deny   │─────────────────────
+                        │                                                                      │
+                        │ ←/→ choose • enter confirm • esc exit                                │
+                        ╰──────────────────────────────────────────────────────────────────────╯
+                                                                                        MCPs ────────────────────────
+
+                                                                                        None
+
+                                                                                        Skills ──────────────────────
+
+   > Prrrrrrrr...                                                                       ● crush-config
+ :::                                                                                    ● crush-hooks
+ :::                                                                                    ● jq
+
+ esc cancel • tab focus chat • shift+tab mode • / or ctrl+p commands • ctrl+l models •
+

@@ -1,0 +1,13 @@
+{
+  "id": "hst-01-the-caller-hides-the-hosts-registry",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/hostcfg.py",
+  "old": "    return [*found, cfg]\n",
+  "new": "    return [cfg]  # mutant: only what the caller points at\n",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_01_no_setting_of_the_caller_starts_a_contained_agent_on_the_host"
+  ],
+  "note": "With only the caller's configuration, CCT_DB=off (or CCT_DB_STORES, CCT_PROFILE, CCT_DIR) reads the JSON files instead of the DB and a contained org's agent starts on the host.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbr-14-merge-drops-top-level-extensions",
+  "unit": "DBR",
+  "kind": "removal",
+  "file": "cct/dbreports.py",
+  "old": "        check_record(rep)\n    except (CctError, TypeError, ValueError, KeyError, AttributeError) as e:",
+  "new": "        rep = {k: v for k, v in rep.items() if k in _HEAD}\n        check_record(rep)\n    except (CctError, TypeError, ValueError, KeyError, AttributeError) as e:",
+  "tests": [
+    "test/test_dbreports.py::test_dbr_12_top_level_extensions_survive_script_import_merge_and_mirrors"
+  ],
+  "note": "Merge-mode set retains the original extension values through replicas, mirrors and history.",
+  "after": ""
+}

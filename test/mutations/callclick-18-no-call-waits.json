@@ -1,0 +1,13 @@
+{
+  "id": "callclick-18-no-call-waits",
+  "unit": "CALLCLICK",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into-press",
+  "old": "        raise Refused(\"no call is waiting\")",
+  "new": "        pass",
+  "after": "",
+  "tests": [
+    "test/test_call_into_press.py::test_no_click[<lambda>-no call is waiting0]"
+  ],
+  "note": "anything could make it click."
+}

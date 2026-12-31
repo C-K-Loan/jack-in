@@ -1,0 +1,13 @@
+{
+  "id": "fr3-02-an-old-row-vouches-again",
+  "unit": "FR3",
+  "kind": "widening",
+  "file": "cct/engines.py",
+  "old": "    return matches(codex_queued_rows(pane_text)) > matches(before)",
+  "new": "    return matches(codex_queued_rows(pane_text)) > 0",
+  "tests": [
+    "test/test_fr3.py::test_fr3_06_an_older_pending_row_does_not_vouch_for_a_new_payload"
+  ],
+  "note": "rows already pending cannot vouch for a new payload.",
+  "after": ""
+}

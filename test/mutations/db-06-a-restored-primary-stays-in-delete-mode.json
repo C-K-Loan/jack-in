@@ -1,0 +1,13 @@
+{
+  "id": "db-06-a-restored-primary-stays-in-delete-mode",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "        con.execute(\"PRAGMA journal_mode = WAL\")  # a VACUUM INTO copy is journal_mode=delete",
+  "new": "        pass  # mutant",
+  "tests": [
+    "test/test_db.py::test_db_13_a_seq_that_goes_backwards_is_refused_unless_accepted"
+  ],
+  "note": "A VACUUM INTO copy (every snapshot, every replica) is journal_mode=delete; a restore that installs one as the primary must turn WAL back on or Litestream stops.",
+  "after": ""
+}

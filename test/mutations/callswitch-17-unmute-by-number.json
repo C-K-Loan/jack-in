@@ -1,0 +1,13 @@
+{
+  "id": "callswitch-17-unmute-by-number",
+  "unit": "CALLSWITCH",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-into",
+  "old": "in self.muted & there:",
+  "new": "in list(self.muted):",
+  "after": "  # another program may have the number by now",
+  "tests": [
+    "test/test_call_into.py::test_the_number_of_a_muted_stream_may_be_another_programs_by_now"
+  ],
+  "note": "it opens a microphone the human had muted in another program."
+}

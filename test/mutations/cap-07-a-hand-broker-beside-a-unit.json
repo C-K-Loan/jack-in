@@ -1,0 +1,13 @@
+{
+  "id": "cap-07-a-hand-broker-beside-a-unit",
+  "unit": "CAP",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    elif egressunit.installed(cfg, org, fleet):",
+  "new": "    elif False:",
+  "tests": [
+    "test/test_egressunit.py::test_egu_19_a_cell_with_a_unit_is_served_by_that_unit_only"
+  ],
+  "note": "A cell with a unit is served by its unit, also while the unit is down.",
+  "after": ""
+}

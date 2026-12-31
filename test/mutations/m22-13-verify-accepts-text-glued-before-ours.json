@@ -1,0 +1,13 @@
+{
+  "id": "m22-13-verify-accepts-text-glued-before-ours",
+  "unit": "M22",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "        if line is None or not got:\n            return\n        if got in whole:",
+  "new": "        if line is None or not got or got.endswith(whole[-32:]):\n            return\n        if got in whole:",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_verify_contests_foreign_text_glued_in_front_of_ours"
+  ],
+  "note": "verify-before-Enter passed a line that merely ENDED with our tail, so human text glued in front was submitted with ours (M22 R2 gap).",
+  "after": ""
+}

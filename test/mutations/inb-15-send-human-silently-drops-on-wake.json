@@ -1,0 +1,13 @@
+{
+  "id": "inb-15-send-human-silently-drops-on-wake",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "    \"on_wake\": (\n        \"cct send-human: --on-wake does not apply to the human feed — there is no \"\n        \"agent to wake and nothing would ever drain it. Drop the flag, or send to an \"\n        \"agent by name.\"\n    ),\n",
+  "new": "",
+  "tests": [
+    "test/test_inb.py::test_inb_24_send_human_refuses_on_wake_rather_than_dropping_it"
+  ],
+  "note": "_parse_send_flags accepts --on-wake for BOTH verbs with no dm_only guard, unlike --fyi, and _send_human_cli never receives it -- so the flag looked exactly like it worked. Parking makes no sense on the human feed: there is no dormant agent to wake and nothing would ever drain it. This unit states the principle twice in its own text already, for the host hop and for --wake: a dropped flag is worse than a refusal. TRAILING CONTEXT RE-RECORDED at the PANE-STAMP rebase, and this is the first displaced anchor that crossed UNITS: pane-stamp inserted its own --_no-attribution refusal immediately AFTER this anchor in the same dm_only branch, so the stored `after` went stale even though nothing about THIS arm's property changed. It surfaced only because the two units were rebased onto one another. Fifth displaced anchor in four units, and the new lesson is that an anchor is a dependency on surrounding text regardless of WHOSE edit moves it -- a sibling unit landing adjacent code is enough.",
+  "unit": "ON-WAKE-INBOX",
+  "after": "    \"no_attribution\": ("
+}

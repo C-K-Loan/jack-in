@@ -1,0 +1,13 @@
+{
+  "id": "voice-02-an-unplaced-remote-agent-is-reached",
+  "unit": "VOICE",
+  "kind": "removal",
+  "file": "cct/mcp.py",
+  "old": " for r in elsewhere] or [privacy.UNPLACED]",
+  "new": " for r in elsewhere]",
+  "tests": [
+    "test/test_voice.py::test_voice_03_a_remote_agent_is_placed_by_the_shared_mapping_table"
+  ],
+  "note": "No row for a remote name means nobody knows its fleet: refused, not sent.",
+  "after": ""
+}

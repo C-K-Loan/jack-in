@@ -1,0 +1,13 @@
+{
+  "id": "labdisk-02-the-probe-calls-an-exempt-root-covered",
+  "unit": "LABDISK",
+  "kind": "removal",
+  "file": "cct/runnerplan.py",
+  "old": "tuple(_deny_paths(own, cell, deny))",
+  "new": "deny",
+  "tests": [
+    "test/test_cellscope.py::test_cs_the_probe_gets_what_this_cell_is_denied_not_the_whole_list"
+  ],
+  "note": "A whole-org cell under /mnt is not denied /mnt; the probe must still name the open disks there.",
+  "after": ")"
+}

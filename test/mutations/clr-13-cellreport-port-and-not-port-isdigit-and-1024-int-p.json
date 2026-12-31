@@ -1,0 +1,13 @@
+{
+  "id": "clr-13-cellreport-port-and-not-port-isdigit-and-1024-int-p",
+  "unit": "CLR",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "    if port and not (port.isdigit() and 1024 <= int(port) < 65536)",
+  "new": "    if (port and not (port.isdigit() and 1024 <= int(port) < 65536)) and False",
+  "tests": [
+    "test/test_cellreport.py::test_cr_25_usage_errors"
+  ],
+  "note": "REMOVAL: the guard `port and not (port.isdigit() and 1024 <= int(port) < 65536)` never fires, so `raise usage(\"cct org cell-report: --port is a number from 1024 to 65535\")` is skipped.",
+  "after": ":"
+}

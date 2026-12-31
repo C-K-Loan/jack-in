@@ -1,0 +1,11 @@
+{
+  "hint": "4 of 6 up",
+  "items": [
+    {"name": "notes", "state": "ok", "status": "up", "desc": "Shared notes for the household", "kind": "web", "checked": "checked 1 min ago"},
+    {"name": "photo-library", "state": "ok", "status": "up", "desc": "Family photos, sorted by year", "kind": "web", "checked": "checked 2 min ago"},
+    {"name": "backup", "state": "warn", "status": "slow", "desc": "Nightly copy to a second disk", "kind": "job", "checked": "checked 5 min ago"},
+    {"name": "calendar", "state": "ok", "status": "up", "desc": "Appointments and reminders", "kind": "sync", "checked": "checked 1 min ago"},
+    {"name": "home-wiki", "state": "ok", "status": "up", "desc": "How things in the house work", "kind": "web", "checked": "checked 3 min ago"},
+    {"name": "task-board", "state": "down", "status": "down", "desc": "Chores and weekend projects", "kind": "web", "checked": "checked 4 min ago"}
+  ]
+}

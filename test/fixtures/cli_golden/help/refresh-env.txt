@@ -1,0 +1,4 @@
+cct refresh-env [--apply] [--max N] [--json]
+  restart IDLE, unattached claude agents that still carry a stale SSH env (dry run first)
+usage: cct refresh-env [--apply] [--max N] [--json]
+[exit 0]

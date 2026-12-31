@@ -1,0 +1,13 @@
+{
+ "id": "callclick-28-every-window-lies-over",
+ "unit": "CALLCLICK",
+ "kind": "removal",
+ "file": "etc/calls/cct-call-into-press",
+ "old": "if self.attributes(w).map_state == P.VIEWABLE and self.takes_clicks(w):",
+ "new": "if self.attributes(w).map_state == P.VIEWABLE:",
+ "after": "",
+ "tests": [
+  "test/test_call_into_press.py::test_a_window_that_lets_every_click_through_does_not_lie_over_the_app"
+ ],
+ "note": "on the real desktop no click ever."
+}

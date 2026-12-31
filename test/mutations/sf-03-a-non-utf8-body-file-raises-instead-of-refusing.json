@@ -1,0 +1,13 @@
+{
+  "id": "sf-03-a-non-utf8-body-file-raises-instead-of-refusing",
+  "unit": "SEND-FILE",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "    except UnicodeDecodeError as e:\n        # A SEPARATE ARM BECAUSE UnicodeDecodeError IS A ValueError, NOT AN OSError, so the arm\n        # below could never catch it and `cct send --file <a PNG>` raised an uncaught traceback\n        # instead of a named refusal (cct-rev-lastact, 2026-10-20). The shape is ordinary rather\n        # than contrived: the whole point of --file is that people point it at files, so a PDF,\n        # an image, a .pyc or a BOM'd UTF-16 document all land right here.\n        raise usage(\n            f\"cct send: --file: {path} is not UTF-8 text (byte {e.start}: {e.reason}). \"\n            f\"A message body must be text -- this looks like a binary or non-UTF-8 file.\"\n        ) from e",
+  "new": "    # arm: the decode arm removed -- back to the code that SHIPPED and went red",
+  "tests": [
+    "test/test_sf.py::test_sf_08_a_non_utf8_body_file_is_refused"
+  ],
+  "note": "REVERTS TO THE CODE THAT SHIPPED, which is what makes this arm worth having: the first submission had `except OSError` alone, and UnicodeDecodeError is a ValueError, so `cct send --file <a PNG>` raised an uncaught traceback instead of a named refusal. Caught in review by cct-rev-lastact, not by a test -- no test failed, because there was no test. The arm pins the distinction that the two exception classes are DISJOINT: an `except OSError` that looks like it covers 'cannot read the file' does not cover 'cannot decode the file'.",
+  "after": ""
+}

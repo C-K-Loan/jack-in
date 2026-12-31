@@ -1,0 +1,13 @@
+{
+  "id": "callswitch-01-the-desk-microphone-is-always-open",
+  "unit": "CALLSWITCH",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-into",
+  "old": "            if any(s.way == \"source\" and s.device == MIC and s.pid in pids for s in all_):\n                want.add(\"mic\")",
+  "new": "            want.add(\"mic\")",
+  "after": "",
+  "tests": [
+    "test/test_call_into.py::test_the_desk_opens_the_microphone_only_while_the_app_records"
+  ],
+  "note": "the human's microphone is open day and night."
+}

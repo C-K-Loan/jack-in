@@ -1,0 +1,13 @@
+{
+  "id": "sbn-01-a-comma-reaches-a-rule",
+  "unit": "SBN",
+  "kind": "removal",
+  "file": "plugins/sbie/sbienames.py",
+  "old": "[^\\\\:/|,!",
+  "new": "[^\\\\:/|!",
+  "tests": [
+    "test/test_sbie_names.py::test_a_value_of_the_wrong_shape_is_refused_and_not_repeated"
+  ],
+  "note": "Sandboxie reads the text before a comma as a program name, so the rule closes nothing for the others.",
+  "after": "<>\\\"=%@?*\\x00-\\x1f\\x7f-\\x9f]{1,100}\")"
+}

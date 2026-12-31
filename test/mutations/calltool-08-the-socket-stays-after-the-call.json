@@ -1,0 +1,13 @@
+{
+  "id": "calltool-08-the-socket-stays-after-the-call",
+  "unit": "CALLTOOL",
+  "kind": "removal",
+  "file": "plugins/calls/toolsock.py",
+  "old": "with contextlib.suppress(OSError):\n                os.unlink(self.path)",
+  "new": "pass",
+  "tests": [
+    "test/test_calls_toolsock.py::test_after_the_hang_up_there_is_no_socket"
+  ],
+  "note": "The socket outlives the call.",
+  "after": ""
+}

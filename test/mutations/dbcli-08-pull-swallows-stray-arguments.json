@@ -1,0 +1,13 @@
+{
+  "id": "dbcli-08-pull-swallows-stray-arguments",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbcli.py",
+  "old": "        if rest:\n            raise usage(f\"cct db pull: unexpected {' '.join(rest)} \u2014 {DB_USAGE}\")",
+  "new": "        if False:\n            raise usage(f\"cct db pull: unexpected {' '.join(rest)} \u2014 {DB_USAGE}\")",
+  "tests": [
+    "test/test_db.py::test_db_17_off_is_byte_identical_to_the_file_store_and_db_verbs_refuse"
+  ],
+  "note": "`cct db pull` takes flags only; a stray positional is a usage error naming it, not a pull.",
+  "after": ""
+}

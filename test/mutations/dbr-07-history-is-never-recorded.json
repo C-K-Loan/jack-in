@@ -1,0 +1,13 @@
+{
+  "id": "dbr-07-history-is-never-recorded",
+  "unit": "DBR",
+  "kind": "widening",
+  "file": "cct/dbreports.py",
+  "old": "    con.execute(\n        \"INSERT INTO fleet_report_history(fleet, body, manager, host, ts, seq) \"\n        \"VALUES (?, ?, ?, ?, ?, ?)\",\n        fields,\n    )\n",
+  "new": "",
+  "tests": [
+    "test/test_dbreports.py::test_dbr_01_primary_merge_history_and_replay"
+  ],
+  "note": "Every successful set must append the exact committed report to history.",
+  "after": "    return db.APPLIED"
+}

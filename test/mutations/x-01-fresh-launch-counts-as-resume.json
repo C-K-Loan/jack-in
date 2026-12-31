@@ -1,0 +1,13 @@
+{
+  "id": "x-01-fresh-launch-counts-as-resume",
+  "unit": "X",
+  "kind": "widening",
+  "file": "test/conftest.py",
+  "old": "        if resumed is not None and l.get(\"resumed\") != resumed:\n",
+  "new": "        if False:\n",
+  "tests": [
+    "test/test_x.py::test_x_05_tmux_server_death_restore"
+  ],
+  "note": "The restore verifier must reject the existing fresh receipt before the server dies. Pinning this before kill avoids relying on boot timing to cover the mismatched-resume return.",
+  "after": "            return None"
+}

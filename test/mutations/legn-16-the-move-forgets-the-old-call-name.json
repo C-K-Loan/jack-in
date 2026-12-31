@@ -1,0 +1,13 @@
+{
+  "id": "legn-16-the-move-forgets-the-old-call-name",
+  "unit": "LEGN",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "legacy.names(\"call_names\") if n != name)",
+  "new": "() if n != name)",
+  "tests": [
+    "test/test_calls_adopt.py::test_the_move_reads_the_old_name_from_the_file"
+  ],
+  "note": "With CCT_CALL_NAME=call-master and the old identity registered, a press must still move it.",
+  "after": ""
+}

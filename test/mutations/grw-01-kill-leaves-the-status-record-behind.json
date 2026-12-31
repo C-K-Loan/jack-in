@@ -1,0 +1,13 @@
+{
+  "id": "grw-01-kill-leaves-the-status-record-behind",
+  "unit": "GRW",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        status_mod.drop(cfg, name, str(m.get(\"uuid\") or \"\"))\n",
+  "new": "        pass  # mutant: the record outlives the agent\n",
+  "tests": [
+    "test/test_grw.py::test_grw_06_kill_drops_the_agents_status_record"
+  ],
+  "note": "The leak this unit exists for: a killed agent's `Q:`/`HARD:` items stay in `cct inbox --all` forever. GRW-06 kills through the real verb and expects the record gone and the inbox empty.",
+  "after": "        _log_killed(cfg, name, m)"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbbus-11-the-appender-claims-a-fixed-offset",
+  "unit": "DBBUS",
+  "kind": "widening",
+  "file": "cct/jsonio.py",
+  "old": "        offset = fh.tell() - len(body) - 1",
+  "new": "        offset = 0",
+  "tests": [
+    "test/test_dbbus.py::test_dbbus_15_offset_is_the_actual_append_position_even_with_an_old_writer"
+  ],
+  "note": "The ID uses the byte position chosen by the real append.",
+  "after": ""
+}

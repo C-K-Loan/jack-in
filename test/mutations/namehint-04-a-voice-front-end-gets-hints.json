@@ -1,0 +1,13 @@
+{
+  "id": "namehint-04-a-voice-front-end-gets-hints",
+  "kind": "removal",
+  "file": "cct/namehint.py",
+  "old": "    if _voice(cfg, from_override):\n        raise _no_agent(verb, name)\n",
+  "new": "",
+  "tests": [
+    "test/test_namehint.py::test_a_voice_front_end_learns_nothing"
+  ],
+  "note": "A voice caller could tell unknown, renamed and private apart.",
+  "unit": "NAMEHINT",
+  "after": "    rest = _renamed(cfg, verb, name)"
+}

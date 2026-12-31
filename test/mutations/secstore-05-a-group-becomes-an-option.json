@@ -1,0 +1,13 @@
+{
+  "id": "secstore-05-a-group-becomes-an-option",
+  "unit": "SECSTORE",
+  "kind": "removal",
+  "file": "cct/payloadgate.py",
+  "old": "        secretprov._check_name(group)  # noqa: SLF001 -- it becomes an argument: never an option\n",
+  "new": "",
+  "tests": [
+    "test/test_payloadgate.py::test_pgt_06e_a_group_that_reads_like_an_option_never_reaches_the_command"
+  ],
+  "note": "`-x` from a listing would be an option of the command.",
+  "after": "        for name in listed(group):"
+}

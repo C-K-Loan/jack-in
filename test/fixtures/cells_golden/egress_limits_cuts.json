@@ -1,0 +1,55 @@
+{
+ "cuts": [
+  "tunnel: more than 512 MiB in one tunnel",
+  "tunnel: open for 1 h",
+  "tunnel: open for 1 h"
+ ],
+ "live": 0,
+ "records": [
+  {
+   "agent": "cell",
+   "bytes_down": 537919488,
+   "bytes_up": 0,
+   "cell": "cell",
+   "host": "a.example.com",
+   "ip": "",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 443,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "CUT",
+   "why": "tunnel: more than 512 MiB in one tunnel"
+  },
+  {
+   "agent": "cell",
+   "bytes_down": 0,
+   "bytes_up": 1,
+   "cell": "cell",
+   "host": "a.example.com",
+   "ip": "",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 443,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "CUT",
+   "why": "tunnel: open for 1 h"
+  },
+  {
+   "agent": "cell",
+   "bytes_down": 0,
+   "bytes_up": 0,
+   "cell": "cell",
+   "host": "a.example.com",
+   "ip": "",
+   "kind": "CONNECT",
+   "method": "TLS",
+   "port": 443,
+   "ts_end": "<TIME>",
+   "ts_start": "<TIME>",
+   "verdict": "CUT",
+   "why": "tunnel: open for 1 h"
+  }
+ ]
+}

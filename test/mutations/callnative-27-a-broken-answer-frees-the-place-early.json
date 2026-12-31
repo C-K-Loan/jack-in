@@ -1,0 +1,13 @@
+{
+  "id": "callnative-27-a-broken-answer-frees-the-place-early",
+  "unit": "CALLNATIVE",
+  "kind": "removal",
+  "file": "plugins/calls/toolsock.py",
+  "old": "                sent.ended.wait()\n                self.free.release()",
+  "new": "                self.free.release()",
+  "tests": [
+    "test/test_calls_native.py::test_a_broken_answer_keeps_the_place_until_the_send_has_ended"
+  ],
+  "note": "More than four sends run at once after a few short calls.",
+  "after": ""
+}

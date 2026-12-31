@@ -1,0 +1,13 @@
+# SYNTHETIC (P0 2026-12-15): AskUserQuestion, Other row focused and still empty
+────────────────────────────────────────────────────────────────────────
+ ☐ Library
+
+Which library should we use?
+
+  1. React
+  2. Vue
+  3. ▌
+────────────────────────────────────────────────────────────────────────
+  4. Chat about this
+
+Esc to cancel

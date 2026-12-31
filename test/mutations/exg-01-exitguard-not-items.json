@@ -1,0 +1,13 @@
+{
+  "id": "exg-01-exitguard-not-items",
+  "unit": "EXG",
+  "kind": "removal",
+  "file": "cct/exitguard.py",
+  "old": "    if not items",
+  "new": "    if (not items) and False",
+  "tests": [
+    "test/test_exitguard.py::test_exg_08_the_check_cannot_run_without_a_valid_home_ip"
+  ],
+  "note": "REMOVAL: the guard `not items` never fires, so `return frozenset(), \"home IP not set (CCT_EGRESS_HOME_IP)\"` is skipped.",
+  "after": ":"
+}

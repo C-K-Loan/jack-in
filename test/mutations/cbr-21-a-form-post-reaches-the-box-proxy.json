@@ -1,0 +1,13 @@
+{
+  "id": "cbr-21-a-form-post-reaches-the-box-proxy",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "plugins/sbie/boxproxy.py",
+  "old": "        if kind != \"application/json\":\n",
+  "new": "        if False:\n",
+  "tests": [
+    "test/test_boxproxy.py::test_box_11b_a_web_page_may_not_call_the_box_proxy"
+  ],
+  "note": "A form post needs no preflight.",
+  "after": "            return 415, \"bad_request\", \"Content-Type must be application/json\""
+}

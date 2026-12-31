@@ -1,0 +1,14 @@
+{
+  "id": "frp-03-the-parent-grant-asks-for-no-stored-role",
+  "unit": "FRP",
+  "kind": "widening",
+  "file": "cct/fleetreport.py",
+  "old": "    if stored not in MANAGER_ROLES or not home",
+  "new": "    if not home",
+  "tests": [
+    "test/test_frp.py::test_frp_41_no_stored_role_no_link_or_the_wrong_direction_is_refused",
+    "test/test_frp.py::test_frp_40_a_parent_fleets_manager_writes_the_sub_card_and_takes_nothing"
+  ],
+  "note": "A name must not buy a sub-fleet's card: only the human-gated stored role does.",
+  "after": " or orgs.fleet_links(cfg)[0].get(fleet) != home:"
+}

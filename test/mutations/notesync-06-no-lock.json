@@ -1,0 +1,13 @@
+{
+  "id": "notesync-06-no-lock",
+  "unit": "NOTESYNC",
+  "kind": "removal",
+  "file": "etc/notes-sync/receive.py",
+  "old": "            fcntl.flock(folder, fcntl.LOCK_EX)\n",
+  "new": "",
+  "tests": [
+    "test/test_notes_sync.py::test_two_runs_at_once_take_turns"
+  ],
+  "note": "Two runs could interleave.",
+  "after": "            return run(folder, tag, got[\"files\"], got[\"state\"])"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "db-28-the-overlay-re-moves-a-satisfied-assignment",
+  "unit": "DB-122",
+  "kind": "widening",
+  "file": "cct/db.py",
+  "old": "                if have is None or have.casefold() != org.casefold():\n                    self.op(\"move-fleet\", org=org, fleet=fleet)",
+  "new": "                if True:\n                    self.op(\"move-fleet\", org=org, fleet=fleet)",
+  "tests": [
+    "test/test_db.py::test_db_08_the_live_registry_round_trips_through_import_and_export"
+  ],
+  "note": "The overlay is applied against the state the file leaves: an assignment already satisfied emits no op, so re-importing the same file + overlay is 'nothing to do' (the review found the unconditional move).",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "m21-08-a-text-cct-just-typed-is-not-recognised",
+  "unit": "M21",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    return bool(box) and any(\n        box == _squash(x) or (now - t < _ECHO_WINDOW and box.startswith(_squash(x)))\n        for t, x in _recent_typed(cfg, name, now)\n        if _squash(x)\n    )",
+  "new": "    return False",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_a_text_cct_just_typed_vouches_for_its_echo_but_a_short_draft_does_not"
+  ],
+  "note": "a parallel send's or backlog row's echo in the box is ours; without it parallel sends refuse rc 3 (#388 gate RED).",
+  "after": ""
+}

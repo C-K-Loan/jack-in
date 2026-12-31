@@ -1,0 +1,13 @@
+{
+  "id": "tsk-01-another-projects-id-is-edited-without-the-flag",
+  "unit": "TSK",
+  "kind": "removal",
+  "file": "cct/tasks.py",
+  "old": "    if project != scope_project and not override:\n",
+  "new": "    if project != scope_project and not override and False:  # mutant: no scope guard\n",
+  "tests": [
+    "test/test_tsk.py::test_tsk_03_another_projects_id_is_refused_unless_project_is_passed"
+  ],
+  "note": "The promoted cross-fleet ownership invariant (TSK-02 of the old client): a bare or foreign id must not edit another fleet's task without --project. TSK-03 edits ghost's task from grove's scope and expects the refusal naming the flag.",
+  "after": "        raise usage("
+}

@@ -1,0 +1,13 @@
+{
+  "id": "gate-01-plugin-set-unpinned",
+  "unit": "GATE-RESTRUCTURE",
+  "kind": "removal",
+  "file": "Makefile",
+  "old": "PYTEST := PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 SPT_NOENV=1 $(PY) -m pytest \\\n\t-p xdist.plugin -p xdist.looponfail -p pytest_cov.plugin\n",
+  "new": "PYTEST := SPT_NOENV=1 $(PY) -m pytest\n",
+  "tests": [
+    "test/test_gate.py::test_gr_01_the_gate_pins_its_pytest_plugin_set"
+  ],
+  "note": "the gate goes back to whatever plugins the box happens to have installed.  CONTEXT REFRESHED 2026-11-10 when SPT_NOENV=1 joined this same line (the setproctitle environ-rewrite fix): the anchor had to grow with the line it describes, while the invariant it reverts -- the pinned plugin set -- is untouched. The mutant deliberately KEEPS SPT_NOENV, so this arm still kills through GR-01 alone and its scope is unchanged rather than widened to also cover GR-24.",
+  "after": "# PAR: xdist worker count for the det suite. Default 6 shards the ~8min serial run"
+}

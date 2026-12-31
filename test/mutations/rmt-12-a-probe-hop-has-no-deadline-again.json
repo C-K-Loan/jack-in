@@ -1,0 +1,13 @@
+{
+  "id": "rmt-12-a-probe-hop-has-no-deadline-again",
+  "unit": "RMT",
+  "kind": "removal",
+  "file": "cct/remote.py",
+  "old": "    if probe:\n        deadline = cfg.remote_probe_deadline\n",
+  "new": "    if probe:\n        deadline = 0.0  # mutant: a probe hop waits forever again\n",
+  "tests": [
+    "test/test_rmt.py::test_rmt_12_a_stalled_host_bounds_every_probe_hop_and_keeps_the_sweep_going"
+  ],
+  "note": "A host that accepts the connection and stalls hangs every non-send hop for good: who --host, hosts check, top. RMT-12 stalls the recorder and expects a bounded rc 3.",
+  "after": "    argv = ssh_argv(cfg, host, remote_args, tty=tty, env=env, script=script)"
+}

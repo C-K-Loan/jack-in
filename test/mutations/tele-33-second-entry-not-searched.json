@@ -1,0 +1,13 @@
+{
+  "id": "tele-33-second-entry-not-searched",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "    if _target_knows(cfg, host, p):\n        return f",
+  "new": "    if False:\n        return f",
+  "after": "\"{host} already knows this talk; its own settings stand\"",
+  "tests": [
+    "test/test_teleport.py::test_a_talk_the_target_already_knows_keeps_its_own_settings"
+  ],
+  "note": "a second, wider entry beside the target's stricter one"
+}

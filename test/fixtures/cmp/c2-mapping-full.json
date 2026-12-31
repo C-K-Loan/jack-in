@@ -1,0 +1,12 @@
+{
+  "tmux_name": "acorn-dev",
+  "cwd": "/tmp/x/acorn",
+  "uuid": "3f2a9c74-1b6e-4d8a-9e0f-5c7d2a4b8e1c",
+  "engine": "claude",
+  "model": "",
+  "resume_status": "none",
+  "project": "acorn",
+  "fleet": "acorn",
+  "account": "b",
+  "started_at": 1783700000
+}

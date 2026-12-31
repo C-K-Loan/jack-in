@@ -1,0 +1,13 @@
+{
+  "id": "plgn-10-plugins-bad",
+  "unit": "PLGN",
+  "kind": "removal",
+  "file": "cct/plugins.py",
+  "old": "w.startswith(\"_\")]\n        if bad",
+  "new": "w.startswith(\"_\")]\n        if (bad) and False",
+  "tests": [
+    "test/test_plg.py::test_plg_24_add_command_refuses_internals_retired_and_aliases"
+  ],
+  "note": "REMOVAL: the guard `bad` never fires, so its refusal is skipped.",
+  "after": ":"
+}

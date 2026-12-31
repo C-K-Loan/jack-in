@@ -1,0 +1,13 @@
+{
+  "id": "dbq-09-a-hop-without-a-trailer-is-confirmed",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "    if trailer is None or len(results) != n:\n        err = failed(",
+  "new": "    if False:\n        err = failed(",
+  "tests": [
+    "test/test_db.py::test_db_25_a_foreign_contract_or_a_newer_op_format_is_refused_hard"
+  ],
+  "note": "An apply answer is n result lines plus one trailer or the hop is UNCONFIRMED: the rows stay journaled and a drain re-sends (the primary answers `found`).",
+  "after": ""
+}

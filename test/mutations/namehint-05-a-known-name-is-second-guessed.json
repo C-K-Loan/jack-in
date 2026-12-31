@@ -1,0 +1,13 @@
+{
+  "id": "namehint-05-a-known-name-is-second-guessed",
+  "kind": "removal",
+  "file": "cct/namehint.py",
+  "old": "    if _known(cfg, world, name):\n        return\n",
+  "new": "",
+  "tests": [
+    "test/test_namehint.py::test_known_names_add_nothing"
+  ],
+  "note": "A live or recorded agent must win over a former name.",
+  "unit": "NAMEHINT",
+  "after": "    if _voice(cfg, from_override):"
+}

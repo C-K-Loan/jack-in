@@ -1,0 +1,13 @@
+{
+  "id": "bnt-02-any-inode-will-do",
+  "unit": "BNT",
+  "kind": "widening",
+  "file": "cct/beneath.py",
+  "old": "if not stat.S_ISREG(st.st_mode) or (st.st_dev, st.st_ino) != seen:",
+  "new": "if not stat.S_ISREG(st.st_mode):",
+  "tests": [
+    "test/test_beneath.py::test_bnt_04_a_swap_after_the_scan_does_not_win"
+  ],
+  "note": "another file moved over the listed one is read as if it were the listed one",
+  "after": ""
+}

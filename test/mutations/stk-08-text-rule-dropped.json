@@ -1,0 +1,13 @@
+{
+  "id": "stk-08-text-rule-dropped",
+  "kind": "removal",
+  "file": "cct/status.py",
+  "old": "    if not text and ref_type not in _TITLED_REFS:\n        raise usage(\n            f\"cct set-task: a task needs text (only --ref task:<id> / tracker:<id> may stand alone)\"\n            f\"\\n{SET_USAGE}\"\n        )\n",
+  "new": "",
+  "tests": [
+    "test/test_stk.py::test_stk_08_text_required_except_for_a_tracker_ref"
+  ],
+  "note": "The ruling that CLOSED the two-dispatch conflict: text is required EXCEPT with a titled ref (task: from the store, tracker: from a cache). Without the check `--ref file:x.md` alone stores a task with no words at all, and nothing can render it.",
+  "after": "    return ref_type, ref_id",
+  "unit": "SET-TASK"
+}

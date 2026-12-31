@@ -1,0 +1,13 @@
+{
+  "id": "dkey-01-the-tree-is-asked-before-the-handed-name",
+  "unit": "DKEY",
+  "kind": "widening",
+  "file": "cct/sendkeys.py",
+  "old": "    if tree and tree != _UNKNOWN_SENDER:\n        return f\"seen:{tree}\"\n    if proven := provenance.proven_name(cfg, world):\n        return f\"tree:{proven}\"\n",
+  "new": "    if proven := provenance.proven_name(cfg, world):  # mutant: the owner depends on timing\n        return f\"tree:{proven}\"\n    if tree and tree != _UNKNOWN_SENDER:\n        return f\"seen:{tree}\"\n",
+  "tests": [
+    "test/test_sendkeys.py::test_an_async_sender_has_one_owner_before_and_after_its_parent_exits"
+  ],
+  "note": "The --async child sees its parent's pane until the parent has exited: one key, two records, typed twice.",
+  "after": "    seen = provenance.kernel_agent(cfg)"
+}

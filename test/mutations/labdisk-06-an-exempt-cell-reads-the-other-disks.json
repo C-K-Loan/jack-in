@@ -1,0 +1,14 @@
+{
+  "id": "labdisk-06-an-exempt-cell-reads-the-other-disks",
+  "unit": "LABD",
+  "kind": "removal",
+  "file": "cct/runnerplan.py",
+  "old": "    return tuple(dict.fromkeys((*deny, *others)))\n",
+  "new": "    return deny\n",
+  "tests": [
+    "test/test_cellscope.py::test_cs_a_cell_exempt_from_a_root_is_denied_each_other_disk_below_it",
+    "test/test_cellscope.py::test_cs_the_script_and_the_teardown_name_the_other_disk"
+  ],
+  "note": "A whole-org cell under /mnt would be denied no other disk there.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "rbk-01-apply-with-dry-run-rolls-back",
+  "unit": "RBK",
+  "kind": "removal",
+  "file": "cct/rollback.py",
+  "old": "or (dry and opts[\"apply\"]):",
+  "new": "or False:",
+  "tests": [
+    "test/test_rollback.py::test_rbk_apply_with_dry_run_refuses"
+  ],
+  "note": "--apply with --dry-run must refuse, never apply",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "inb-18-a-refused-revive-drain-leaves-no-trace",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        log_message(\n            cfg,\n            \"cct\",\n            name,\n            project,\n            \"normal\",\n            \"inbox-drain\",\n            f\"on-wake drain REFUSED for '{name}': {e}\",\n            status=\"drain-refused\",\n        )\n",
+  "new": "",
+  "tests": [
+    "test/test_inb.py::test_inb_27_a_refused_revive_drain_leaves_a_bus_row_and_still_raises"
+  ],
+  "note": "F5's OTHER DIRECTION, which the reviewer named and I then shipped UNTESTED -- the gate found it as 3 uncovered statements, not as a failing test, which is why the coverage leg is the one that catches this class. _inject raises on a human draft in the input line, on a tmux failure and on a refused Enter, and rows() raises on a forward-refused generation; any of those kills the DETACHED titler before /rename with stdout and stderr both DEVNULL, so without this row 'it worked' and 'it refused' are indistinguishable on USER's acceptance case 2. Removing the handler also removes the `raise`, so the arm would additionally SWALLOW the refusal -- the killing test asserts BOTH the row and the propagation, because a record that eats the exception is worse than no record. ANCHOR NARROWED after the first run came back UNSCORED rc=4: removing the whole `except CctError as e: ... raise` left a `try` with no handler, which is a SyntaxError, and the runner refused to score it rather than reporting a false KILLED. The arm now removes ONLY the log_message call, so the mutant parses and dies of the missing TRACE while the `raise` still propagates -- which is the sharper mutation anyway, since it isolates the observability property from the propagation one. Mutant ast-parsed before the arm was trusted, per the same lesson inb-02 taught earlier in this unit.",
+  "unit": "ON-WAKE-INBOX",
+  "after": "        raise"
+}

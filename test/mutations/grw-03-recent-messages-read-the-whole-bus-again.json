@@ -1,0 +1,13 @@
+{
+  "id": "grw-03-recent-messages-read-the-whole-bus-again",
+  "unit": "GRW",
+  "kind": "removal",
+  "file": "cct/peek.py",
+  "old": "    for r in _iter_bus_reversed(cfg, needle, [RECENT_SCAN_BYTES]):\n        if r.get(\"to\") == name or r.get(\"from\") == name:\n            hits.append(r)\n            if len(hits) == n:\n                break\n    hits.reverse()\n",
+  "new": "    hits = [r for r in _iter_bus(cfg) if r.get(\"to\") == name or r.get(\"from\") == name][-n:]  # mutant: forward, whole file\n",
+  "tests": [
+    "test/test_grw.py::test_grw_05c_recent_for_and_log_stop_at_n_from_the_tail"
+  ],
+  "note": "Same answer, O(bus) cost: the whole append-only file is parsed for its last three rows, the shape `peek` had. GRW-05c counts the chunks read from the end and expects exactly one for a tail-local answer.",
+  "after": "    return [_shown(cfg, r) for r in _heard(cfg, hits)]"
+}

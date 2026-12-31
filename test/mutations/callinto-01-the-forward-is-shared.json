@@ -1,0 +1,13 @@
+{
+  "id": "callinto-01-the-forward-is-shared",
+  "unit": "CALLINTO",
+  "kind": "removal",
+  "file": "plugins/calls/into.py",
+  "old": "    \"ControlPath\": \"none\",\n",
+  "new": "",
+  "after": "    \"StreamLocalBindMask\": \"0177\",",
+  "tests": [
+    "test/test_calls_into.py::test_ssh_gets_every_option_on_its_command_line"
+  ],
+  "note": "over a shared connection the forward outlives the hang-up."
+}

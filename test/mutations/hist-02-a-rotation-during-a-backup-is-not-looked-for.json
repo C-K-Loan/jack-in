@@ -1,0 +1,13 @@
+{
+  "id": "hist-02-a-rotation-during-a-backup-is-not-looked-for",
+  "kind": "removal",
+  "file": "cct/backup.py",
+  "old": "itertools.chain(srcs, _rotated_since(cfg, srcs))",
+  "new": "itertools.chain(srcs)",
+  "tests": [
+    "test/test_bus_segments.py::test_seg_27_a_rotation_during_a_backup_leaves_no_generation_out"
+  ],
+  "note": "A generation renamed before its turn is in no snapshot of that run.",
+  "unit": "BUS-HISTORY",
+  "after": ":"
+}

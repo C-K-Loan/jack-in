@@ -1,0 +1,13 @@
+{
+  "id": "pud-10-a-planted-mapping-places-an-unknown-agent",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "    if not _own_hits(cfg, (name,)):\n",
+  "new": "    if not hits:  # mutant\n",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_41_a_planted_mapping_does_not_place_an_agent_the_host_does_not_know"
+  ],
+  "note": "A gone private agent, planted in an ordinary fleet, would have its unstamped text shown.",
+  "after": "        fleets.add(name if not hits and _own_fleet(cfg, name) else UNPLACED)"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "pud-40-a-target-named-like-the-human-is-readable",
+  "unit": "PUD",
+  "kind": "widening",
+  "file": "cct/privacy.py",
+  "old": "    if undecided(cfg):\n        return True\n    fleets = _fleets(cfg)\n    if not fleets:  # the default",
+  "new": "    if undecided(cfg) and _norm(cfg, name):\n        return True\n    fleets = _fleets(cfg)\n    if not fleets:  # the default",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_46_every_name_is_private_as_a_target_while_the_list_is_lost"
+  ],
+  "note": "peek would show a pane named like one of cct's own senders.",
+  "after": ": no mapping read at all"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ar-03-target-is-the-lossy-option",
+  "unit": "AUTO-RESUME",
+  "kind": "removal",
+  "file": "cct/autoresume.py",
+  "old": "ANSWER_TARGETS = {\"full\": \"resume full session as-is\", \"summary\": \"resume from summary\"}",
+  "new": "ANSWER_TARGETS = {\"full\": \"resume from summary\", \"summary\": \"resume from summary\"}",
+  "tests": [
+    "test/test_ar.py::test_ar_02_full_context_is_confirmed_on_the_row_it_names"
+  ],
+  "note": "'full' silently answers SUMMARY - the exact context loss USER ordered this unit to stop, and invisible without an assertion on the confirmed ROW.",
+  "after": ""
+}

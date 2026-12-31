@@ -1,0 +1,13 @@
+{
+  "id": "hdl-09-headless-is-headless-name-cfg-name",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "    if is_headless_name(cfg, name)",
+  "new": "    if (is_headless_name(cfg, name)) and False",
+  "tests": [
+    "test/test_headless.py::test_hd_09_every_pane_verb_refuses_clearly"
+  ],
+  "note": "REMOVAL: the guard `is_headless_name(cfg, name)` never fires, so `raise CctError( f\"cct {verb}: '{name}' is a registered pane-less agent (kind {KIND}) \u2014 {what}. \" f'Talk to it with: cct ` is skipped.",
+  "after": ":"
+}

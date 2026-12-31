@@ -1,0 +1,3 @@
+cct repoint <name> <dir> [--apply]
+  point ONE session's recorded cwd elsewhere (records only; moved a tree? relocate)
+[exit 0]

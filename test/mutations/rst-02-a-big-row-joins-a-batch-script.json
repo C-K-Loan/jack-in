@@ -1,0 +1,13 @@
+{
+  "id": "rst-02-a-big-row-joins-a-batch-script",
+  "unit": "RST",
+  "kind": "removal",
+  "file": "cct/remote.py",
+  "old": "        if not netoutbox.valid_id(row.get(\"id\")) or _big(row):\n",
+  "new": "        if not netoutbox.valid_id(row.get(\"id\")):\n",
+  "tests": [
+    "test/test_relay_stdin.py::test_rst_03_a_big_row_never_joins_a_batch_script"
+  ],
+  "note": "A batch script puts every row's text on ONE command line; a big row must go alone over stdin.",
+  "after": "            return None  # a big body cannot ride a script line: it goes alone, over stdin (_hop)"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "mutaterc-02-the-per-hunk-pass-stops-asking-the-shared-question",
+  "unit": "MUTATERC",
+  "kind": "removal",
+  "file": "_scripts/mutate.py",
+  "old": "                    hunk_unscorable = unscorable_run(hrc, hfailed + herrored)\n                    if hunk_unscorable:\n                        rec[\"verdict\"] = hunk_unscorable[0]\n                        rec[\"detail\"] = f\"hunk {i}: {hunk_unscorable[1]}\"\n                        return rec",
+  "new": "                    # arm: the per-hunk pass stops asking the shared question",
+  "tests": [
+    "test/test_gate.py::test_gr_25_the_runner_refuses_an_exit_code_that_no_test_produced"
+  ],
+  "note": "A SECOND ARM BECAUSE ONE PREDICATE WITH TWO CALLERS NEEDS BOTH CALLS PINNED, and mutaterc-01 cannot see this one: it reverts the shared `unscorable_run`, so it would stay KILLED even if the per-hunk site had been left unwired. This arm removes only the per-hunk CONSULTATION, leaving the predicate intact, which is exactly the state the code shipped in -- the whole-arm pass refused `rc not in (0, 1)` while the per-hunk pass asked `hrc == 0` and credited everything else, so an INTERRUPTED or hook-faulted per-hunk run read as \"this hunk earns its place\" and the hunk was silently credited. That is the cwm-28 shape: two sites answering one question separately, where the comment claimed both read the same rule. The named test asserts the per-hunk half directly, including that the refusal STOPS the walk rather than annotating it, because the per-hunk path is the half no reviewer thinks to look at. ANCHOR REFRESHED when the ERROR channel landed: the call now passes `hfailed + herrored` rather than `hfailed`, so `old` had to grow with it. Scope unchanged -- removing this block still leaves the per-hunk pass judging on `hrc == 0` alone, which is the shipped defect.",
+  "after": ""
+}

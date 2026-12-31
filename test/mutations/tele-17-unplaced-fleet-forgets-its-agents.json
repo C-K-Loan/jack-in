@@ -1,0 +1,13 @@
+{
+  "id": "tele-17-unplaced-fleet-forgets-its-agents",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "        if broken or (mine and not cwds):",
+  "new": "        if mine and not cwds:",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_a_second_view_that_cannot_be_read_closes_the_root"
+  ],
+  "note": "an unreadable mapping of the isolated fleet leaves its folder open"
+}

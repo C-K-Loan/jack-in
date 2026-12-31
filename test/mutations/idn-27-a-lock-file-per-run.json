@@ -1,0 +1,13 @@
+{
+  "id": "idn-27-a-lock-file-per-run",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/runs.py",
+  "old": "    return os.path.join(cfg.run_dir, \".runs\")\n",
+  "new": "    return os.path.join(cfg.run_dir, uuid_mod.uuid4().hex + \".json\")  # mutant: a lock file per call\n",
+  "tests": [
+    "test/test_idn.py::test_idn_train72_run_dir_does_not_grow_a_lock_per_run"
+  ],
+  "note": "One shared lock for the run dir; a per-record lock file doubles the files per run.",
+  "after": ""
+}

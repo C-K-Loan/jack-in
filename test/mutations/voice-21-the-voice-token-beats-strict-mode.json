@@ -1,0 +1,13 @@
+{
+  "id": "voice-21-the-voice-token-beats-strict-mode",
+  "unit": "VOICE",
+  "kind": "widening",
+  "file": "cct/items.py",
+  "old": "        if not strict and display.voice_via_ok(cfg):\n",
+  "new": "        if display.voice_via_ok(cfg):\n",
+  "tests": [
+    "test/test_voice.py::test_voice_21_only_the_token_outside_any_session_closes_an_item"
+  ],
+  "note": "In strict mode only the root-issued proof is the human.",
+  "after": "            return HUMAN"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbq-19-an-open-row-without-its-op-line-counts",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "        if op == OP_OPEN and op_id and isinstance(rec.get(\"line\"), dict):",
+  "new": "        if op == OP_OPEN and op_id:",
+  "tests": [
+    "test/test_db.py::test_db_19_queue_rows_open_before_the_hop_sent_before_it_closed_after"
+  ],
+  "note": "An `open` row carries the op; one without it cannot be shipped and is not in flight.",
+  "after": ""
+}

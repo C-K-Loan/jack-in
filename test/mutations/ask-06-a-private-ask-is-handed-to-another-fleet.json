@@ -1,0 +1,13 @@
+{
+  "id": "ask-06-a-private-ask-is-handed-to-another-fleet",
+  "unit": "ASKLEDGER",
+  "kind": "widening",
+  "file": "cct/askledger.py",
+  "old": "if not ident or (private and not same):",
+  "new": "if not ident:",
+  "tests": [
+    "test/test_askledger.py::test_a_hand_over_of_a_private_ask_stays_in_its_fleet"
+  ],
+  "note": "A private fleet's ask would leave the fleet.",
+  "after": ""
+}

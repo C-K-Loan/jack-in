@@ -1,0 +1,13 @@
+{
+  "id": "callnative-25-the-next-call-sends-the-same-words",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/native.py",
+  "old": "            if mine in _ROUTED:\n",
+  "new": "            if mine in _ROUTED and False:\n",
+  "tests": [
+    "test/test_calls_native.py::test_the_next_call_does_not_send_the_same_words_beside_the_first"
+  ],
+  "note": "The same order goes out twice when the human calls back.",
+  "after": "                return True"
+}

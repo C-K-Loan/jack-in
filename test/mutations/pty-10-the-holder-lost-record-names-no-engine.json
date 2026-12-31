@@ -1,0 +1,13 @@
+{
+  "id": "pty-10-the-holder-lost-record-names-no-engine",
+  "unit": "PTY",
+  "kind": "removal",
+  "file": "cct/ptyhost.py",
+  "old": "                text + f\" [engine_pid={self.engine_pid} holder={self.holder_state} \"\n",
+  "new": "                text + f\" [holder={self.holder_state} \"  # mutant: no engine pid in the record\n",
+  "tests": [
+    "test/test_pty.py::test_pty_12_a_holder_crash_is_said_out_loud_and_a_new_holder_adopts_the_engine"
+  ],
+  "note": "Architect note (a): a tier-2 loss exits 0 with the status lost, so the record is the whole postmortem. A holder-lost row without the engine pid tells a reader that SOMETHING died and nothing about which process to look for; PTY-12 pins `engine_pid=<pid>` in the text.",
+  "after": "                f\"human_pending={self.tracker.pending} hints={json.dumps(self.scanner.hints())}]\","
+}

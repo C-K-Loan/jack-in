@@ -1,0 +1,13 @@
+{
+  "id": "covh-03-the-canary-asserts-the-chain-is-broken-again",
+  "unit": "COVH",
+  "kind": "widening",
+  "file": "scripts/cov_canary.py",
+  "old": "        f\"cov-canary: FAIL \u2014 cli.py:{lineno} (a subprocess-only line) is NOT covered, so NO \"\n        f\"bin/cct child in this run recorded it. Refusing to let the gate report green. Two \"\n        f\"causes, in the order worth checking: (1) a child whose cwd SHADOWS a relative \"",
+  "new": "        f\"cov-canary: FAIL \u2014 cli.py:{lineno} is NOT covered. The subprocess-coverage \"\n        f\"instrumentation is broken \u2014 coverage is lying. Two \"\n        f\"causes, in the order worth checking: (1) a child whose cwd shadows a relative \"",
+  "tests": [
+    "test/test_qa.py::test_cov_canary_red_when_no_child_recorded_the_line"
+  ],
+  "note": "A VALIDATOR'S MESSAGE IS PART OF THE VALIDATOR. The old text asserted one cause -- 'the instrumentation is broken, coverage is lying' -- and that is what sent me looking at sitecustomize and pytest-cov for a day while the actual cause was a cwd shadowing a source name with the plumbing perfectly intact. This arm restores the single-cause claim and drops the word the test reads, so a message that misdirects the next reader fails the gate rather than being a matter of taste.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "clonepurge-04-an-unreadable-mapping-counts-as-gone",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "cct/transcriptpurge.py",
+  "old": "    if not sound:\n",
+  "new": "    if False:\n",
+  "tests": [
+    "test/test_backupflag.py::test_bf_36_an_unreadable_mapping_keeps_every_clone"
+  ],
+  "note": "A public master whose mapping does not read would lose its clone.",
+  "after": "        return \"a mapping cannot be read, its master may be elsewhere; not removed\""
+}

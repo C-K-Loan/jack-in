@@ -1,0 +1,13 @@
+{
+  "id": "clu-07-spawn-shaping-flags-no-longer-stop-routing",
+  "unit": "CLU",
+  "kind": "widening",
+  "file": "cct/cli.py",
+  "old": "    return len(sa.positionals) == 1 and not any(\n        getattr(sa, f) is not None if f == \"pty\" else getattr(sa, f) for f in _SPAWN_SHAPING\n    )",
+  "new": "    return len(sa.positionals) == 1",
+  "after": "",
+  "tests": [
+    "test/test_clu.py::test_clu_13_every_spawn_shaping_field_turns_routing_off"
+  ],
+  "note": "`cct foo --engine codex --cwd /x` is an instruction to CREATE a session with a shape. Routing it to a peer that happens to hold the name ignores every argument the user typed and attaches them to something else entirely -- and the louder the invocation, the more confident the wrong outcome looks. The predicate is a positive list so this arm has a single site; the test also pins the list against SpawnArgs so a field added later cannot re-open the hole silently. KIND=widening, not removal: the guard is not deleted, it is LOOSENED onto ground the rule excludes -- which is what pins the BOUNDARY rather than merely proving a guard exists somewhere (docs/GATE.md standing widening rule)."
+}

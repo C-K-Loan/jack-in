@@ -1,0 +1,13 @@
+{
+  "id": "callinto-07-calls-off-leaves-the-far-call-on",
+  "unit": "CALLINTO",
+  "kind": "removal",
+  "file": "plugins/calls/dash.py",
+  "old": "        elif self.into and _into_off():  # a call here is ended by the audio service\n            self.hangup(OFF_WHY)\n",
+  "new": "",
+  "tests": [
+    "test/test_calls_into.py::test_calls_off_ends_a_call_into_another_computer"
+  ],
+  "note": "no audio service of ours watches the switch for it.",
+  "after": "        elif self.proc.poll() is not None:"
+}

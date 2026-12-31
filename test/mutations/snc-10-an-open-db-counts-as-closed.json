@@ -1,0 +1,13 @@
+{
+  "id": "snc-10-an-open-db-counts-as-closed",
+  "unit": "SNC",
+  "kind": "removal",
+  "file": "cct/beneath.py",
+  "old": "            lstat(anchor, rel + side)\n            return None\n",
+  "new": "            lstat(anchor, rel + side)\n",
+  "tests": [
+    "test/test_cell_snapshot.py::test_snc_12_a_wal_db_in_use_is_copied_with_its_wal"
+  ],
+  "note": "the rows still in the -wal are missing from the snapshot",
+  "after": "    with open_file(anchor, rel, (st.st_dev, st.st_ino)) as fh:"
+}

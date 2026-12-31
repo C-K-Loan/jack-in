@@ -1,0 +1,13 @@
+{
+  "id": "dbcli-04-apply-reads-stdin-without-the-flag",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbcli.py",
+  "old": "    if not opts.get(\"--stdin\"):\n        raise usage(f\"cct db apply: ops arrive on stdin; pass --stdin \u2014 {DB_USAGE}\")",
+  "new": "    if False:\n        raise usage(f\"cct db apply: ops arrive on stdin; pass --stdin \u2014 {DB_USAGE}\")",
+  "tests": [
+    "test/test_db.py::test_db_02_apply_runs_on_the_primary_only_and_pull_on_a_replica_only"
+  ],
+  "note": "`cct db apply` is a machine face: without --stdin it refuses before reading anything, instead of blocking on a human's terminal.",
+  "after": ""
+}

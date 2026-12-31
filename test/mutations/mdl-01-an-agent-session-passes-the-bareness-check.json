@@ -1,0 +1,14 @@
+{
+  "id": "mdl-01-an-agent-session-passes-the-bareness-check",
+  "unit": "MDL",
+  "kind": "removal",
+  "file": "cct/modelswitch.py",
+  "old": "    if server_pid:",
+  "new": "    if False:",
+  "tests": [
+    "test/test_mdl.py::test_mdl_05_an_agent_cannot_claim_to_be_the_human",
+    "test/test_mdl.py::test_mdl_26_a_caller_inside_tmux_is_never_proven_human"
+  ],
+  "note": "The gate's pane refusal: a caller whose /proc parent chain holds a tmux server is never proven human (whoever owns the server - a same-uid process can start its own). RE-PREMISED after the lanes-r1 tightening: with the arm off, an in-pane caller no longer PASSES (the tightened bare rule refuses it - no controlling terminal), so the kill is no longer a pass/fail flip: the arm is pinned by test_mdl_26's refusal SUBSTANCE (the server pid, socket and session the refusal must name - with the arm off the caller is refused with a misattributed no-ctty message instead), while test_mdl_05's in-pane legs stay live in the list as the honest-pane shape. test_mdl_23 still pins that no environment override can change either verdict.",
+  "after": ""
+}

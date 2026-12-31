@@ -1,0 +1,235 @@
+# Single config home (QA-07): ruff, mypy, coverage, pytest. Dev-tooling only —
+# the SHIPPED artifact stays python>=3.10 stdlib-only, zero runtime deps.
+[project]
+name = "cct"
+dynamic = ["version"]  # ONE source: cct.__version__
+description = "Host coding agents in tmux — spawn/resume/message/monitor/reap"
+requires-python = ">=3.10"
+dependencies = []                      # STDLIB ONLY — never add a runtime dep
+
+[tool.setuptools]
+# The review branch carries sibling components (dash/, usagemeter/, swarm-board/, lib/, etc/,
+# libexec/) at the repo root. setuptools' flat-layout auto-discovery sees them as competing
+# top-level packages and REFUSES the editable install ("Multiple top-level packages discovered"),
+# which is the first step of the CI job and of every fresh dev box. The shipped package is `cct`
+# and nothing else; say so, so discovery never has to guess.
+packages = ["cct", "cct.channels"]
+package-data = { cct = ["plugin.schema.json", "legacy-names.json"] }
+
+[tool.setuptools.dynamic]
+version = {attr = "cct.__version__"}
+
+[project.optional-dependencies]
+# ALL dev tools pinned EXACTLY — a floating version changes coverage's statement/branch
+# counting (the denominator) across clones, making the 100% gate nondeterministic.
+dev = [
+  "ruff==0.15.5",
+  "mypy==2.1.0",
+  "coverage==7.15.0",
+  "pytest==9.0.3",
+  "pytest-xdist==3.8.0",  # PAR: shard the det suite across workers (grind-mode speed lever)
+  "hypothesis==6.130.0",  # property tests (test/test_prop_*.py, proptest_gens.py): DEV ONLY, cct stays stdlib at runtime; part of the gate venvs
+  "pytest-cov==7.1.0",    # PAR: robust coverage under xdist (syncs worker flush; bare COVERAGE_PROCESS_START races combine)
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# A plugin's dash.py is dash code (it runs inside the dash process) and follows the DASH rules:
+# scripts/dash_ruff_gate.py lints it and `make dash-cov` covers it, as for dash/. Excluded from
+# every core check below for that reason; its __init__.py stays core. prepush names changed files,
+# so it passes --force-exclude.
+extend-exclude = ["plugins/*/dash.py"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+# Curated ignores — EVERY entry carries a one-line reason (QA-01).
+ignore = [
+  "B905",     # zip(strict=) arrived with py310; adding it would change behaviour, so no sweep in the floor-raise PR
+  "RUF007",   # pairwise() swap: style only, not part of the floor raise
+  "TRY003",   # cct house style: exceptions NAME THE FIX inline (UX-05); a message-class layer would hide the guidance
+  "EM101",    # ditto — string literal in raise IS the actionable message
+  "EM102",    # ditto — f-string in raise IS the actionable message
+  "T201",     # cct is a CLI; print() to stdout/stderr is the OUTPUT mechanism, not debug cruft
+  "S603",     # subprocess with a controlled argv VECTOR (never shell) is core (tmux/ssh/engines); SND-11 audits the no-shell property
+  "S607",     # partial exec path ("tmux"/"ssh") is intentional — PATH resolution is the contract (CCT_SSH/engine override)
+  "PLC0415",  # lazy imports are DELIBERATE: circular-import avoidance + deferring heavy imports off the CLI hot path
+  "PTH",      # os.path is the stdlib standard used throughout; the [/._] encode() rules are string ops — pathlib adds nothing
+  "D203",     # mutually exclusive with D211 (blank line before class docstring) — pick D211
+  "D212",     # mutually exclusive with D213 — pick D213 (multi-line summary on 2nd line)
+  "COM812",   # trailing-comma rule conflicts with `ruff format`
+  "ISC001",   # implicit-str-concat rule conflicts with `ruff format`
+  "PLR0913",  # engine/create_session take many args by design (driver params); readability not hurt
+  "PLR2004",  # magic values in tests/timeouts read clearer inline than as named constants
+  "ANN401",   # cfg/world are duck-typed seams; Any is intentional at those boundaries
+  "TD", "FIX", # allow TODO/NOTE comments (they carry ticket-free design notes)
+  "S404",     # importing subprocess is intrinsic to a tmux/ssh launcher
+  "FBT001",   # bool params model CLI on/off flags (yolo/high/force_new/as_json) — values come from argparse flags, not ambiguous call sites; no boolean-trap risk
+  "FBT002",   # bool DEFAULTS on those same flag params (keyword-only where it mattered); same rationale as FBT001
+  "FBT003",   # bool positional at call sites is the internal reporter idiom (_line(out, ok, ...)) with fixed literals — not a trap
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests prioritize directness over lints the shipped cct/ holds strictly. Each group is a
+# deliberate test idiom, not shipped-code debt (coverage still applies 100% via QA-03).
+"{test,conformance}/**" = [
+  "S101",                              # asserts ARE the test mechanism
+  "ANN", "D", "INP001",                # no annotations/docstrings/__init__ required in tests
+  "SLF001",                            # tests legitimately probe private internals (_may_inject, etc.)
+  "S311", "S108", "S103", "S112",      # rng, /tmp canary sentinels (PWNED_*), exec-bit on test stubs, harness setup
+  "PLR2004", "PLR0912", "PLR0915", "C901",  # magic values + complexity in test scaffolding read clearer inline
+  "PT018", "PT011",                    # compound asserts + broad pytest.raises are fine in tests
+  "SIM115", "SIM105", "SIM102", "SIM108",   # ad-hoc file opens / try-suppress in fixtures
+  "PLW1510",                           # subprocess without check= — tests inspect returncode themselves
+  "ARG001", "ARG002",                  # unused pytest fixture params (iso, monkeypatch) are the injection contract
+  "F841",                              # side-effect runs (r = iso.run(...)) assigned for readability
+  "E741",                              # single-letter loop vars (l/line) in terse test loops
+  "B007",                              # unused loop var in enumerate/zip scans
+  "RUF059", "RUF015", "RUF001", "RUF021", "RUF005",  # unused unpack, next(iter), unicode in fixture strings
+  "DTZ007",                            # naive datetime parsing in stamp assertions
+  "BLE001", "TRY300",                  # blind except / else-return in test helpers
+  "PERF203", "PERF401", "PERF102",     # perf rules irrelevant to test scaffolding
+  "UP031", "PLW0603", "PIE810", "PIE804", "ISC002", "FURB122", "FLY002", "Q001", "PLE2502", "ERA001",  # misc style in test glue
+  "N815",                              # framework-mandated mixedCase (http.server do_GET/do_POST handlers)
+  "ARG005",                            # monkeypatch lambda stubs deliberately ignore their args
+  "N818",                              # local test exception stubs need no Error suffix
+  "N812",                              # terse module aliases in tests (import monitor as M)
+]
+"bin/cct" = ["INP001", "EXE001"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 12                    # QA-05 C901 floor
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+# The SHIPPED code targets 3.10 (ruff target-version=py310, requires-python >=3.10), the floor
+# every host runs; mypy type-checks at that same floor.
+python_version = "3.10"
+strict = true
+files = ["cct", "plugins"]
+exclude = '^plugins/[^/]+/dash\.py$'  # dash code, see [tool.ruff]
+# plugins/ has no __init__.py (a namespace dir): name its modules plugins.<x>, not <x>
+explicit_package_bases = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+# Windows-only ctypes (WinDLL, get_last_error): not in the Linux stubs; proven by the live probe
+module = ["plugins.sbie.sbiewin", "plugins.sbie.sbiewinui"]
+ignore_errors = true
+
+# QA-03 subprocess-coverage mechanism (LOAD-BEARING — read before touching):
+#   cct is exercised end-to-end by spawning `python bin/cct` (+ detached children),
+#   so measuring only the pytest process reported ~0% for cli/messaging/control/...
+#   while the integration suite passed green — the naive-coverage LIE. Real coverage
+#   needs 4 cooperating pieces: (1) sitecustomize.py calls coverage.process_startup()
+#   in each subprocess when COVERAGE_PROCESS_START is set; (2) parallel=true so every
+#   process writes its own data file; (3) conftest.base_env pins an ABSOLUTE
+#   COVERAGE_FILE (subprocs run cwd=sandbox tmpdir, else their data is lost) + puts the
+#   repo on PYTHONPATH so sitecustomize loads; (4) `coverage combine` merges them.
+#   If any link breaks, cct/ silently reads ~0% and fail_under=100 would 'pass' on
+#   nothing — so scripts/cov_canary.py (run by `make cov` after combine) asserts a
+#   known subprocess-only line is covered and turns the gate RED if it isn't.
+[tool.coverage.run]
+branch = true
+# QA-03: 100% everywhere — one standard (cct + harness + tooling). SPLIT ON PURPOSE, and the
+# asymmetry is the whole point: `source` is a RELATIVE NAME that coverage resolves against the
+# PROCESS'S CWD as a DIRECTORY first (inorout.py: `if os.path.isdir(src)`), falling through to a
+# package import only when no such directory exists.
+#   cct     -> source_pkgs, because every bin/cct child runs with cwd = the SANDBOX AGENT ROOT and
+#              the root-lock tests must build the real org folders there, one of which is literally
+#              `cct`. As a plain `source` entry it resolved to that EMPTY sandbox directory, so the
+#              real package was in nobody's source and the child measured NOTHING: measured
+#              2026-11-10, 10 of 10 bin/cct data files held zero measured files. source_pkgs is
+#              resolved by IMPORT, so no directory can shadow it.
+#   test, scripts, plugins -> DIRECTORIES, by ABSOLUTE path. `test` as a PACKAGE name is the stdlib's:
+#              measured on this host, `import test` with PYTHONPATH=REPO returns
+#              /usr/lib/python3.10/test/__init__.py, because a regular package anywhere on the path
+#              beats this repo's __init__-less namespace directory (PEP 420), so source_pkgs there would
+#              measure CPython's test suite and drop ours. A RELATIVE directory is no better: a child
+#              with cwd=$HOME resolved `scripts` to ~/scripts and the report listed those files at 0%.
+#              Children run plugins (the box-proxy unit, `cct devices`) with cwd = the sandbox and import
+#              them as cct_plugin_<name>, so no package name would match them either. conftest (and
+#              `make cov`) put COV_PLUGINS_ROOT=<this tree> in the environment (the name is older than
+#              its use for test/ and scripts/); unset, the `.` default is right from the repo.
+# The omit entries without a leading */ or / carry the same root: coverage makes them absolute against
+# the PROCESS'S CWD too.
+# A child that RUNS a file under test/ is therefore measured too. The one such file is the fake engine
+# (test/dummy-engine/dummy-engine: no .py suffix, so no parent ever listed it): any test that lets it exit
+# cleanly added its 535 statements to the report (test_pty.py alone: 336 missed), so the total fell to 99%.
+# It is a stand-in for a real engine, not harness code, and stays unmeasured as before: omitted by name.
+source_pkgs = ["cct"]
+source = ["${COV_PLUGINS_ROOT-.}/test", "${COV_PLUGINS_ROOT-.}/scripts", "${COV_PLUGINS_ROOT-.}/plugins"]
+# THE ZIPAPP ENTRY, explained here rather than inside the block below, because
+# test_coverage_config_cannot_silently_exclude_files captures that block with
+# `omit\s*=\s*\[([^\]]*)\]` and then reads every double-quoted run inside the capture as an
+# entry: a `]` in a comment truncates the capture and quoted prose reads as an omit entry.
+# (Measured: this comment failed that test twice, once each way, before it moved out here.)
+#
+# test_pyz_runs_as_a_program runs dist/cct.pyz in a tmpdir, so its child imports `cct` from
+# INSIDE the zip and records /tmp/.../d.pyz/cct/__init__.py. While the source name was
+# cwd-relative that path was excluded by ACCIDENT -- it is not under ./cct -- and `source_pkgs`
+# matches by MODULE NAME, so the same code now matches and `coverage report` dies "No source for
+# code" over a zip that is already gone. Excluded on purpose instead, and it cannot hide a drop:
+# coverage keeps the zip's files SEPARATE from the tree's, which is why the error was raised
+# rather than silently merged, so nothing here marks a tree line covered. Same reason as the
+# cct-prod belt: a foreign copy of this package.
+#
+# THE GLOB SHAPE IS NOT COSMETIC. coverage compiles a leading */ to an any-depth prefix and a
+# trailing /* to an any-depth suffix, but a bare * elsewhere matches WITHIN ONE SEGMENT only:
+# measured, */*.pyz/* matches the path above and *.pyz/* matches nothing at all. An omit entry
+# that matches nothing fails open and silently, so it is written in the same shape as the
+# */cct-prod/* belt it sits beside rather than the shorter form that reads correct.
+omit = [
+  "${COV_PLUGINS_ROOT-.}/sitecustomize.py",  # the subprocess-coverage bootstrap itself
+  "*/plugins/*/dash.py",                # dash code, measured by make dash-cov instead: pytest never runs it
+  "${COV_PLUGINS_ROOT-.}/test/fixtures/*",  # vendored reference oracles (byte-compat DATA), not harness/tooling code
+  "${COV_PLUGINS_ROOT-.}/test/fixtures/c52_consumers.py",  # host-dependent consumer adapter: its branches exist only where the consumer trees exist; executed by test_c52 on a full host
+  "${COV_PLUGINS_ROOT-.}/test/fixtures/c52_hook/sitecustomize.py",  # c52 real-~/.claude guard: runs only inside test_c52's coverage-stripped consumer subprocesses
+  "${COV_PLUGINS_ROOT-.}/test/fixtures/plugindemo/__init__.py",  # the PLG-01 fixture plugin is COPIED into a sandbox CCT_DIR and imported from there, so the tree copy is data, never measured
+  "${COV_PLUGINS_ROOT-.}/test/dummy-engine/dummy-engine",  # the fake engine: tests RUN it as a child, and most of its modes end in a kill that saves no data
+  "${COV_PLUGINS_ROOT-.}/test/test_payload_live.py",  # LIVE: opt-in loopback capture of a real opencode (CCT_PAYLOAD_LIVE=1)
+  "${COV_PLUGINS_ROOT-.}/test/test_live.py",  # LIVE: opt-in, spends model turns; `make check` must be green without them
+  "${COV_PLUGINS_ROOT-.}/test/test_killguard_live_e2e.py",  # LIVE: opt-in (CCT_LIVE_E2E=1), the killguard deny against a real claude session
+  "${COV_PLUGINS_ROOT-.}/test/test_tru_vibe_live.py",  # LIVE: opt-in (CCT_LIVE_VIBE_TRUST=1), a real vibe in tmux; no model turn
+  "${COV_PLUGINS_ROOT-.}/test/test_webvpn_live.py",  # LIVE: opt-in (CCT_LIVE_WEBVPN=1), real calls through the web-vpn cell; by hand after the human's OK
+  "${COV_PLUGINS_ROOT-.}/test/test_sandbox_model_route_podman.py",  # OPT-IN: the model route in a rootless podman container (PODMAN_PROOF=1)
+  "${COV_PLUGINS_ROOT-.}/test/test_calls_migrate_podman.py",  # needs podman and a local ubuntu image, else skipped
+  "${COV_PLUGINS_ROOT-.}/test/oc_fake_provider.py",  # LIVE rig: scripted loopback model for a real opencode (no gate path reaches it)
+  "${COV_PLUGINS_ROOT-.}/test/codex_fake_responses.py",  # CAPTURE rig: scripted loopback Responses API that produced the codex rollout fixture (no gate path reaches it)
+  "${COV_PLUGINS_ROOT-.}/test/codex_live_harness.py",         # LIVE rig: boots the installed codex in a throwaway tmux (make live-codex); its pure half is test/codex_capture.py
+  "${COV_PLUGINS_ROOT-.}/test/oc_live_harness.py",  # LIVE rig: boots the installed opencode in a throwaway tmux (CCT_LIVE_OC=1)
+  "${COV_PLUGINS_ROOT-.}/test/test_oc_live.py",  # LIVE: opt-in (CCT_LIVE_OC=1), re-captures every opencode surface; no network, no model
+  "${COV_PLUGINS_ROOT-.}/test/test_oc_live_e2e.py",  # LIVE: opt-in (CCT_LIVE_OC=1), the real cct driving a real opencode (send, hold, answer, revive); no network, no model
+  "${COV_PLUGINS_ROOT-.}/test/test_bench.py",  # BENCH: opt-in latency budgets (perf net, not the coverage gate)
+  "*/cct-prod/*",                       # #29 BELT: a foreign (deployed) tree's coverage data must NEVER
+                                        #   contaminate THIS tree's combine (phantom stmts -> false <100%)
+  "*/*.pyz/*",                          # a zipapp is a BUILT COPY of us, see the note above
+]
+parallel = true                         # cct runs as subprocesses — each writes its own data file
+sigterm = true                          # capture coverage from children killed via SIGTERM (detached/tmux)
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+exclude_lines = [
+  "pragma: no cover",                   # QA-04 audits each of these carries an allowed tag
+  "if __name__ == .__main__.:",         # CLI entry guard — reachable in prod, not under import/test (standard)
+  "if TYPE_CHECKING:",                  # typing-only import block; never executes at runtime
+  # tests that skip here (no CLI-AND-TOOL-SURFACE.md, no systemd user manager): their
+  # bodies never run, so they are not counted; only functions with these two markers
+  '^\s*@needs_surface_doc$',
+  '^\s*@needs_user_systemd$',
+]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+addopts = "-q -m 'not deep'"
+markers = [
+  "integration: needs real tmux + dummy engine (isolated socket)",
+  "chaos: X-tier kill/race cases",
+  "slow: long-running (perf floors, soaks)",
+  "deep: weekly / before a STABLE tag only, never in the PR gate (`make deep`, and `-m deep` for generated runs under CCT_PROP_PROFILE=deep)",
+  "srcscan: scans the source tree (anchors, pins, call-site rules); `make prepush` runs all of them",
+]

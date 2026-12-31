@@ -1,0 +1,4 @@
+cct peek <name> [lines] [--full] [--json]
+  show what a session said (--full: its terminal)
+cct: usage: cct peek <name> [lines] [--full] [--json]  (--code: the same as --full)
+[exit 0]

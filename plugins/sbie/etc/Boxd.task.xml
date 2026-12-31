@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<!--
+  PROPOSAL (nothing here runs from the PR; the box host's admin reviews and registers it). Makes boxd persistent: "at logon of the desk user, run boxd"
+  (design 12.1 "scheduled task at logon"; RC12 live log: boxd only ran from a temp task and died with the logon/reboot).
+  boxd itself is unchanged. THIS FILE IS PLAIN ASCII on disk and declares UTF-16 on purpose: the task service gets the XML as a
+  UTF-16 string, and a UTF-8 declaration there fails (0x8004131a "unable to switch the encoding"). Read it as UTF8.
+
+  Replace in the string before registering (all four are plain text; nothing else needs editing):
+    &lt;USER_SID&gt;     the SID of the account that logs on at the desk and runs boxd (NON-admin)
+    &lt;BOXRPC_SID&gt;  the SID of the local user boxrpc (the ssh ForceCommand login)
+    &lt;PYTHONW_EXE&gt; full path of pythonw.exe (NOT python.exe) of the Python that runs boxd (stdlib only), e.g.
+                  C:\Program Files\Python313\pythonw.exe. pythonw has no console, so no window flashes on the
+                  screen while a full-screen app runs; boxd then appends its stdout/stderr to boxd.log in its data dir
+    &lt;SRC_DIR&gt;     the deployed source dir that holds `plugins/sbie/`, e.g. @DATA@\boxd\src-rcNN-xxxxxxxx
+
+  Deploy (administrator, once; re-run Unregister + Register to move to a new src dir):
+    $x = (Get-Content -Raw -Encoding UTF8 .\Boxd.task.xml).Replace('&lt;USER_SID&gt;', $user).Replace('&lt;BOXRPC_SID&gt;', $rpc).Replace('&lt;PYTHONW_EXE&gt;', $pyw).Replace('&lt;SRC_DIR&gt;', $src)
+    Register-ScheduledTask -TaskName @BOXD_TASK@ -Xml $x
+  Check: `Get-ScheduledTask @BOXD_TASK@`; log off and on (or reboot): `Get-Process pythonw` shows boxd and the pipe \\.\pipe\@PIPE@
+  exists. Stop it the usual way (the stop file); the task does NOT restart a clean stop (exit 0). The same place keeps
+  The real idle gate is on (the probe-without-gate flag is never set here).
+-->
+<Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>boxd: the Sandboxie wrapper daemon, in the user's desktop session, non-elevated (design 12.1)</Description>
+  </RegistrationInfo>
+  <Triggers>
+    <LogonTrigger>
+      <Enabled>true</Enabled>
+      <UserId>&lt;USER_SID&gt;</UserId>
+    </LogonTrigger>
+  </Triggers>
+  <Principals>
+    <Principal id="Boxd">
+      <UserId>&lt;USER_SID&gt;</UserId>
+      <LogonType>InteractiveToken</LogonType>
+      <RunLevel>LeastPrivilege</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <AllowHardTerminate>true</AllowHardTerminate>
+    <StartWhenAvailable>false</StartWhenAvailable>
+    <AllowStartOnDemand>true</AllowStartOnDemand>
+    <Enabled>true</Enabled>
+    <Hidden>true</Hidden>
+    <ExecutionTimeLimit>PT0S</ExecutionTimeLimit>
+    <Priority>7</Priority>
+    <RestartOnFailure>
+      <Interval>PT1M</Interval>
+      <Count>3</Count>
+    </RestartOnFailure>
+  </Settings>
+  <Actions Context="Boxd">
+    <Exec>
+      <Command>&lt;PYTHONW_EXE&gt;</Command>
+      <Arguments>-m plugins.sbie.sbiemain --allow-sid &lt;BOXRPC_SID&gt; --allow-sid &lt;USER_SID&gt;</Arguments>
+      <WorkingDirectory>&lt;SRC_DIR&gt;</WorkingDirectory>
+    </Exec>
+  </Actions>
+</Task>

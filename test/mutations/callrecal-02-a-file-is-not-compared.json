@@ -1,0 +1,13 @@
+{
+  "id": "callrecal-02-a-file-is-not-compared",
+  "unit": "CALLRECAL",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-recal",
+  "old": "data is None or sha(data) != got[1]",
+  "new": "data is None",
+  "tests": [
+    "test/test_call_recal.py::test_only_the_set_that_was_shown_is_installed"
+  ],
+  "note": "A picture changed after the look would be installed.",
+  "after": ":"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbq-08-the-primarys-hard-stop-is-called-unreachable",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "    if r.returncode == EXIT_FAILED and \"contract\" in tail:\n        return failed(tail)",
+  "new": "    if False:\n        return failed(tail)",
+  "tests": [
+    "test/test_db.py::test_db_25_a_foreign_contract_or_a_newer_op_format_is_refused_hard"
+  ],
+  "note": "VER-05 across the hop: the primary's contract hard stop is passed through in its own words, not wrapped as 'unreachable ... --queue next time' (a retry would hard-stop again).",
+  "after": "  # the primary's hard stop (VER-05), verbatim"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "pud-38-doctor-stops-at-the-lost-list",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/initcmd.py",
+  "old": "    if privacy.undecided(cfg):",
+  "new": "    if False:",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_55_doctor_says_that_nothing_is_backed_up_and_goes_on"
+  ],
+  "note": "doctor would not say that the backup waits.",
+  "after": "  # the backup refuses; doctor says so and goes on"
+}

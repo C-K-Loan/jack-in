@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-15-the-words-go-into-the-log",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/smoke.py",
+  "old": "raise StepError(f\"the reply does not have the result of {', '.join(lost)}\")",
+  "new": "raise StepError(self.text)",
+  "tests": [
+    "test/test_calls_smoke.py::test_a_reply_without_the_results_is_shown_and_not_kept"
+  ],
+  "note": "The app's words are stored in the call log.",
+  "after": ""
+}

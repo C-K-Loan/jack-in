@@ -1,0 +1,13 @@
+{
+  "id": "stk-06-compose-drops-the-other-verbs-half",
+  "kind": "removal",
+  "file": "cct/status.py",
+  "old": "        v = changes[k] if k in changes else prev.get(k)\n",
+  "new": "        v = changes.get(k)\n",
+  "tests": [
+    "test/test_stk.py::test_stk_06_agent_status_keeps_the_task_and_set_task_keeps_the_state"
+  ],
+  "note": "THE FIELD-WIPE THIS UNIT EXISTS TO FIX, restored. Each verb writes only its own half, so without the read-merge an agent-status at the end of a turn DROPS task/ref/history, and a set-task drops the state. Same class as the SF-skills-mount wipe: the writer is correct about its own fields and silently authoritative about every other.",
+  "after": "        if v:",
+  "unit": "SET-TASK"
+}

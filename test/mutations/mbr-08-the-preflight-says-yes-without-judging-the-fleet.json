@@ -1,0 +1,13 @@
+{
+  "id": "mbr-08-the-preflight-says-yes-without-judging-the-fleet",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "        lifecycle.judge_preflight(cfg, world, res, sa)",
+  "new": "        pass",
+  "after": "",
+  "tests": [
+    "test/test_membership.py::test_mbr_32_the_preflight_gives_the_answer_the_launch_would_give"
+  ],
+  "note": "`cct move` stops and archives the source on a yes; the refusal then came after that."
+}

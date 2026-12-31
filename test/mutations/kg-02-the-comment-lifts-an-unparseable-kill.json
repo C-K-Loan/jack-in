@@ -1,0 +1,13 @@
+{
+  "id": "kg-02-the-comment-lifts-an-unparseable-kill",
+  "unit": "KG",
+  "kind": "removal",
+  "file": "cct/killguard.py",
+  "old": "        return [_UNPARSEABLE] if _names(_KILL_WORD, text) else []\n",
+  "new": "        return [_UNPARSEABLE] if _names(_KILL_WORD, text) and \"cct-allow-kill\" not in text else []\n",
+  "tests": [
+    "test/test_killguard.py::test_kg_no_comment_lifts_a_refusal"
+  ],
+  "note": "The second of the three places the override was read.",
+  "after": "    return [r for seg in parsed for r in _check_segment(seg, ctx)]"
+}

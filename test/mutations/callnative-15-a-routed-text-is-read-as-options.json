@@ -1,0 +1,13 @@
+{
+  "id": "callnative-15-a-routed-text-is-read-as-options",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/native.py",
+  "old": "[\"cct\", \"send\", \"--\", args[\"agent\"].strip(), args[\"text\"]]",
+  "new": "[\"cct\", \"send\", args[\"agent\"].strip(), args[\"text\"], \"\"]",
+  "tests": [
+    "test/test_calls_native.py::test_a_request_is_routed_once"
+  ],
+  "note": "A text that starts with --file sends that file.",
+  "after": ", ACT_S"
+}

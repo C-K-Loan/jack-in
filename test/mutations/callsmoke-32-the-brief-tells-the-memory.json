@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-32-the-brief-tells-the-memory",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "        if self.smoke is not None:  # no name",
+  "new": "        if False:  # no name",
+  "tests": [
+    "test/test_calls_toolsock.py::test_the_brief_of_a_test_call_has_no_memory_and_no_name"
+  ],
+  "note": "The brief tells the memory.",
+  "after": ": hearing it must prove that `cct ls` gave it"
+}

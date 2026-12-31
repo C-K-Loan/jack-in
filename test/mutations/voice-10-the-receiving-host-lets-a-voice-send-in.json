@@ -1,0 +1,13 @@
+{
+  "id": "voice-10-the-receiving-host-lets-a-voice-send-in",
+  "unit": "VOICE",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    names.validate_name(target, what=\"send target\")\n    _refuse_voice_to_private(cfg, target, from_override)\n",
+  "new": "    names.validate_name(target, what=\"send target\")\n",
+  "tests": [
+    "test/test_voice.py::test_voice_07_a_relayed_voice_send_is_refused_where_the_private_agent_lives"
+  ],
+  "note": "Only the host that owns the agent is sure to know its fleet. ANCHOR WIDENED 2026-12-25: the same question is asked again after the spawn-lock wait (arm lost-06), so the line alone matches twice; the arm still removes the one asked first.",
+  "after": ""
+}

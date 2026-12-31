@@ -1,0 +1,13 @@
+{
+  "id": "sfo-04-a-missing-controller-is-accepted",
+  "unit": "SFO",
+  "kind": "removal",
+  "file": "cct/limits.py",
+  "old": "    if missing or bad:",
+  "new": "    if bad:",
+  "tests": [
+    "test/test_limits.py::test_lim_09_a_missing_memory_or_pids_controller_refuses"
+  ],
+  "note": "Unreadable cgroup.controllers meant no properties at all, and that counted as applied.",
+  "after": ""
+}

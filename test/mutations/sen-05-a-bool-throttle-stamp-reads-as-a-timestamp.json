@@ -1,0 +1,13 @@
+{
+  "id": "sen-05-a-bool-throttle-stamp-reads-as-a-timestamp",
+  "unit": "SEN",
+  "kind": "widening",
+  "file": "cct/alerts.py",
+  "old": "    if isinstance(v, bool) or not isinstance(v, (int, float)):\n        return None\n",
+  "new": "    if not isinstance(v, (int, float)):\n        return None\n",
+  "tests": [
+    "test/test_sen.py::test_sen_04b_the_timestamp_reader_refuses_what_is_not_a_number"
+  ],
+  "note": "KIND=widening: `_ts` returns a timestamp for a value it was told is not one -- bool is a subclass of int, so a JSON `true` in the throttle file or an alerts row reads as epoch second 1. WHAT THIS ARM PROVES IS THE HELPER'S CONTRACT, NOT A BEHAVIOUR CHANGE, and that scope was measured, not assumed: the arm SURVIVED its first case, which asserted the alarm still fires on a bool stamp -- true of the mutant too, since epoch 1 is ancient and the window check fails open either way. Re-aimed at the contract, which is where the guard bites: both callers read arbitrary JSON off disk, so the input is unconstrained, and a future caller comparing the other direction (newer-than) would be bitten by 1970 reading as a number.",
+  "after": "    return float(v)"
+}

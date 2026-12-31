@@ -1,0 +1,13 @@
+{
+  "id": "ask-09-a-finished-ask-changes-again",
+  "unit": "ASKLEDGER",
+  "kind": "widening",
+  "file": "cct/askledger.py",
+  "old": "if kind != \"open\" and a[\"state\"] not in FINAL:",
+  "new": "if kind != \"open\":",
+  "tests": [
+    "test/test_askledger.py::test_a_finished_ask_stays_finished_and_new_work_reopens_an_answered_one"
+  ],
+  "note": "A drop followed by a done leaves the plain list at once.",
+  "after": "  # a finished ask stays finished"
+}

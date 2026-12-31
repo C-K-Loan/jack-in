@@ -1,0 +1,20 @@
+# Litestream config for the cct DB primary (DESIGN-DB.md §6.1). Install on the PRIMARY host only:
+#
+#   cp etc/litestream/cct-litestream.yml.example ~/.config/cct/litestream.yml
+#   cp etc/systemd/cct-litestream.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now cct-litestream.service
+#
+# Rules the apply verb obeys so the two cooperate: WAL mode is persistent (set at `cct db init`),
+# appliers never run a manual wal_checkpoint (Litestream owns checkpointing), and the primary is
+# never replaced by os.replace while Litestream runs (`cct db restore` stops the unit first).
+# `cct db status` on the primary ages the newest file under the replica path when
+# CCT_DB_LITESTREAM_DIR points at it (HARD past 120 s: the unit is down).
+dbs:
+  - path: $HOME/.cct/db/primary.sqlite       # litestream expands environment variables
+    replica:
+      type: file
+      path: /srv/backup/cct-db/primary        # your replica directory, on another disk than the primary
+      sync-interval: 1s                       # RPO ≈ 1 s for a disk loss with the replica disk intact
+snapshot:
+  interval: 1h        # a fresh full snapshot hourly (default 24h) keeps restores to ≤ 1 h of WAL replay
+  retention: 72h      # s/m/h only; three days of point-in-time history

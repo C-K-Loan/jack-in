@@ -1,0 +1,13 @@
+{
+  "id": "dbbus-01-the-write-gate-ignores-store-exclusion",
+  "unit": "DBBUS",
+  "kind": "widening",
+  "file": "cct/bus.py",
+  "old": "        if db.enabled(cfg, \"bus\"):",
+  "new": "        if db.enabled(cfg):",
+  "tests": [
+    "test/test_dbbus.py::test_dbbus_02_off_uses_identical_local_bytes_and_no_queue"
+  ],
+  "note": "The store allowlist independently gates the bus writer.",
+  "after": ""
+}

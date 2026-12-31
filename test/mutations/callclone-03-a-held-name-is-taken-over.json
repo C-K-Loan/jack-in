@@ -1,0 +1,13 @@
+{
+  "id": "callclone-03-a-held-name-is-taken-over",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/clones.py",
+  "old": "        if held is None or privacy.is_private(cfg, clone):\n            raise _taken(clone)",
+  "new": "        if held is None:\n            return 0",
+  "tests": [
+    "test/test_calls_clones.py::test_a_name_that_is_held_is_never_taken"
+  ],
+  "note": "Someone else's identity would pass as the clone.",
+  "after": ""
+}

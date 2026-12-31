@@ -1,0 +1,13 @@
+{
+  "id": "verb-02-explicit-new-is-ignored",
+  "unit": "RES-29",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "if force_new or word in _KNOWN_SUBCOMMANDS:",
+  "new": "if word in _KNOWN_SUBCOMMANDS:",
+  "tests": [
+    "test/test_verbtrap.py::test_res_30_explicit_new_bypasses_the_verb_guard"
+  ],
+  "note": "The near-verb guard must refuse accidental verbs and honor explicit creation.",
+  "after": ""
+}

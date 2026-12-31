@@ -1,0 +1,13 @@
+{
+  "id": "hdl-01-a-claimed-name-relabels-the-paneless-agent",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "    if caller and name == caller:\n",
+  "new": "    if name == (caller or cfg.env.get(\"CCT_SEND_ORIGIN\")):  # mutant: the claim counts again\n",
+  "after": "        return",
+  "tests": [
+    "test/test_paneless_register.py::test_the_labels_are_the_agents_its_managers_and_the_humans"
+  ],
+  "note": "CCT_SEND_ORIGIN is the caller's to set: any process outside a pane could relabel the pane-less agent."
+}

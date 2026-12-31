@@ -1,0 +1,13 @@
+{
+  "id": "spn-31-the-pty-rider-is-never-written",
+  "unit": "SPN",
+  "kind": "removal",
+  "file": "cct/mapping.py",
+  "old": "    if pty is not None or \"pty\" in prev:\n",
+  "new": "    if False:  # mutant: the opt-in is forgotten at the mapping\n",
+  "tests": [
+    "test/test_spn.py::test_spn_30_pty_opt_in_wraps_the_launch_in_the_face_and_replays_on_resume"
+  ],
+  "note": "The rider is what a resume replays from. Without it the first launch is still wrapped (the flag is in hand) but `m[\"pty\"]` is absent and the kill + `cct <name>` resume comes back bare. SPN-30 asserts the mapping and the resumed record.",
+  "after": "        # Absence is legacy/default inheritance; False must survive every merge-write."
+}

@@ -1,0 +1,3 @@
+cct yolo forever|off|status
+  persist skip-permissions for all spawns
+[exit 0]

@@ -1,0 +1,13 @@
+{
+  "id": "grw-04-inbox-all-lists-every-record-as-its-own-agent",
+  "unit": "GRW",
+  "kind": "removal",
+  "file": "cct/status.py",
+  "old": "                if who not in newest or str(rec.get(\"updated_at\") or \"\") >= str(\n                    newest[who].get(\"updated_at\") or \"\"\n                ):\n                    newest[who] = rec\n",
+  "new": "                newest[path] = rec  # mutant: one row per FILE, stale twins and all\n",
+  "tests": [
+    "test/test_grw.py::test_grw_04_inbox_all_shows_one_row_per_agent_the_newest"
+  ],
+  "note": "A repoint leaves a uuid-keyed record beside the legacy name-keyed one; listing both shows the superseded item as if it were still open. GRW-04 seeds both orders on disk and expects only the newest item, counted as one agent.",
+  "after": "        rows.extend(sorted(newest.items()))"
+}

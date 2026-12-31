@@ -1,0 +1,13 @@
+{
+  "id": "callrecal-04-a-moving-place-is-a-reference",
+  "unit": "CALLRECAL",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-recal",
+  "old": "if most > (0 if name == \"empty\" else P.MAX_DIFF):",
+  "new": "if False:",
+  "tests": [
+    "test/test_call_recal.py::test_a_place_that_moves_is_no_reference"
+  ],
+  "note": "An animated picture would refuse most calls.",
+  "after": ""
+}

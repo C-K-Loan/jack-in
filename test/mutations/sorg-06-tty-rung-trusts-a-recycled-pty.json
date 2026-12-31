@@ -1,0 +1,13 @@
+{
+  "id": "sorg-06-tty-rung-trusts-a-recycled-pty",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "                sids = _ps_sids()\n                mine, theirs = sids.get(pid), sids.get(pane_pid)\n                if mine is not None and theirs is not None and mine != \"0\" and mine == theirs:\n                    return sess, SELF_RESOLVED\n                return \"\", SELF_UNKNOWN",
+  "new": "                return sess, SELF_RESOLVED",
+  "tests": [
+    "test/test_attr.py::test_attr_25_a_recycled_pty_is_undecidable_not_resolved"
+  ],
+  "note": "THE GUARD REMOVED, restoring a CONFIDENT WRONG ANSWER. A tty match is a match on a pty NAME and ptys are RECYCLED, so without the session check the rung resolves to whichever session owns that number now. Demonstrated before the guard with the real function and a synthetic table: an ancestor carrying pts/96 returned ('some-other-agent', 'resolved'). That is the MIRROR of the bug this ladder prevents - an agent claiming to be another AGENT rather than the human - and it propagates as the bus from-field and the RMT-11 origin. cct-architect ruled the guard a precondition of widening the ladder. RE-ANCHORED 2026-10-11: the degenerate-sid clause (`mine != \"0\"`, the macOS inertness fix) changed the condition line this arm spans. The mutation is unchanged in meaning - delete the whole guard and trust the tty name - and it stays distinct from sid-01, which keeps the guard and only lets a degenerate sid count as a match.",
+  "unit": "SEND-ORIGIN",
+  "after": ""
+}

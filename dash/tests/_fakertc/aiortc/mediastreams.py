@@ -1,0 +1,2 @@
+class MediaStreamError(Exception):
+    pass

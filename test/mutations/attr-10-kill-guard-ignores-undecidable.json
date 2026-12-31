@@ -1,0 +1,13 @@
+{
+  "id": "attr-10-kill-guard-ignores-undecidable",
+  "unit": "SND-ATTR-FALLBACK",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if self_nm == name or verdict == SELF_UNKNOWN:\n        why = \"SELF\" if self_nm == name else \"an UNVERIFIABLE self\"\n        if plain and self_nm != name:",
+  "new": "    if self_nm == name:\n        why = \"SELF\"\n        if plain and self_nm != name:",
+  "tests": [
+    "test/test_attr.py::test_attr_17_self_kill_under_an_undecidable_identity_uses_the_executor"
+  ],
+  "note": "KILL-03's floor, same superset argument as restart.",
+  "after": ""
+}

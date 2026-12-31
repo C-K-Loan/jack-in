@@ -1,0 +1,4 @@
+cct digest [--hours N] [--post] [--quiet] [--timer on|off]
+  write today's one-page digest (done / in flight / needs the human); --post to the dash inbox
+usage: cct digest [--hours N] [--post] [--quiet] [--timer on|off]
+[exit 0]

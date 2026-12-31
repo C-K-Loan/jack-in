@@ -1,0 +1,13 @@
+{
+  "id": "idn-29-ps-env-unpinned",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/runs.py",
+  "old": "            env={**os.environ, **_PS_ENV},\n",
+  "new": "",
+  "tests": [
+    "test/test_idn.py::test_idn_train72_probe_failure_is_unknown_never_dead_and_env_is_pinned"
+  ],
+  "note": "ps lstart is TZ/locale formatted; recorder and reader can run under different ones, so the env is pinned in the invocation.",
+  "after": "        ).stdout"
+}

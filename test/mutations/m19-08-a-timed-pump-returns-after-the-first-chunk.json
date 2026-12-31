@@ -1,0 +1,13 @@
+{
+  "id": "m19-08-a-timed-pump-returns-after-the-first-chunk",
+  "unit": "M19",
+  "kind": "widening",
+  "file": "cct/control.py",
+  "old": "            if timeout == 0:\n                return",
+  "new": "            return",
+  "tests": [
+    "test/test_fr3.py::test_fr3_17_a_timed_pump_keeps_draining_until_its_deadline"
+  ],
+  "note": "a timed pump drains to its deadline.",
+  "after": ""
+}

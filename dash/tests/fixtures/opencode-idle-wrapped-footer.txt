@@ -1,0 +1,24 @@
+# SYNTHETIC: made-up content in the layout of an idle opencode 1.19.6 pane, 80 columns, footer wrapped over two rows
+  ┃  # Sample tasks
+  ┃  [✓] First sample
+  ┃
+
+  ┃
+  ┃  ← Edit sample.md
+  ┃
+  ┃     1  - old sample
+  ┃     1  + new sample
+  ┃     2    same sample
+  ┃
+
+     The sample edit is done.
+
+     ▣  Build · fake-model · 12.3s
+
+  ┃
+  ┃
+  ┃
+  ┃  Build · fake-model Fake Provider
+  ╹▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+   /home/user/projects/a-long-sample-folder-name/sub-folder  12.3K (6%)  ctrl+p
+                                                       commands

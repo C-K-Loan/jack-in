@@ -1,0 +1,13 @@
+{
+  "id": "m19-06-a-begin-alone-is-a-greeting",
+  "unit": "M19",
+  "kind": "widening",
+  "file": "cct/control.py",
+  "old": "\"%end\" in self._meta",
+  "new": "\"%begin\" in self._meta",
+  "tests": [
+    "test/test_fr3.py::test_fr3_16_a_refused_attach_is_not_a_greeting_even_when_it_opens_with_begin"
+  ],
+  "note": "%begin alone is not a greeting.",
+  "after": ":"
+}

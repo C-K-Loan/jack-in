@@ -1,0 +1,13 @@
+{
+  "id": "callhost-01-any-user-may-connect",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-host",
+  "old": "if uid != self.uid:",
+  "new": "if uid == -1:",
+  "tests": [
+    "test/test_call_host.py::test_another_user_is_refused"
+  ],
+  "note": "Any local user, a cell's too, would hear the call and talk into it.",
+  "after": ""
+}

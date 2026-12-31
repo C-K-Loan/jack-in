@@ -1,0 +1,13 @@
+{
+  "id": "cmcp-02-arguments-are-swallowed",
+  "unit": "CMCP",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "if why := argument_problem(TOOLS[name][\"inputSchema\"], arguments):",
+  "new": "if (why := argument_problem(TOOLS[name][\"inputSchema\"], arguments)) and False:",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_04_a_bad_request_gets_one_error_and_the_next_one_works"
+  ],
+  "note": "text from the call is accepted by a tool that takes none",
+  "after": ""
+}

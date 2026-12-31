@@ -1,0 +1,13 @@
+{
+  "id": "callpress-35-the-check-can-click",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "    screen.tst = None  # the only way",
+  "new": "    # the only way",
+  "tests": [
+    "test/test_call_press.py::test_check_cannot_move_or_click"
+  ],
+  "note": "The look-only word would keep the means to click.",
+  "after": " to move or click: from here on neither can happen"
+}

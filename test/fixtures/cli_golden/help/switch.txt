@@ -1,0 +1,3 @@
+cct switch <name> <account> [--dry-run] [--drop-limits] | --fleet <f> <account> [--force]
+  move to another account, lossless append
+[exit 0]

@@ -1,0 +1,13 @@
+{
+  "id": "egb-18-egressbroker-port-443-and-not-self-tls-hello",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "                if port == 443 and not self._tls_hello()",
+  "new": "                if (port == 443 and not self._tls_hello()) and False",
+  "tests": [
+    "test/test_httpfwd.py::test_hfw_22_anything_but_a_tls_hello_on_443_is_cut[SSH-2.0-OpenSSH_9\\r\\n]"
+  ],
+  "note": "REMOVAL: the guard `port == 443 and not self._tls_hello()` never fires, so `return self.server.log(\"CUT\", target, tk.cut(\"non-TLS on 443\"))` is skipped.",
+  "after": ":  # the first bytes must be a TLS hello"
+}

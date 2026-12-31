@@ -1,0 +1,14 @@
+{
+  "id": "chain-01-resume-does-not-resolve-forward",
+  "unit": "FORK-COMPACT",
+  "kind": "removal",
+  "file": "cct/resolve.py",
+  "old": "    rolled = 0\n    if uuid:\n        uuid, rolled = transcripts.terminal_uuid(cfg, uuid)",
+  "new": "    rolled = 0",
+  "tests": [
+    "test/test_chain.py::test_chain_05_a_dormant_rolled_session_resumes_the_terminal_file",
+    "test/test_chain.py::test_chain_06_the_corrected_pointer_is_persisted_only_when_dormant"
+  ],
+  "note": "THE BUG: resume trusts the stored id, so a rolled session comes back as a frozen prefix while reporting success.",
+  "after": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "attr-02-sick-tmux-read-as-bare",
+  "unit": "SND-ATTR-FALLBACK",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "        return {}, {}, SELF_BARE if no_server else SELF_UNKNOWN",
+  "new": "        return {}, {}, SELF_BARE",
+  "tests": [
+    "test/test_attr.py::test_attr_03_no_server_is_bare_but_a_sick_tmux_is_unknown",
+    "test/test_attr.py::test_attr_04_cct_human_reservation_holds_under_every_undecidable",
+    "test/test_attr.py::test_attr_11_undecidable_stamps_unknown_agent_end_to_end",
+    "test/test_attr.py::test_attr_12_undecidable_is_not_laundered_across_a_host_boundary"
+  ],
+  "note": "WIDENING: ANY tmux failure counts as proof of bareness. Falsification path F5 - a momentarily sick tmux hands every agent on the box the human's name, with a perfectly intact environment.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbsm-09-display-title-triggers-bootstrap",
+  "unit": "DBSM",
+  "kind": "removal",
+  "file": "cct/dbtasks.py",
+  "old": "        con = db.open_local(cfg)",
+  "new": "        con = db.open_read(cfg)",
+  "tests": [
+    "test/test_dbsmall_edges.py::test_dbsm_22_status_title_lookup_is_local_and_optional"
+  ],
+  "note": "Status display before the first pull must not start network traffic.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "mbr-12-the-strict-proof-picks-the-default-fleet",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        fleet = _spawner_fleet(cfg, world)",
+  "new": "        fleet = _proven_fleet(cfg, world)",
+  "after": "",
+  "tests": [
+    "test/test_membership.py::test_mbr_35_the_strict_proof_judges_and_the_ladder_only_gives_defaults"
+  ],
+  "note": "Agents started before the proof was tightened are unproven: their children would silently lose the inherited fleet."
+}

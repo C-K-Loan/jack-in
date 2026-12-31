@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-30-a-private-fleet-is-listed",
+  "unit": "CALLSMOKE",
+  "kind": "removal",
+  "file": "plugins/calls/dash.py",
+  "old": "    if \"did_you_mean\" in got:",
+  "new": "    if False:",
+  "tests": [
+    "test/test_calls_smoke.py::test_the_ls_of_a_test_call_shows_one_fleet_of_this_computer"
+  ],
+  "note": "A private fleet is listed.",
+  "after": ""
+}

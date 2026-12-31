@@ -1,0 +1,13 @@
+{
+  "id": "dtn-01-the-tailnet-listener-starts-without-the-switch",
+  "unit": "DTN",
+  "kind": "widening",
+  "file": "dash/app.py",
+  "old": "        if srv_listen.tailnet():\n            threading.Thread(target=serve_tailnet, daemon=True).start()\n",
+  "new": "        if True:\n            threading.Thread(target=serve_tailnet, daemon=True).start()\n",
+  "tests": [
+    "test/test_dash_listen.py::test_the_tailnet_listener_starts_only_behind_the_switch"
+  ],
+  "note": "Every tailnet device that can open the page could drive the agents, also without CCT_DASH_TAILNET=1.",
+  "after": "        else:"
+}

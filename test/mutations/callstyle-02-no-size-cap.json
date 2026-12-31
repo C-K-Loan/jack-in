@@ -1,0 +1,13 @@
+{
+  "id": "callstyle-02-no-size-cap",
+  "unit": "CALLSTYLE",
+  "kind": "widening",
+  "file": "plugins/calls/style.py",
+  "old": "if size <= HEAD_MAX + TAIL_MAX:\n            return f.read(HEAD_MAX + TAIL_MAX)",
+  "new": "if True:\n            return f.read()",
+  "tests": [
+    "test/test_calls_style.py::test_a_long_file_keeps_whole_lines_of_its_start_and_end"
+  ],
+  "note": "The file grows the context without bound.",
+  "after": ".decode(errors=\"replace\")"
+}

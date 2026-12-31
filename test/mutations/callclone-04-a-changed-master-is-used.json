@@ -1,0 +1,13 @@
+{
+  "id": "callclone-04-a-changed-master-is-used",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/clones.py",
+  "old": "    if (ident, fleet) != (held[\"master\"], held[\"fleet\"]):\n",
+  "new": "    if False:\n",
+  "tests": [
+    "test/test_calls_clones.py::test_a_new_session_is_bound_anew_and_said_once"
+  ],
+  "note": "Another agent under the name would be spoken for.",
+  "after": "        raise CctError(CHANGED, EXIT_BLOCKED)"
+}

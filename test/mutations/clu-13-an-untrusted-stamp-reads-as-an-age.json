@@ -1,0 +1,13 @@
+{
+  "id": "clu-13-an-untrusted-stamp-reads-as-an-age",
+  "unit": "CLU",
+  "kind": "widening",
+  "file": "cct/cluster.py",
+  "old": "    raw = sl.get(\"fetched_at\")\n    try:\n        stamp = float(raw)  # type: ignore[arg-type]\n    except (TypeError, ValueError):\n        return float(\"inf\")\n    if stamp <= 0 or stamp > now + _CLOCK_SKEW_GRACE:\n        return float(\"inf\")\n    return max(0.0, now - stamp)",
+  "new": "    try:\n        return max(0.0, now - float(sl.get(\"fetched_at\") or 0))\n    except (TypeError, ValueError):\n        return float(\"inf\")",
+  "after": "",
+  "tests": [
+    "test/test_clu.py::test_clu_21_an_untrusted_stamp_reads_as_unknown_not_as_a_number"
+  ],
+  "note": "THIS IS THE ORIGINAL BUG, restored verbatim, and it was user-facing. KIND=widening: the set of stamps treated as trustworthy widens to include a missing key, 0, None and any FUTURE value. Missing/0/None then produce an epoch-sized age -- measured 29878451 minutes -- which the ambiguity refusal prints to a human as '(view 29878451m old)', a number that reads as a measurement and is not one. A future stamp is worse than wrong: max(0.0, now - stamp) is 0.0, the freshest value possible, so a clock-jumped slice suppresses its own age line. Note the mutant keeps the inf branch, so it still looks like it handles bad stamps -- it handles exactly one of the four."
+}

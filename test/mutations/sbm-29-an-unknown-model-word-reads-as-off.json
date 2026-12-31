@@ -1,0 +1,13 @@
+{
+  "id": "sbm-29-an-unknown-model-word-reads-as-off",
+  "kind": "removal",
+  "file": "cct/sandboxmodel.py",
+  "old": "    if word not in MODES:\n",
+  "new": "    if word not in MODES:\n        return \"off\"  # mutant: a typo is off again\n    if False:\n",
+  "tests": [
+    "test/test_sandboxmodel.py::test_sbm_12_a_word_that_is_no_mode_refuses_the_launch"
+  ],
+  "note": "A typo read as `off`, and `off` takes the box from an org isolated only through CCT_SANDBOX_ORGS: its agent started on the host.",
+  "unit": "SBM",
+  "after": "        raise CctError("
+}

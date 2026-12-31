@@ -1,0 +1,13 @@
+{
+  "id": "db-19-a-snapshot-failing-quick-check-is-installed",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if ok != \"ok\":\n        raise failed(f\"cct db {verb}: the file fails quick_check ({ok}) \u2014 {keep}\")",
+  "new": "    if False:\n        raise failed(f\"cct db {verb}: the file fails quick_check ({ok}) \u2014 {keep}\")",
+  "tests": [
+    "test/test_db.py::test_db_12_a_bad_snapshot_never_replaces_the_replica"
+  ],
+  "note": "A candidate that opens but fails PRAGMA quick_check never replaces the replica (or the primary on restore).",
+  "after": ""
+}

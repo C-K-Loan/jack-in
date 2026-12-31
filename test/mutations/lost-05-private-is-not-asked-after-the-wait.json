@@ -1,0 +1,13 @@
+{
+  "id": "lost-05-private-is-not-asked-after-the-wait",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "        headless.refuse_private_target(cfg, world, target, from_override)\n        now = world.mapping(target)\n",
+  "new": "        now = world.mapping(target)\n",
+  "tests": [
+    "test/test_lost_send.py::test_lost_05_what_changed_during_the_lock_wait_is_asked_again"
+  ],
+  "note": "An agent made private during the wait would be woken.",
+  "unit": "LOST-SEND",
+  "after": "        if world.has_live(target):  # a rival send woke it while we waited"
+}

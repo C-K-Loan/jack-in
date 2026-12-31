@@ -1,0 +1,13 @@
+{
+  "id": "brl-04-switch-opens-a-second-writer",
+  "unit": "BRL",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    refuse_second_writer(world, name, res)\n    scwd = res.cwd\n",
+  "new": "    scwd = res.cwd\n",
+  "tests": [
+    "test/test_branch_limits.py::test_bl_52_a_live_switch_never_opens_a_second_writer"
+  ],
+  "note": "A switch resumed the newest file of a rolled conversation while another agent was live on it.",
+  "after": "    cfg = replay_engine_cmd(cfg, m, \"switch\", name)"
+}

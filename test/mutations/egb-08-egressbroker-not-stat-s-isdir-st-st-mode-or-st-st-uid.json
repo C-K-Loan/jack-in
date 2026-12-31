@@ -1,0 +1,13 @@
+{
+  "id": "egb-08-egressbroker-not-stat-s-isdir-st-st-mode-or-st-st-uid",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    if not stat.S_ISDIR(st.st_mode) or st.st_uid != os.geteuid()",
+  "new": "    if (not stat.S_ISDIR(st.st_mode) or st.st_uid != os.geteuid()) and False",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_12_a_symlinked_or_foreign_socket_dir_is_refused_and_only_a_socket_is_replaced"
+  ],
+  "note": "REMOVAL: the guard `not stat.S_ISDIR(st.st_mode) or st.st_uid != os.geteuid()` never fires, so `raise CctError( f\"cct: the egress socket directory {parent} is not a plain directory of ours \" \"(a symlink or another ow` is skipped.",
+  "after": ":"
+}

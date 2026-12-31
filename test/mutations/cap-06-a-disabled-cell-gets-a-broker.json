@@ -1,0 +1,13 @@
+{
+  "id": "cap-06-a-disabled-cell-gets-a-broker",
+  "unit": "CAP",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    if egressunit.disabled(cfg, org, fleet):\n        why",
+  "new": "    if False:\n        why",
+  "tests": [
+    "test/test_egressunit.py::test_egu_21_a_disabled_cell_gets_no_broker_by_hand"
+  ],
+  "note": "What the human switched off stays off.",
+  "after": " = f\"its egress is disabled (`{egressunit.hint(org, fleet, 'enable')}` lifts it)\""
+}

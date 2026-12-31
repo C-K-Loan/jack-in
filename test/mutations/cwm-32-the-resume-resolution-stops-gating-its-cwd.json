@@ -1,0 +1,17 @@
+{
+ "id": "cwm-32-the-resume-resolution-stops-gating-its-cwd",
+ "unit": "CWM",
+ "kind": "removal",
+ "file": "cct/lifecycle.py",
+ "hunks": [
+  {
+   "old": "    cwd = _usable_cwd(\n        cfg, recorded, str(m.get(\"fleet\") or \"\"), str(m.get(\"project\") or \"\"), name=name\n    )\n    return Resolution(name=name, mode=\"resume\", uuid=uuid, cwd=cwd)",
+   "new": "    return Resolution(name=name, mode=\"resume\", uuid=uuid, cwd=recorded or cfg.agent_root)",
+   "after": ""
+  }
+ ],
+ "tests": [
+  "test/test_cwm.py::test_cwm_35_a_restart_asks_the_cwd_questions_before_it_kills_anything"
+ ],
+ "note": "KIND=removal: hoisting the call is only half the fix -- the resolution has to actually ASK. Without the gate the preflight passes anything, `create_session`'s own gate refuses after the kill as before, and the bare locked root is handed back as a cwd for a mapping that records none."
+}

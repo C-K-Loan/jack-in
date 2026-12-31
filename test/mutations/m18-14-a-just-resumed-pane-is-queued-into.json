@@ -1,0 +1,13 @@
+{
+  "id": "m18-14-a-just-resumed-pane-is-queued-into",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "engine_name in (\"claude\", \"codex\") and not cfg.send_wait_idle and not resumed",
+  "new": "engine_name in (\"claude\", \"codex\") and not cfg.send_wait_idle",
+  "tests": [
+    "test/test_bfq.py::test_bfq_10_a_just_resumed_busy_pane_is_still_waited_for"
+  ],
+  "note": "A just-resumed pane has no verified state (REVIVE-WAIT): never queued into.",
+  "after": ""
+}

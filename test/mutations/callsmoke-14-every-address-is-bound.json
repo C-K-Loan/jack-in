@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-14-every-address-is-bound",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/smokepeer.py",
+  "old": "lambda *_a, **_k: [ADDRESS]",
+  "new": "lib[\"ice\"].get_host_addresses",
+  "tests": [
+    "test/test_calls_smokepeer.py::test_a_call"
+  ],
+  "note": "The caller binds every address of the computer.",
+  "after": "  # aioice binds only what this says"
+}

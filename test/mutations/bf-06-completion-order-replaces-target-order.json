@@ -1,0 +1,28 @@
+{
+  "id": "bf-06-completion-order-replaces-target-order",
+  "kind": "widening",
+  "file": "cct/broadcast.py",
+  "hunks": [
+    {
+      "old": "from concurrent.futures import ThreadPoolExecutor\n",
+      "new": "from concurrent.futures import ThreadPoolExecutor, as_completed\n",
+      "after": "from typing import TYPE_CHECKING"
+    },
+    {
+      "old": "        results = list(ex.map(_one, targets))  # ex.map preserves TARGET order: stable output\n",
+      "new": "        results = [f.result() for f in as_completed([ex.submit(_one, n) for n in targets])]\n",
+      "after": "    rc = _report(results, dedup_key=dedup_key, as_json=as_json, out=out)"
+    }
+  ],
+  "tests": [
+    "test/test_brc2.py::test_bf_06_failures_print_in_target_order_not_completion_order"
+  ],
+  "note": "as_completed is the IDIOMATIC alternative and it silently reorders the report, so a broadcast summary would shuffle between runs and stop being diffable. TWO HUNKS ON PURPOSE: the import rides along so the mutant dies of the ORDERING and not of a NameError -- a mutant that dies for an unrelated reason scores KILLED while testing nothing, which is the same class as the prefix-anchor mutant that died of a SyntaxError. The killing test forces completion order with an Event rather than a sleep: the LAST target provably finishes FIRST.",
+  "unit": "BUSY-FAST",
+  "inert_hunks": {
+    "0": {
+      "kind": "GENUINELY-UNOBSERVABLE",
+      "why": "Hunk 0 adds an UNUSED import. It changes no behaviour whatsoever on its own, and it is in the arm for exactly that reason: without it hunk 1 raises NameError on as_completed and the mutant dies of a missing name instead of the reordering the arm is about. A mutant that dies for an unrelated reason scores KILLED while testing nothing -- the same class as the prefix-anchor mutant that died of a SyntaxError. The runner's own rule caught this as HUNK_UNPINNED, which is the rule working: hunk 1 alone kills the named test, and that is the hunk carrying the decision."
+    }
+  }
+}

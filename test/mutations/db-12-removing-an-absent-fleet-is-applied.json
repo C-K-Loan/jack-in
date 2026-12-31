@@ -1,0 +1,13 @@
+{
+  "id": "db-12-removing-an-absent-fleet-is-applied",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if _fleet_org(con, fleet) is None:\n        return NOOP",
+  "new": "    if False:\n        return NOOP",
+  "tests": [
+    "test/test_db.py::test_db_03_add_fleet_noop_refused_and_move_fleet_is_one_row_in_one_org_always"
+  ],
+  "note": "remove-fleet of a fleet nobody has is a noop, not an 'applied' that lies about having changed something.",
+  "after": ""
+}

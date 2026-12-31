@@ -1,0 +1,8 @@
+Check-Untrusted  2026-01-06T10:00:00  item: \\<cell-host>\items\_quarantine\2026-01-05-paper-harbor
+files: 4, 1.50 GB; executables not validly signed: 0; scripts/shortcuts: 0
+defender: exit 0, 1.1 min, detections: 0
+defender inside group-paper.harbor.iso: exit 2, detections: 1
+  DETECTION: Trojan:Win32/Pomal!rfn :: \\<cell-host>\items\_quarantine\2026-01-05-paper-harbor\group-paper.harbor.iso->\SETUP.exe
+  note: detection enrichment failed: Index operation failed; the array index evaluated to null.
+full mpcmdrun output: C:\ProgramData\cct-box\untrusted\2026-01-05-paper-harbor\mpcmdrun.txt
+VERDICT: FAIL

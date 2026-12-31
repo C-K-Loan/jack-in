@@ -1,0 +1,14 @@
+#!/usr/bin/env node
+// cct-view: the desktop of this cell on stdin/stdout, for `cct-enter --view`. It starts nothing and
+// takes no argument; it ends when either side ends. The reader treats the stream as hostile.
+"use strict";
+const net = require("net");
+const s = net.connect("/tmp/cct-view/rfb.sock");
+s.on("error", () => process.exit(69)); // no desktop is running (or it was cut)
+s.on("close", () => process.exit(0));
+s.on("connect", () => {
+  process.stdin.pipe(s);
+  s.pipe(process.stdout);
+});
+process.stdin.on("close", () => process.exit(0));
+process.stdout.on("error", () => process.exit(0));

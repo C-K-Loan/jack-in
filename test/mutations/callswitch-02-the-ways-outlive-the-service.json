@@ -1,0 +1,13 @@
+{
+  "id": "callswitch-02-the-ways-outlive-the-service",
+  "unit": "CALLSWITCH",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into",
+  "old": "        prctl(1, signal.SIGKILL)  # PR_SET_PDEATHSIG\n",
+  "new": "        prctl(1, 0)\n",
+  "after": "        if os.getppid() != parent:",
+  "tests": [
+    "test/test_call_into.py::test_killed_at_the_desk_no_way_to_the_microphone_is_left"
+  ],
+  "note": "a killed service leaves the room microphone open."
+}

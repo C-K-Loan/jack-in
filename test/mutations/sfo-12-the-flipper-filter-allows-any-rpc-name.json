@@ -1,0 +1,13 @@
+{
+  "id": "sfo-12-the-flipper-filter-allows-any-rpc-name",
+  "unit": "SFO",
+  "kind": "removal",
+  "file": "etc/org-agent/flipper_rpc.py",
+  "old": "    if method in METHODS or method in METHODS.values() or",
+  "new": "    if method in METHODS or method.startswith(\"rpc_\") or",
+  "tests": [
+    "test/test_devices_cell.py::test_devc_02_the_transmit_filter_matrix"
+  ],
+  "note": "A deny list missed the reboot, the virtual display and every real app name.",
+  "after": " transmit_mode() == \"full\":"
+}

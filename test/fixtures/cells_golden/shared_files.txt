@@ -1,0 +1,15 @@
+''
+'daily token budget used up (60/100, this call needs 60); resets tomorrow'
+''
+'daily request budget used up (2/2); resets tomorrow'
+{"day": "<DATE>", "requests": 2, "tokens": 100}
+''
+''
+<BASE>/x.log.<STAMP>.gz: line
+
+[
+ "home",
+ "sub",
+ "x.log.<STAMP>.gz"
+]
+

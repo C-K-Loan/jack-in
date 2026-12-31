@@ -1,0 +1,7 @@
+# codex's own update dialog: the engine's wording, a made-up folder
+  ✨ Update available! 0.152.0 -> 0.160.0
+  Release notes: https://github.com/openai/codex/releases/latest
+› 1. Update now (runs `npm install -g @openai/codex`)
+  2. Skip
+  3. Skip until next version
+  Press enter to continue

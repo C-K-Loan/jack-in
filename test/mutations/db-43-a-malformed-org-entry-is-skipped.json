@@ -1,0 +1,13 @@
+{
+  "id": "db-43-a-malformed-org-entry-is-skipped",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "            raise usage(\"cct org import: malformed org entry (needs a non-empty 'org')\")",
+  "new": "            continue  # mutant",
+  "tests": [
+    "test/test_db.py::test_db_09_import_dry_run_warns_and_writes_nothing_and_replace_is_opt_in"
+  ],
+  "note": "An org row without a name refuses the whole import; skipping it would silently drop whatever fleets it listed.",
+  "after": ""
+}

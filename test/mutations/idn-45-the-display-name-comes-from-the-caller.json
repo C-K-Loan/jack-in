@@ -1,0 +1,14 @@
+{
+  "id": "idn-45-the-display-name-comes-from-the-caller",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/display.py",
+  "old": "    want = _own(\"CCT_HUMAN_NAME\")\n",
+  "new": "    want = (cfg.env.get(\"CCT_HUMAN_NAME\") or \"\").strip()\n",
+  "tests": [
+    "test/test_privacy_readers.py::test_a_private_agents_name_as_the_human_in_the_environment_shows_nothing",
+    "test/test_idn.py::test_idn_40_the_environment_does_not_choose_the_human"
+  ],
+  "note": "The same through the display name and a ` via <tag>` label.",
+  "after": "    map_dir = getattr(cfg, \"map_dir\", \"\")"
+}

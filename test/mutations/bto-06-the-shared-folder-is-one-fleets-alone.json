@@ -1,0 +1,13 @@
+{
+  "id": "bto-06-the-shared-folder-is-one-fleets-alone",
+  "unit": "BTO",
+  "kind": "removal",
+  "file": "cct/transcriptbackup.py",
+  "old": "link=link) | more",
+  "new": "link=link)",
+  "tests": [
+    "test/test_backup_tooloutput.py::test_bto_08_a_private_fleet_with_backup_on_keeps_its_claim_to_the_files"
+  ],
+  "note": "a purge of the private fleet deletes other agents' files from the shared folder",
+  "after": ""
+}

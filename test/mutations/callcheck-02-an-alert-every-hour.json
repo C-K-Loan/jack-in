@@ -1,0 +1,13 @@
+{
+  "id": "callcheck-02-an-alert-every-hour",
+  "unit": "CALLCHECK",
+  "kind": "removal",
+  "file": "plugins/calls/check.py",
+  "old": "new = [name for name, v in bad.items() if told.get(name) != v]",
+  "new": "new = list(bad)",
+  "tests": [
+    "test/test_calls_check.py::test_one_alert_per_failure_and_none_without_the_option"
+  ],
+  "note": "The human would get the same alert every hour.",
+  "after": ""
+}

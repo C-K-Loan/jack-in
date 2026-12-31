@@ -1,0 +1,13 @@
+{
+  "id": "fhf-07-provenance-not-carried-forward",
+  "kind": "removal",
+  "file": "cct/mapping.py",
+  "old": "    if prev.get(\"forked_from\"):\n        out[\"forked_from\"], out[\"fork_rows\"] = prev[\"forked_from\"], prev.get(\"fork_rows\", 0)\n",
+  "new": "",
+  "tests": [
+    "test/test_fhf.py::test_fhf_09_fork_provenance_is_additive_and_carried"
+  ],
+  "note": "Fork provenance is IDENTITY, like former_name and parent_cct_uuid: the first resume, switch or restart after the fork would erase which conversation this one was copied from, and the fork row index with it. Nothing else records that, because the clone's own rows are re-keyed by design.",
+  "after": "    return out",
+  "unit": "FULL-HISTORY"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "m18-25-removes-are-ignored",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "        elif op in (\"dequeue\", \"remove\") and held:",
+  "new": "        elif False and held:",
+  "tests": [
+    "test/test_qdp.py::test_qdp_01_depth_is_enqueues_minus_dequeues_and_removes"
+  ],
+  "note": "Drained messages must stop counting.",
+  "after": ""
+}

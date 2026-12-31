@@ -1,0 +1,13 @@
+{
+ "id": "callpage-12-a-late-reply-is-taken",
+ "unit": "CALLINTO",
+ "kind": "removal",
+ "file": "plugins/calls/dash.py",
+ "old": "out.get(\"n\") == num:",
+ "new": "out.get(\"n\") is not None:",
+ "after": "",
+ "tests": [
+  "test/test_calls_into.py::test_a_late_reply_is_not_the_next_tries"
+ ],
+ "note": "the wrong sdp."
+}

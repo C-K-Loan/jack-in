@@ -1,0 +1,3 @@
+cct who [target] [--tag t] [--host h] [--json]
+  list managed sessions (live/dormant, warnings)
+[exit 0]

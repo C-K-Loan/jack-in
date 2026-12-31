@@ -1,0 +1,13 @@
+{
+  "id": "secstore-06-an-unreadable-value-is-skipped",
+  "unit": "SECSTORE",
+  "kind": "removal",
+  "file": "cct/payloadgate.py",
+  "old": "            secrets.add(_ask(\"CCT_SECRET_CMD\", own, f\"{group}/{name}\"))\n",
+  "new": "            try:\n                secrets.add(_ask(\"CCT_SECRET_CMD\", own, f\"{group}/{name}\"))\n            except secretprov.SecretError:\n                pass\n",
+  "tests": [
+    "test/test_payloadgate.py::test_pgt_06d_a_part_of_the_store_that_cannot_be_read_refuses_the_whole"
+  ],
+  "note": "One value that cannot be read refuses the whole check.",
+  "after": "    if not len(secrets):"
+}

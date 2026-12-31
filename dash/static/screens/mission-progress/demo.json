@@ -1,0 +1,23 @@
+{"schema": 1, "demo": true,
+ "sub": "ADA // AWAKE SINCE 08:15 · +6h 40m // DATA AS OF 14:55",
+ "grade": "B",
+ "score": "71/100: verified counts full, unchecked half",
+ "feedback": "WHY B: 21 of 34 asks have proof, 9 are only reported by an agent, 4 are stuck. Next: ask for proof on the oldest first.",
+ "legend": "Verified = a checker found proof, such as a live page or a merged change.",
+ "stats": [
+  ["HOURS IN SESSION", 6, "h"],
+  ["ORDERS GIVEN", 86, ""],
+  ["AGENTS AT WORK", 12, ""],
+  ["ASKS TRACKED", 34, ""],
+  ["DONE, CHECKED", 21, ""],
+  ["DONE, AGENT SAYS", 9, ""],
+  ["IN PROGRESS", 8, ""],
+  ["STUCK (NO MOVE 2 H)", 4, ""],
+  ["WAITING ON YOU", 3, ""]
+ ],
+ "highlights": [
+  {"text": "alpha-fleet: the restore drill passed in eleven minutes"},
+  {"text": "agent-1: dark theme ready for review in example-repo"},
+  {"text": "Waiting on you: 3 decisions", "warn": true}
+ ]
+}

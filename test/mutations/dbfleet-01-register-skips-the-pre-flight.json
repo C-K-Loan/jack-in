@@ -1,0 +1,13 @@
+{
+  "id": "dbfleet-01-register-skips-the-pre-flight",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/fleet.py",
+  "old": "    orgs.validate_membership(cfg, org, register_fleet, create_org=create_org)\n    membership.check_add_fleet(cfg, \"cct register --org\", org, register_fleet)\n    if db.enabled(cfg, \"orgs\"):\n        orgs.add_fleet(",
+  "new": "    membership.check_add_fleet(cfg, \"cct register --org\", org, register_fleet)\n    if db.enabled(cfg, \"orgs\"):\n        orgs.add_fleet(",
+  "tests": [
+    "test/test_db.py::test_db_28_register_org_refuses_an_unknown_org_before_and_after_the_roster"
+  ],
+  "note": "`cct register --org X` refuses an unknown org on the replica before it hops or writes.",
+  "after": "cfg, org, register_fleet, create_org=create_org)"
+}

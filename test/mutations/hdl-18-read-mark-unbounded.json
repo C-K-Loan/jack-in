@@ -1,0 +1,13 @@
+{
+  "id": "hdl-18-read-mark-unbounded",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "        mark = max(_cursor(cfg, name), min(seq, last))",
+  "new": "        mark = seq",
+  "tests": [
+    "test/test_headless.py::test_hd_25_read_and_mark_from_a_shell"
+  ],
+  "note": "REMOVAL: read mark unbounded",
+  "after": ""
+}

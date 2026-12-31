@@ -1,0 +1,13 @@
+{
+  "id": "pty-33-the-record-goes-with-the-socket",
+  "unit": "PTY",
+  "kind": "widening",
+  "file": "cct/ptyholder.py",
+  "old": "        self._cleanup_sockets()  # FIRST: no new face may find us while we take the engine down\n",
+  "new": "        self._cleanup_sockets()  # FIRST: no new face may find us while we take the engine down\n        self._cleanup_record()  # mutant: nothing names the dying engine any more\n",
+  "tests": [
+    "test/test_pty.py::test_pty_07c_the_holder_drops_its_socket_first_and_its_record_last"
+  ],
+  "note": "The record outliving the socket is what every PR-2 wait reads (the new face's, `_kill_and_wait`'s). Unlink it with the socket and the dying engine is unnamed: every wait returns at once and the transcript race is back. PTY-07c asserts the record survives `_shutdown`.",
+  "after": "        if self.face is not None:"
+}

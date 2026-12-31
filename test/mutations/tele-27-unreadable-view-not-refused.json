@@ -1,0 +1,13 @@
+{
+  "id": "tele-27-unreadable-view-not-refused",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "    if broken and (privacy.undecided(cfg) or privacy.private_fleets(cfg)):",
+  "new": "    if False:",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_an_unreadable_second_view_refuses_when_something_is_private_and_is_named_once"
+  ],
+  "note": "an unreadable view may hold a private agent and teleport goes on"
+}

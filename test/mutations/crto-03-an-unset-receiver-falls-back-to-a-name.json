@@ -1,0 +1,13 @@
+{
+  "id": "crto-03-an-unset-receiver-falls-back-to-a-name",
+  "unit": "CRTO",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "return \"\", f\"{TO_KEY} is not set in the account's own ~/.cct/config\"",
+  "new": "return \"desk-0\", \"\"",
+  "tests": [
+    "test/test_cellreport.py::test_cr_15_without_the_key_or_the_account_config_nothing_is_sent"
+  ],
+  "note": "A built-in name does not exist on another installation, or is somebody else there.",
+  "after": ""
+}

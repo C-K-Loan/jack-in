@@ -1,0 +1,13 @@
+{
+  "id": "dbcli-07-show-drops-the-prefix-line",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbcli.py",
+  "old": "    if row.get(\"agent_prefixes\"):\n        print(f\"  agent prefixes: {', '.join(row['agent_prefixes'])}\")",
+  "new": "    if False:\n        print(f\"  agent prefixes: {', '.join(row['agent_prefixes'])}\")",
+  "tests": [
+    "test/test_db.py::test_db_09_import_dry_run_warns_and_writes_nothing_and_replace_is_opt_in"
+  ],
+  "note": "`cct org show` prints the org's agent prefixes when it has any.",
+  "after": ""
+}

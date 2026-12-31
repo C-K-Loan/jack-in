@@ -1,0 +1,13 @@
+{
+  "id": "tele-03-foreign-session",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "        if other != name and uuid in (m.get(\"uuid\"), *history, *transcripts.chain_of(cfg, m)):",
+  "new": "        if False:",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_a_session_of_another_mapping_is_refused_even_in_the_same_folder"
+  ],
+  "note": "--session names another agent's talk"
+}

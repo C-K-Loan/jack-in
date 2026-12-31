@@ -1,0 +1,13 @@
+{
+  "id": "gate-04-missing-after-reads-as-empty",
+  "kind": "widening",
+  "file": "_scripts/mutate.py",
+  "old": "        if \"after\" not in h:\n            return f\"hunk {i} has no `after` field (run mutate.py --record-context)\"",
+  "new": "        h.setdefault(\"after\", \"\")",
+  "tests": [
+    "test/test_gate.py::test_gr_10_the_quiet_prefix_survival_is_caught_and_compile_is_blind_to_it"
+  ],
+  "note": "A missing field defaulting to empty is the silent-opt-out shape: every arm written from then on carries no context, passes the check vacuously, and the manifest degrades back to count==1 one arm at a time with nothing in the output to show it. ANCHOR OVERLAP: gate-04's `old` lies INSIDE gate-03's, so re-anchoring this arm requires re-checking gate-03 in the same pass - and the trailing-context field does not help here, since both anchors end at a line boundary.",
+  "unit": "ROLLOVER-DERIVE",
+  "after": ""
+}

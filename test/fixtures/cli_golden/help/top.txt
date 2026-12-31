@@ -1,0 +1,3 @@
+cct top [--fleet f] [--tag t] [--host h] [--all] [--interval s] [--json] [--full]
+  live resource view of managed sessions
+[exit 0]

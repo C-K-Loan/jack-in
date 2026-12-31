@@ -1,0 +1,13 @@
+{
+  "id": "voice-06-a-row-that-names-nobody-is-shown",
+  "unit": "VOICE",
+  "kind": "removal",
+  "file": "cct/mcp.py",
+  "old": " if row.get(k)) or (privacy.UNPLACED,)",
+  "new": " if row.get(k))",
+  "tests": [
+    "test/test_voice.py::test_voice_10_ls_shows_no_private_row_in_any_section"
+  ],
+  "note": "hidden() with no party at all answers False.",
+  "after": ""
+}

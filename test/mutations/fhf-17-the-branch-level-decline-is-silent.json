@@ -1,0 +1,13 @@
+{
+  "id": "fhf-17-the-branch-level-decline-is-silent",
+  "kind": "removal",
+  "file": "cct/branch.py",
+  "old": "    print(\n        f\"cct branch: full-history clone declined ({reason}) \u2014 forking the context window instead\",\n        file=sys.stderr,\n    )",
+  "new": "    pass  # mutant: knob-off and cwd-mismatch declines go back to silence",
+  "tests": [
+    "test/test_fhf.py::test_fhf_16_every_decline_names_itself"
+  ],
+  "note": "The caller's two declines (CCT_FORK_FULL_HISTORY=off, and a branch whose cwd differs from its parent's) live in branch.py and are a SEPARATE path from the clone's own four, so they get their own arm: deleting one print leaves the other proving the property.",
+  "unit": "FHF-FIXES",
+  "after": ""
+}

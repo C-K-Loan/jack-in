@@ -1,0 +1,13 @@
+{
+  "id": "callclick-12-nobody-ends-a-frozen-grab",
+  "unit": "CALLCLICK",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into-press",
+  "old": "                    signal.pidfd_send_signal(me, signal.SIGKILL)\n",
+  "new": "                    pass\n",
+  "after": "                    select.select([me], [], [], 5)",
+  "tests": [
+    "test/test_call_into_press.py::test_a_stopped_helper_does_not_freeze_the_screen"
+  ],
+  "note": "the whole desktop is frozen."
+}

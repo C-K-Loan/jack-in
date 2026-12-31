@@ -1,0 +1,15 @@
+{
+  "id": "dlg-02-enter-to-confirm-marker-dropped",
+  "unit": "GATE-RESTRUCTURE",
+  "kind": "removal",
+  "file": "cct/engines.py",
+  "old": "_DIALOG_MARKERS = (\"1. yes\", \"enter to confirm\")",
+  "new": "_DIALOG_MARKERS = (\"1. yes\",)",
+  "tests": [
+    "test/test_dlg.py::test_dlg_01_all_six_dialogs_classify_blocked[mcp-trust]",
+    "test/test_dlg.py::test_dlg_01_all_six_dialogs_classify_blocked[questionnaire]",
+    "test/test_dlg.py::test_dlg_01_all_six_dialogs_classify_blocked[resume-from-summary]"
+  ],
+  "note": "the footer-style dialogs stop classifying as blocked. ARM-SPECIFIC BY NECESSITY: the other three arms stay green, so a coarse mutation would be answered by siblings.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-10-sound-over-the-clip-counts",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/smoke.py",
+  "old": "        if played[\"over\"] > ECHO:",
+  "new": "        if False:",
+  "tests": [
+    "test/test_calls_smoke.py::test_no_reply"
+  ],
+  "note": "Sound that came while the clip played counts as the reply.",
+  "after": ""
+}

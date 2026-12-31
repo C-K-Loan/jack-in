@@ -1,0 +1,14 @@
+{
+  "id": "chain-18-lineage-key-on-every-row",
+  "kind": "widening",
+  "file": "cct/mapping.py",
+  "old": "    h = m.get(\"history\")\n    return {\"history\": h} if isinstance(h, list) and h else {}",
+  "new": "    return {\"history\": m.get(\"history\") or []}",
+  "tests": [
+    "test/test_chain.py::test_chain_29_a_session_that_never_rolled_gains_no_history_key",
+    "test/test_chain.py::test_chain_31_ls_json_carries_the_lineage_additively"
+  ],
+  "note": "The C2 additive-keys rule. An always-present key is shape-drift against the frozen ls envelope for zero information, and CONTRACT-1 pin ii makes that a hard fail for the external consumers.",
+  "unit": "FORK-COMPACT-ROLLOVER",
+  "after": ""
+}

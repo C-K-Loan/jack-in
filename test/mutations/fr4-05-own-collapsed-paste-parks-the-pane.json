@@ -1,0 +1,13 @@
+{
+  "id": "fr4-05-own-collapsed-paste-parks-the-pane",
+  "unit": "FR4",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    if _CHIP_ONLY.fullmatch(box) and any(",
+  "new": "    if False and any(",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_our_own_collapsed_paste_chip_is_recognised_while_it_stands"
+  ],
+  "note": "our own collapsed paste chip parked the pane (Fable 4 #7).",
+  "after": ""
+}

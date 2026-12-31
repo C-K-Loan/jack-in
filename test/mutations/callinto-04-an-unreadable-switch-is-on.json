@@ -1,0 +1,13 @@
+{
+  "id": "callinto-04-an-unreadable-switch-is-on",
+  "unit": "CALLINTO",
+  "kind": "widening",
+  "file": "plugins/calls/into.py",
+  "old": "    except OSError:\n        pass\n    return True",
+  "new": "    except OSError:\n        return False\n    return True",
+  "after": "",
+  "tests": [
+    "test/test_calls_into.py::test_a_switch_that_cannot_be_looked_at_is_there"
+  ],
+  "note": "a kill switch that cannot be read means off."
+}

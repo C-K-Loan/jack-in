@@ -1,0 +1,13 @@
+{
+  "id": "callmem-01-a-closed-promise-stays-open",
+  "unit": "CALLMEM",
+  "kind": "removal",
+  "file": "plugins/calls/memory.py",
+  "old": "                kept.pop(str(done), None)",
+  "new": "                kept.get(str(done), None)",
+  "tests": [
+    "test/test_calls_memory.py::test_a_promise_closed_by_a_later_note_leaves_the_open_list"
+  ],
+  "note": "A promise closed by a later note leaves the open list.",
+  "after": ""
+}

@@ -1,0 +1,17 @@
+{
+  "id": "cwm-30-restart-resolves-the-cwd-after-it-has-killed-the-session",
+  "unit": "CWM",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "hunks": [
+    {
+      "old": "    # PREFLIGHT BEFORE ANYTHING IRREVERSIBLE (#154), and before the self-delegation too: on\n    # that path the kill happens inside a detached child, so a refusal raised there is written\n    # to a log nobody opens, while raised here it lands in the pane of the very session that\n    # would have died.\n    res = _resume_res(cfg, m, name)\n    from . import dbmappings\n    from .resolve import SpawnArgs\n\n    db_mapping = dbmappings.enabled(cfg)\n    reattach = _will_reattach(cfg, m, pty, fresh)\n    launch = prepare_session(\n        cfg,\n        world,\n        res,\n        SpawnArgs(detach=True, pty=pty),\n        before_pane=(\n            functools.partial(_stop_after_mapping, world, name, reattach=reattach)\n            if db_mapping\n            else None\n        ),\n    )",
+      "new": "    from . import dbmappings\n    from .resolve import SpawnArgs\n\n    db_mapping = dbmappings.enabled(cfg)\n    reattach = _will_reattach(cfg, m, pty, fresh)\n    launch = lambda: create_session(\n        cfg, world, _resume_res(cfg, m, name), SpawnArgs(detach=True, pty=pty)\n    )",
+      "after": ""
+    }
+  ],
+  "tests": [
+    "test/test_cwm.py::test_cwm_35_a_restart_asks_the_cwd_questions_before_it_kills_anything"
+  ],
+  "note": "Faithful cwd-preflight inversion after shared launch preparation: defer resolution and preparation together until the post-kill continuation. The upstream cwd refusal must still land before either kill or self-delegation; one hunk now reproduces that behavioral regression without a None/TypeError intermediate."
+}

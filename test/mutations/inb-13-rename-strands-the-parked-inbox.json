@@ -1,0 +1,13 @@
+{
+  "id": "inb-13-rename-strands-the-parked-inbox",
+  "kind": "removal",
+  "file": "cct/rename.py",
+  "old": "        (\n            os.path.join(cfg.inbox_dir, old + \".jsonl\"),\n            os.path.join(cfg.inbox_dir, new + \".jsonl\"),\n        ),\n",
+  "new": "",
+  "tests": [
+    "test/test_inb.py::test_inb_22_rename_carries_the_inbox_and_declines_a_collision"
+  ],
+  "note": "REVIEWER-MEASURED BLOCKER: `cct rename old new` returned 0 and left inbox/old.jsonl behind, so the renamed agent drained nothing, the NEXT occupant of a recycled name would drain a stranger's mail on its first wake, and backup snapshotted the orphan so a restore preserved it. _sweep_satellites is the explicit registry of name-keyed state a rename must chase and its own docstring says 'Do not add satellites; a file a rename must chase is the hazard' -- this unit added one. Listing it there also buys _move_satellite's destination-exists DECLINE, which refuses to merge two agents' mail loudly instead of concatenating it silently; the killing test covers BOTH the move and the collision. (#99 lists the in-flight send journal right after this tuple, with its own arm, obx-03.)",
+  "unit": "ON-WAKE-INBOX",
+  "after": "        ("
+}

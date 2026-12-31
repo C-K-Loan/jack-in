@@ -1,0 +1,13 @@
+{
+  "id": "tele-14-private-org-folder-travels",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "        hit = hit or bool(org and _org_has_private(cfg, org))",
+  "new": "        hit = hit",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_without_a_mapping_the_org_of_the_folder_answers_for_it"
+  ],
+  "note": "a private org's unmapped session leaves its host"
+}

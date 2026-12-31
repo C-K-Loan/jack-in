@@ -1,0 +1,13 @@
+{
+  "id": "egb-27-egressbroker-ports-in-opts-and-rest-1-web-vpn",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    if \"ports\" in opts and rest[1] != \"web-vpn\"",
+  "new": "    if (\"ports\" in opts and rest[1] != \"web-vpn\") and False",
+  "tests": [
+    "test/test_vpnrules.py::test_vpn_10_bad_ports_and_options_are_refused[args10-web-vpn only]"
+  ],
+  "note": "REMOVAL: the guard `\"ports\" in opts and rest[1] != \"web-vpn\"` never fires, so `raise usage(\"cct org set-net: ports= belongs to web-vpn only\")` is skipped.",
+  "after": ":"
+}

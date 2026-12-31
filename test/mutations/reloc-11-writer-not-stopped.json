@@ -1,0 +1,13 @@
+{
+  "id": "reloc-11-writer-not-stopped",
+  "unit": "RELOC",
+  "kind": "removal",
+  "file": "cct/relocate.py",
+  "old": "        if not _kill_and_wait(world, name):\n            raise failed(f\"cct relocate: '{name}' still has a live writer; nothing moved\")",
+  "new": "        if False:\n            raise failed(f\"cct relocate: '{name}' still has a live writer; nothing moved\")",
+  "tests": [
+    "test/test_relocate.py::test_reloc_10_restart_stops_every_shared_writer_then_moves_and_verifies"
+  ],
+  "note": "Every live writer must actually stop before its old transcript path disappears.",
+  "after": ""
+}

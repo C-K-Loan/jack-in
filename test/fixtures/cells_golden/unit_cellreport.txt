@@ -1,0 +1,104 @@
+[Unit]
+Description=cct cell report relay for acme-lab (one way, 127.0.0.1 only)
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+Environment="CCT_DIR=<HOME>/.cct"
+ExecStart="<REPO>/bin/cct" "org" "cell-report-serve" "acme-lab" "--agent" "kiln-1" "--port" "8192"
+Restart=on-failure
+RestartSec=2
+Nice=5
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+
+[Install]
+WantedBy=default.target
+[Unit]
+Description=cct cell report relay for acme-lab fleet kiln (one way, 127.0.0.1 only)
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+Environment="CCT_DIR=<HOME>/.cct"
+ExecStart="<REPO>/bin/cct" "org" "cell-report-serve" "acme-lab" "--agent" "kiln-1" "--fleet" "kiln" "--port" "9000"
+Restart=on-failure
+RestartSec=2
+Nice=5
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+
+[Install]
+WantedBy=default.target
+$ (['acme-lab'], '', 'kiln-1')
+rc 0
+# cct-cellreport-acme-lab.service  (nothing is written or started by `print`)
+[Unit]
+Description=cct cell report relay for acme-lab (one way, 127.0.0.1 only)
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+Environment="CCT_DIR=<HOME>/.cct"
+ExecStart="<REPO>/bin/cct" "org" "cell-report-serve" "acme-lab" "--agent" "kiln-1" "--port" "8192"
+Restart=on-failure
+RestartSec=2
+Nice=5
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+
+[Install]
+WantedBy=default.target
+# then, as the human:
+#   cct org cell-report acme-lab --agent kiln-1 --port 8192 install
+#   cct org cell-report acme-lab --agent kiln-1 --port 8192 enable
+# and put exactly 127.0.0.1:8192 on the cell's allowlist (cct org set-net)
+$ (['acme-lab', 'status'], 'kiln', 'kiln-1')
+rc 0
+cell acme-lab fleet kiln: cct-cellreport-acme-lab--kiln.service
+  no unit; listens on 127.0.0.1:8192; reports as kiln-1
+  reports go to desk-1 (not known on this host)
+  last report: (none logged yet)
+$ (['acme-lab', 'enable'], 'kiln', 'kiln-1')
+error 1: cct org cell-report enable: no unit for this cell yet (`cct org cell-report acme-lab --fleet kiln --agent kiln-1 --port 8192 install`)
+$ (['acme-lab', 'install'], 'kiln', 'kiln-1', '9000')
+rc 0
+cct org cell-report: wrote <HOME>/.config/systemd/user/cct-cellreport-acme-lab--kiln.service
+systemctl daemon-reload
+units ['cct-cellreport-acme-lab--kiln.service']
+$ (['acme-lab', 'status'], 'kiln', 'kiln-1')
+rc 0
+cell acme-lab fleet kiln: cct-cellreport-acme-lab--kiln.service
+  unit active; listens on 127.0.0.1:8192; reports as kiln-1
+  reports go to desk-1 (not known on this host)
+  last report: (none logged yet)
+systemctl is-active --quiet cct-cellreport-acme-lab--kiln.service
+units ['cct-cellreport-acme-lab--kiln.service']
+$ (['acme-lab', 'enable'], 'kiln', 'kiln-1')
+rc 0
+cct org cell-report: cct-cellreport-acme-lab--kiln.service enabled
+systemctl enable --now cct-cellreport-acme-lab--kiln.service
+units ['cct-cellreport-acme-lab--kiln.service']
+$ (['acme-lab', 'disable'], 'kiln', 'kiln-1')
+rc 0
+cct org cell-report: cct-cellreport-acme-lab--kiln.service disabled
+systemctl disable --now cct-cellreport-acme-lab--kiln.service
+units ['cct-cellreport-acme-lab--kiln.service']
+$ (['acme-lab', 'rm'], 'kiln', 'kiln-1')
+rc 0
+cct org cell-report: cct-cellreport-acme-lab--kiln.service removed
+systemctl disable --now cct-cellreport-acme-lab--kiln.service
+systemctl daemon-reload
+units []
+$ (['acme-lab'],)
+error 1: cct org cell-report: --agent <the cell agent's session name> is required
+units []
+$ (['acme-lab'], '', 'kiln-1', '80')
+error 1: cct org cell-report: --port is a number from 1024 to 65535
+units []
+$ (['nope'], '', 'kiln-1')
+error 1: cct org cell-report: no such org 'nope' (cct org ls)
+units []

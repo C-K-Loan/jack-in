@@ -1,0 +1,13 @@
+{
+  "id": "calltool-18-next-tells-of-a-left-out-reply",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/tools.py",
+  "old": "\"next\": new[-1][\"seq\"] if new else since,",
+  "new": "\"next\": last,",
+  "tests": [
+    "test/test_calls_tools.py::test_a_reply_from_an_agent_that_is_private_now_is_not_shown"
+  ],
+  "note": "An empty answer with a higher `next` tells that a private reply was left out.",
+  "after": ""
+}

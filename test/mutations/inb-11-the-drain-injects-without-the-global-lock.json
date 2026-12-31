@@ -1,0 +1,13 @@
+{
+  "id": "inb-11-the-drain-injects-without-the-global-lock",
+  "kind": "removal",
+  "file": "cct/inbox.py",
+  "old": "    with throttle(cfg, target=name):\n",
+  "new": "    if True:  # mutant: drain without taking the global injection lock\n",
+  "tests": [
+    "test/test_inb.py::test_inb_19_the_drain_holds_the_global_injection_lock"
+  ],
+  "note": "TWO DEFECTS IN ONE MISSING LINE, and a flaky test is how they were found. `_inject` documents that it runs UNDER the throttle lock and does not take it itself -- callers do -- so draining without it let a concurrent send splice into a half-typed backlog message. And because the lock is what serialises injections, not holding it also made the ORDERING guarantee merely probable: on a revive-by-send both the send path and the titler drain, and the titler could inject after the trigger. That surfaced as 1 of 20 flake runs in INB-03 -- a product race wearing a flaky test's clothes, which is why the fix is in the product and not in the test. Holding it across READ+INJECT+CLEAR serialises the two drainers (the loser finds an empty file, so no duplicates) and keeps the send's own payload from landing mid-backlog. The mutant keeps the block's indentation with `if True:` so it dies of the missing LOCK and not of a syntax error. (#99 PR-2: the drain names its pane, `throttle(cfg, target=name)`, so its min-gap is the pane's own; the lock it takes is the same global one.)",
+  "unit": "ON-WAKE-INBOX",
+  "after": "        try:"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "sbm-07-a-carried-row-is-not-judged-for-the-new-fleet",
+  "unit": "SBM",
+  "kind": "removal",
+  "file": "cct/membership.py",
+  "old": "    found += _unsandboxes(cfg, (to, new, \"\"), (to, new, \"\"), row)\n",
+  "new": "",
+  "tests": [
+    "test/test_membership.py::test_mbr_46_a_carried_row_cannot_loosen_who_is_there_already"
+  ],
+  "note": "A rename would carry an `off` row over agents under the org's sandbox.",
+  "after": "    found += _raised_limits(cfg, (to, new, \"\"), (to, new, \"\"), limit_row)"
+}

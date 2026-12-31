@@ -1,0 +1,13 @@
+{
+  "id": "callsum-09-a-row-goes-into-a-removed-file",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/clonefile.py",
+  "old": "            if (mine.st_dev, mine.st_ino) != (there.st_dev, there.st_ino):\n                continue\n",
+  "new": "",
+  "tests": [
+    "test/test_calls_summary.py::test_a_write_that_waited_for_a_removed_file_goes_into_a_new_one"
+  ],
+  "note": "A text said to be kept would be lost.",
+  "after": "            torn = mine.st_size and os.pread(f.fileno(), 1, mine.st_size - 1) != b\"\\n\""
+}

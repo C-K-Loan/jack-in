@@ -1,0 +1,13 @@
+{
+  "id": "db-40-the-replace-import-keeps-what-the-file-omits",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if replace:\n        diff.replace(want, cur)",
+  "new": "    if False:\n        diff.replace(want, cur)",
+  "tests": [
+    "test/test_db.py::test_db_09_import_dry_run_warns_and_writes_nothing_and_replace_is_opt_in"
+  ],
+  "note": "--replace is the opt-in that removes orgs, fleets, prefixes and hidden rows the file does not list; the default import is a merge.",
+  "after": ""
+}

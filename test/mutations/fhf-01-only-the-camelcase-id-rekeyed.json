@@ -1,0 +1,13 @@
+{
+  "id": "fhf-01-only-the-camelcase-id-rekeyed",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "            for key in (\"sessionId\", \"session_id\"):\n",
+  "new": "            for key in (\"sessionId\",):\n",
+  "tests": [
+    "test/test_fhf.py::test_fhf_01_both_id_spellings_are_rekeyed"
+  ],
+  "note": "THE DEFECT I NEARLY SHIPPED. Measured on a real 21,341-row transcript: `session_id` appears on 14,455 rows, always beside `sessionId` and never disagreeing. A 2-turn dummy carries NONE of them, so the synthetic smoke passed while two thirds of a real clone's rows would keep pointing at the PARENT - one file holding two session identities, which is what anything keyed on sessionId reads as two sessions.",
+  "after": "                if rec.get(key) == src_uuid:",
+  "unit": "FULL-HISTORY"
+}

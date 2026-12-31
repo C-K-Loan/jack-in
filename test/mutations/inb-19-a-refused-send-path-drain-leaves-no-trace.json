@@ -1,0 +1,13 @@
+{
+  "id": "inb-19-a-refused-send-path-drain-leaves-no-trace",
+  "unit": "ON-WAKE-INBOX",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    try:\n        # The backlog rides the SAME carrier (pen, socket, or keystrokes) as the payload\n        # that follows it, so the ordering guarantee (parked rows first) holds, and on\n        # the socket it holds without a pane the drain could type into mid-turn.\n        drained = inbox.drain(cfg, world, target, engine_name, deliver=carrier)\n    except CctError as e:\n        log_message(\n            cfg,\n            \"cct\",\n            target,\n            drain_project,\n            \"normal\",\n            \"inbox-drain\",\n            f\"on-wake drain REFUSED for '{target}' on the send path: {e}\",\n            status=\"drain-refused\",\n        )\n        raise",
+  "new": "    drained = inbox.drain(cfg, world, target, engine_name, deliver=carrier)\n",
+  "tests": [
+    "test/test_inb.py::test_inb_28b_a_refused_send_path_drain_leaves_a_row_and_still_raises"
+  ],
+  "note": "REMOVAL: the refusal half of the send-path drain goes unrecorded again, so a drain that REFUSED and a drain that never happened are indistinguishable on the bus. This is the THIRD time I have shipped the refusal half of a guard untested (F5's own row, --_no-attribution's host-hop guard, this one), which is why the arm exists rather than the positive row alone being pinned. The exception still propagates either way, so the only observable difference is the record. RE-ANCHORED 2026-11-03 (IPC): the drain call is now multi-line (transport argument); the mutant still strips the try/except that logs a refused drain. RE-ANCHORED 2026-11-09 (#112 PR-3): the drain call is one line again, its carrier argument resolved once above (pen > socket > None); the mutant still strips the try/except that logs a refused drain.",
+  "after": ""
+}

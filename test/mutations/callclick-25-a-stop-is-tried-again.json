@@ -1,0 +1,13 @@
+{
+ "id": "callclick-25-a-stop-is-tried-again",
+ "unit": "CALLCLICK",
+ "kind": "removal",
+ "file": "etc/calls/cct-call-into-press",
+ "old": "P.grabbed, P.rest, P.press = grabbed, rest, end_press",
+ "new": "P.grabbed, P.rest, P.press = grabbed, rest, press",
+ "after": "",
+ "tests": [
+  "test/test_call_into_press.py::test_somebody_who_comes_during_the_end_stops_it_at_once"
+ ],
+ "note": "a hot loop with questions on the human's screen."
+}

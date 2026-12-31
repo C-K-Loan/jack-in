@@ -1,0 +1,13 @@
+{
+  "id": "fr3-04-waiting-ticket-does-not-beat",
+  "unit": "FR3",
+  "kind": "widening",
+  "file": "cct/throttle.py",
+  "old": "                with contextlib.suppress(OSError):\n                    os.utime(self.path)",
+  "new": "                with contextlib.suppress(OSError):\n                    pass",
+  "tests": [
+    "test/test_fr3.py::test_fr3_09_a_live_waiting_ticket_is_not_voided_by_age"
+  ],
+  "note": "a waiter keeps its place by heartbeat.",
+  "after": ""
+}

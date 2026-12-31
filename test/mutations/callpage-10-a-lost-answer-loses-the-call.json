@@ -1,0 +1,13 @@
+{
+  "id": "callpage-10-a-lost-answer-loses-the-call",
+  "unit": "CALLINTO",
+  "kind": "removal",
+  "file": "plugins/calls/dash.py",
+  "old": "c.n, c.before, c.rejoin = res[\"n\"], key,",
+  "new": "c.n, c.before, c.rejoin = res[\"n\"], \"\",",
+  "after": " os.urandom(16).hex()  # the answer may get lost: the key the page holds stays good",
+  "tests": [
+    "test/test_calls_into.py::test_the_key_the_page_holds_stays_good_until_the_new_one_was_heard_of"
+  ],
+  "note": "the usual case on a walk."
+}

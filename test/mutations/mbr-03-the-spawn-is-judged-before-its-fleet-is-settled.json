@@ -1,0 +1,13 @@
+{
+  "id": "mbr-03-the-spawn-is-judged-before-its-fleet-is-settled",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    _judge_fleet(cfg, world, res, sa, prev, fleet)  # LAST: settle may derive one from the cwd",
+  "new": "    _judge_fleet(cfg, world, res, sa, prev, sa.fleet)  # judged on the flag alone",
+  "after": "",
+  "tests": [
+    "test/test_membership.py::test_mbr_25_a_fleet_derived_from_name_and_cwd_is_judged_too"
+  ],
+  "note": "CCT_REQUIRE_FLEET derives a fleet from the name and the cwd when no flag is given; a check that sees only the flag lets that path into a private fleet."
+}

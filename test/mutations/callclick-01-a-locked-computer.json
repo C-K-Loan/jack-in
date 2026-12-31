@@ -1,0 +1,13 @@
+{
+  "id": "callclick-01-a-locked-computer",
+  "unit": "CALLCLICK",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into-press",
+  "old": "    if why := locked():\n        raise Stop(why)\n",
+  "new": "",
+  "after": "    if screen.dark():",
+  "tests": [
+    "test/test_call_into_press.py::test_no_click[<lambda>-the computer is locked0]"
+  ],
+  "note": "it clicks on a locked desktop."
+}

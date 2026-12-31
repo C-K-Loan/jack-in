@@ -1,0 +1,13 @@
+{
+  "id": "labdisk-09-a-disk-without-acls-is-not-named",
+  "unit": "LABD",
+  "kind": "removal",
+  "file": "cct/runnerplan.py",
+  "old": "                f\"{{ printf '{why}\\\\n' {q} >&2; exit 1; }}\"\n",
+  "new": "                f\"exit 1\"\n",
+  "tests": [
+    "test/test_cellscope.py::test_cs_a_disk_without_acls_stops_the_script_and_is_named"
+  ],
+  "note": "The script would stop and the human would not learn at which disk.",
+  "after": "                for q in map(shlex.quote, paths)"
+}

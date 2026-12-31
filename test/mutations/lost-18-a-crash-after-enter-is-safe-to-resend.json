@@ -1,0 +1,13 @@
+{
+  "id": "lost-18-a-crash-after-enter-is-safe-to-resend",
+  "kind": "widening",
+  "file": "cct/sendasync.py",
+  "old": "EXIT_UNCONFIRMED if sendledger.past_queued(cfg, mid) else EXIT_FAILED",
+  "new": "EXIT_FAILED",
+  "tests": [
+    "test/test_lost_send.py::test_lost_31_a_crash_is_safe_to_resend_only_before_the_message_can_leave"
+  ],
+  "note": "rc 3 after Enter makes the caller send a second copy.",
+  "unit": "LOST-SEND",
+  "after": ""
+}

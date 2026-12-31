@@ -1,0 +1,5 @@
+# SYNTHETIC: agy trust_prompt text from cct engines.py
+  Do you trust the contents of this project?
+  1. Yes
+  2. No
+  Enter to confirm

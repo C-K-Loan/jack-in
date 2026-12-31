@@ -1,0 +1,13 @@
+{
+  "id": "ibg-03-loose-spinner-match",
+  "kind": "widening",
+  "file": "cct/engines.py",
+  "old": "    return bool(_SPINNER_ROW.match(row)) and \" done \" not in row",
+  "new": "    return \"\u2026\" in row and \" done \" not in row",
+  "tests": [
+    "test/test_ibg.py::test_ibg_03_the_spinner_discriminator_is_derived_from_real_rows"
+  ],
+  "note": "The obvious discriminator. It separates every real spinner from every real completed-turn row, so it looks right - and it also fires on ordinary prose containing an ellipsis: three of five real assistant lines read BUSY. A false busy delays exactly the deliveries this unit unblocks, so loose is not the safe direction here, it is the bug in a milder form.",
+  "unit": "IDLE-BG",
+  "after": ""
+}

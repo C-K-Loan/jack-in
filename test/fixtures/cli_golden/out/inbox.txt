@@ -1,0 +1,2 @@
+cct inbox: not inside a tmux session (pass --name, or run from a cct-hosted agent)
+[exit 1]

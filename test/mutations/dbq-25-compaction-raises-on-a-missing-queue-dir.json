@@ -1,0 +1,13 @@
+{
+  "id": "dbq-25-compaction-raises-on-a-missing-queue-dir",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "        fh = open(p, \"a\", encoding=\"utf-8\")  # noqa: SIM115 -- held across the rewrite\n    except OSError:\n        return",
+  "new": "        fh = open(p, \"a\", encoding=\"utf-8\")  # noqa: SIM115 -- held across the rewrite\n    except OSError:\n        raise",
+  "tests": [
+    "test/test_db.py::test_db_19_queue_rows_open_before_the_hop_sent_before_it_closed_after"
+  ],
+  "note": "Compacting a journal whose directory does not exist is a no-op, never an error (nothing to compact).",
+  "after": ""
+}

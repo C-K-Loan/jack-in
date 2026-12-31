@@ -1,0 +1,13 @@
+{
+  "id": "cbr-36-an-empty-lock-is-a-server",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "etc/org-agent/cct-browser.js",
+  "old": "  try { return pid > 1 && process.kill(pid, 0);",
+  "new": "  try { return process.kill(pid, 0);",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_32c_what_a_dead_server_or_starter_left_does_not_block"
+  ],
+  "note": "kill(0, 0) is always true.",
+  "after": " } catch { return false; }"
+}

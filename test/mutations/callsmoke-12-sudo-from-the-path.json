@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-12-sudo-from-the-path",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/smoke.py",
+  "old": "SUDO = \"/usr/bin/sudo\"",
+  "new": "SUDO = \"sudo\"",
+  "tests": [
+    "test/test_calls_smoke.py::test_the_ticket_comes_through_sudo"
+  ],
+  "note": "A sudo in a folder of PATH gets the password.",
+  "after": "  # by its full path: a `sudo` in a folder of PATH would get the password"
+}

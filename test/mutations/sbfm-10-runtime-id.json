@@ -1,0 +1,13 @@
+{
+  "id": "sbfm-10-runtime-id",
+  "unit": "SBM",
+  "kind": "widening",
+  "file": "plugins/sbie/sbieui.py",
+  "old": "_RID.fullmatch(rid)",
+  "new": "_RID.match(rid)",
+  "tests": [
+    "test/test_sbie_w3.py::test_ui_drops_a_runtime_id_with_a_last_newline"
+  ],
+  "note": "A runtime id with a newline is kept.",
+  "after": ""
+}

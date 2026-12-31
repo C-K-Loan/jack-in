@@ -1,0 +1,13 @@
+{
+  "id": "clr-06-cellreport-why",
+  "unit": "CLR",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "        if why",
+  "new": "        if (why) and False",
+  "tests": [
+    "test/test_cellreport.py::test_cr_09_a_failed_send_is_a_502_and_logged"
+  ],
+  "note": "REMOVAL: the guard `why` never fires, so `return 502, f\"failed\\t{why}\"` is skipped.",
+  "after": ":"
+}

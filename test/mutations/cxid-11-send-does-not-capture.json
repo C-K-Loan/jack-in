@@ -1,0 +1,13 @@
+{
+  "id": "cxid-11-send-does-not-capture",
+  "kind": "removal",
+  "file": "cct/codexid.py",
+  "old": "    mm = m or {}\n    if mm.get(\"engine\") != \"codex\" or str(mm.get(\"uuid\") or \"\").strip():\n        return \"\"",
+  "new": "    mm = m or {}\n    if True:\n        return \"\"",
+  "tests": [
+    "test/test_cxid.py::test_cxid_14_the_send_hook_captures_only_where_there_is_a_gap"
+  ],
+  "note": "Removes the only capture path that works under the app-server daemon: the hook returns early for every session, so current-codex sessions never acquire an id and refuse on resume forever, while every descriptor-path test stays green. RE-AIMED at the FUNCTION after the end-to-end version proved untestable in the sandbox (clearing the stored id removes the transcript send verifies against, so the send stalls on pane progress). The one-line call site in messaging.py is covered by the coverage leg but not mutation-pinned, which is stated in the test docstring rather than hidden behind an inert-hunk label.",
+  "unit": "CODEX-ID",
+  "after": ""
+}

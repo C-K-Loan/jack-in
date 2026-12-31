@@ -1,0 +1,13 @@
+{
+  "id": "topx-03-the-loop-ignores-the-fetcher-and-sshes-inline",
+  "unit": "TOPX",
+  "kind": "removal",
+  "file": "cct/top.py",
+  "old": "                remote = fetcher.rows if fetcher else None\n",
+  "new": "                remote = None  # mutant: snapshot folds the hosts itself, serially, on the UI thread\n",
+  "tests": [
+    "test/test_topx.py::test_topx_05_the_loop_hands_the_fetchers_rows_to_snapshot_and_says_their_age"
+  ],
+  "note": "With remote=None, snapshot runs _remote_rows inline: the serial ssh per host is back on the screen's thread, and a wedged host freezes the keyboard. TOPX-05 expects the fetcher's rows handed over and no inline fold.",
+  "after": "                rows = snapshot(cfg, world, **local, unmanaged=unmanaged, remote=remote, memo=memo)"
+}

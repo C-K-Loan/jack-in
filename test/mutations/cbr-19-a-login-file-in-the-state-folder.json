@@ -1,0 +1,13 @@
+{
+  "id": "cbr-19-a-login-file-in-the-state-folder",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "etc/org-agent/cct-browser-guard",
+  "old": "  [ -s \"$home/$f\" ] || continue\n",
+  "new": "  continue\n",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_23b_a_login_file_in_the_state_folder_is_always_refused"
+  ],
+  "note": "/state outlives the container.",
+  "after": "  case $f in"
+}

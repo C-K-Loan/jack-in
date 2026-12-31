@@ -1,0 +1,13 @@
+{
+  "id": "callstyle-07-the-users-rules-are-pushed-out",
+  "unit": "CALLSTYLE",
+  "kind": "widening",
+  "file": "plugins/calls/style.py",
+  "old": "head = f.read(HEAD_MAX)\n",
+  "new": "head = b\"\"\n",
+  "tests": [
+    "test/test_calls_style.py::test_a_long_file_keeps_whole_lines_of_its_start_and_end"
+  ],
+  "note": "New lines push the user's own rules out.",
+  "after": "        f.seek(size - TAIL_MAX)"
+}

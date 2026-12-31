@@ -1,0 +1,13 @@
+{
+  "id": "fhf-02-torn-middle-row-shipped-anyway",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "            return rows, \"a torn row in the middle of the parent transcript\"\n",
+  "new": "            continue  # mutant: ship the broken chain anyway\n",
+  "tests": [
+    "test/test_fhf.py::test_fhf_02b_a_torn_middle_row_declines_rather_than_shipping_a_broken_chain"
+  ],
+  "note": "A torn row in the MIDDLE is not the same event as a torn TAIL. The tail is the live parent mid-write and dropping it loses nothing; a middle row is corruption, and skipping it leaves a clone whose parentUuid chain points at a row that is no longer in the file. Better no clone (the fork still works with the context window) than a clone that renders wrong. RE-ANCHORED 2026-10-11 (FHF-FIXES): the decline moved into `_rekey_stream` and now carries a named reason instead of a bare tuple; same mutation, same killing test.",
+  "after": "        line = raw.strip()",
+  "unit": "FULL-HISTORY"
+}

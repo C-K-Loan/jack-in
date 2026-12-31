@@ -1,0 +1,13 @@
+{
+  "id": "voc-01-enum-not-validated",
+  "kind": "removal",
+  "file": "cct/status.py",
+  "old": "    if state not in STATES:\n        raise usage(\n            f\"cct agent-status: unknown state '{state}' \u2014 one of: {', '.join(STATES)}\"\n            \" (waiting/blocked take --on human|agent|machine|other)\"\n        )\n",
+  "new": "",
+  "tests": [
+    "test/test_stk.py::test_voc_01_unknown_state_refused_with_the_list"
+  ],
+  "note": "USER's vocabulary ruling: VALIDATE ON WRITE. Without it `cct agent-status` accepts any string again - the state field today holds a 118-char sentence from one agent, which is how the dashboard lost the ability to sort by state. AFTER RE-DERIVED 2026-10-23: its trailing context sat on the reason-limit line, which build order D moved from TEXT_MAX to REASON_MAX -- an arm nobody touched, drifted by an edit one line away. GR-11's whole reason for existing, and the third such drift in this lane.",
+  "after": "    if len(reason) > REASON_MAX:",
+  "unit": "SET-TASK"
+}

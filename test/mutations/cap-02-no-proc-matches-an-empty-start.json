@@ -1,0 +1,13 @@
+{
+  "id": "cap-02-no-proc-matches-an-empty-start",
+  "unit": "CAP",
+  "kind": "removal",
+  "file": "cct/humanproof.py",
+  "old": "    if not start:  # no /proc",
+  "new": "    if False:  # no /proc",
+  "tests": [
+    "test/test_humanproof.py::test_hp_32_without_proc_no_proof_counts"
+  ],
+  "note": "Without /proc nothing says which process this is: refuse.",
+  "after": ": nothing says which process this is"
+}

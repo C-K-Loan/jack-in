@@ -1,0 +1,13 @@
+{
+  "id": "cap-05-a-second-broker-takes-a-cell-over",
+  "unit": "CAP",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    elif _taken(path):",
+  "new": "    elif False:",
+  "tests": [
+    "test/test_egressunit.py::test_egu_18_a_second_broker_never_takes_a_served_cell_over"
+  ],
+  "note": "The second broker decides by its caller's settings: set-net full without the human.",
+  "after": ""
+}

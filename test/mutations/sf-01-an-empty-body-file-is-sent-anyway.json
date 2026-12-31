@@ -1,0 +1,13 @@
+{
+  "id": "sf-01-an-empty-body-file-is-sent-anyway",
+  "unit": "SEND-FILE",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "    if not body.strip():\n        raise usage(\n            f\"cct send: --file: {path} is empty (or whitespace only). An empty body would \"\n            f\"type a bare Enter into the target's pane.\"\n        )",
+  "new": "    # guard removed: an empty body is accepted and typed as a bare Enter",
+  "tests": [
+    "test/test_sf.py::test_sf_03_an_empty_or_whitespace_body_is_refused"
+  ],
+  "note": "REMOVAL of the refusal half, which is the half this author has shipped untested three times (F5's bus row, --_no-attribution's host-hop guard, the send-path drain row). An empty or whitespace-only body types a BARE ENTER into someone else's pane, which cannot be recalled and which the sender will read as 'delivered'. `-s` alone would not catch the whitespace shape: non-empty-file and has-a-non-space-character are different predicates and only the second matters.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callsum-04-a-private-master-gets-a-summary",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/summary.py",
+  "old": " or privacy.is_private(cfg, name):\n",
+  "new": ":\n",
+  "tests": [
+    "test/test_calls_summary.py::test_private_unknown_and_unfit_get_one_answer"
+  ],
+  "note": "A private master's state would go to the app account.",
+  "after": "        raise CctError(NOBODY, EXIT_BLOCKED)"
+}

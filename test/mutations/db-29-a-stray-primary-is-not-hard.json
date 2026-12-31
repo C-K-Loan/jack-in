@@ -1,0 +1,13 @@
+{
+  "id": "db-29-a-stray-primary-is-not-hard",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if not is_primary(cfg) and os.path.isfile(primary_path(cfg)):\n        out[\"hard\"].append(",
+  "new": "    if False:\n        out[\"hard\"].append(",
+  "tests": [
+    "test/test_db.py::test_db_31_status_reports_role_seq_age_queue_and_hard_findings"
+  ],
+  "note": "Two primaries fork the truth: a primary.sqlite on a NON-primary host is a HARD status finding (rc 3), never a quiet line.",
+  "after": ""
+}

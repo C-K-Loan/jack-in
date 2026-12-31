@@ -1,0 +1,13 @@
+{
+  "id": "m18-13-the-wait-idle-opt-out-is-ignored",
+  "unit": "M18",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "engine_name in (\"claude\", \"codex\") and not cfg.send_wait_idle and not resumed",
+  "new": "engine_name in (\"claude\", \"codex\") and not resumed",
+  "tests": [
+    "test/test_snd.py::test_snd_03_busy_hard_timeout_fails_clean"
+  ],
+  "note": "CCT_SEND_WAIT_IDLE=1 must restore the wait: with the opt-out ignored the BUSY_FOREVER target is queued into instead of failing rc 3.",
+  "after": ""
+}

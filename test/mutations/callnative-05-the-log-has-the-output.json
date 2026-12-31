@@ -1,0 +1,13 @@
+{
+  "id": "callnative-05-the-log-has-the-output",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "result=result, **row)",
+  "new": "result=json.dumps(answer), **row)",
+  "tests": [
+    "test/test_calls_native.py::test_the_log_has_the_command_before_and_after_and_never_the_output"
+  ],
+  "note": "What a command printed lands in the call log.",
+  "after": ""
+}

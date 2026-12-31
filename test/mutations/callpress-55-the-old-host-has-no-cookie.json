@@ -1,0 +1,13 @@
+{
+  "id": "callpress-55-the-old-host-has-no-cookie",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "        return old if host != dash else new\n",
+  "new": "        return new\n",
+  "tests": [
+    "test/test_call_press.py::test_a_host_that_was_not_migrated_is_pressed_with_its_old_cookie"
+  ],
+  "note": "On a host that was not migrated every press would fail, the hang-up too.",
+  "after": "    return new if os.path.exists(new) else old"
+}

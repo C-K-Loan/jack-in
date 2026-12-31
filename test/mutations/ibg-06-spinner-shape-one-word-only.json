@@ -1,0 +1,13 @@
+{
+  "id": "ibg-06-spinner-shape-one-word-only",
+  "kind": "widening",
+  "file": "cct/engines.py",
+  "old": "_SPINNER_ROW = re.compile(r\"^\\s*[^\\w\\s❯●⎿]\\s*\\w[\\w' -]*…\")  # noqa: RUF001 the prompt glyph, excluded on purpose",
+  "new": "_SPINNER_ROW = re.compile(r\"^\\s*[^\\w\\s❯●⎿]\\s*\\w[\\w'-]*…\")  # noqa: RUF001 the prompt glyph, excluded on purpose",
+  "tests": [
+    "test/test_ibg.py::test_ibg_06_the_live_ellipsis_corpus_classifies_exactly_four_rows_as_spinners"
+  ],
+  "note": "The FIRST version of this rule, restored: one word before the ellipsis. The only change is dropping the space from the character class, and it is not cosmetic - it misses '· Compacting conversation… (1m 8s · ↓ 2.9k tokens)', which was live on fable-review-clone while this unit was being written. A mid-compaction pane then reads idle_bg and send types into it: the double-queue hazard test_dlg_09 exists for. This arm is the reason the corpus is stored as data rather than described in a docstring.",
+  "unit": "IDLE-BG",
+  "after": ""
+}

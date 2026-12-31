@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-33-a-result-may-be-missing",
+  "unit": "CALLSMOKE",
+  "kind": "removal",
+  "file": "plugins/calls/smoke.py",
+  "old": "        if lost := self.lost():",
+  "new": "        if lost := None:",
+  "tests": [
+    "test/test_calls_smoke.py::test_one_missing_result_fails"
+  ],
+  "note": "A result may be missing.",
+  "after": ""
+}

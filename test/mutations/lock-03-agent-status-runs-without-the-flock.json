@@ -1,0 +1,13 @@
+{
+  "id": "lock-03-agent-status-runs-without-the-flock",
+  "kind": "removal",
+  "file": "cct/status.py",
+  "old": "        with lock:\n            prev = record(cfg, name, identifier)\n            prev_state = str(prev.get(\"state\") or \"\")\n            rec = _compose(\n                prev,",
+  "new": "        if True:\n            prev = record(cfg, name, identifier)\n            prev_state = str(prev.get(\"state\") or \"\")\n            rec = _compose(\n                prev,",
+  "tests": [
+    "test/test_stk.py::test_stk_16_both_verbs_read_and_write_inside_one_exclusive_lock"
+  ],
+  "note": "THE OTHER VERB. The reviewer's two survivors both mutated set_task, so agent-status's half of the same invariant would have stayed unpinned even after the fix - and agent-status is the one EVERY agent calls at the end of EVERY turn under the fleet convention, so it is the likelier writer in a race. STK-16 loops over both verbs; this arm is what proves that loop bites on the second one.",
+  "unit": "LOCK-PIN",
+  "after": ""
+}

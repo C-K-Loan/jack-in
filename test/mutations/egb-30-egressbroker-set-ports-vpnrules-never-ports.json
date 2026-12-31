@@ -1,0 +1,13 @@
+{
+  "id": "egb-30-egressbroker-set-ports-vpnrules-never-ports",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    if set(ports) & vpnrules.NEVER_PORTS",
+  "new": "    if (set(ports) & vpnrules.NEVER_PORTS) and False",
+  "tests": [
+    "test/test_vpnrules.py::test_vpn_10_bad_ports_and_options_are_refused[args0-can never be added]"
+  ],
+  "note": "REMOVAL: the guard `set(ports) & vpnrules.NEVER_PORTS` never fires, so `raise usage(\"cct org set-net: ports 25, 465 and 587 (mail) can never be added\")` is skipped.",
+  "after": ":"
+}

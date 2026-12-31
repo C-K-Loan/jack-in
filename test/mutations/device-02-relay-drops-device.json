@@ -1,0 +1,13 @@
+{
+  "id": "device-02-relay-drops-device",
+  "unit": "DEVICE",
+  "kind": "removal",
+  "file": "cct/remote.py",
+  "old": "        env[DEVICE_ENV] = device",
+  "new": "        pass",
+  "tests": [
+    "test/test_dash_device.py::test_device_02_relay_keeps_real_origin_and_carries_device_separately"
+  ],
+  "note": "The SSH relay carries a display device independently of the sender.",
+  "after": ""
+}

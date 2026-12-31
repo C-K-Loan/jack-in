@@ -1,0 +1,14 @@
+{
+  "id": "chain-15-roll-leaves-no-lineage",
+  "kind": "removal",
+  "file": "cct/resolve.py",
+  "old": "        hist = transcripts.merge_history(\n            m.get(\"history\"), transcripts.chain_hops(world.cfg, stored)\n        )\n        mapping_mod.set_fields(world.cfg, name, uuid=res.uuid, history=hist, journal_op=\"repoint\")",
+  "new": "        mapping_mod.set_fields(world.cfg, name, uuid=res.uuid, journal_op=\"repoint\")",
+  "tests": [
+    "test/test_chain.py::test_chain_26_a_followed_hop_is_recorded_oldest_first",
+    "test/test_chain.py::test_chain_31_ls_json_carries_the_lineage_additively"
+  ],
+  "note": "THE STATE BEFORE USER ASKED. The repoint still lands on the right file, so every resume test stays green - and the file the context came from becomes unfindable from cct, which is the thing he asked to be able to see. RE-ANCHORED 2026-10-04 by the formatting pass: ruff collapsed the set_fields call from three lines to one, so the stored multi-line anchor matched ZERO times. Caught by the post-edit anchor audit, which is now the standing step after ANY source change - a reformat is a source change even though no behaviour moved.",
+  "unit": "FORK-COMPACT-ROLLOVER",
+  "after": ""
+}

@@ -1,0 +1,14 @@
+{
+  "id": "term-01-terminator-dropped",
+  "unit": "SND-TERM",
+  "kind": "removal",
+  "file": "cct/tmuxctl.py",
+  "old": "        return self.run(\"send-keys\", \"-t\", pane_target(name), \"-l\", \"--\", text).returncode == 0",
+  "new": "        return self.run(\"send-keys\", \"-t\", pane_target(name), \"-l\", text).returncode == 0",
+  "tests": [
+    "test/test_term.py::test_term_01_a_dash_leading_payload_is_typed",
+    "test/test_term.py::test_term_03_a_dash_leading_brief_is_delivered"
+  ],
+  "note": "THE BUG AS SHIPPED: without the '--' terminator tmux parses a dash-leading payload as OPTIONS, exits 1 and types NOTHING. The brief is the one production payload an operator can start with a dash.",
+  "after": ""
+}

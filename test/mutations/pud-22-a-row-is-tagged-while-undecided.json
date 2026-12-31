@@ -1,0 +1,13 @@
+{
+  "id": "pud-22-a-row-is-tagged-while-undecided",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/transcriptbackfill.py",
+  "old": "        if privacy.undecided(self.cfg):  # a tag says for good that no private text is in there\n",
+  "new": "        if False:\n",
+  "tests": [
+    "test/test_transcriptbackfill.py::test_no_row_gets_a_tag_while_the_list_of_private_fleets_is_lost"
+  ],
+  "note": "A tag is for good, and nobody could say which fleets are private.",
+  "after": "            raise failed("
+}

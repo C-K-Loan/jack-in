@@ -1,0 +1,13 @@
+{
+  "id": "dbop-07-reconcile-primary-trusts-preview",
+  "unit": "DBOP",
+  "kind": "removal",
+  "file": "cct/dbsmall.py",
+  "old": "    if conflicts:\n        raise usage(f\"cct db reconcile: {conflicts[0][0]} differs; DB kept\")",
+  "new": "    if False:\n        raise usage(f\"cct db reconcile: {conflicts[0][0]} differs; DB kept\")",
+  "tests": [
+    "test/test_dbops.py::test_dbop_07_reconcile_is_idempotent_and_refuses_primary_conflicts"
+  ],
+  "note": "A stale or bypassed preview cannot replace a differing task or setting at the primary.",
+  "after": ""
+}

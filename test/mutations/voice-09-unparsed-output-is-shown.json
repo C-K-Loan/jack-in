@@ -1,0 +1,13 @@
+{
+  "id": "voice-09-unparsed-output-is-shown",
+  "unit": "VOICE",
+  "kind": "removal",
+  "file": "cct/mcp.py",
+  "old": "        data[\"stdout\"] = \"\"  # output",
+  "new": "        pass  # output",
+  "tests": [
+    "test/test_voice.py::test_voice_15_output_that_cannot_be_judged_is_not_shown"
+  ],
+  "note": "Text that is not the expected JSON cannot be filtered by row.",
+  "after": " that is not the expected JSON cannot be judged: not shown"
+}

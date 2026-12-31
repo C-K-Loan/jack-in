@@ -1,0 +1,13 @@
+{
+  "id": "callears-01-the-sound-waits-for-the-dash",
+  "unit": "CALLEARS",
+  "kind": "widening",
+  "file": "plugins/calls/ears.py",
+  "old": "self.waiting.put_nowait(line)",
+  "new": "self.waiting.put(line, timeout=5)",
+  "tests": [
+    "test/test_calls_ears.py::test_a_dash_that_does_not_read_never_holds_up_the_sound"
+  ],
+  "note": "The media loop waits for a dash that does not read.",
+  "after": ""
+}

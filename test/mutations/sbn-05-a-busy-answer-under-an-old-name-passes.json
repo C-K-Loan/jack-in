@@ -1,0 +1,13 @@
+{
+  "id": "sbn-05-a-busy-answer-under-an-old-name-passes",
+  "unit": "SBN",
+  "kind": "removal",
+  "file": "plugins/sbie/boxproxy.py",
+  "old": "sbienames.is_busy(rep.get(\"error\"))",
+  "new": "rep.get(\"error\") == \"user_busy\"",
+  "tests": [
+    "test/test_sbie_names.py::test_the_proxy_sends_its_own_code_for_any_busy_answer"
+  ],
+  "note": "A boxd of another version would no longer stop the cell.",
+  "after": ":"
+}

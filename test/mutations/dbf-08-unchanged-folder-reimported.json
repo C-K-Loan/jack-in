@@ -1,0 +1,13 @@
+{
+  "id": "dbf-08-unchanged-folder-reimported",
+  "unit": "DBF",
+  "kind": "widening",
+  "file": "cct/db.py",
+  "old": "            if current.get(org.casefold()) != folder:\n",
+  "new": "            if True:\n",
+  "tests": [
+    "test/test_db_folder.py::test_dbf_03_folder_fixture_round_trips_exactly_except_overlay_moves"
+  ],
+  "note": "Unchanged folder metadata must not emit new set-folder operations on re-import.",
+  "after": "                self.op(\"set-folder\", org=org, folder=folder)"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "hist-03-an-archived-record-is-unknown-to-the-check-in",
+  "kind": "removal",
+  "file": "cct/sendledger.py",
+  "old": "    if msg_id in _child or _on_disk(cfg, msg_id):\n",
+  "new": "    if msg_id in _child or os.path.exists(path(cfg, msg_id)):\n",
+  "tests": [
+    "test/test_bus_segments.py::test_seg_24_an_archived_record_that_is_done_is_not_opened_again"
+  ],
+  "note": "A done record would be opened again and its final rc hidden.",
+  "unit": "BUS-HISTORY",
+  "after": "        opened = _take(cfg, msg_id, fields, reopen=True)"
+}

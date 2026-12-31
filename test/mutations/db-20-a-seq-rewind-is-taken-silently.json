@@ -1,0 +1,13 @@
+{
+  "id": "db-20-a-seq-rewind-is-taken-silently",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if new_seq < have_seq and not accept_rewind:",
+  "new": "    if False:",
+  "tests": [
+    "test/test_db.py::test_db_13_a_seq_that_goes_backwards_is_refused_unless_accepted"
+  ],
+  "note": "DESIGN-DB \u00a74.1 step 3: a primary offering a LOWER seq than the replica holds was restored from an older copy or is the wrong host; refused unless --accept-rewind.",
+  "after": ""
+}

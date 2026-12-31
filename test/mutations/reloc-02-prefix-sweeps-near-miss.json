@@ -1,0 +1,13 @@
+{
+  "id": "reloc-02-prefix-sweeps-near-miss",
+  "unit": "RELOC",
+  "kind": "widening",
+  "file": "cct/relocate.py",
+  "old": "return cwd == old or cwd.startswith(old + os.sep)",
+  "new": "return cwd.startswith(old)",
+  "tests": [
+    "test/test_relocate.py::test_reloc_01_exact_prefix_near_miss_dual_store_and_idempotency"
+  ],
+  "note": "A raw prefix must never sweep cct-clean-usagemeter while relocating cct-clean.",
+  "after": ""
+}

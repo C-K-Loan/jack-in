@@ -1,0 +1,13 @@
+{
+  "id": "ckg-07-a-cd-never-fails",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "                if not os.path.isdir(path):",
+  "new": "                if False:",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "THE INCIDENT: worktree add fails, cd fails, and the merge after it runs in the checkout"
+}

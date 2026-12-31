@@ -1,0 +1,13 @@
+{
+ "id": "cwm-17-the-plan-ships-a-command-without-the-caveat-that-blocks-it",
+ "unit": "CWM",
+ "kind": "removal",
+ "file": "cct/cwdmig.py",
+ "old": "            if c.skip:\n                lines.append(f\"\\t# NOT RUNNABLE AS IT STANDS: {c.skip}\")\n            lines.append(f\"\\t# fix with: {cmd}\")",
+ "new": "            lines.append(f\"\\t# fix with: {cmd}\")",
+ "tests": [
+  "test/test_cwm.py::test_cwm_21_a_compat_symlink_row_is_handed_to_relocate_not_rewritten"
+ ],
+ "note": "KIND=removal: the plan file is the artifact that travels to USER, and without the skip it ships `cct relocate <old> <new>` for a directory whose target does not exist (which relocate refuses on sight) and `cct repoint ... --apply`, a WRITE, for an evidence row whose caveat is what makes it evidence (reviewer C3).",
+ "after": ""
+}

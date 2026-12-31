@@ -1,0 +1,3 @@
+cct db status [--json] | pull | drain [<store>] [--guarded] | init | import <store> [--apply] | ...
+  the central DB (#122): replica status / pull / queue drain; primary-only init + apply
+[exit 0]

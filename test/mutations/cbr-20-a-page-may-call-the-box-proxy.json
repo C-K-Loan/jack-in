@@ -1,0 +1,13 @@
+{
+  "id": "cbr-20-a-page-may-call-the-box-proxy",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "plugins/sbie/boxproxy.py",
+  "old": "        if self.headers.get(\"Origin\") is not None:\n",
+  "new": "        if False:\n",
+  "tests": [
+    "test/test_boxproxy.py::test_box_11b_a_web_page_may_not_call_the_box_proxy"
+  ],
+  "note": "A page could drive the box.",
+  "after": "            return 403, \"not_allowed\", \"a web page may not call the box proxy\""
+}

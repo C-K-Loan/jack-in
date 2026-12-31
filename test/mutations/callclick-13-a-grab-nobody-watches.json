@@ -1,0 +1,13 @@
+{
+  "id": "callclick-13-a-grab-nobody-watches",
+  "unit": "CALLCLICK",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into-press",
+  "old": "        raise Stop(\"the process that watches the grab does not answer\")\n",
+  "new": "",
+  "after": "",
+  "tests": [
+    "test/test_call_into_press.py::test_no_look_without_the_watching_process"
+  ],
+  "note": "nobody ends a frozen grab."
+}

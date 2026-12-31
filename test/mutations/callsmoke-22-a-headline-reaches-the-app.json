@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-22-a-headline-reaches-the-app",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "SMOKE_KEYS = {\"fleet\": str,",
+  "new": "SMOKE_KEYS = {\"fleet\": str, \"headline\": str,",
+  "tests": [
+    "test/test_calls_toolsock.py::test_no_text_of_an_agent_reaches_a_test_call"
+  ],
+  "note": "A headline reaches the app.",
+  "after": " \"open_questions\": int, \"blocked\": int}"
+}

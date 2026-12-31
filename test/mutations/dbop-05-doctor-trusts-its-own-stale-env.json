@@ -1,0 +1,13 @@
+{
+  "id": "dbop-05-doctor-trusts-its-own-stale-env",
+  "unit": "DBOP",
+  "kind": "removal",
+  "file": "cct/dbenv.py",
+  "old": "    profile = _load_profile(profile_path)",
+  "new": "    profile = dict(cfg.env)",
+  "tests": [
+    "test/test_dbops.py::test_dbop_04_doctor_reports_engine_overrides_against_host_profile"
+  ],
+  "note": "The diagnostic baseline is the host profile rather than its own inherited overrides.",
+  "after": ""
+}

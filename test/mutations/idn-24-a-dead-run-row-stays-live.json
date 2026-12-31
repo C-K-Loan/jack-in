@@ -1,0 +1,13 @@
+{
+  "id": "idn-24-a-dead-run-row-stays-live",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/runs.py",
+  "old": "        if not rec.get(\"ended_at\") and not _pid_alive(\n            rec.get(\"pid\"), rec.get(\"pid_start\"), rec.get(\"pid_ticks\")\n        ):\n",
+  "new": "        if not rec.get(\"ended_at\") and False:  # mutant: a dead pid stays live\n",
+  "tests": [
+    "test/test_idn.py::test_idn_train72_a_run_row_with_a_dead_pid_is_ended_and_grants_nothing"
+  ],
+  "note": "A crashed cct run never wrote ended_at; without the liveness check its row vouches for an origin forever.",
+  "after": "            rec = _reconcile_open(cfg, os.path.join(cfg.run_dir, f), rec)"
+}

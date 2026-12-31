@@ -1,0 +1,13 @@
+{
+  "id": "calltool-15-calls-off-spares-the-tools",
+  "unit": "CALLTOOL",
+  "kind": "removal",
+  "file": "plugins/calls/dash.py",
+  "old": "self.read.is_set() or _off()",
+  "new": "self.read.is_set()",
+  "tests": [
+    "test/test_calls_toolsock.py::test_calls_off_stops_the_tools_at_once"
+  ],
+  "note": "After `cct calls off` tools run until the app's end button is pressed.",
+  "after": ""
+}

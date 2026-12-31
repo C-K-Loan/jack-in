@@ -1,0 +1,14 @@
+{
+  "id": "idn-44-the-privacy-filter-takes-the-humans-name-from-the-caller",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/display.py",
+  "old": "    want = _own(\"CCT_HUMAN\")\n",
+  "new": "    want = (cfg.env.get(\"CCT_HUMAN\") or \"\").strip()\n",
+  "tests": [
+    "test/test_privacy_readers.py::test_a_private_agents_name_as_the_human_in_the_environment_shows_nothing",
+    "test/test_idn.py::test_idn_40_the_environment_does_not_choose_the_human"
+  ],
+  "note": "CCT_HUMAN=<private agent> made its rows the human's: shown to an outside agent.",
+  "after": "    # an old label is reserved for longer than any session here lives"
+}

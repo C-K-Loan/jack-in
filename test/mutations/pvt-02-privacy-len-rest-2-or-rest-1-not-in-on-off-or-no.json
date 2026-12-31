@@ -1,0 +1,13 @@
+{
+  "id": "pvt-02-privacy-len-rest-2-or-rest-1-not-in-on-off-or-no",
+  "unit": "PVT",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "    if len(rest) != 2 or rest[1] not in (\"on\", \"off\") or not fleet",
+  "new": "    if (len(rest) != 2 or rest[1] not in (\"on\", \"off\") or not fleet) and False",
+  "tests": [
+    "test/test_privacy.py::test_pv_03_bad_input_and_the_dash_mirror"
+  ],
+  "note": "REMOVAL: the guard `len(rest) != 2 or rest[1] not in (\"on\", \"off\") or not fleet` never fires, so `raise usage(\"cct org set-private: <org> --fleet <fleet> on|off\")` is skipped.",
+  "after": ":"
+}

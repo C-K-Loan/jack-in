@@ -1,0 +1,13 @@
+{
+  "id": "mdl-06-agent-runtime-marker-is-ignored",
+  "unit": "MDL",
+  "kind": "removal",
+  "file": "cct/modelswitch.py",
+  "old": "    if agent_runtime_env(cfg.env):",
+  "new": "    if False:",
+  "tests": [
+    "test/test_mdl.py::test_mdl_05_an_agent_cannot_claim_to_be_the_human"
+  ],
+  "note": "An agent-runtime marker in the environment refuses the switch.",
+  "after": ""
+}

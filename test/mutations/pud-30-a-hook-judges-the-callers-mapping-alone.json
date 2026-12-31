@@ -1,0 +1,14 @@
+{
+  "id": "pud-30-a-hook-judges-the-callers-mapping-alone",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/userhooks.py",
+  "old": "            secret = held if everyone else held & (private | {privacy.UNPLACED})\n",
+  "new": "            secret = {fleet} & private\n",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_51_a_hook_opt_in_covers_every_private_fleet_of_the_agent",
+    "test/test_privacy_sources.py::test_ps_52_while_the_list_is_lost_only_a_named_fleet_gets_a_hook"
+  ],
+  "note": "An opt-in for one fleet would open another; a lost list would open all.",
+  "after": "            if m is None or secret - opted:"
+}

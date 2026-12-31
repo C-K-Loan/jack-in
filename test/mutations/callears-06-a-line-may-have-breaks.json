@@ -1,0 +1,13 @@
+{
+  "id": "callears-06-a-line-may-have-breaks",
+  "unit": "CALLEARS",
+  "kind": "widening",
+  "file": "plugins/calls/ears.py",
+  "old": "\" \".join(str(res.get(\"text\") or \"\").split())[:TEXT_MAX]",
+  "new": "str(res.get(\"text\") or \"\")",
+  "tests": [
+    "test/test_calls_ears.py::test_a_line_of_the_service_is_one_short_line"
+  ],
+  "note": "A heard line can look like a said line.",
+  "after": "  # one line, one speaker"
+}

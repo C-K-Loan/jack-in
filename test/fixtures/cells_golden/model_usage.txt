@@ -1,0 +1,27 @@
+{
+ "limit": 10,
+ "limit_remaining": 8.5,
+ "usage": 1.5
+}
+
+error 1: cct sandbox-model: OpenRouter did not answer (JSONDecodeError)
+error 1: cct sandbox-model: secret openrouter_key: CCT_SECRET_CMD gave no value for it
+[
+ [
+  "GET",
+  "https://openrouter.ai/api/v1/key",
+  {
+   "Authorization": "Bearer invented-value-of openrouter_key"
+  },
+  20
+ ],
+ [
+  "GET",
+  "https://openrouter.ai/api/v1/key",
+  {
+   "Authorization": "Bearer invented-value-of openrouter_key"
+  },
+  20
+ ]
+]
+

@@ -1,0 +1,13 @@
+{
+  "id": "mlq-08-broadcast-wake-reads-per-name",
+  "unit": "PERF",
+  "kind": "widening",
+  "file": "cct/broadcast.py",
+  "old": "        targets += [\n            n\n            for n in dormant\n            if (listing.get(n) or {}).get(\"uuid\") or headless.is_headless(listing.get(n))\n        ]",
+  "new": "        targets += [\n            n\n            for n in dormant\n            if (\n                mapping_mod.load_listing(cfg, n) or {}\n            ).get(\"uuid\")\n            or headless.is_headless(mapping_mod.load_listing(cfg, n))\n        ]",
+  "tests": [
+    "test/test_mlq.py::test_mlq_06_broadcast_wake_filters_dormant_by_uuid_from_one_read"
+  ],
+  "note": "One SQLite open per name again. RE-ANCHORED 2026-12-21 (CALLS r1 finding 4): the wake filter also includes kind=call members now (they need no uuid to revive - send() stores), so the widened mutant must re-read per name on BOTH sides of the or.",
+  "after": ""
+}

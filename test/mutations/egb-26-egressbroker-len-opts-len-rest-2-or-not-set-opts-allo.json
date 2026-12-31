@@ -1,0 +1,13 @@
+{
+  "id": "egb-26-egressbroker-len-opts-len-rest-2-or-not-set-opts-allo",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    if (\n        len(opts) != len(rest[2:])\n        or not set(opts) <= {\"allow\", \"ports\"}\n        or any(\"=\" not in o for o in rest[2:])",
+  "new": "    if (\n        (len(opts) != len(rest[2:])\n        or not set(opts) <= {\"allow\", \"ports\"}\n        or any(\"=\" not in o for o in rest[2:])) and False",
+  "tests": [
+    "test/test_vpnrules.py::test_vpn_10_bad_ports_and_options_are_refused[args7-each once]"
+  ],
+  "note": "REMOVAL: the guard `len(opts) != len(rest[2:]) or not set(opts) <= {\"allow\", \"ports\"} or any(\"=\" not in o for o in rest[2:])` never fires, so `raise usage( \"cct org set-net: the only options are allow=host:port,host:port and ports=80,443\" \" (web-vpn), each once\" ` is skipped.",
+  "after": ""
+}

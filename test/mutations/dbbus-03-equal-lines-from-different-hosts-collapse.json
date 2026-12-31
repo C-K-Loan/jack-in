@@ -1,0 +1,13 @@
+{
+  "id": "dbbus-03-equal-lines-from-different-hosts-collapse",
+  "unit": "DBBUS",
+  "kind": "widening",
+  "file": "cct/dbbus.py",
+  "old": "json.dumps([host, source, offset, digest])",
+  "new": "json.dumps([\"local\", source, offset, digest])",
+  "tests": [
+    "test/test_dbbus.py::test_dbbus_03_live_append_backfill_and_replay_are_one_event_each"
+  ],
+  "note": "Every writer host owns a separate source stream.",
+  "after": ").hex"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "attr-03-no-server-not-recognised",
+  "unit": "SND-ATTR-FALLBACK",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        return {}, {}, SELF_BARE if no_server else SELF_UNKNOWN",
+  "new": "        return {}, {}, SELF_UNKNOWN",
+  "tests": [
+    "test/test_attr.py::test_attr_03_no_server_is_bare_but_a_sick_tmux_is_unknown"
+  ],
+  "note": "The other side of the same line: a host with no tmux server at all can never be recognised as a bare CLI, so the legitimate human path dies and every hand-typed send reads unknown-agent.",
+  "after": ""
+}

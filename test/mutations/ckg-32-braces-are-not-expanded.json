@@ -1,0 +1,13 @@
+{
+  "id": "ckg-32-braces-are-not-expanded",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "    while m := next(filter(None, map(_BRACES.search, out)), None):",
+  "new": "    while m := None:",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "git -C parent/{a,live} merge"
+}

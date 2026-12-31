@@ -1,0 +1,13 @@
+{
+  "id": "pds-16-every-send-pays-the-chip-settle",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/ptyhost.py",
+  "old": "            if not inj.multi or now - inj.written_at >= ENTER_SETTLE:\n",
+  "new": "            if now - inj.written_at >= ENTER_SETTLE:  # mutant: settle for every send\n",
+  "tests": [
+    "test/test_pds.py::test_pds_33_a_single_line_gets_its_enter_at_once_and_a_paste_chip_gets_the_settle"
+  ],
+  "note": "cct-30: +0.5 s on every healthy single-line send (M12: 0.727 s vs 0.220 s).",
+  "after": "                inj.enter_sent = True"
+}

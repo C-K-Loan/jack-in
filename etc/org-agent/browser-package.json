@@ -1,0 +1,9 @@
+{
+  "name": "cct-cell-browser",
+  "version": "1.0.0",
+  "private": true,
+  "description": "What `browser=headless` adds to the cell image; installed with npm ci --ignore-scripts",
+  "dependencies": {
+    "@playwright/mcp": "0.0.87"
+  }
+}

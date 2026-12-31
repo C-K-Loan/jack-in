@@ -1,0 +1,13 @@
+{
+  "id": "nar-04-a-line-that-is-no-row-vanishes",
+  "unit": "NAR",
+  "kind": "widening",
+  "file": "cct/netoutbox.py",
+  "old": "        else:\n            gone.append(raw)\n",
+  "new": "        elif row is not None:\n            gone.append(raw)\n",
+  "tests": [
+    "test/test_netoutbox_archive.py::test_noa_05_a_line_that_is_no_row_is_archived_too"
+  ],
+  "note": "A torn line can hold a message.",
+  "after": "    return kept, gone"
+}

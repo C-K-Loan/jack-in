@@ -1,0 +1,13 @@
+{
+  "id": "clr-07-cellreport-self-path-report",
+  "unit": "CLR",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "        if self.path != \"/report\"",
+  "new": "        if (self.path != \"/report\") and False",
+  "tests": [
+    "test/test_cellreport.py::test_cr_05_wrong_method_path_and_length_are_refused"
+  ],
+  "note": "REMOVAL: the guard `self.path != \"/report\"` never fires, so `return self._refuse(404, f\"path {self.path[:40]!r} not found\")` is skipped.",
+  "after": ":"
+}

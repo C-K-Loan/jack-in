@@ -1,0 +1,13 @@
+{
+  "id": "cbr-33-the-desktop-has-a-port",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "etc/org-agent/cct-browser.js",
+  "old": "    \"-rfbport=-1\", ",
+  "new": "    ",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_32_the_desktop_starts_once_and_has_no_port"
+  ],
+  "note": "No TCP port in the cell.",
+  "after": "`-rfbunixpath=${RFB}`, \"-rfbunixmode=0600\", \"-SecurityTypes=None\","
+}

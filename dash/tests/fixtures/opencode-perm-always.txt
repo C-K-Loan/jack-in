@@ -1,0 +1,41 @@
+# REAL capture: opencode 1.19.6, tmux 120x40, installed binary vs the loopback fake model (test/oc_live_harness.py), 2026-12-16. Paths are fake.
+
+  ┃
+  ┃  BASH
+  ┃
+
+     $ touch fake-probe.txt
+
+     ▣  Build · fake-m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  ┃
+  ┃  △ Always allow
+  ┃
+  ┃  This will allow the following patterns until OpenCode is restarted
+  ┃
+  ┃  - touch *
+  ┃
+  ┃
+  ┃   Confirm   Cancel                                                                      ⇆ select  enter confirm
+  ┃
+

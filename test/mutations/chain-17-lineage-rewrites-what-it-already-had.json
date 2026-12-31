@@ -1,0 +1,13 @@
+{
+  "id": "chain-17-lineage-rewrites-what-it-already-had",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "    out: list[dict[str, Any]] = (\n        [h for h in existing if isinstance(h, dict)] if isinstance(existing, list) else []\n    )",
+  "new": "    out: list[dict[str, Any]] = []",
+  "tests": [
+    "test/test_chain.py::test_chain_28_an_existing_entry_is_never_rewritten"
+  ],
+  "note": "Append-only is the whole value of a log. A stored entry was written while that file was settled; a later walk can see it pruned or archived, so rebuilding from the current walk replaces good records with degraded ones and silently loses history.",
+  "unit": "FORK-COMPACT-ROLLOVER",
+  "after": ""
+}

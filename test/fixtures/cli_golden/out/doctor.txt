@@ -1,0 +1,14 @@
+cct doctor (read-only):
+  ok   python      {VER} (need >= 3.10)
+  ok   tmux        {VER} (need >= 3.2)
+  ok   engine      {ENGINES}
+  {LOGINS}
+  note kill guard  only claude agents have the Bash kill guard; codex, opencode and every other engine run without it
+  ok   state dir   {SANDBOX}/cct
+  note profile     {SANDBOX}/no-such-profile (none yet: `cct init`)
+  ok   agent root  {ROOT}
+  ok   session dir {SANDBOX}/cct/sessions
+  {HP} human proof {HUMAN_PROOF}
+  ok   permissions agents ask before acting; `--yolo` or `cct yolo forever` turns prompts OFF
+  note history     {SANDBOX}/claude/settings.json has no cleanupPeriodDays: the engine may delete old transcripts. Fix: run `cct account keep-history`
+[exit 0]

@@ -1,0 +1,13 @@
+{
+  "id": "egb-22-egressbroker-effective-cfg-org-fleet-mode-web-vpn",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    if effective(cfg, org, fleet)[\"mode\"] == \"web-vpn\"",
+  "new": "    if (effective(cfg, org, fleet)[\"mode\"] == \"web-vpn\") and False",
+  "tests": [
+    "test/test_vpnupstream.py::test_vup_18_unit_is_af_unix_only_for_web_vpn_and_ensure_never_detaches"
+  ],
+  "note": "REMOVAL: the guard `effective(cfg, org, fleet)[\"mode\"] == \"web-vpn\"` never fires, so `raise CctError( f\"cct: cell {org}{f'/{fleet}' if fleet else ''} is web-vpn: its broker needs the\" f\" AF_UNIX unit (`{egr` is skipped.",
+  "after": ":  # never a detached broker for web-vpn"
+}

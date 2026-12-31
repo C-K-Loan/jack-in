@@ -1,0 +1,13 @@
+{
+  "id": "callinto-10-a-killed-helper-is-an-end",
+  "unit": "CALLINTO",
+  "file": "plugins/calls/dash.py",
+  "after": " (not self.said_no or (self.proc.returncode or 0) < 0)",
+  "kind": "widening",
+  "old": "        unknown = self.into and \"end\" not in self.last and",
+  "new": "        unknown = False and",
+  "tests": [
+    "test/test_calls_into.py::test_only_the_far_service_can_say_the_end"
+  ],
+  "note": "the button may have been pressed there."
+}

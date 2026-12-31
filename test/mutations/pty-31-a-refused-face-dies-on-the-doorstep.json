@@ -1,0 +1,14 @@
+{
+  "id": "pty-31-a-refused-face-dies-on-the-doorstep",
+  "unit": "PTY",
+  "kind": "removal",
+  "file": "cct/ptyhost.py",
+  "old": "        if reply.get(\"reason\") in (\"superseded\", \"gone\"):\n",
+  "new": "        if False:  # mutant: PR-1's behaviour \u2014 superseded is fatal\n",
+  "tests": [
+    "test/test_pty.py::test_pty_31_a_face_of_a_newer_launch_waits_for_the_old_pair_then_starts_fresh",
+    "test/test_pty.py::test_pty_06_face_attach_handshake_refusals_and_replay"
+  ],
+  "note": "PR-1 raised on every refusal, so a `switch` of a pty session would have left a dead pane with an error on it. PTY-31's new face must come up live; PTY-06 pins the `gone` (hung-up holder) half of the same condition on a fake.",
+  "after": "            # This face carries a NEWER launch token than the holder it found (the pane was"
+}

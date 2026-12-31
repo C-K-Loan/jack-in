@@ -1,0 +1,13 @@
+{
+  "id": "mlq-03-workerid-reads-per-name",
+  "unit": "PERF",
+  "kind": "widening",
+  "file": "cct/workerid.py",
+  "old": "        m = listing.get(name) or {}\n        if _attests",
+  "new": "        m = mapping.load_listing(cfg, name) or {}\n        if _attests",
+  "tests": [
+    "test/test_mlq.py::test_mlq_03_workerid_engine_ancestor_reads_the_listing_once"
+  ],
+  "note": "One SQLite open per name again.",
+  "after": "(cfg, world, name, m, chain):"
+}

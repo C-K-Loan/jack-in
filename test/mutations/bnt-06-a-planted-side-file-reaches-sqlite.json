@@ -1,0 +1,13 @@
+{
+  "id": "bnt-06-a-planted-side-file-reaches-sqlite",
+  "unit": "BNT",
+  "kind": "removal",
+  "file": "cct/beneath.py",
+  "old": "    for suffix in _SQLITE_FILES[1:]:",
+  "new": "    for suffix in ():",
+  "tests": [
+    "test/test_beneath.py::test_bnt_12_a_planted_side_file_is_refused_before_sqlite_opens_it"
+  ],
+  "note": "a fifo planted as opencode.db-journal blocks sqlite's open for ever: one boxed agent stops every backup on the host",
+  "after": ""
+}

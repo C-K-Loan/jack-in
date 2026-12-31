@@ -1,0 +1,13 @@
+{
+  "id": "nar-10-no-live-file-means-no-archive-either",
+  "unit": "NAR",
+  "kind": "widening",
+  "file": "cct/netoutbox.py",
+  "old": "    if fd is None:\n        return _archived_rc(cfg, sid)\n",
+  "new": "    if fd is None:\n        return None\n",
+  "tests": [
+    "test/test_netoutbox_archive.py::test_noa_11_the_archive_search_wants_the_whole_row"
+  ],
+  "note": "A lost live file must not forget the ids that left it before.",
+  "after": "    try:"
+}

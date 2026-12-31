@@ -1,0 +1,13 @@
+{
+  "id": "tru-06-the-engines-bytes-are-not-reproduced",
+  "unit": "TRU",
+  "kind": "widening",
+  "file": "cct/trust.py",
+  "old": "    return json.dumps(obj, indent=2, ensure_ascii=False)",
+  "new": "    return json.dumps(obj)",
+  "after": "",
+  "tests": [
+    "test/test_tru.py::test_tru_07_everything_outside_the_one_key_survives_byte_for_byte"
+  ],
+  "note": "KIND=widening: the whole file is reserialised in cct's own shape instead of the engine's, so every byte outside the one key we touch changes -- measured -38777 bytes on the live config, with 49 non-ascii characters \\u-escaped. Semantics survive, which is exactly why this needs an arm rather than a reader: nothing breaks visibly, the brief's byte-for-byte requirement is silently abandoned, and the row no longer looks like one the engine wrote."
+}

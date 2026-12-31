@@ -1,0 +1,13 @@
+{
+  "id": "callmem-10-unlimited-notes-for-one-call",
+  "unit": "CALLMEM",
+  "kind": "removal",
+  "file": "plugins/calls/memory.py",
+  "old": "        if sum(n[\"call\"] == call for n in notes) >= NOTES_PER_CALL:",
+  "new": "        if False:",
+  "tests": [
+    "test/test_calls_memory.py::test_three_notes_a_call_and_no_more"
+  ],
+  "note": "At most NOTES_PER_CALL notes for one call.",
+  "after": ""
+}

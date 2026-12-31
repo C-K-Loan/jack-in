@@ -1,0 +1,72 @@
+# SYNTHETIC: made-up text. Replaces a real capture; only the geometry and the escape codes follow it.
+# claude, 162 columns, state: idle, 8 typed characters in the input box (not dim)
+# cursor: x=10 y=65
+# ---- capture WITH escapes ----
+  that the made up report keeps a steady shape for this test and nothing here comes from a live pane because each word was picked from
+
+[38;5;153m  list the build step finished and wrote its summary to the scratch folder while t[39m
+
+  reads every sample row in order so that the made up report keeps a steady shape for this test and
+
+  [38;5;246mRan [1m2[0m[38;5;246m[49m shell commands[39m
+
+[38;5;231m● comes from a live pane because each word was picke[39m
+
+[1m  neutral list the[0m build step finished[39m and wrote its summ[49m
+
+[38;5;153m  - folder while[39m the next[1m check reads[0m every sample[39m row in[49m order so[1m that the[0m made up[39m report keeps[49m a steady[38;5;153m shape for this test and nothin[39m
+[1m  - from a live pane because each word was picked[0m from a short neutral list the build step finished[39m and wrote its summary to the scratch folder while the next che[49m
+  sample row in order s
+
+[1m  up report keeps[0m a steady shape[39m for this test and nothing h[49m
+
+[1m  - a live pane[0m because each word[39m was picked from[49m a short neutral[38;5;153m list the build[39m step finished and[38;5;153m wrote its summary to the scratch[39m
+[1m  - the next check reads[0m every sample row in[39m order so that the[49m made up report keeps[38;5;153m a steady shape for[39m this test and nothing[38;5;153m here comes from a live pane becaus[39m
+    was picked from a short ne
+[1m  - build step finished and wrote its summary to the[0m scratch folder while the next check reads every sample[39m row in order so that the made up report keeps a ste[49m
+[38;5;153m    this test and nothing here[39m comes from a live pane[3m because each word was picked[0m from a short neutral list[39m the build step finished and wrote its summary to t[49m
+    while the nex
+
+[1m  every sample[38;5;153m row in[39m order so[0m that the[39m made up report keeps[49m
+
+[1m  for this test and nothing here comes from a live[0m pane because each word was picked from a short neutral[39m list the build step finished and wrote its summary to th[49m
+[38;5;153m  while the next check reads every sample row in order[39m so that the made up report keeps a steady shape[38;5;153m for this test and nothing here comes from a live pane bec[39m
+  was picked from a short neutral list the build step finished and wrote its summary to the scratch
+
+  the next check reads every sample row in order so that the made up report keeps a steady shape for this test and nothing here comes from a live pane becauses
+  picked from a short neutral list the build step finished and wrote its summa
+
+[38;5;246m✻[39m [38;5;246mCooked for 1m 12s[39m
+
+[38;5;114m● folder while the next check reads every sample row in order so that the made up report ke[39m
+
+[38;5;231m● shape for this test and nothing here comes from a live pane because each word was picked from a short neutral list the build step finished and wrote its summar[39m
+[38;5;153m  folder whi[39m
+
+  check reads every sample row in order so that the made up report keeps a stea
+
+  ┌──────────────────────────────────────┬──────────────────────────────────────┬──────────────────────────────────────┬──────────────────────────────────────┐
+  │ this test and nothing here comes fro │ because each word was picked from as │ list the build step finished and wro │ to the scratch folder while the nexts │
+  ├──────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────┤
+  │ every sample row in order so that t │ keeps a steady shape for this tests │ here comes from a live pane because │ picked from a short neutral list the bu │
+  ├──────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────┤
+  │ and wrote its summary to the scratch │ the next check reads every sample ro │ that the made up report keeps a stea │ this test and nothing here comes from │
+  │ because each word was picked from as │ list the build step finished and wro │ to the scratch folder while the next │ every sample row in order so that the │
+  │ keeps a steady shape for this test a │ comes from a live pane because eachs │ from a short neutral list the builds │ and wrote its summary to the scratchs │
+  ├──────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────┤
+  │ the next check reads every sample ro │ that the made up report keeps a stea │ this test and nothing here comes fro │ because each word was picked from a s │
+  │ list the build step finished and wro │ to the scratch folder while the next │ every sample row in order so that th │ keeps a steady shape for this test an │
+  │ comes from a live pane because eachs │ from a short neutral list the builds │ and wrote its summary to the scratch │ the next check reads every sample row │
+  ├──────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────┤
+  │ that the made up report keeps a stea │ this test and nothing here comes fro │ because each word was picked from as │ list the build step finished and wrot │
+  └──────────────────────────────────────┴──────────────────────────────────────┴──────────────────────────────────────┴──────────────────────────────────────┘
+
+  to the scratch folder while the next check reads every sample row in order so that the made up report keeps a steady shape for this test and nothing heres
+  live pane because each word was picke
+
+[38;5;246m✻[39m [38;5;246mCooked for 48s[39m
+
+[38;5;37m───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[38;5;16m[48;5;37m agent-b [38;5;37m[49m──
+[39m❯ asdasdas
+[38;5;37m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[39m  [38;5;211m⏵⏵ bypass permissions on[38;5;246m (shift+tab to cycle)[39m

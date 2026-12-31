@@ -1,0 +1,13 @@
+{
+  "id": "ckg-40-the-launching-checkout-is-the-live-one",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/killguard.py",
+  "old": "return os.path.join(root, \"cct\", \"killguard.py\")",
+  "new": "return os.path.abspath(__file__)",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_a_second_checkout_cannot_unprotect_the_live_one"
+  ],
+  "note": "a second checkout unprotects the live one"
+}

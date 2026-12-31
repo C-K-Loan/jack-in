@@ -1,0 +1,3 @@
+cct mcp [install [--desktop [--merge FILE]]] [--profile core|full|voice] [--require-identity]
+  MCP server on stdio: the fleet verbs as typed tool calls (identity = the process); voice = the human's reduced, token-gated profile; install --desktop prints the Claude Desktop entry
+[exit 0]

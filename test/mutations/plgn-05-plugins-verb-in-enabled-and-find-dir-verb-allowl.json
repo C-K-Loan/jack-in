@@ -1,0 +1,13 @@
+{
+  "id": "plgn-05-plugins-verb-in-enabled-and-find-dir-verb-allowl",
+  "unit": "PLGN",
+  "kind": "removal",
+  "file": "cct/plugins.py",
+  "old": "    if verb in enabled and _find_dir(verb, allowlist(cfg)) is None",
+  "new": "    if (verb in enabled and _find_dir(verb, allowlist(cfg)) is None) and False",
+  "tests": [
+    "test/test_plg.py::test_plg_09c_the_missing_plugins_own_verb_is_refused_not_spawned"
+  ],
+  "note": "REMOVAL: the guard `verb in enabled and _find_dir(verb, allowlist(cfg)) is None` never fires, so `return ( f\"cct: '{verb}' is named in CCT_PLUGINS but no such plugin is installed \" f\"(searched {_searched(cfg)}) \u2014 insta` is skipped.",
+  "after": ":"
+}

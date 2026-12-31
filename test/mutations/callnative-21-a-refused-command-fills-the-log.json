@@ -1,0 +1,13 @@
+{
+  "id": "callnative-21-a-refused-command-fills-the-log",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "cmd=cmd[:REFUSED_MAX]",
+  "new": "cmd=cmd",
+  "tests": [
+    "test/test_calls_native.py::test_a_refused_command_cannot_fill_the_log"
+  ],
+  "note": "Refused commands have no limit per minute and are logged whole.",
+  "after": ", result=why)"
+}

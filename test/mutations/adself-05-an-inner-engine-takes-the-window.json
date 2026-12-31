@@ -1,0 +1,13 @@
+{
+  "id": "adself-05-an-inner-engine-takes-the-window",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "cct/adoptself.py",
+  "old": "    if len(found) > 1:\n",
+  "new": "    if False:\n",
+  "after": "        raise failed(",
+  "tests": [
+    "test/test_adoptself.py::test_an_engine_started_by_another_engine_refuses"
+  ],
+  "note": "the outer session gets the inner conversation"
+}

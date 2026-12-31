@@ -1,0 +1,41 @@
+# REAL capture: opencode 1.19.6, tmux 120x40, installed binary vs the loopback fake model (test/oc_live_harness.py), 2026-12-16. Paths are fake.
+
+  ┃
+  ┃  Q1
+  ┃
+
+     → Asked 1 question
+
+     ▣  Build · fake-m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  ┃
+  ┃  Which colour for the fake chart?
+  ┃
+  ┃  1. Red
+  ┃     r
+  ┃  2. Blue
+  ┃     b
+  ┃  3. Type your own answer
+  ┃     Type your own answer
+  ┃
+  ┃  ↑↓ select  enter submit  esc dismiss
+  ┃
+

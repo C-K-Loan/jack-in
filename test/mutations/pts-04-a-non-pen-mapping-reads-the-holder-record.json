@@ -1,0 +1,13 @@
+{
+  "id": "pts-04-a-non-pen-mapping-reads-the-holder-record",
+  "unit": "PTY",
+  "kind": "widening",
+  "file": "cct/ptyhost.py",
+  "old": "    if not (m or {}).get(\"pty\"):\n        return []\n    pid = engine_pid(",
+  "new": "    if False:  # mutant: every mapping is asked for a pen\n        return []\n    pid = engine_pid(",
+  "tests": [
+    "test/test_pts.py::test_pts_04_extra_roots_is_the_pen_s_live_engine_or_nothing"
+  ],
+  "note": "A non-pen must contribute no root AND must not read a record that cannot exist for it (one stat per ls row, times the fleet). PTS-04 pins both.",
+  "after": "cfg, mapping_mod.session_ident(m, name))"
+}

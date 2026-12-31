@@ -1,0 +1,13 @@
+{
+  "id": "callpress-50-add-takes-the-voice-button-as-an-end",
+  "unit": "CALLPRESS",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-recal",
+  "old": "    if name in P.ENDS and P.no_end((nw, nh, rgb)):\n",
+  "new": "    if False:\n",
+  "tests": [
+    "test/test_call_recal.py::test_add_takes_no_voice_button_and_no_new_chat_as_an_end"
+  ],
+  "note": "Root would install a look that makes every hang-up start a call.",
+  "after": "        raise Refused(f\"{path} looks like the voice button or New chat: it is no end button\")"
+}

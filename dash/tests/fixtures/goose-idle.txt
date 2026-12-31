@@ -1,0 +1,41 @@
+# REAL capture: goose 1.60.2 on a test host, 120x40 tmux pane, loopback fake model, 2026-12-08 (idle). Paths anonymised.
+
+    __( O)>  ● new session · openai fake-model
+   \____)    20261208_1 · /SCRATCH/ws
+     L L     goose is ready
+  ⏳ loading extensions in background...
+  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 0% 0/128k
+> Enter to send · Ctrl+J newline
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,13 @@
+{
+  "id": "pud-16-a-voice-send-goes-in-while-undecided",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    if not (privacy.private_fleets(cfg) or privacy.undecided(cfg)):\n        return\n    claim",
+  "new": "    if not privacy.private_fleets(cfg):\n        return\n    claim",
+  "tests": [
+    "test/test_voice.py::test_voice_09_while_the_list_is_lost_every_target_reads_like_an_unknown_one"
+  ],
+  "note": "With the list lost, \"no private fleet\" is not an answer.",
+  "after": " = from_override or cfg.env.get(\"CCT_SEND_ORIGIN\") or \"\""
+}

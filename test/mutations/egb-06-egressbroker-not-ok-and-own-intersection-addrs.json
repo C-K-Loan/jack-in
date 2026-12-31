@@ -1,0 +1,13 @@
+{
+  "id": "egb-06-egressbroker-not-ok-and-own-intersection-addrs",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    if not ok and own.intersection(addrs)",
+  "new": "    if (not ok and own.intersection(addrs)) and False",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_full_mode_never_dials_the_home_address"
+  ],
+  "note": "REMOVAL: the guard `not ok and own.intersection(addrs)` never fires, so `return [], f\"{host} resolves to our own home address\"` is skipped.",
+  "after": ":"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callmem-05-a-note-is-stored-unmasked",
+  "unit": "CALLMEM",
+  "kind": "removal",
+  "file": "plugins/calls/memory.py",
+  "old": "[self._clean(x) for x in args.get(key, [])]",
+  "new": "list(args.get(key, []))",
+  "tests": [
+    "test/test_calls_memory.py::test_a_note_is_stored_masked_private_and_gives_its_promises_ids"
+  ],
+  "note": "Token-shaped strings are masked before a note is stored.",
+  "after": ""
+}

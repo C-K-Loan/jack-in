@@ -1,0 +1,13 @@
+{
+  "id": "callhost-30-the-installed-file-is-not-compared",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/migrate-to-user.sh",
+  "old": " | cmp - \"$file\" || die",
+  "new": " | cat >/dev/null || die",
+  "tests": [
+    "test/test_calls_migrate.py::test_what_was_installed_is_looked_at"
+  ],
+  "note": "A file that was not written as it should would go unseen.",
+  "after": " \"$file is not what was to be installed\""
+}

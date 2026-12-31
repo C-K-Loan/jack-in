@@ -1,0 +1,13 @@
+{
+  "id": "secstore-11-a-long-value-hides-at-the-scan-border",
+  "unit": "SECSTORE",
+  "kind": "removal",
+  "file": "cct/handoff.py",
+  "old": "max(SCAN_OVERLAP, secrets.longest)",
+  "new": "SCAN_OVERLAP",
+  "tests": [
+    "test/test_handoff.py::test_hof_09f_an_odd_secret_across_the_chunk_edge_is_found"
+  ],
+  "note": "A value longer than the overlap was cut in two.",
+  "after": ""
+}

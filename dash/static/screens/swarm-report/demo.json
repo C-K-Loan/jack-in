@@ -1,0 +1,12 @@
+{"fleets": [
+{"name": "alpha-fleet", "items": [{"state": "busy", "text": "Retry payments with one key per order"}, {"state": "you", "text": "Alert only when the queue is stuck"}]},
+{"name": "harbor-fleet", "items": [{"state": "you", "text": "Decide: formal or friendly tone?"}, {"state": "done", "text": "Cache the thumbnails so the gallery opens at once"}, {"state": "busy", "text": "Make the empty state say what to do next"}]},
+{"name": "quill-fleet", "items": [{"state": "busy", "text": "Add an export to the invoice page"}, {"state": "you", "text": "Write one example for every command"}, {"state": "done", "text": "Pick the colour for the status badges"}, {"state": "busy", "text": "Review the migration guide before it ships"}]},
+{"name": "orchard-fleet", "items": [{"state": "busy", "text": "Compare both caching strategies on sample data"}, {"state": "you", "text": "Fix the flaky login test"}]},
+{"name": "lantern-fleet", "items": [{"state": "you", "text": "Show the last sync time next to each project"}, {"state": "done", "text": "Rerun the restore drill and time it"}, {"state": "busy", "text": "Plot the weekly yield chart"}]},
+{"name": "meadow-fleet", "items": [{"state": "busy", "text": "Keep the old link working after the rename"}, {"state": "you", "text": "Draft the release notes"}, {"state": "done", "text": "Split the importer into a parser and a writer"}, {"state": "busy", "text": "Trim the sidebar to six clear groups"}]},
+{"name": "cobalt-fleet", "items": [{"state": "busy", "text": "Retry payments with one key per order"}, {"state": "you", "text": "Alert only when the queue is stuck"}]},
+{"name": "juniper-fleet", "items": [{"state": "you", "text": "Decide: formal or friendly tone?"}, {"state": "done", "text": "Cache the thumbnails so the gallery opens at once"}, {"state": "busy", "text": "Make the empty state say what to do next"}]},
+{"name": "ember-fleet", "items": [{"state": "busy", "text": "Add an export to the invoice page"}, {"state": "you", "text": "Write one example for every command"}, {"state": "done", "text": "Pick the colour for the status badges"}, {"state": "busy", "text": "Review the migration guide before it ships"}]},
+{"name": "willow-fleet", "items": [{"state": "busy", "text": "Compare both caching strategies on sample data"}, {"state": "you", "text": "Fix the flaky login test"}]}
+]}

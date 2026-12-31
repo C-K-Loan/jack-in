@@ -1,0 +1,13 @@
+{
+  "id": "chain-08-fork-line-claims-full-context",
+  "unit": "FORK-COMPACT",
+  "kind": "widening",
+  "file": "cct/branch.py",
+  "old": "    if boundary is None:\n        return \"full context (parent has never compacted)\"\n    return f\"context from parent turn {boundary} of {total} (its last compaction boundary)\"",
+  "new": "    return \"full context (parent has never compacted)\"",
+  "tests": [
+    "test/test_chain.py::test_chain_11_the_fork_line_states_what_context_was_actually_inherited"
+  ],
+  "note": "Ruling (2): the unconditional full-context claim is the sentence that was false for every compacted parent.",
+  "after": ""
+}

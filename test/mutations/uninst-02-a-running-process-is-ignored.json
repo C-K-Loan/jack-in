@@ -1,0 +1,13 @@
+{
+  "id": "uninst-02-a-running-process-is-ignored",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "cct/uninstall.py",
+  "old": "                return f\"process {pid} ({base}) is running; stop it first\"\n",
+  "new": "                return \"\"\n",
+  "after": "    return \"\"",
+  "tests": [
+    "test/test_uninstall.py::test_a_running_reader_or_writer_refuses"
+  ],
+  "note": "state moves under a running writer"
+}

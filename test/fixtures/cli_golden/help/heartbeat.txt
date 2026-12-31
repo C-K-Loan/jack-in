@@ -1,0 +1,3 @@
+cct heartbeat "<msg>" <interval> <duration> | --stop | --list | status [name]
+  run / manage a session heartbeat
+[exit 0]

@@ -1,0 +1,14 @@
+{
+  "id": "m21e-01-residue-refusal-is-final-not-parked",
+  "unit": "M21e",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    err.queueable = True  # type: ignore[attr-defined]\n",
+  "new": "    err.queueable = False  # type: ignore[attr-defined]\n",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_unproven_box_text_parks_the_send_instead_of_a_final_rc3",
+    "test/test_hty.py::test_hty_22_unattended_foreign_text_parks_every_send_flags_the_pane_and_delivers_once_cleared"
+  ],
+  "note": "an unattended pane with foreign box text refused all mail forever with a final rc 3 (M21e 1).",
+  "after": "    err.park_note = (  # type: ignore[attr-defined]"
+}

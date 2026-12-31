@@ -1,0 +1,13 @@
+{
+  "id": "idn-38-an-agent-speaks-as-the-human",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    if sig.ancestry_name and claims_human(cfg, o):",
+  "new": "    if False:",
+  "tests": [
+    "test/test_idn.py::test_idn_38_an_agent_that_claims_the_human_keeps_its_own_name"
+  ],
+  "note": "The hole itself: --from <human> or CCT_SEND_ORIGIN=<human> from an agent's pane.",
+  "after": ""
+}

@@ -1,0 +1,3 @@
+cct archive <name>... [--why text] [--moved-to host] [--dry-run] | --broken|--unplaced|--older-than days [--apply]
+  move stale mappings into the reversible archive (selectors preview by default)
+[exit 0]

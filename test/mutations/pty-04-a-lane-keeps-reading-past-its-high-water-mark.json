@@ -1,0 +1,13 @@
+{
+  "id": "pty-04-a-lane-keeps-reading-past-its-high-water-mark",
+  "unit": "PTY",
+  "kind": "removal",
+  "file": "cct/ptyhost.py",
+  "old": "        return not self.paused and not self.eof and len(self.buf) < self.hwm\n",
+  "new": "        return not self.paused and not self.eof  # mutant: no back-pressure, the buffer grows without bound\n",
+  "tests": [
+    "test/test_pty.py::test_pty_03_a_lane_pauses_its_source_at_the_high_water_mark_and_drops_nothing"
+  ],
+  "note": "Back-pressure end to end is the byte-transparency promise (DESIGN.md \u00a73): a sink that stops accepting must pause the SOURCE, not grow memory or drop. With the mark gone the lane reads the second write while its sink is still stuck, and the pin that nothing was read past the mark goes red.",
+  "after": ""
+}

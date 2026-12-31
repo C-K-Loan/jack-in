@@ -1,0 +1,14 @@
+{
+  "id": "high-01-high-types-escape-again",
+  "unit": "HIGH",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "        target_state = \"ipc\" if ipc_sock else _settle_now()\n    except ControlError:\n",
+  "new": "        if high and not ipc_sock and _classify(cfg, m, engine_name, obs, world, target) == \"cooking\":\n            world.tmux.run(\"send-keys\", \"-t\", f\"={target}:\", \"Escape\")\n        target_state = \"ipc\" if ipc_sock else _settle_now()\n    except ControlError:\n",
+  "tests": [
+    "test/test_big.py::test_high_01_a_cooking_pane_gets_no_key_and_no_wait",
+    "test/test_snd.py::test_snd_12_high_never_interrupts"
+  ],
+  "note": "SND-12 as it was until 2026-12-27: --high types Escape into a cooking pane. Claude Code cancels the running tool call and tells the agent the user refused, so the agent stops (incident 2026-12-26).",
+  "after": "        # SND-21: control died during settle (pre-injection \u2014 always safe"
+}

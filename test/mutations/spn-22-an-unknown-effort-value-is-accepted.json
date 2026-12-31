@@ -1,0 +1,13 @@
+{
+  "id": "spn-22-an-unknown-effort-value-is-accepted",
+  "unit": "SPN",
+  "kind": "widening",
+  "file": "cct/cli.py",
+  "old": "    if sa.effort and sa.effort not in EFFORT_VALUES:",
+  "new": "    if False:",
+  "after": "",
+  "tests": [
+    "test/test_spn.py::test_spn_19_effort_is_validated_refused_and_replayed"
+  ],
+  "note": "KIND=widening: any string is accepted as an effort and handed to codex as `model_reasoning_effort=<whatever>`. The spawn succeeds and the config key is set to nonsense, so the model runs at its default while the mapping records a value that looks deliberate -- a typo becomes a persisted lie. Refused-not-coerced with the valid set NAMED in the error is the whole point, and the test asserts every value appears in that message rather than just that a refusal happened."
+}

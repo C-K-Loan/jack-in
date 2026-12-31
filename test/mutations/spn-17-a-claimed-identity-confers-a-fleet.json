@@ -1,0 +1,14 @@
+{
+  "id": "spn-17-a-claimed-identity-confers-a-fleet",
+  "unit": "SPN",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "    return spawner if prov == provenance.ESTABLISHED and spawner else \"\"",
+  "new": "    return spawner if spawner else \"\"",
+  "after": "",
+  "tests": [
+    "test/test_spn.py::test_spn_17_a_fresh_spawn_inherits_only_an_established_spawners_fleet",
+    "test/test_spn.py::test_spn_18_a_forged_env_pane_cannot_confer_a_fleet"
+  ],
+  "note": "KIND=widening: the identities permitted to confer a fleet widen from ancestry-derived to ANY the ladder will name, including ENV_ASSERTED and CLAIMED. Then exporting one variable picks your child's fleet -- a caller-controlled claim laundered into a stored attribute, which is the forged-TMUX_PANE shape this fleet has already been bitten by once. It also silently re-admits codex spawners, whose exclusion is supposed to follow from their inability to reach ESTABLISHED rather than from a name check. The mutant is plausible precisely because the HAPPY PATH still works: an in-pane agent inherits correctly, so only the four negative provenance values and the subprocess forgery case catch it."
+}

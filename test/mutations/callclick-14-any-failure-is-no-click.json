@@ -1,0 +1,13 @@
+{
+  "id": "callclick-14-any-failure-is-no-click",
+  "unit": "CALLCLICK",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-into-press",
+  "old": "        return 1 if getattr(e, \"pressed\", False) else NO_CLICK",
+  "new": "        return NO_CLICK",
+  "after": "",
+  "tests": [
+    "test/test_call_into_press.py::test_an_end_click_the_app_ignores_is_not_repeated"
+  ],
+  "note": "a call that may be on is forgotten."
+}

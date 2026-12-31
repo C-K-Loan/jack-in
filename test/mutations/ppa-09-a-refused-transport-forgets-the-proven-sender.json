@@ -1,0 +1,13 @@
+{
+  "id": "ppa-09-a-refused-transport-forgets-the-proven-sender",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "            cfg, e, sender=sender, target=target, msg=msg, txn=txn, ob_id=ob_id, real=real\n        )\n        raise\n    if kind in (\"send\", \"broadcast\")",
+  "new": "            cfg, e, sender=sender, target=target, msg=msg, txn=txn, ob_id=ob_id\n        )\n        raise\n    if kind in (\"send\", \"broadcast\")",
+  "tests": [
+    "test/test_proven_party.py::test_ppa_10_a_send_its_transport_refuses_hands_the_proof_on"
+  ],
+  "note": "The bounce of a refused transport is as private as any other.",
+  "unit": "PRIVACY",
+  "after": " and attribute and not high:"
+}

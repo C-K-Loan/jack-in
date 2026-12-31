@@ -1,0 +1,13 @@
+{
+  "id": "cwm-02-the-self-switch-respawn-drops-the-gate",
+  "unit": "CWM",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        world.tmux.respawn_pane(name, cmd, cwd=scwd)\n        return 0",
+  "new": "        world.tmux.respawn_pane(name, cmd, cwd=str(m.get(\"cwd\") or \"\") or cfg.agent_root)\n        return 0",
+  "tests": [
+    "test/test_rlk.py::test_rlk_14_an_in_place_account_switch_is_a_launch_and_takes_the_same_gate"
+  ],
+  "note": "KIND=removal: the SELF branch of `cct switch` (a session switching its OWN account) drops the cwd gate, so the pane is respawned into the bare root while the pre-trust beside it granted a different directory. rlk-08 covers the NON-SELF branch only; reverting this one line left the whole suite green (reviewer F8), which is why it needs its own arm.",
+  "after": ""
+}

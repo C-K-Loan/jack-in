@@ -1,0 +1,13 @@
+{
+  "id": "hdl-14-bad-proof-falls-to-the-ladder",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "        claimed = not origin and cfg.env.get(headless.AS_ENV)",
+  "new": "        claimed = False and not origin and cfg.env.get(headless.AS_ENV)",
+  "tests": [
+    "test/test_headless.py::test_hd_22_a_bad_proof_is_never_the_human"
+  ],
+  "note": "REMOVAL: bad proof falls to the ladder",
+  "after": ""
+}

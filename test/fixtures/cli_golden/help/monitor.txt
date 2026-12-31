@@ -1,0 +1,3 @@
+cct monitor [--once] [--auto] [--reap] [--dry] [--heal-dry] [--interval s] [interval]
+  live fleet monitor pane (--dry only prints; --heal-dry logs what a healer would fix)
+[exit 0]

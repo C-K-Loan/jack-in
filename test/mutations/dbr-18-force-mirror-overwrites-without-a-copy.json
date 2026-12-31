@@ -1,0 +1,13 @@
+{
+  "id": "dbr-18-force-mirror-overwrites-without-a-copy",
+  "unit": "DBR",
+  "kind": "removal",
+  "file": "cct/dbreports.py",
+  "old": "            db.keep_aside(path, out)\n",
+  "new": "            pass\n",
+  "tests": [
+    "test/test_dbreports.py::test_dbr_force_mirror_on_the_primary_keeps_the_old_file_aside"
+  ],
+  "note": "History is never deleted: the old file is copied aside first.",
+  "after": "        db.mirror_stamp(cfg, meta, key, sha, current if ours else None)"
+}

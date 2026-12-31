@@ -1,0 +1,13 @@
+{
+  "id": "db-55-the-primary-hosts-mirror-goes-stale",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "            _export_primary_mirror(cfg)\n    results.append(trailer)",
+  "new": "            pass  # mutant\n    results.append(trailer)",
+  "tests": [
+    "test/test_db.py::test_db_08_the_live_registry_round_trips_through_import_and_export"
+  ],
+  "note": "The primary host's dash reads ~/.cct/orgs.json too: an in-process apply re-exports it.",
+  "after": ""
+}

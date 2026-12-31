@@ -1,0 +1,13 @@
+{
+  "id": "mbr-24-the-callers-database-proves-a-move",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "for v in privacy.host_views(cfg)",
+  "new": "for v in (cfg,)",
+  "tests": [
+    "test/test_membership.py::test_mbr_38_a_database_of_the_callers_own_proves_no_move"
+  ],
+  "note": "CCT_DB_DIR would let the caller write the record that lets it in.",
+  "after": ""
+}

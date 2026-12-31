@@ -1,0 +1,13 @@
+{
+  "id": "cxid-07-refusal-is-retryable",
+  "kind": "widening",
+  "file": "cct/resolve.py",
+  "old": "            f\"or `cct adopt <uuid> --as {name}` to bind the right conversation.\",\n            EXIT_USAGE,\n        )",
+  "new": "            f\"or `cct adopt <uuid> --as {name}` to bind the right conversation.\",\n            EXIT_FAILED,\n        )",
+  "tests": [
+    "test/test_cxid.py::test_cxid_08_a_codex_resume_with_no_id_is_refused_rc1"
+  ],
+  "note": "rc 3 is RETRYABLE by contract, and no retry can conjure a session id - so an rc-gated loop hammers this refusal forever, the AT-06/REV-05 hazard. The refusal is correct and the CODE is the part that tells a caller whether to try again.",
+  "unit": "CODEX-ID",
+  "after": ""
+}

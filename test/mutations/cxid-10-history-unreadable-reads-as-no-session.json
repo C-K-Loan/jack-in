@@ -1,0 +1,13 @@
+{
+  "id": "cxid-10-history-unreadable-reads-as-no-session",
+  "kind": "widening",
+  "file": "cct/codexid.py",
+  "old": "    except OSError:\n        return ID_UNKNOWN  # we could not look; NOT \"no such session\"",
+  "new": "    except OSError:\n        return \"\"",
+  "tests": [
+    "test/test_cxid.py::test_cxid_13_the_daemon_era_id_comes_from_our_own_injected_text"
+  ],
+  "note": "Collapses the tri-state on the text path: a missing or unreadable history file reports the same as 'that prompt was never sent'. Same conflation as cxid-04 on the descriptor path, and the reason _reconcile treats both negatives alike is that neither is evidence.",
+  "unit": "CODEX-ID",
+  "after": ""
+}

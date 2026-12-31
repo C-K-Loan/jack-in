@@ -1,0 +1,13 @@
+{
+  "id": "egb-28-egressbroker-rest-1-allowlist-and-not-new-allow",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    if rest[1] == \"allowlist\" and not new[\"allow\"]",
+  "new": "    if (rest[1] == \"allowlist\" and not new[\"allow\"]) and False",
+  "tests": [
+    "test/test_cells_golden.py::test_cgo_01_golden[egress_set_net.txt]"
+  ],
+  "note": "REMOVAL: the guard `rest[1] == \"allowlist\" and not new[\"allow\"]` never fires, so `raise usage(\"cct org set-net: allowlist needs allow=host:port (nothing would pass)\")` is skipped.",
+  "after": ":"
+}

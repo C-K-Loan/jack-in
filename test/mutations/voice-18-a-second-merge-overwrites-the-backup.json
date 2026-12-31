@@ -1,0 +1,13 @@
+{
+  "id": "voice-18-a-second-merge-overwrites-the-backup",
+  "unit": "VOICE",
+  "kind": "removal",
+  "file": "cct/mcp.py",
+  "old": "        while os.path.lexists(backup):",
+  "new": "        while False:",
+  "tests": [
+    "test/test_mcp.py::test_mcp_36_install_desktop_prints_the_entry_and_merges"
+  ],
+  "note": "The first .bak is the only copy of the original file.",
+  "after": "  # an earlier backup may be the only original: kept"
+}

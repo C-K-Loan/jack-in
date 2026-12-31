@@ -1,0 +1,13 @@
+{
+  "id": "callhost-18-no-answer-is-an-ok",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-host",
+  "old": "return \"silent\" if now - self.asked[0] > ANSWER_S else None",
+  "new": "return None",
+  "tests": [
+    "test/test_call_host.py::test_how_often_it_asks_and_how_long_it_waits"
+  ],
+  "note": "A check that cannot tell must hold the call.",
+  "after": ""
+}

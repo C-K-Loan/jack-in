@@ -1,0 +1,13 @@
+{
+  "id": "cmcp-13-the-answer-is-not-marked-as-data",
+  "unit": "CMCP",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "return HEADS.get(name, DATA) + json.dumps",
+  "new": "return json.dumps",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_08_a_question_reaches_cct_and_the_answer_is_marked_as_data"
+  ],
+  "note": "Agent text reaches the app without the warning.",
+  "after": "(answer, ensure_ascii=False), False"
+}

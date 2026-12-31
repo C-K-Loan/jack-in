@@ -1,0 +1,13 @@
+{
+  "id": "pgg-08-backup-on-needs-the-human-everywhere",
+  "unit": "PGG",
+  "kind": "widening",
+  "file": "cct/backupflag.py",
+  "old": "    refused = bool((loosens or not new[\"on\"]) and who)\n",
+  "new": "    refused = bool(who)\n",
+  "tests": [
+    "test/test_backupflag.py::test_bf_03_off_and_on_for_a_private_fleet_are_human_only"
+  ],
+  "note": "The widening: turning backup back ON for an ordinary fleet stays free.",
+  "after": "    isolation._audit(  # noqa: SLF001 -- the one shared audit file"
+}

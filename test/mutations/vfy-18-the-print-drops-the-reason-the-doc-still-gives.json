@@ -1,0 +1,19 @@
+{
+  "id": "vfy-18-the-print-drops-the-reason-the-doc-still-gives",
+  "unit": "VFY",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "hunks": [
+    {
+      "old": "            f\"turn ends. DO NOT RETRY BLIND: while the queue holds it, re-sending would \"\n            f\"duplicate it. If the target DISCARDS it instead, cct re-sends only while \"",
+      "new": "            f\"turn ends. DO NOT RETRY BLIND. If the target DISCARDS it instead, cct \"\n            f\"re-sends only while \"",
+      "after": ""
+    }
+  ],
+  "old": "",
+  "new": "",
+  "tests": [
+    "test/test_ux.py::test_ux_rc5_advice_agrees_between_the_tool_and_the_docs"
+  ],
+  "note": "ISOLATES THE AGREEMENT GUARD FROM THE PER-SURFACE ONES, which is the only way to show it is load-bearing. The rc-5 rule has two operator homes (the print and send.md's row) and each was pinned by its OWN literal list: vfy-04 on the print, UX-04 on the row. Two correct lists say nothing about the two surfaces SAYING THE SAME THING. This arm drops the WHY -- 'while the queue holds it, re-sending would duplicate it' -- while leaving 'DO NOT RETRY BLIND' intact, so every vfy-04 assertion still passes (it never asserts 'duplicat') and only the agreement test fails, on the print side, against a doc row that still gives the reason. Chosen over the obvious mutation (rewording BLIND) precisely because that one also breaks vfy-04 and so would not discriminate. The guard's value was DEMONSTRATED by positive control before this arm was written: rewording the print's scoping token leaves UX-04 at rc 0 and fails the agreement test. Anchor taken from the file and the mutant ast.parse'd, per the prefix-anchor trap."
+}

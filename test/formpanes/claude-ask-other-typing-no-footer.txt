@@ -1,0 +1,11 @@
+# SYNTHETIC (P0 2026-12-15): AskUserQuestion, Other row typed in, no footer row at all
+────────────────────────────────────────────────────────────────────────
+ ☐ Library
+
+Which library should we use?
+
+  1. React
+  2. Vue
+  3. my own answer▌
+────────────────────────────────────────────────────────────────────────
+  4. Chat about this

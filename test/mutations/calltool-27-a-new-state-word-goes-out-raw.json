@@ -1,0 +1,13 @@
+{
+  "id": "calltool-27-a-new-state-word-goes-out-raw",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/observe.py",
+  "old": "WORDS.get(monitor.classify(cfg, world, name), UNKNOWN)",
+  "new": "WORDS.get(w := monitor.classify(cfg, world, name), w)",
+  "tests": [
+    "test/test_calls_observe.py::test_a_call_hears_one_of_five_words"
+  ],
+  "note": "A word of the classifier that nobody reviewed reaches the app.",
+  "after": ""
+}

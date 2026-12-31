@@ -1,0 +1,13 @@
+{
+  "id": "ckg-31-globs-are-not-matched-on-disk",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "        if _SHELL_OPEN.search(word) or not _GLOB.search(word):",
+  "new": "        if True:",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "for d in */; do (cd $d; git pull); done from the parent folder"
+}

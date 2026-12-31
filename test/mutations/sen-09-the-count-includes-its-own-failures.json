@@ -1,0 +1,13 @@
+{
+  "id": "sen-09-the-count-includes-its-own-failures",
+  "unit": "SEN",
+  "kind": "widening",
+  "file": "cct/alerts.py",
+  "old": "                if row.get(\"kind\") == UNKNOWN_KIND and ts is not None and ts >= cutoff:",
+  "new": "                if ts is not None and ts >= cutoff:",
+  "tests": [
+    "test/test_sen.py::test_sen_08_the_count_reads_incidents_only"
+  ],
+  "note": "KIND=widening: alert-failed rows are counted as incidents, so the number a human reads as 'how many unknown senders' inflates by one per undelivered DM -- a count that rises when the NOTIFIER breaks, not when the fleet does.",
+  "after": ""
+}

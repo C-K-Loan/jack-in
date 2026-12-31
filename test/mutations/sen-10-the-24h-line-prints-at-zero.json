@@ -1,0 +1,13 @@
+{
+  "id": "sen-10-the-24h-line-prints-at-zero",
+  "unit": "SEN",
+  "kind": "widening",
+  "file": "cct/fleet.py",
+  "old": "    n = alerts.unknown_recent(cfg)\n    if not n:\n        return\n",
+  "new": "    n = alerts.unknown_recent(cfg)\n",
+  "tests": [
+    "test/test_sen.py::test_sen_09_who_shows_the_count_and_is_silent_at_zero"
+  ],
+  "note": "KIND=widening: `cct who` grows a permanent '0 messages from an UNKNOWN sender' banner. Same reason _stall_prompt beside it is silent on a healthy fleet: a warning that always prints is a warning nobody reads the once it matters.",
+  "after": "    print("
+}

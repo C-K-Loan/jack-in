@@ -1,0 +1,13 @@
+{
+  "id": "callstyle-11-start-bundle-unmasked",
+  "unit": "CALLSTYLE",
+  "kind": "widening",
+  "file": "plugins/calls/style.py",
+  "old": "return feed.mask(load(cfg.cct_dir)[\"style\"])",
+  "new": "return load(cfg.cct_dir)[\"style\"]",
+  "tests": [
+    "test/test_calls_style.py::test_a_key_another_program_wrote_is_masked_when_read"
+  ],
+  "note": "The same in the start bundle.",
+  "after": "  # others can write the file too"
+}

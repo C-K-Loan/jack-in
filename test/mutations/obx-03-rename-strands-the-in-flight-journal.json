@@ -1,0 +1,13 @@
+{
+  "id": "obx-03-rename-strands-the-in-flight-journal",
+  "kind": "removal",
+  "file": "cct/rename.py",
+  "old": "        (\n            # #99: the in-flight send journal is name-keyed for the same reason the inbox is\n            # (`cct outbox --name <n>` is read by a human); a stranded row must follow the name.\n            os.path.join(cfg.outbox_dir, old + \".jsonl\"),\n            os.path.join(cfg.outbox_dir, new + \".jsonl\"),\n        ),\n",
+  "new": "",
+  "tests": [
+    "test/test_obx.py::test_obx_31_rename_carries_the_journal"
+  ],
+  "note": "The journal is name-keyed for the same reason the inbox is (`cct outbox --name <n>` is read by a human), so it is a satellite a rename must chase or a stranded row stays under the OLD name: the renamed agent is never caught up, and the next occupant of the recycled name inherits a stranger's in-flight send. Listing it here also buys _move_satellite's destination-exists DECLINE.",
+  "unit": "OUTBOX-JOURNAL-99",
+  "after": "    ]"
+}

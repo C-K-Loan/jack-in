@@ -1,0 +1,13 @@
+{
+  "id": "db-13-moving-a-fleet-into-its-own-org-is-applied",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if have == org:\n        return NOOP\n    if have is not None and (",
+  "new": "    if False:\n        return NOOP\n    if have is not None and (",
+  "tests": [
+    "test/test_db.py::test_db_03_add_fleet_noop_refused_and_move_fleet_is_one_row_in_one_org_always"
+  ],
+  "note": "move-fleet into the org the fleet is already in is a noop; applied would rewrite pos and claim a change.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callpage-05-any-device-takes-the-call",
+  "unit": "CALLINTO",
+  "kind": "removal",
+  "file": "plugins/calls/dash.py",
+  "old": " and _peer(h) == c.peer and",
+  "new": " and",
+  "after": " isinstance(key, str) and key.isascii()",
+  "tests": [
+    "test/test_calls_into.py::test_another_device_takes_nothing_up"
+  ],
+  "note": "the key is for one device."
+}

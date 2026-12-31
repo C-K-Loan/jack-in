@@ -1,0 +1,13 @@
+{
+  "id": "lgn-06-cct-errors-reads-every-generation",
+  "unit": "LGN",
+  "kind": "removal",
+  "file": "cct/errlog.py",
+  "old": "        if limit and len(rows) > limit:\n            break\n",
+  "new": "",
+  "tests": [
+    "test/test_log_generations.py::test_lg_09_a_limit_stops_at_the_newest_files_that_hold_enough"
+  ],
+  "note": "3 s and 400 MB with 20 generations.",
+  "after": "        with contextlib.suppress(OSError), open(f, encoding=\"utf-8\", errors=\"replace\") as fh:"
+}

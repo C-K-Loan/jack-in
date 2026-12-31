@@ -1,0 +1,13 @@
+{
+  "id": "callhost-36-another-programs-port-is-the-view",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/host-setup.sh",
+  "old": "!index($0, pid) {bad=1} ",
+  "new": "",
+  "tests": [
+    "test/test_calls_host_setup.py::test_no_password_for_a_port_that_is_not_ours"
+  ],
+  "note": "The human would type the login into a program that waits on the port.",
+  "after": "$4 == me {ok=1} END {exit bad || !ok}'"
+}

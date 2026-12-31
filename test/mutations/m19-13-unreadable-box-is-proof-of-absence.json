@@ -1,0 +1,13 @@
+{
+  "id": "m19-13-unreadable-box-is-proof-of-absence",
+  "unit": "M19",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    if engines.input_line_text(engine_name, tmux.capture_pane(name, scrollback=50)) is None:\n        return True\n",
+  "new": "    if engines.input_line_text(engine_name, tmux.capture_pane(name, scrollback=50)) is None:\n        return False\n",
+  "tests": [
+    "test/test_fr3.py::test_fr3_22_an_unreadable_input_box_counts_as_maybe_holding_our_text"
+  ],
+  "note": "absence of a readable box is not proof our text is not there.",
+  "after": "    return _payload_still_unsubmitted(tmux, name, engine_name, text)"
+}

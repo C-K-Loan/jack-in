@@ -1,0 +1,13 @@
+{
+  "id": "reloc-22-recent-writer-preflight-omitted",
+  "unit": "RELOC",
+  "kind": "removal",
+  "file": "cct/relocate.py",
+  "old": "        _files(src, dst)\n        _recent_writers(src, stopped, recent_seconds)\n",
+  "new": "        _files(src, dst)\n",
+  "tests": [
+    "test/test_relocate.py::test_reloc_28_unmapped_transcript_requires_a_quiet_window"
+  ],
+  "note": "Recent unknown writers must refuse before killing mapped writers, even though the final move boundary also checks.",
+  "after": ""
+}

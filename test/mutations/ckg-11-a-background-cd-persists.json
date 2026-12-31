@@ -1,0 +1,13 @@
+{
+  "id": "ckg-11-a-background-cd-persists",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "            dirs |= self.chain",
+  "new": "            pass",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "cd worktree & git merge runs in the checkout"
+}

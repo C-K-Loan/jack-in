@@ -1,0 +1,13 @@
+{
+  "id": "pd-03-explicit-false-is-omitted",
+  "unit": "PD",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        if sa.pty is not None",
+  "new": "        if sa.pty",
+  "tests": [
+    "test/test_pd.py::test_pd_01_fresh_default_and_explicit_precedence"
+  ],
+  "note": "The named behavioral regression must reject this change to default/override/conversion semantics.",
+  "after": ""
+}

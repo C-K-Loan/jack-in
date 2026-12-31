@@ -1,0 +1,13 @@
+{
+  "id": "legn-03-the-single-file-lacks-the-names",
+  "unit": "LEGN",
+  "kind": "removal",
+  "file": "scripts/build_pyz.py",
+  "old": "_files(pkg_root, \".py\", \".json\")",
+  "new": "_files(pkg_root, \".py\", \".schema.json\")",
+  "tests": [
+    "test/test_legacy.py::test_checkout_wheel_and_single_file_deny_the_same"
+  ],
+  "note": "The single file would deny less than the checkout.",
+  "after": "]"
+}

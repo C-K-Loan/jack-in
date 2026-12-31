@@ -1,0 +1,13 @@
+{
+ "id": "callpress-12-no-second-look-after-an-end",
+ "unit": "CALLPRESS",
+ "kind": "removal",
+ "file": "etc/calls/cct-call-press",
+ "old": "    if found := still_shown(screen, title, points, refs):",
+ "new": "    if found := []:",
+ "tests": [
+  "test/test_call_press.py::test_a_call_the_end_click_started_is_not_called_ended"
+ ],
+ "note": "A call the click started would be reported as ended.",
+ "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cbr-03-net-full-next-to-a-browser",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/cellbrowser.py",
+  "old": "[\"mode\"] == \"full\":\n",
+  "new": "[\"mode\"] == \"never\":\n",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_04_net_full_in_both_orders"
+  ],
+  "note": "Pages would see the host's own address.",
+  "after": "        out.append(\"net mode full would show pages this host's own address, without limits\")"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "fhf-04-cwd-condition-dropped",
+  "kind": "removal",
+  "file": "cct/branch.py",
+  "old": "    if bcwd != (m.get(\"cwd\") or \"\"):\n        return _declined_here(\"the branch runs in a different directory than its parent\")\n",
+  "new": "",
+  "tests": [
+    "test/test_fhf.py::test_fhf_08_declines_for_a_different_cwd_and_for_the_rollback_knob"
+  ],
+  "note": "With `--cwd` the copied rows' own `cwd` fields name a directory the clone does not run in, and whether a resume honours the row field or the file's location is UNMEASURED on 2.1.296. Dropping the condition ships that guess for every branch that moves directory, which is exactly the case USER did not ask for (\"same work dir etc. by default\"). RE-ANCHORED 2026-10-11 (FHF-FIXES): the decline now NAMES itself via `_declined_here`; the condition and the mutation are unchanged.",
+  "after": "    return transcripts.clone_for_fork(cfg, puuid, buuid, bcwd, root, title)",
+  "unit": "FULL-HISTORY"
+}

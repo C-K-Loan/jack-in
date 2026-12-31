@@ -1,0 +1,13 @@
+{
+  "id": "cap-09-every-process-is-the-unit",
+  "unit": "CAP",
+  "kind": "removal",
+  "file": "cct/egressunit.py",
+  "old": "    return unit_name(cfg, org, fleet) in groups",
+  "new": "    return bool(groups)",
+  "tests": [
+    "test/test_egressunit.py::test_egu_19_a_cell_with_a_unit_is_served_by_that_unit_only"
+  ],
+  "note": "Only the kernel's cgroup names the unit's own process.",
+  "after": ""
+}

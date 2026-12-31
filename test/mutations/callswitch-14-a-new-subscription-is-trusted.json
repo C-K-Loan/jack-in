@@ -1,0 +1,13 @@
+{
+  "id": "callswitch-14-a-new-subscription-is-trusted",
+  "unit": "CALLSWITCH",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-into",
+  "old": "self.events and now - self.since > IDLE_S",
+  "new": "self.events",
+  "after": "",
+  "tests": [
+    "test/test_call_into.py::test_a_change_that_a_new_subscription_missed_is_seen_within_a_second"
+  ],
+  "note": "the microphone stays open for up to 10 s after the app closed its own."
+}

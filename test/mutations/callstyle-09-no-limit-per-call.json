@@ -1,0 +1,13 @@
+{
+  "id": "callstyle-09-no-limit-per-call",
+  "unit": "CALLSTYLE",
+  "kind": "widening",
+  "file": "plugins/calls/style.py",
+  "old": "if self.added >= ADDS_MAX:",
+  "new": "if False:",
+  "tests": [
+    "test/test_calls_style.py::test_one_call_adds_at_most_five_lines"
+  ],
+  "note": "One call fills the file.",
+  "after": ""
+}

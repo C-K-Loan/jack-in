@@ -1,0 +1,13 @@
+{
+  "id": "relb-11-a-hanging-build-leaves-a-traceback",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "scripts/build_pyz.py",
+  "old": "        except subprocess.TimeoutExpired as e:",
+  "new": "        except KeyError as e:",
+  "after": "",
+  "tests": [
+    "test/test_release_build.py::test_a_built_file_that_hangs_is_refused_and_removed"
+  ],
+  "note": "a hang ends in a traceback and keeps the .part file"
+}

@@ -1,0 +1,37 @@
+# cct status-bar snippet (TMX-05) — drop these lines into your ~/.tmux.conf for the
+# account pill, fleet-in-window, a live heartbeat countdown, and mouse scroll.
+#
+# cct already sets these PER SESSION at spawn/resume: `mouse on`, `window-size latest`,
+# and the `@acct` / `@fleet` user options. This snippet is what READS them for display.
+# cct never edits your ~/.tmux.conf — copy what you want.
+
+# Poll once a second so the ♥ heartbeat countdown actually ticks down.
+set -g status-interval 1
+
+# Mouse scroll as a global default (cct also sets `mouse on` on each session it hosts).
+set -g mouse on
+
+# Account pill on the right + the live heartbeat line. `cct-hb-status <session>` (bin/, put it on
+# PATH) prints
+#   ♥ <to-next-beat> ↻<interval> · <total-remaining>
+# for a session with an active heartbeat, and nothing for one without. Use the sh helper, NOT
+# `cct _hb-status`: tmux runs this per session every refresh and the helper answers "no heartbeat"
+# in ~1 ms where `cct _hb-status` pays a python start (0.05-0.2 CPU-s) for the same empty string.
+set -g status-right '#{?@acct,[#{@acct}] ,}#(cct-hb-status #S)'
+set -g status-right-length 60
+
+# Fleet tag in the window name (blank when a session has no fleet).
+set -g window-status-format         '#I:#W#{?@fleet, ·#{@fleet},}'
+set -g window-status-current-format '#I:#W#{?@fleet, ·#{@fleet},}'
+
+# ── Colours that read on a light AND a dark terminal ─────────────────────────────────────────────
+# `cct-tmux-theme` sets the @c_* colour options below (and status-style / pane borders) from
+# CCT_THEME=light|dark|auto (env or ~/.cct/config; auto = COLORFGBG, a terminal background query,
+# the macOS appearance, else dark). Put the script on PATH (it is bin/cct-tmux-theme), then:
+run-shell -b "cct-tmux-theme auto"
+set-hook -g client-attached 'run-shell -b "cct-tmux-theme auto"'
+# and write the footer with the options instead of hex, e.g.:
+#   set -g status-left  "#[bg=#{@c_bg},fg=#{@c_fg}]host #[fg=#{@c_sep}]│ #[fg=#{@c_name}]#[bold]#S#[nobold] "
+#   set -g status-right "#[fg=#{@c_hb}]#(cct-hb-status #{session_name})#[default] "
+#   set -g window-status-format "#{?@model,#[fg=#{@c_sep}]│ #[fg=#{@c_label}]Model: #[fg=#{@c_value}]#{@model} ,}"
+#   set -g window-status-current-format "#{?@model,#[fg=#{@c_sep}]│ #[fg=#{@c_label}]Model: #[fg=#{@c_cur}]#[bold]#{@model} ,}"

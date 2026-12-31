@@ -1,0 +1,13 @@
+{
+  "id": "lost-02-a-failed-revive-leaves-its-row-open",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "        answered = True\n        _record_refusal(\n            cfg, e, sender=sender, target=target, msg=msg, txn=txn, ob_id=ob_id, real=real\n        )\n        raise\n    finally:\n",
+  "new": "        answered = True\n        raise\n    finally:\n",
+  "tests": [
+    "test/test_lost_send.py::test_lost_03_the_row_is_on_disk_before_the_spawn_lock_and_a_failed_revive_closes_it"
+  ],
+  "note": "The caller has rc 3 and retries; an open row would be typed as well.",
+  "unit": "LOST-SEND",
+  "after": "        if not answered:"
+}

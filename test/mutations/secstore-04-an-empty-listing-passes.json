@@ -1,0 +1,13 @@
+{
+  "id": "secstore-04-an-empty-listing-passes",
+  "unit": "SECSTORE",
+  "kind": "removal",
+  "file": "cct/payloadgate.py",
+  "old": "if got.returncode == 0 and got.stdout.strip():",
+  "new": "if got.returncode == 0:",
+  "tests": [
+    "test/test_payloadgate.py::test_pgt_06d_a_part_of_the_store_that_cannot_be_read_refuses_the_whole"
+  ],
+  "note": "No name in a group: that part was not looked at.",
+  "after": ""
+}

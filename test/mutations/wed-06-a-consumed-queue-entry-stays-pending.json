@@ -1,0 +1,13 @@
+{
+  "id": "wed-06-a-consumed-queue-entry-stays-pending",
+  "unit": "WED",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "                    del pending[payload]",
+  "new": "                    pass",
+  "tests": [
+    "test/test_wedge.py::test_wed_03_queue_lifecycle_and_incremental_reader"
+  ],
+  "note": "The named regression must detect this weakened WEDGED observation or public warning.",
+  "after": ""
+}

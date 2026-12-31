@@ -1,0 +1,13 @@
+{
+  "id": "clonepurge-08-any-folder-is-a-clone",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "cct/transcriptpurge.py",
+  "old": " or not folder.endswith(\"-voice\")",
+  "new": "",
+  "tests": [
+    "test/test_backupflag.py::test_bf_38_links_names_and_unreadable_files_are_left"
+  ],
+  "note": "A folder cct did not make would be removed.",
+  "after": ":"
+}

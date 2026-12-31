@@ -1,0 +1,13 @@
+{
+  "id": "dborg-03-an-on-write-goes-to-the-file",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/orgs.py",
+  "old": "    if db.enabled(cfg, \"orgs\"):\n        results = write_ops(\n            cfg, \"org add-fleet\", _membership_ops(cfg, org, fleet, create_org=create_org)\n        )",
+  "new": "    if False:\n        results = write_ops(\n            cfg, \"org add-fleet\", _membership_ops(cfg, org, fleet, create_org=create_org)\n        )",
+  "tests": [
+    "test/test_db.py::test_db_19_queue_rows_open_before_the_hop_sent_before_it_closed_after"
+  ],
+  "note": "ON: the file is a MIRROR; a membership write is an op to the primary, never an edit of orgs.json.",
+  "after": ""
+}

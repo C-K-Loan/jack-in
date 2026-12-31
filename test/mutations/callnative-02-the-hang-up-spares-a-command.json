@@ -1,0 +1,13 @@
+{
+  "id": "callnative-02-the-hang-up-spares-a-command",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "return self.closed.is_set() or self.gone()",
+  "new": "return False",
+  "tests": [
+    "test/test_calls_native.py::test_the_hang_up_ends_a_running_command"
+  ],
+  "note": "A command runs on after the hang-up.",
+  "after": ""
+}

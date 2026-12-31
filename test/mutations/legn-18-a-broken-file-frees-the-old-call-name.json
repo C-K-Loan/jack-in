@@ -1,0 +1,13 @@
+{
+  "id": "legn-18-a-broken-file-frees-the-old-call-name",
+  "unit": "LEGN",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "            return\n        raise\n",
+  "new": "            return\n        return\n",
+  "tests": [
+    "test/test_calls_adopt.py::test_a_broken_file_gives_no_new_agent_a_name"
+  ],
+  "note": "While the old names cannot be read, nobody knows which name is reserved.",
+  "after": "    now = display.call_name(cfg)"
+}

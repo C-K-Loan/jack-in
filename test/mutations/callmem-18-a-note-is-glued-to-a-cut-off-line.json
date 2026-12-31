@@ -1,0 +1,13 @@
+{
+  "id": "callmem-18-a-note-is-glued-to-a-cut-off-line",
+  "unit": "CALLMEM",
+  "kind": "removal",
+  "file": "plugins/calls/memory.py",
+  "old": "line = \"\\n\" + line  # a cut-off",
+  "new": "pass  # a cut-off",
+  "tests": [
+    "test/test_calls_memory.py::test_a_note_after_a_cut_off_last_line_is_not_lost"
+  ],
+  "note": "callmem-18-a-note-is-glued-to-a-cut-off-line",
+  "after": " last line must not swallow this note"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callinto-06-the-socket-of-the-leg-stays",
+  "unit": "CALLINTO",
+  "kind": "removal",
+  "file": "plugins/calls/into.py",
+  "old": "        os.unlink(self.local)  # one connection, and nobody else's\n",
+  "new": "",
+  "after": "        word = None",
+  "tests": [
+    "test/test_calls_into.py::test_a_leg_is_up_with_the_hello_and_gone_with_the_close"
+  ],
+  "note": "one connection per leg."
+}

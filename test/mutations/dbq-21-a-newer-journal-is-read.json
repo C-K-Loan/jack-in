@@ -1,0 +1,13 @@
+{
+  "id": "dbq-21-a-newer-journal-is-read",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "                    schema_mod.check(rec, \"dbq\")  # FORWARD-REFUSE a newer journal (VER-02)",
+  "new": "                    pass  # mutant",
+  "tests": [
+    "test/test_db.py::test_db_19_queue_rows_open_before_the_hop_sent_before_it_closed_after"
+  ],
+  "note": "VER-02 on the journal: a row stamped with a newer dbq schema is refused, never parsed by an older cct.",
+  "after": ""
+}

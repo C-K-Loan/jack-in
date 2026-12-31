@@ -1,0 +1,13 @@
+{
+  "id": "namehint-09-the-send-record-keeps-the-suggestion",
+  "kind": "widening",
+  "file": "cct/sendasync.py",
+  "old": "        rc, note = e.exit_code, str(getattr(e, \"brief\", e))",
+  "new": "        rc, note = e.exit_code, str(e)",
+  "tests": [
+    "test/test_namehint.py::test_the_send_record_holds_no_suggestion"
+  ],
+  "note": "Others read the send ledger; the suggestions were filtered for one reader.",
+  "unit": "NAMEHINT",
+  "after": ""
+}

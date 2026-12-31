@@ -1,0 +1,13 @@
+{
+  "id": "dbf-04-import-discards-folder",
+  "unit": "DBF",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "        self.folders(want, cur)\n",
+  "new": "        pass\n",
+  "tests": [
+    "test/test_db_folder.py::test_dbf_03_folder_fixture_round_trips_exactly_except_overlay_moves"
+  ],
+  "note": "Planning an import must emit folder writes; otherwise DB cutover silently strips them.",
+  "after": "        links = self.unlink(want, cur, replace=replace)"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbf-02-failed-migration-commits-ddl",
+  "unit": "DBF",
+  "kind": "widening",
+  "file": "cct/db.py",
+  "old": "        con.execute(\"ROLLBACK\")\n        raise\n",
+  "new": "        con.execute(\"COMMIT\")\n        raise\n",
+  "tests": [
+    "test/test_db_folder.py::test_dbf_02_migration_failure_rolls_back_ddl_and_version"
+  ],
+  "note": "A failure after ALTER must not leave a partial schema change committed under user_version 1.",
+  "after": ""
+}

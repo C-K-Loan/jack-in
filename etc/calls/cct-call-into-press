@@ -1,0 +1,864 @@
+#!/usr/bin/python3 -I
+"""The two clicks of a call into a session, on the human's own desktop:
+`cct-call-into-press start|end|check`, and `enrol <picture>` for the human.
+
+docs/CALLS-BRIDGE.md, "The clicks there". It is cct-call-press (loaded from beside this file: the X
+calls, the click, the rule for a picture, the end of a call) with the rules of a desktop that
+somebody uses. `start` clicks "Talk to Claude" once, `end` clicks "End call" once. There is no other
+click, no key, no window raised, no lock opened.
+
+Before a click: the session is not locked and not dark; nobody touched the computer (60 s for
+`start`, 5 s for `end`); the app's window is the active one, has the keyboard, has the size it had
+when the pictures were taken, and nothing lies over it; no key or button is held. For `start` also:
+the service waits with a call, the name of the session in the window's header is the picture of it
+to the last byte, the button is there and no end button is. The window's title says nothing here.
+
+`start` says "pressed" after the click, and answers each byte on stdin with a word: "wait" until a
+second full look showed the same window, the same session and the end button; then "ok", or why the
+call must stop. Every input counts as a person, also a pointer that is not where we put it.
+
+The server is grabbed only to look, for at most GRAB_S, and only when a second process has said that
+it watches: it kills this one after that time, and lets go a mouse button this one left down.
+
+It hears that a key was pressed, never which. One run clicks at most once.
+
+Exit: 0 done; NO_CLICK no button went down. Every other end, also a crash or a signal, means that
+one may have gone down, and that a call may be on. Nothing it prints is from the screen.
+"""
+
+import configparser
+import contextlib
+import ctypes as C
+import importlib.machinery
+import importlib.util
+import json
+import os
+import pwd
+import re
+import select
+import signal
+import stat
+import subprocess
+import sys
+import threading
+import time
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+
+
+def beside(name):
+    """The program `name` beside this file, as a module: its rules, not a copy of them."""
+    loader = importlib.machinery.SourceFileLoader(name.replace("-", "_"), f"{HERE}/{name}")
+    mod = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+    loader.exec_module(mod)
+    return mod
+
+
+sys.dont_write_bytecode = True
+P, INTO = beside("cct-call-press"), beside("cct-call-into")
+Refused, Stop, NotShown = P.Refused, P.Stop, P.NotShown
+FOLDER = ".cct/calls/into"  # in the home: press.conf and the pictures
+NOTE = ".cct/calls/into-open"  # the service's note of the open call
+RUNTIME = "/run/user/{}"
+FRESH_S = 10  # `start` only when that note is younger
+IDLE_S = {"start": 60, "end": 5}
+GRAB_S = 0.5
+ANSWER_S = 1  # for logind and the screensaver, each
+LOCK_OLD_S = 3  # in the call: an older answer of them is none
+LOOK_S = 1  # in the call the window and the session are looked at this often
+NO_CLICK = 40  # the one exit code that says so; nothing comes to it by accident
+READY_S = 0.1  # for the watching process to answer
+AIM_S = 0.2  # the longest from the last look to the click
+CLICK_MS = 50  # between down and up, waited by the X server: both go out together
+SECOND_S = 8  # how long the second look may take
+ENDS = P.ENDS
+PICTURES = {"session": (200, 28), "talk": (32, 32), **dict.fromkeys(ENDS, (32, 32))}
+SAVER = "org.gnome.ScreenSaver"
+AGENTS = {"claude", "codex", "opencode", "gemini"}  # `enrol` is not for them
+
+
+# ---- our own files
+def own_folder(path):
+    st = os.lstat(path)
+    if not stat.S_ISDIR(st.st_mode) or st.st_uid != os.getuid() or st.st_mode & 0o077:
+        raise Refused(f"{path} must be your own folder, closed to others")
+
+
+def own_file(path):
+    """The bytes of a plain file of ours that is closed to everybody else."""
+    try:
+        own_folder(os.path.dirname(path))
+        with open(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as f:
+            st = os.fstat(f.fileno())
+            mine = st.st_uid == os.getuid() and st.st_nlink == 1 and not st.st_mode & 0o077
+            if not stat.S_ISREG(st.st_mode) or not mine:
+                raise Refused(f"{path} must be your own file, closed to others")
+            return f.read(1 << 20)
+    except OSError as e:
+        raise Refused(f"cannot read {path}: {e.strerror}") from None
+
+
+def write_own(path, data):
+    with open(os.open(f"{path}.new", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "wb") as f:
+        f.write(data)
+    os.replace(f"{path}.new", path)
+
+
+class Conf:
+    """press.conf: `display`, `cookie`, `app`, `class`, and what `enrol` adds: `size`, `other`, and
+    a point in the window for `rest` and each picture."""
+
+    def __init__(self, home):
+        self.folder = f"{home}/{FOLDER}"
+        self.path = f"{self.folder}/press.conf"
+        self.ini = configparser.ConfigParser(interpolation=None)
+        try:
+            self.ini.read_string(own_file(self.path).decode())
+            self.press = self.ini["press"]
+            self.display, self.cookie, self.app, self.cls = (
+                self.press[key] for key in ("display", "cookie", "app", "class")
+            )
+        except (configparser.Error, KeyError, ValueError) as e:
+            raise Refused(f"{self.path} is not usable ({type(e).__name__})") from None
+        if not re.fullmatch(r":[0-9]{1,3}", self.display) or not self.cls:
+            raise Refused(f"{self.path}: `display` must be like :1, and `class` not empty")
+
+    def pair(self, key, sep=","):
+        at = re.fullmatch(rf"([0-9]{{1,5}}){sep}([0-9]{{1,5}})", self.press.get(key, ""))
+        if not at:
+            raise Refused(f"`{key}` is not set up yet: enrol it at the computer")
+        return int(at[1]), int(at[2])
+
+    def ends(self):
+        found = {name: self.pair(name) for name in ENDS if name in self.press}
+        if not found:
+            raise Refused("no end button is set up yet: enrol it at the computer")
+        for name in found:
+            own_file(f"{self.folder}/{name}-over.ppm")  # how it looks with the pointer over it
+        return found
+
+    def check_cookie(self):
+        """The cookie of the desktop's login: ours alone, below the folder of this login."""
+        run = RUNTIME.format(os.getuid())
+        if os.path.realpath(self.cookie) != self.cookie or not self.cookie.startswith(f"{run}/"):
+            raise Refused(f"`cookie` must be a real path below {run}")
+        try:
+            st = os.lstat(self.cookie)
+        except OSError:
+            raise Refused("the display's cookie is gone: set up the display again") from None
+        if not stat.S_ISREG(st.st_mode) or st.st_uid != os.getuid() or st.st_mode & 0o077:
+            raise Refused("the display's cookie must be your own file, closed to others")
+
+    def save(self, **new):
+        for key, value in new.items():
+            if value is None:
+                self.press.pop(key, None)
+            else:
+                self.press[key] = value
+        text = "".join(f"{k} = {v}\n" for k, v in self.press.items())
+        write_own(self.path, f"[press]\n{text}".encode())
+
+
+# ---- locked, dark
+def answer(*argv):
+    """What a program says, or None: it failed, or took too long."""
+    try:
+        r = subprocess.run(argv, capture_output=True, text=True, timeout=ANSWER_S, check=False)
+    except (OSError, subprocess.TimeoutExpired, ValueError):
+        return None
+    return r.stdout if r.returncode == 0 else None
+
+
+def locked():
+    """Why the session counts as locked, or None. What cannot be read is locked."""
+    rows = [
+        row.split()
+        for row in (answer("loginctl", "list-sessions", "--no-legend") or "").splitlines()
+    ]
+    ids = [row[0] for row in rows if row[1:2] == [str(os.getuid())]]
+    keys = ("Class", "Type", "Active", "Remote", "Seat", "LockedHint")
+    ask = [f"--property={key}" for key in keys]
+    seats = []
+    for one in ids:
+        said = answer("loginctl", "show-session", one, *ask)
+        if said is None:
+            return "the login service does not answer"
+        got = dict(line.partition("=")[::2] for line in said.splitlines())
+        here = [got.get(key) for key in ("Class", "Active", "Remote")] == ["user", "yes", "no"]
+        if here and got.get("Seat"):
+            seats.append(got)
+    if len(seats) != 1 or seats[0].get("Type") != "x11":
+        return "there is no single X11 session of yours at the computer"
+    if seats[0].get("LockedHint") != "no":
+        return "the computer is locked"
+    said = answer(
+        "gdbus", "call", "--session", "--dest", SAVER, "--object-path", "/org/gnome/ScreenSaver",
+        "--method", f"{SAVER}.GetActive",
+    )  # fmt: skip
+    if (said or "").strip() != "(false,)":
+        return "the computer is locked" if said else "the screensaver does not answer"
+    return None
+
+
+class LockWatch(threading.Thread):
+    """Asks both again and again in the call, beside the answers to the service."""
+
+    def __init__(self):
+        super().__init__(daemon=True)
+        self.at, self.why = 0.0, None
+
+    def run(self):
+        while True:
+            at = time.monotonic()
+            self.why = self.why or locked()  # the first reason stays
+            self.at = at
+            time.sleep(LOOK_S)
+
+    def bad(self, since):
+        """Locked, or no answer since `since`, or none that is new enough."""
+        return self.why or self.at < max(since, time.monotonic() - LOCK_OLD_S)
+
+
+# ---- the grab
+class Watchdog:
+    """A second process that ends this one when a grab lasts longer than GRAB_S. A timer of our own
+    would not do: a stopped process misses it, and the screen stays frozen. It also frees the mouse
+    button when this process ends between down and up."""
+
+    def __init__(self, display):
+        me = os.pidfd_open(os.getpid())
+        r, self.w = os.pipe()
+        self.r, w = os.pipe()
+        self.pid = os.fork()
+        if self.pid:
+            for fd in (r, w, me):
+                os.close(fd)
+            return
+        try:
+            os.setsid()  # what stops our job does not stop it
+            os.close(self.w)
+            os.close(self.r)
+            null = os.open(os.devnull, os.O_RDWR)
+            for fd in range(3):  # the service waits for the end of these
+                os.dup2(null, fd)
+            if self.guard(me, r, w):
+                screen = P.Screen(display)
+                screen.tst.XTestFakeButtonEvent(screen.d, 1, 0, 0)
+                screen.close()
+        finally:
+            os._exit(0)
+
+    @staticmethod
+    def guard(me, r, w):
+        """-> whether the other process ended with the button down. It says g(rab), u(ngrabbed),
+        d(own), and b(oth) once the up is out."""
+        done = {b"g": b"u", b"d": b"b"}
+        while begun := os.read(r, 1):
+            if begun == b"g":
+                os.write(w, b"r")
+            in_time = select.select([r], [], [], GRAB_S)[0]
+            ended = os.read(r, 1) if in_time else None
+            if ended != done.get(begun):
+                if ended != b"":  # not gone by itself
+                    signal.pidfd_send_signal(me, signal.SIGKILL)
+                    select.select([me], [], [], 5)
+                return begun == b"d"
+        return False
+
+    def tell(self, word):
+        try:
+            os.write(self.w, word)
+            if word != b"g" or (select.select([self.r], [], [], READY_S)[0] and os.read(self.r, 1)):
+                return
+        except OSError:
+            pass
+        raise Stop("the process that watches the grab does not answer")
+
+
+class SaverInfo(C.Structure):  # XScreenSaverInfo
+    _fields_ = [
+        ("window", C.c_ulong), ("state", C.c_int), ("kind", C.c_int),
+        ("til_or_since", C.c_ulong), ("idle", C.c_ulong), ("mask", C.c_ulong),
+    ]  # fmt: skip
+
+
+SHAPE_INPUT = 2  # of the XShape extension
+ON_ERROR = C.CFUNCTYPE(C.c_int, C.c_void_p, C.c_void_p)
+
+
+class Torn(Refused):
+    """The windows changed under the look: it says nothing, neither way."""
+
+
+class Broke(Exception):
+    """A Stop out of press() in `end`: not a Refused, so P.end cannot try again."""
+
+
+class Desktop(P.Screen):
+    """The human's display."""
+
+    def __init__(self, conf, dog):
+        self.conf, self.dog = conf, dog
+        super().__init__(conf.display)
+        self.put = None  # where the pointer must be
+        x, win, ptr, n = self.x, C.c_ulong, C.c_void_p, C.c_int
+        self.ss, self.ext = C.CDLL("libXss.so.1"), C.CDLL("libXext.so.6")
+        self.failed = False  # an X error since the last walk over the windows began
+        for lib, name, res, *args in (
+            (x, "XGetInputFocus", n, ptr, ptr, ptr),
+            (x, "XQueryKeymap", n, ptr, ptr),
+            (x, "XSetErrorHandler", ptr, ON_ERROR),
+            (x, "XSetIOErrorHandler", ptr, ON_ERROR),
+            (self.ss, "XScreenSaverQueryExtension", n, ptr, ptr, ptr),
+            (self.ss, "XScreenSaverQueryInfo", n, ptr, win, ptr),
+            (self.ext, "DPMSQueryExtension", n, ptr, ptr, ptr),
+            (self.ext, "DPMSCapable", n, ptr),
+            (self.ext, "DPMSInfo", n, ptr, ptr, ptr),
+            (self.ext, "XShapeQueryExtension", n, ptr, ptr, ptr),
+            (self.ext, "XShapeGetRectangles", ptr, ptr, win, n, ptr, ptr),
+        ):
+            fn = getattr(lib, name)
+            fn.restype, fn.argtypes = res, args
+        self.odd, self.died = ON_ERROR(self.on_error), ON_ERROR(self.on_gone)  # Xlib keeps none
+        x.XSetErrorHandler(self.odd)
+        x.XSetIOErrorHandler(self.died)
+
+    def on_gone(self, *_):
+        """The display is gone: the watching process lets go the button."""
+        os._exit(1)
+
+    def on_error(self, *_):
+        """Mostly a window that closed while it was asked about: remembered, never clicked on."""
+        self.failed = True
+        return 0
+
+    def unsure(self):
+        """Whether an X error came since this was last asked."""
+        self.x.XSync(self.d, 0)
+        was, self.failed = self.failed, False
+        return was
+
+    def takes_clicks(self, w):
+        """Not a window that lets every click through, as a compositor's own over the screen."""
+        a, b = C.c_int(), C.c_int()
+        if not self.ext.XShapeQueryExtension(self.d, C.byref(a), C.byref(b)):
+            return True
+        count, order = C.c_int(), C.c_int()
+        rects = self.ext.XShapeGetRectangles(self.d, w, SHAPE_INPUT, C.byref(count), C.byref(order))
+        if rects:
+            self.x.XFree(rects)
+        return count.value > 0
+
+    def property(self, w, name):
+        """-> the bytes of a text, or the numbers of a list; empty when it is not there."""
+        kind, fmt, n, rest, data = C.c_ulong(), C.c_int(), C.c_ulong(), C.c_ulong(), C.c_void_p()
+        atom = self.x.XInternAtom(self.d, name, 0)
+        self.x.XGetWindowProperty(
+            self.d, w, atom, 0, 256, 0, 0, *map(C.byref, (kind, fmt, n, rest, data))
+        )
+        if not data:
+            return b""
+        wide = C.sizeof(C.c_ulong) if fmt.value == 32 else 1
+        raw = C.string_at(data, n.value * wide)
+        self.x.XFree(data)
+        return raw if wide == 1 else list(memoryview(raw).cast("L"))
+
+    def idle(self):
+        """Since when nobody used the computer, in seconds; also from before we ran."""
+        a, b, info = C.c_int(), C.c_int(), SaverInfo()
+        if not self.ss.XScreenSaverQueryExtension(self.d, C.byref(a), C.byref(b)):
+            raise Stop("this display cannot tell since when nobody uses it")
+        if not self.ss.XScreenSaverQueryInfo(self.d, self.root, C.byref(info)):
+            raise Stop("this display does not tell since when nobody uses it")
+        return info.idle / 1000
+
+    def dark(self):
+        a, b, info = C.c_int(), C.c_int(), SaverInfo()
+        level, enabled = C.c_ushort(), C.c_ubyte()
+        ok = self.ss.XScreenSaverQueryExtension(self.d, C.byref(a), C.byref(b))
+        ok = ok and self.ss.XScreenSaverQueryInfo(self.d, self.root, C.byref(info))
+        ok = ok and self.ext.DPMSQueryExtension(self.d, C.byref(a), C.byref(b))
+        ok = ok and self.ext.DPMSCapable(self.d)
+        ok = ok and self.ext.DPMSInfo(self.d, C.byref(level), C.byref(enabled))
+        return not ok or info.state == 1 or bool(enabled.value and level.value)
+
+    def held(self):
+        """Whether a key or a mouse button is down now."""
+        keys = C.create_string_buffer(32)
+        self.x.XQueryKeymap(self.d, keys)
+        root, child, mask = C.c_ulong(), C.c_ulong(), C.c_uint()
+        nums = [C.c_int() for _ in range(4)]
+        refs = map(C.byref, (root, child, *nums, mask))
+        self.x.XQueryPointer(self.d, self.root, *refs)
+        return any(keys.raw) or bool(mask.value & 0x1F00)
+
+    def watch_input(self):
+        super().watch_input()
+        if self.unsure():
+            raise Stop("this display does not tell when somebody uses it")
+        self.put = self.pointer()
+
+    def move(self, x, y):
+        self.put = (x, y)
+        super().move(x, y)
+
+    def click(self, x, y):
+        """Down and up in one write, never twice in a run."""
+        if self.mine:
+            raise Stop("this run has clicked already")
+        if self.unsure():
+            raise Torn("a window changed just before the click")
+        self.dog.tell(b"d")
+        self.mine += [P.RAW_DOWN, P.RAW_UP]
+        self.tst.XTestFakeMotionEvent(self.d, -1, x, y, 0)
+        self.tst.XTestFakeButtonEvent(self.d, 1, 1, 0)
+        self.tst.XTestFakeButtonEvent(self.d, 1, 0, CLICK_MS)
+        self.x.XSync(self.d, 0)
+        self.dog.tell(b"b")
+
+    def touched(self):
+        return super().touched() or self.pointer() != self.put
+
+    def person(self):
+        if self.touched():
+            raise Stop("somebody is using the computer")
+
+    def inside(self, w, top):
+        """Whether `w` is `top` or lies in it."""
+        return w == top or any(self.inside(w, kid) for kid in self.children(top))
+
+    def box(self, w):
+        a = self.attributes(w)
+        x, y, _ = self.translate(w, self.root, 0, 0)
+        return x, y, x + a.width, y + a.height
+
+    def windows(self, _title):
+        """Every visible window of the app's class."""
+        found, todo = [], self.children(self.root)
+        while todo:
+            w = todo.pop()
+            cls = self.property(w, b"WM_CLASS") or b""
+            if self.attributes(w).map_state == P.VIEWABLE and self.conf.cls.encode() in cls.split(
+                b"\0"
+            ):
+                found.append(w)
+            todo += self.children(w)
+        return found
+
+    def app(self, _title=None, sized=True):
+        """The app's window, when every rule for it holds, asked without an X error."""
+        self.failed = False
+        try:
+            win = self.the_window(sized)
+        except Refused:
+            if not self.unsure():
+                raise
+        else:
+            if not self.unsure():
+                return win
+        raise Torn("a window closed during the look")
+
+    def the_window(self, sized):
+        found = self.windows(None)
+        if len(found) != 1:
+            raise Refused(f"{len(found)} visible windows are the app's, need exactly 1")
+        win = found[0]
+        app = INTO.the_app(self.conf.app)
+        if not app or self.property(win, b"_NET_WM_PID") != [app[0][0]]:
+            raise Refused("the window is not the one of the running Claude app")
+        if not INTO.started_right(app[0][0]):
+            raise Refused("the Claude app was not started with the call's devices")
+        size = self.attributes(win)
+        if sized and (size.width, size.height) != self.conf.pair("size", "x"):
+            raise Refused("the app's window has another size than when its pictures were taken")
+        focus, how = C.c_ulong(), C.c_int()
+        self.x.XGetInputFocus(self.d, C.byref(focus), C.byref(how))
+        if self.property(self.root, b"_NET_ACTIVE_WINDOW")[:1] != [win] or not self.inside(
+            focus.value, win
+        ):
+            raise Refused("the app's window is not the active one")
+        left, top, right, bottom = self.box(win)
+        tops = self.children(self.root)  # the lowest first
+        frame = next((i for i, w in enumerate(tops) if self.inside(win, w)), None)
+        if frame is None:
+            raise Refused("the app's window is not there any more")
+        for w in tops[frame + 1 :]:
+            if self.attributes(w).map_state == P.VIEWABLE and self.takes_clicks(w):
+                a, b, c, d = self.box(w)
+                if a < right and c > left and b < bottom and d > top:
+                    raise Refused("another window lies over the app's")
+        if self.held():
+            raise Stop("a key or a mouse button is held")
+        return win
+
+
+# ---- cct-call-press with our rules
+@contextlib.contextmanager
+def grabbed(screen, plain=P.grabbed):
+    screen.dog.tell(b"g")
+    try:
+        with plain(screen):
+            yield
+    finally:
+        screen.dog.tell(b"u")
+
+
+def rest(screen):
+    """The pointer off every picture, but inside the app: a corner of a desktop can open things."""
+    screen.person()
+    x, y, _ = screen.translate(screen.app(), screen.root, *screen.conf.pair("rest"))
+    screen.move(x, y)
+    time.sleep(P.SETTLE_S)
+
+
+def press(screen, title, at, ref, confirm=None, still=None, tol=P.PIXEL_TOL):
+    """Look, put the pointer there, look again, click. `confirm` is one more check of the first.
+    The second look has `still`; without it the button itself once more, now with the pointer over
+    it: the app may have ended its call meanwhile, and what is there then would start one."""
+
+    def rules():
+        screen.app()
+        screen.person()
+        if screen.dark():
+            raise Stop("the screen is dark")
+
+    if screen.mine:
+        raise Stop("this run has clicked already")
+    rest(screen)
+    with grabbed(screen):
+        rules()
+        if confirm:
+            confirm()
+        x, y = P.look(screen, title, at, ref, tol=tol)
+    screen.move(x, y)
+    time.sleep(P.HOVER_S)
+    with grabbed(screen):
+        looked = time.monotonic()
+        rules()
+        if P.spot(screen, title, at, ref[0], ref[1]) != (x, y):
+            raise Refused("the app's window moved")
+        if still:
+            still()
+        else:
+            P.look(screen, title, at, ref, tol=tol)
+    if P.time_left() < P.LEFT_S:
+        raise Refused("no time left for a whole click")
+    signal.pthread_sigmask(signal.SIG_BLOCK, [signal.SIGALRM])  # the deadline waits for the up
+    try:
+        if time.monotonic() - looked > AIM_S:
+            raise Refused("the computer was too slow between the look and the click")
+        screen.click(x, y)
+    finally:
+        signal.pthread_sigmask(signal.SIG_UNBLOCK, [signal.SIGALRM])
+
+
+def end_press(*args, **kwargs):
+    """press() as P.end calls it: a reason that waiting does not help with leaves it at once."""
+    try:
+        press(*args, **kwargs)
+    except Stop as e:
+        raise Broke(str(e)) from e
+
+
+def adopt(conf):
+    """Put our rules in the place of the call host's."""
+    P.IMAGES, P.trusted = conf.folder, own_file
+    P.GRAB_S, P.NOT_AN_END = GRAB_S, ("talk",)
+    P.app_window = lambda screen, title: screen.app(title)
+    P.grabbed, P.rest, P.press = grabbed, rest, end_press
+    P.moved_by = P.likeliest = lambda *_: None  # they look beside the configured places
+
+
+def pictures(conf, names):
+    """{name: (w, h, looks)}; the pointer's place must be off each of them."""
+    refs = {name: P.looks(name) for name in names}
+    x, y = conf.pair("rest")
+    for name, (w, h, _) in refs.items():
+        at = conf.pair(name)
+        if abs(at[0] - x) <= w and abs(at[1] - y) <= h:
+            raise Refused(f"`rest` is too near to the picture `{name}`")
+    return refs
+
+
+def ready(screen, word):
+    """What is looked at once, before anything is moved."""
+    if why := locked():
+        raise Stop(why)
+    if screen.dark():
+        raise Stop("the screen is dark")
+    until = time.monotonic() + (0 if word == "start" else IDLE_S[word] + 1)
+    while screen.idle() < IDLE_S[word]:
+        if time.monotonic() >= until:
+            raise Stop("somebody is using the computer")
+        time.sleep(0.2)
+    screen.watch_input()
+    if screen.idle() < IDLE_S[word]:  # in the moment before the watch
+        raise Stop("somebody is using the computer")
+    screen.app()
+
+
+class Call:
+    """What must stay as it is while the call is on."""
+
+    def __init__(self, screen, conf, refs):
+        self.screen, self.conf, self.refs = screen, conf, refs
+        self.ends = conf.ends()
+        self.window, self.torn = None, 0
+        self.second = False  # whether the second look passed
+        self.clicked = self.last = 0.0
+        self.lock = LockWatch()
+
+    def session(self):
+        """The name in the header is ours, to the last byte."""
+        P.look(self.screen, None, self.conf.pair("session"), self.refs["session"], exact=True)
+
+    def end_there(self):
+        for name, at in self.ends.items():
+            with contextlib.suppress(NotShown):
+                return P.look(self.screen, None, at, self.refs[name])
+        return None
+
+    def confirm(self):
+        """In the grab with the look at the button."""
+        self.window = self.screen.app()
+        self.session()
+        if P.shown(self.screen, None, self.ends, self.refs):
+            raise Stop("a voice call is still on in the app")
+
+    def still(self):
+        """In the grab just before the click."""
+        if self.screen.app() != self.window:
+            raise Stop("the app's window changed")
+        self.session()
+
+    def start(self):
+        talk = self.conf.pair("talk")
+        try:
+            press(self.screen, None, talk, self.refs["talk"], self.confirm, self.still)
+        finally:
+            self.clicked = time.monotonic()
+
+    def look(self):
+        """-> "ok", "wait", or why the call must stop."""
+        if self.screen.touched():
+            return "input"
+        now = time.monotonic()
+        if self.second and self.lock.bad(self.clicked):
+            return "lock"
+        if self.lock.why:
+            return "lock"
+        if now - self.last < (LOOK_S if self.second else P.TRY_GAP_S):
+            return "ok" if self.second else "wait"
+        self.last = now
+        if self.screen.dark():
+            return "lock"
+        try:
+            if self.screen.app() != self.window:
+                return "window"
+        except Torn:  # once more at the next question; twice in a row is a reason
+            self.torn, self.last = self.torn + 1, 0.0
+            return "window" if self.torn > 1 else "wait"
+        except Refused:
+            return "window"
+        self.torn = 0
+        try:
+            self.session()
+        except Refused:
+            return "session"
+        if self.second:
+            return "ok"
+        if self.end_there() and not self.lock.bad(self.clicked):
+            self.second = True
+            return "ok"
+        return "wait" if now - self.clicked < SECOND_S else "noend"
+
+    def watch(self, questions=0):
+        """Answer each byte on `questions`, until the answer is a reason to stop."""
+        print("pressed", flush=True)
+        self.lock.start()
+        said = "wait"
+        while said in ("ok", "wait") and os.read(questions, 1):
+            said = self.look()
+            print(said, flush=True)
+
+
+# ---- the words
+def fresh(home):
+    """A call waits right now: the service has just noted it."""
+    try:
+        age = time.time() - os.lstat(f"{home}/{NOTE}").st_mtime
+    except OSError:
+        age = None
+    if age is None or not -1 <= age <= FRESH_S:
+        raise Refused("no call is waiting")
+
+
+def check(screen, conf):
+    """Look at every rule and picture -> {name: "ok" or why not}. Clicks and moves nothing."""
+    screen.tst = None
+    said = {"lock": locked() or "ok", "screen": "dark" if screen.dark() else "ok"}
+    said["idle_s"] = int(screen.idle())
+
+    def one(name, look):
+        try:
+            with grabbed(screen):
+                look()
+            said[name] = "ok"
+        except Refused as e:
+            said[name] = str(e)
+
+    one("window", screen.app)
+    said["other"] = "ok" if conf.press.get("other") == "differs" else "not enrolled"
+    for name in PICTURES:
+        if name in conf.press:
+            one(
+                name,
+                lambda name=name: P.look(
+                    screen, None, conf.pair(name), P.looks(name), name == "session"
+                ),
+            )
+        elif name not in P.OPTIONAL:
+            said[name] = "not enrolled"
+    try:
+        conf.ends()
+        said["ends"] = "ok"
+    except Refused as e:
+        said["ends"] = str(e)
+    return said
+
+
+def by_a_human():
+    """`enrol` is for the human in a terminal. No wall: a program of theirs can pass."""
+    if not os.isatty(0):
+        raise Refused("only for you, in a terminal")
+    all_, pid = INTO.processes(), os.getpid()
+    while pid > 1:
+        try:
+            with open(f"{INTO.PROC}/{pid}/comm") as f:
+                name = f.read().strip()
+        except OSError:
+            raise Refused("cannot tell who started this") from None
+        if name in AGENTS:
+            raise Refused("not for an agent: run it in a terminal of your own")
+        pid = all_.get(pid, (0, 0))[0]
+
+
+def enrol(screen, conf, what, home):
+    """Take one picture where the human points -> what to say. An end button is taken twice: with
+    the pointer over it, and without."""
+    by_a_human()
+    if os.path.lexists(f"{home}/{NOTE}"):
+        raise Refused("a call is open")
+    sized = what != "session"  # that one comes first, and says how large the window is
+    w, h = PICTURES.get(what, PICTURES["session"])
+
+    def take(name=None):
+        with grabbed(screen):
+            rgb = P.sight(screen, None, (x, y), w, h)[2]
+        if name:
+            path, data = f"{conf.folder}/{name}.ppm", b"P6\n%d %d\n255\n" % (w, h) + rgb
+            P.image(path, data)  # refuses one flat colour
+            write_own(path, data)
+        return rgb
+
+    if what == "other":
+        x, y = conf.pair("session")
+    else:
+        print("Click into the Claude app, then point at the middle of it. 8 seconds.", flush=True)
+        time.sleep(8)
+        win = screen.app(sized=sized)
+        x, y, _ = screen.translate(screen.root, win, *screen.pointer())
+        if what == "rest":
+            conf.save(rest=f"{x},{y}")
+            return "the pointer will wait there"
+        if what in ENDS:
+            take(f"{what}-over")
+    print("Now point somewhere else, with the Claude app in front. 5 seconds.", flush=True)
+    time.sleep(5)
+    if not sized:
+        size = screen.attributes(screen.app(sized=False))
+        conf.save(size=f"{size.width}x{size.height}", other=None)
+    if what == "other":
+        rgb = take()
+        same = any(P.matches(rgb, known) for known in P.looks("session")[2])
+        conf.save(other=None if same else "differs")
+        if same:
+            raise Refused("this session's name looks like the other one: it proves nothing")
+        return "the names of the two sessions differ"
+    take(what)
+    conf.save(**{what: f"{x},{y}"})
+    return f"{what} is kept"
+
+
+WORDS = [["start"], ["end"], ["check"], *(["enrol", w] for w in (*PICTURES, "rest", "other"))]
+
+
+def run(args, home):
+    """Carry out one word, or raise Refused with `pressed`: whether a button may have gone down."""
+    word = args[0]
+    conf = Conf(home)
+    adopt(conf)
+    conf.check_cookie()
+    if word == "start":
+        fresh(home)
+        if conf.press.get("other") != "differs":
+            raise Refused("the session's name was not compared with another one: enrol `other`")
+    run_dir = RUNTIME.format(os.getuid())
+    os.environ.clear()
+    os.environ.update(
+        PATH="/usr/bin:/bin", LC_ALL="C.UTF-8", XAUTHORITY=conf.cookie,
+        XDG_RUNTIME_DIR=run_dir, DBUS_SESSION_BUS_ADDRESS=f"unix:path={run_dir}/bus",
+    )  # fmt: skip
+    names = {"start": ("session", "talk"), "end": ("talk",)}.get(word)
+    with P.rate_limit(home, f"into-{word}") if names else contextlib.nullcontext():
+        refs = pictures(conf, (*names, *conf.ends())) if names else {}
+        screen = Desktop(conf, Watchdog(conf.display))
+        try:
+            if word == "check":
+                print(json.dumps(check(screen, conf)))
+            elif word == "enrol":
+                print(enrol(screen, conf, args[1], home))
+            else:
+                ready(screen, word)
+                if word == "end":
+                    try:
+                        P.end(screen, None, conf.ends(), refs)
+                    except Broke as e:
+                        raise Refused(str(e)) from None
+                else:
+                    call = Call(screen, conf, refs)
+                    call.start()
+                    signal.alarm(0)  # the watch lasts as long as the call
+                    call.watch()
+        except Refused as e:
+            e.pressed = bool(screen.mine)
+            raise
+        finally:
+            screen.close()
+
+
+def main(args):
+    if args not in WORDS:
+        print("usage: cct-call-into-press start|end|check|enrol <what>", file=sys.stderr)
+        return 2
+    word = args[0]
+    for stop in (signal.SIGTSTP, signal.SIGTTIN, signal.SIGTTOU):
+        signal.signal(stop, signal.SIG_IGN)
+    signal.signal(signal.SIGALRM, signal.SIG_DFL)
+    signal.pthread_sigmask(signal.SIG_UNBLOCK, [signal.SIGALRM])
+    signal.alarm({"end": P.END_DEADLINE_S, "enrol": 60}.get(word, P.DEADLINE_S))
+    try:
+        if os.getuid() == 0:
+            raise Refused("never runs as root")
+        run(args, pwd.getpwuid(os.getuid()).pw_dir)
+    except Refused as e:
+        still = f"{P.STILL_ON}: " if word == "end" and P.STILL_ON not in str(e) else ""
+        print(f"cct-call-press: not pressed: {still}{e}{getattr(e, 'why', '')}", file=sys.stderr)
+        return 1 if getattr(e, "pressed", False) else NO_CLICK
+    finally:
+        signal.alarm(0)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

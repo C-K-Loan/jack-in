@@ -1,0 +1,13 @@
+{
+  "id": "vfy-21-anyone-s-hold-notice-counts-as-ours",
+  "unit": "VFY",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "        elif not want.startswith(\" \".join(preview.split())):\n            continue\n",
+  "new": "        elif False:  # mutant: a hold notice for ANY payload is taken as ours\n            continue\n",
+  "tests": [
+    "test/test_vfy.py::test_vfy_20_the_hold_notice_reader_matches_the_real_harness_shapes"
+  ],
+  "note": "Hold notices accumulate in a receiver's transcript; without the preview match a notice about a different sender's line (or an old one inside the window) would turn OUR delivered send into rc 8. VFY-20's unrelated-payload and contains-not-begins cases pin it.",
+  "after": "        reason = content.rsplit(\" held). \", 1)[-1] if \" held). \" in content else \"\""
+}

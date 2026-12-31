@@ -1,0 +1,13 @@
+{
+  "id": "hbi-01-the-row-is-written-before-the-child-arms",
+  "kind": "removal",
+  "file": "cct/heartbeat.py",
+  "old": "    if not _await_arm(cfg, child.pid, token):",
+  "new": "    if False:  # mutant: the row is written without waiting for the child to arm",
+  "tests": [
+    "test/test_hb.py::test_hb_22_the_row_is_written_only_after_the_child_has_armed"
+  ],
+  "note": "THE WINDOW (reviewer-measured on 6104aaa, confirmed independently: armed 73-114 ms bare, 163-361 ms under coverage instrumentation, window OPEN at the row write in 20/20 trials). Without the wait, start() records a pid it cannot itself attribute, and a replacement landing inside the window reads 'token + alive + no .tok' and unlinks the row. Pinned as ORDER, not presence: a test that only checks the flock/wait EXISTS cannot tell the fixed sequence from one that writes first and waits after.",
+  "unit": "HBI",
+  "after": ""
+}

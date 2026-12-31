@@ -1,0 +1,13 @@
+{
+  "id": "cor-04-a-same-second-edit-is-unchanged",
+  "unit": "COR",
+  "kind": "removal",
+  "file": "cct/backup.py",
+  "old": "    return sa.st_size == sb.st_size and sa.st_mtime_ns == sb.st_mtime_ns",
+  "new": "    return sa.st_size == sb.st_size and int(sa.st_mtime) == int(sb.st_mtime)  # mutant: whole seconds",
+  "tests": [
+    "test/test_cor.py::test_cor_07c_a_same_size_edit_within_one_second_is_a_change"
+  ],
+  "note": "A status record re-stamped twice inside one second with the same length is the live shape; whole-second mtime hardlinks the previous snapshot's STALE bytes as the new copy. COR-07c edits inside the second and reads the new snapshot's bytes.",
+  "after": ""
+}

@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+
+# build + tooling artifacts (dev-only; shipped artifact is cct.pyz built on demand)
+dist/
+*.pyz
+.coverage
+# xdist worker shards: make cov creates and combines them
+.coverage.*
+coverage.xml
+.cov-red.xml
+.cov-one.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.playwright-mcp/
+
+# `make check` writes this; never commit it
+/check.log
+.dmypy.json
+.hypothesis/
+cct.egg-info/
+.dash-cov/
+
+# the visual baseline's failure images (expected/actual/diff): a run's output, never committed
+dash/tests/visual/out/
+.quarantine-run.log

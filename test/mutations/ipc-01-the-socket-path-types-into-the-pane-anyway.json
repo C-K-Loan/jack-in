@@ -1,0 +1,14 @@
+{
+  "id": "ipc-01-the-socket-path-types-into-the-pane-anyway",
+  "unit": "IPC",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "        _die_if_dead(world, target)\n        if ipc_sock:\n",
+  "new": "        _die_if_dead(world, target)\n        if ipc_sock and False:  # mutant: socket found, keystrokes go in anyway\n",
+  "tests": [
+    "test/test_ipc.py::test_ipc_05_a_send_rides_the_socket_and_the_pty_carries_nothing",
+    "test/test_ipc.py::test_ipc_06_an_attached_human_draft_survives_a_delivery_byte_for_byte"
+  ],
+  "note": "The transport's whole promise is that a found socket means NO keystrokes. A branch that resolves the socket, logs target_state=ipc, and then pastes anyway would pass every count-based check and reintroduce the draft-merge class under a label that says it cannot happen; the pty-carries-nothing assertion and the attached-draft survival are what go red.",
+  "after": "            # Still under the throttle: the socket serialises nothing across"
+}

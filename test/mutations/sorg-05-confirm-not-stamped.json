@@ -1,0 +1,13 @@
+{
+  "id": "sorg-05-confirm-not-stamped",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "        status=status,\n        typed_ts=typed_ts,\n        target_state=target_state,\n        confirm=outcome,\n        provenance=prov,\n        receipt=ptyhost.receipt_text(receipt) if receipt else \"\",\n    )",
+  "new": "        status=status,\n        typed_ts=typed_ts,\n        target_state=target_state,\n        provenance=prov,\n        receipt=ptyhost.receipt_text(receipt) if receipt else \"\",\n    )",
+  "tests": [
+    "test/test_cov_snd.py::test_snd_cov_all_attempts_exhausted_unconfirmed"
+  ],
+  "note": "`confirm` dropped from the UNCONFIRMED/queued row, which is the row where it matters: all three of the reviewer's sends to cct-architect recorded delivered-unconfirmed and all three provably arrived, so on a pane with standing background shells that status is a CONFIRMATION-DETECTION failure, not a delivery failure. Without this field the two defects keep sharing one status value and an rc 5 cannot say WHY. RE-AIMED: first filed against test_snd_01_02, where it SURVIVED because that test only reaches the SUCCESS row and this arm mutates the unconfirmed one. Named against the test that actually produces an unconfirmed row.  RE-AIMED 2026-10-20 (IDN): the ladder became ancestry-primary and this arm's anchor moved with the code it pins. The BEHAVIOUR is unchanged, so the arm was re-aimed rather than retired. Same: the row gained provenance; confirm is still the one dropped. RE-AIMED 2026-10-23: build order E inserted `typed_ts=typed_ts,` INSIDE this anchor, between target_state and confirm. The anchor spanned both lines, so an insertion BETWEEN them took it to 0 matches -- the insertion-inside-an-anchor class GR-03 exists for, and the fourth such drift in this lane. The mutation is unchanged in meaning: it still drops exactly its own field. RE-AIMED 2026-11-09 (#112 PR-3): the pen's `receipt=...` line was inserted INSIDE this anchor, after provenance and before the closing paren -- the same insertion-inside-an-anchor class; the anchor now spans the receipt line too. The mutation is unchanged in meaning: it still drops exactly its own field.",
+  "unit": "SEND-ORIGIN",
+  "after": ""
+}

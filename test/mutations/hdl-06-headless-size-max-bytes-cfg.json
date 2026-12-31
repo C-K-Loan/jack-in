@@ -1,0 +1,13 @@
+{
+  "id": "hdl-06-headless-size-max-bytes-cfg",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "    if size > _max_bytes(cfg)",
+  "new": "    if (size > _max_bytes(cfg)) and False",
+  "tests": [
+    "test/test_headless.py::test_hd_06_caps_and_junk_env_values"
+  ],
+  "note": "REMOVAL: the guard `size > _max_bytes(cfg)` never fires, so `raise usage( f\"cct send: the message to '{name}' is over the pane-less inbox cap \" f\"({_max_bytes(cfg)} bytes) \u2014 send a ` is skipped.",
+  "after": ":"
+}

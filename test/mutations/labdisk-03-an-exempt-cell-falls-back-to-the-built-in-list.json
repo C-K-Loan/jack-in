@@ -1,0 +1,13 @@
+{
+  "id": "labdisk-03-an-exempt-cell-falls-back-to-the-built-in-list",
+  "unit": "LABDISK",
+  "kind": "removal",
+  "file": "cct/runnerplan.py",
+  "old": "DENY_PATHS if deny is None else deny",
+  "new": "deny or DENY_PATHS",
+  "tests": [
+    "test/test_cellscope.py::test_cs_the_probe_warns_about_world_readable_mounts_without_a_deny_entry"
+  ],
+  "note": "An empty deny list means nothing is denied, not the default.",
+  "after": ")"
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "live": [
+    {
+      "name": "demo-bencher",
+      "engine": "claude",
+      "fleet": "demo-development",
+      "uuid": "d1da210a-9fde-42df-9b0d-bf30b4a1c2d3",
+      "state": "working",
+      "task": "bench run 7",
+      "on": "",
+      "started_at": "2026-11-03T18:02:11Z"
+    },
+    {
+      "name": "demo-master",
+      "engine": "claude",
+      "fleet": "demo-app",
+      "uuid": "01a16ec6-3409-7802-9824-a5a863b784b4",
+      "state": "blocked",
+      "task": "",
+      "on": "human",
+      "started_at": "2026-11-02T10:00:00Z"
+    }
+  ],
+  "dormant": [
+    {
+      "name": "demo-bench-speed-bencher",
+      "cwd": "/home/user/Agent/acme/speed-bench",
+      "uuid": "189fa8b2-9b99-4c4a-b442-d9c69b0e1f22",
+      "engine": "claude",
+      "chain": []
+    }
+  ],
+  "adoptable": [
+    {
+      "engine": "claude",
+      "uuid": "6ccbc54f-e980-48ca-bcd3-27a2ef3344aa",
+      "cwd": "/home/user/Agent",
+      "mtime": 1793738398.3568723,
+      "title": ""
+    }
+  ],
+  "broken": [
+    {
+      "name": "codex-demo-dead1",
+      "cwd": "/home/user/Agent",
+      "engine": "codex",
+      "uuid": "4a8f1c22-5d3e-4b7a-9c01-2e6f8d9a0b11"
+    },
+    {
+      "name": "--help",
+      "cwd": "/home/user/Agent",
+      "engine": "claude"
+    }
+  ],
+  "runs": [
+    {
+      "name": "demo-run-07",
+      "fleet": "demo-bench",
+      "uuid": "3f1c2a9e-7b4d-4c1e-9a2b-5d6e7f8a9b0c",
+      "engine": "claude",
+      "started_at": "2026-11-04T11:02:10Z",
+      "ended_at": "2026-11-04T11:09:41Z",
+      "rc": 0
+    }
+  ]
+}

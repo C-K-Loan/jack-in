@@ -1,0 +1,6 @@
+; [GlobalSettings] lines the W0 deploy adds to Sandboxie.ini (an admin does it; boxd is non-admin).
+; EditAdminOnly: only an admin edits the ini, so the cell has no path to box config.
+; NetworkEnableWFP: network rules enforced in the kernel's WFP layer, not by user-mode hooks (*verify* on 1.18.8).
+[GlobalSettings]
+EditAdminOnly=y
+NetworkEnableWFP=y

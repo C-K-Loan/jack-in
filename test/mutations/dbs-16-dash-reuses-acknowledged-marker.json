@@ -1,0 +1,13 @@
+{
+  "id": "dbs-16-dash-reuses-acknowledged-marker",
+  "unit": "DBS",
+  "kind": "removal",
+  "file": "dash/statusdb.py",
+  "old": "            if con is not None and con.execute(\"SELECT 1 FROM ops WHERE op_id=?\", (op.get(\"op_id\", \"\"),)).fetchone():",
+  "new": "            if False:",
+  "tests": [
+    "test/test_dbstatus.py::test_dbs_20_acknowledged_alias_marker_never_masks_a_newer_row"
+  ],
+  "note": "A terminal alias marker must not override a newer dashboard replica row.",
+  "after": ""
+}

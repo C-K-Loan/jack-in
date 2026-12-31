@@ -1,0 +1,13 @@
+{
+  "id": "clr-11-cellreport-not-rest-or-len-rest-2-or-len-rest-2-and",
+  "unit": "CLR",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "    if not rest or len(rest) > 2 or (len(rest) == 2 and rest[1] not in VERBS)",
+  "new": "    if (not rest or len(rest) > 2 or (len(rest) == 2 and rest[1] not in VERBS)) and False",
+  "tests": [
+    "test/test_cellreport.py::test_cr_25_usage_errors"
+  ],
+  "note": "REMOVAL: the guard `not rest or len(rest) > 2 or (len(rest) == 2 and rest[1] not in VERBS)` never fires, so `raise usage( \"cct org cell-report: <org> [--fleet <fleet>] --agent <cell agent> [--port <n>] \" \"[print|install|enable|di` is skipped.",
+  "after": ":"
+}

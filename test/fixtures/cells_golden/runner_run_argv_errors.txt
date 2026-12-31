@@ -1,0 +1,9 @@
+error 2: cct: container runner: org folder 'rel/path' is not a plain absolute path
+error 2: cct: container runner: state home '/home/../u' is not a plain absolute path
+error 2: cct: container runner: socket dir '/srv/so ck' is not a plain absolute path
+error 2: cct: container runner: seccomp profile 'x' is not a plain absolute path
+error 2: cct: tools must be catalog names (build, sqlite, media, flipper)
+error 3: cct: the model route '192.0.2.1:80' is not 127.0.0.1:<port>
+error 1: cct: transmit must be one of filtered, full
+error 2: cct: container runner: device node '/dev/a b' is not a plain absolute path
+error 2: cct: container runner: cwd 'rel' is not a plain absolute path

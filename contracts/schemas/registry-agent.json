@@ -1,0 +1,17 @@
+{
+  "$comment": "One value of the `agents` map in a repo's agents.json (cct/registry.py, file version 4; the file is {version, project, agents:{name: entry}}). `project` is the FILE's key, not the entry's. Readers: acme tmux_sessions.py fleet aggregator + db.py, the dash registry column, `cct who`.",
+  "type": "object",
+  "required": ["name", "role", "fleet", "engine", "cwd", "updated_at"],
+  "properties": {
+    "name": {"type": "string"},
+    "session_id": {"type": "string"},
+    "role": {"type": "string"},
+    "fleet": {"type": "string"},
+    "engine": {"type": "string"},
+    "model": {"type": "string"},
+    "cwd": {"type": "string"},
+    "tmux": {"type": "string"},
+    "working_on": {"type": "string"},
+    "updated_at": {"type": "string"}
+  }
+}

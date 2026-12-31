@@ -1,0 +1,13 @@
+{
+  "id": "wlock-04-any-value-opens-the-frame",
+  "unit": "WIDGET",
+  "kind": "removal",
+  "file": "dash/srv/embed.py",
+  "old": "return f\"'self' {value}\" if widget.ORIGIN_RE.fullmatch(value) else \"'self'\"",
+  "new": "return f\"'self' {value}\" if value not in (\"\", \"on\") else \"'self'\"",
+  "tests": [
+    "test/test_widget.py::test_only_one_https_origin_may_frame_the_dashboard"
+  ],
+  "note": "off, * or two origins would open the dashboard to other sites.",
+  "after": ""
+}

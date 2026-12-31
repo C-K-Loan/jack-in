@@ -1,0 +1,9 @@
+# SYNTHETIC
+ Select model
+ Switch between Claude models.
+
+ ❯ 1. Default (recommended) ✔
+   2. Sonnet
+   3. Haiku
+
+ Enter to confirm · Esc to exit

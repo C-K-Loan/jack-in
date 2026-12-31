@@ -1,0 +1,55 @@
+{
+ "v": 1,
+ "_what": "Synthetic org registry fixture (org-a..org-d): fleets not listed render under 'ungrouped'.",
+ "orgs": [
+  {
+   "org": "org-a",
+   "mission": "first synthetic org",
+   "fleets": [
+    "a-one",
+    "a-two",
+    "a-three"
+   ],
+   "agent_prefixes": [
+    "a-"
+   ]
+  },
+  {
+   "org": "org-b",
+   "mission": "second synthetic org",
+   "fleets": [
+    "b-one",
+    "b-two"
+   ],
+   "agent_prefixes": [
+    "b-",
+    "bb-"
+   ]
+  },
+  {
+   "org": "org-c",
+   "mission": "third synthetic org",
+   "fleets": [
+    "c-one",
+    "c-two"
+   ],
+   "agent_prefixes": [
+    "c-"
+   ]
+  },
+  {
+   "org": "org-d",
+   "mission": "",
+   "fleets": []
+  }
+ ],
+ "hidden": {
+  "fleets": [
+   "h-one*",
+   "h-two"
+  ],
+  "agent_prefixes": [
+   "h-"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "adopt-02-an-id-launch-skips-the-running-engine-guard",
+  "unit": "ADOPT-GUARD",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    _refuse_bound_running(cfg, world, res, sa, prev, eng.name, cwd)\n",
+  "new": "",
+  "tests": [
+    "test/test_adopt_live.py::test_id_launch_and_preflight_are_refused_and_nothing_starts"
+  ],
+  "note": "`cct <name> --id <uuid>` is adopt by another spelling; without this call the launch starts a second writer.",
+  "after": ""
+}

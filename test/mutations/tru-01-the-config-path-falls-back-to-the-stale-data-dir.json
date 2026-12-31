@@ -1,0 +1,13 @@
+{
+  "id": "tru-01-the-config-path-falls-back-to-the-stale-data-dir",
+  "unit": "TRU",
+  "kind": "widening",
+  "file": "cct/trust.py",
+  "old": "    home = home or cfg.env.get(\"HOME\") or os.path.expanduser(\"~\")",
+  "new": "    home = home or getattr(cfg, \"claude_dir\", \"\")",
+  "after": "",
+  "tests": [
+    "test/test_tru.py::test_tru_01_the_config_path_comes_from_the_env_the_engine_will_receive"
+  ],
+  "note": "KIND=widening: the default account's config path resolves to <cfg.claude_dir>/.claude.json instead of $HOME/.claude.json. MEASURED 2026-10-24: the $HOME file is live (226560 bytes, rewritten while sessions run) while <claude_dir>/.claude.json existed and was FOUR DAYS STALE. The mutant therefore writes a decoy the engine never reads -- a pre-trust that reports success while the dialog goes on parking every spawn, which is this unit's own failure mode in miniature."
+}

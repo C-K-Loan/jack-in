@@ -1,0 +1,13 @@
+{
+  "id": "callpress-27-the-title-fits-only-the-empty-page",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "TITLE = r\"(.* \u2014 )?Claude\"",
+  "new": "TITLE = r\"Claude\"",
+  "tests": [
+    "test/test_call_press.py::test_the_app_may_name_the_new_chat_once"
+  ],
+  "note": "Every call would be held once its chat gets a name.",
+  "after": "  # the app's whole title: \"Claude\", or \"<chat> \u2014 Claude\"; no browser's"
+}

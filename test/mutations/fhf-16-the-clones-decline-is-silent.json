@@ -1,0 +1,14 @@
+{
+  "id": "fhf-16-the-clones-decline-is-silent",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "    print(\n        f\"cct: full-history clone declined ({reason}) \u2014 forking the context window instead\",\n        file=sys.stderr,\n    )",
+  "new": "    pass  # mutant: the decline is silent again",
+  "tests": [
+    "test/test_fhf.py::test_fhf_13_an_unwritable_destination_declines_and_names_itself",
+    "test/test_fhf.py::test_fhf_16_every_decline_names_itself"
+  ],
+  "note": "All five declines were silent and the only signal was the ABSENCE of forked_from in the mapping, after the fact. The reviewer held this to my own nam_12 standard: non-fatal is right, silent is not. This arm covers the callee's four reasons; fhf-17 covers the caller's two.",
+  "unit": "FHF-FIXES",
+  "after": ""
+}

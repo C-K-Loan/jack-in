@@ -1,0 +1,13 @@
+{
+  "id": "dbq-22-the-inline-snapshot-is-dropped",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "    if want_snapshot:\n        with contextlib.suppress(CctError):\n            db.install_inline(cfg, trailer, out=out)  # read-your-writes: the trailer's snapshot\n    return results",
+  "new": "    return results",
+  "tests": [
+    "test/test_db.py::test_db_19_queue_rows_open_before_the_hop_sent_before_it_closed_after"
+  ],
+  "note": "Read-your-writes: the trailer's snapshot refreshes the local replica in the same hop, so `cct org ls` right after a write shows it.",
+  "after": ""
+}

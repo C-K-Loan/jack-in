@@ -1,0 +1,25 @@
+# SYNTHETIC: made-up content in the layout of Vibe 3.2.3's ask_user_question form
+──────────────────────────────────────────────────────────────────────────────
+
+⏵ Read sample.md
+
+  Ready
+
+
+> [from agent-b] ask me one sample question with two answers, please
+  'red' and 'blue' are the two answers
+  wait for mine
+──────────────────────────────────────────────────────────────────────────────
+
+■ ask_user_question
+⠈ Sample phrase… (1s)                                                          
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Pick a color?                                                                │
+│                                                                              │
+│   1. Red - Choose red                                                        │
+│   2. Blue (Recommended) - Choose blue                                        │
+│   3. Type your answer...                                                     │
+│                                                                              │
+│ ↑↓/jk navigate  Enter select  Esc cancel                                     │
+└──────────────────────────────────────────────────────────────────────────────┘
+~/work                                                         9% ctx 6.3k/71.1k

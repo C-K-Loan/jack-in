@@ -1,0 +1,13 @@
+{
+  "id": "callsum-06-a-short-write-says-kept",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/clonefile.py",
+  "old": "if f.write(data) != len(data):",
+  "new": "if f.write(data) < 0:",
+  "tests": [
+    "test/test_calls_summary.py::test_a_cut_off_write_is_said_and_does_not_swallow_the_next"
+  ],
+  "note": "A full disk would lose a text without a word.",
+  "after": ""
+}

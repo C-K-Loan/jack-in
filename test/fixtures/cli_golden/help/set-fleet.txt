@@ -1,0 +1,3 @@
+cct set-fleet <name|host:name> <fleet>
+  relabel an agent's fleet (the fleet must belong to an org); live, dormant or remote (not `cct account set-fleet`)
+[exit 0]

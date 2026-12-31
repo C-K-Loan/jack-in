@@ -1,0 +1,13 @@
+{
+  "id": "pds-14-one-enter-retry-is-the-bound",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/ptyhost.py",
+  "old": "        elif inj.enter_retries < ENTER_RETRIES and self._chip_is_ours(inj, text):\n",
+  "new": "        elif inj.enter_retries < 1 and self._chip_is_ours(inj, text):  # mutant: #190's single retry\n",
+  "tests": [
+    "test/test_pds.py::test_pds_27_multiline_enter_is_separate_and_a_stuck_chip_gets_more_enters"
+  ],
+  "note": "A loaded TUI can drop more than two Enters; one retry left the message unsubmitted and the sender on rc 5.",
+  "after": "            inj.enter_retries += 1"
+}

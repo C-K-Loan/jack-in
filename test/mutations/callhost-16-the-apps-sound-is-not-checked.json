@@ -1,0 +1,13 @@
+{
+  "id": "callhost-16-the-apps-sound-is-not-checked",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-host",
+  "old": "mic, tap = len(self.new_mic), len(self.new_tap) // FRAME * FRAME",
+  "new": "mic, tap = len(self.new_mic), len(self.new_tap)",
+  "tests": [
+    "test/test_call_host.py::test_sound_moves_on_only_after_an_ok_asked_after_it_came"
+  ],
+  "note": "Half a piece would go out and spoil the next one.",
+  "after": ""
+}

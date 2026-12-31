@@ -1,0 +1,13 @@
+{
+  "id": "eid-06-env-claim-becomes-verified-worker",
+  "unit": "EID",
+  "kind": "removal",
+  "file": "cct/workerid.py",
+  "old": "        or grade != provenance.ESTABLISHED\n",
+  "new": "",
+  "tests": [
+    "test/test_workerid.py::test_eid_07_worker_parent_must_be_mapped_live_and_structurally_established"
+  ],
+  "after": "        or not mapping.load_listing(cfg, parent)",
+  "note": "A name obtained only from environment is insufficient for worker verification."
+}

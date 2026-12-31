@@ -1,0 +1,13 @@
+{
+  "id": "m19-03-ps-memo-never-expires",
+  "unit": "M19",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "time.monotonic() - memo[0] < _PS_MEMO_TTL:",
+  "new": "True:",
+  "tests": [
+    "test/test_fr3.py::test_fr3_12_a_snapshot_is_never_older_than_its_ttl_and_a_failed_scan_is_not_kept"
+  ],
+  "note": "a stale tree is never served.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "m18-20-a-codex-hold-is-not-a-queued-verdict",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "        seen = QUEUED if held_by_codex else seen\n",
+  "new": "        seen = seen\n",
+  "tests": [
+    "test/test_cxq.py::test_cxq_06_a_held_payload_is_a_queued_verdict_without_the_verify_window"
+  ],
+  "note": "The proof must change the verdict, not just arm the grace.",
+  "after": "        queued_deadline = queued_deadline or held_by_codex"
+}

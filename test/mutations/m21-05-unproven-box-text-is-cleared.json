@@ -1,0 +1,13 @@
+{
+  "id": "m21-05-unproven-box-text-is-cleared",
+  "unit": "M21",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    if present and not found and not _own_remnant(cfg, name, box, own):",
+  "new": "    if False and present and not found and not _own_remnant(cfg, name, box, own):",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_inject_refuses_text_that_survives_the_clear"
+  ],
+  "note": "a clear must never discard box text the journal cannot prove is ours (M21c).",
+  "after": ""
+}

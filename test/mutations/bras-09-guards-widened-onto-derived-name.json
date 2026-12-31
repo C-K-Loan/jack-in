@@ -1,0 +1,13 @@
+{
+  "id": "bras-09-guards-widened-onto-derived-name",
+  "unit": "BRANCH-AS",
+  "kind": "widening",
+  "file": "cct/branch.py",
+  "old": "    if as_name:\n        from .resolve import SpawnArgs, guard_new_name\n\n        guard_new_name(cfg, world, bname, SpawnArgs(force_new=force_new))",
+  "new": "    if True:\n        from .resolve import SpawnArgs, guard_new_name\n\n        guard_new_name(cfg, world, bname, SpawnArgs(force_new=force_new))",
+  "tests": [
+    "test/test_bras.py::test_ba_02f_the_derived_name_does_not_earn_the_guards"
+  ],
+  "note": "WIDENING the guard SCOPE: the near-miss and former-name guards fire for the DERIVED <parent>-branch-<topic> name too, which the architect ruling explicitly excludes. Measured: this widening SURVIVED the whole behavioural suite (1220 tests, 0 failures) before ba_02f existed - a scope ruling can only be pinned by a widening, since a removal merely reports that the guard exists somewhere.",
+  "after": ""
+}

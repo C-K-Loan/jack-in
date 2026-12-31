@@ -1,0 +1,13 @@
+{
+  "id": "mutaterc-01-rc-1-is-scored-without-consulting-failed-again",
+  "unit": "MUTATERC",
+  "kind": "removal",
+  "file": "_scripts/mutate.py",
+  "old": "    if rc == 1 and objected == 0:\n        return (\n            \"UNSCORED\",\n            \"rc 1 with no objection lines: the run exited non-zero without any test failing or \"\n            \"erroring, which is a harness or hook fault and not a detected mutant. Scoring it \"\n            \"KILLED would certify this guard on an exit code no test produced.\",\n        )",
+  "new": "    # arm: rc 1 is scored without consulting `failed` again",
+  "tests": [
+    "test/test_gate.py::test_gr_25_the_runner_refuses_an_exit_code_that_no_test_produced"
+  ],
+  "note": "THE SHAPE THIS REVERTS TO IS THE ONE THAT SHIPPED, so this is a fix-revert and not a hypothetical. `score_arm` read rc alone: `if rc != 0: KILLED`, with `failed` never consulted on that path. pytest's rc 1 means \"collected and ran, some failed\", but a fault in a SESSION-SCOPED HOOK exits 1 while every test passes -- measured on this repo's own conftest before #163, where `pytest_sessionfinish` raised FileNotFoundError and the run reported `62 passed`, rc 1, ZERO FAILED lines. Every arm scored in that tree banked KILLED with nothing having objected to the mutant, so a mutation pass in a tree with a broken harness certified every guard it touched. REMOVING THIS BLOCK restores that reading, since the predicate then returns None for rc 1 and `score_arm` falls through to KILLED. ARMED BECAUSE NOTHING ELSE MEASURES THIS FILE: `_scripts/mutate.py` is in test_qa's `_SCRIPTS_ALLOWED` so the 100% floor skips it, mypy's `files` is [\"cct\"] so the type leg skips it, and before this unit no arm was anchored in it -- the same three-way hole GR-15 was written for. The direction matters: a false KILLED certifies a guard nobody tested and is silent forever, while a false UNSCORED is noisy and costs one rerun. ANCHOR REFRESHED when the ERROR channel landed: the predicate's parameter was renamed `failed` -> `objected` and its detail text now names both objection channels, so `old` had to grow with the code it anchors on. The REVERT IT PRODUCES IS UNCHANGED -- removing this block still makes the predicate return None for rc 1 and `score_arm` fall through to KILLED -- so the arm's scope did not widen with the refresh.",
+  "after": ""
+}

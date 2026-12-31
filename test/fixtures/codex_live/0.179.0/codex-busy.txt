@@ -1,0 +1,40 @@
+
+  >_ OpenAI Codex (v0.179.0)
+     /tmp/cxlive-fakeroot/work/proj
+
+
+› SLOW please
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+• Working (1s • esc to interrupt)
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+› Ask Codex to do anything
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  fake-m default · /tmp/cxlive-fakeroot/work/proj · SLOW please
+  ← for agents · ? for shortcuts                                           ⚠ 1 warning · f2 to view

@@ -1,0 +1,13 @@
+{
+  "id": "mbr-11-the-ladder-judges-who-joins",
+  "unit": "MBR",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "    proven = _proven_fleet(cfg)\n",
+  "new": "    proven = _spawner_fleet(cfg, world)\n",
+  "tests": [
+    "test/test_membership.py::test_mbr_35_the_strict_proof_judges_and_the_ladder_only_gives_defaults"
+  ],
+  "note": "The ladder that picks the default fleet is looser than privacy.proven_caller; it must not decide who joins a private fleet.",
+  "after": "    for was in dict.fromkeys((proven, _spawner_fleet(cfg, world) or proven)):"
+}

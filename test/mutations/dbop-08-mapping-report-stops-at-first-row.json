@@ -1,0 +1,13 @@
+{
+  "id": "dbop-08-mapping-report-stops-at-first-row",
+  "unit": "DBOP",
+  "kind": "removal",
+  "file": "cct/dbmappingimport.py",
+  "old": "db.preflight(cfg, singles, bootstrap=False)",
+  "new": "db.preflight(cfg, singles[:1], bootstrap=False)",
+  "tests": [
+    "test/test_dbops.py::test_dbop_09_mapping_preview_reports_all_mirror_and_v2_conflicts"
+  ],
+  "note": "Recovery preview must report both conflicting identities, not stop after the first refusal.",
+  "after": " if pairs else []"
+}

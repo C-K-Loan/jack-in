@@ -1,0 +1,13 @@
+{
+  "id": "plgn-12-plugins-name-not-in-service-seams-or-name-self-p",
+  "unit": "PLGN",
+  "kind": "removal",
+  "file": "cct/plugins.py",
+  "old": "        if name not in _SERVICE_SEAMS or name != self.plugin or name in SERVICES",
+  "new": "        if (name not in _SERVICE_SEAMS or name != self.plugin or name in SERVICES) and False",
+  "tests": [
+    "test/test_plugin_fetch.py::test_pfe_05_the_service_seam_is_its_own_plugins_and_once"
+  ],
+  "note": "REMOVAL: the guard `name not in _SERVICE_SEAMS or name != self.plugin or name in SERVICES` never fires, so `raise CctError( f\"cct: plugin '{self.plugin}' service '{name}' is not its free core seam\", EXIT_USAGE, )` is skipped.",
+  "after": ":"
+}

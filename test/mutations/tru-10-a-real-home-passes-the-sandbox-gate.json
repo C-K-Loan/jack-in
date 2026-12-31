@@ -1,0 +1,13 @@
+{
+  "id": "tru-10-a-real-home-passes-the-sandbox-gate",
+  "unit": "TRU",
+  "kind": "removal",
+  "file": "test/conftest.py",
+  "old": "        # SPAWN-TRUST: HOME is a sandbox-checked path like every cct dir, because the engine's\n        # default-account config file hangs off it. `.get`, not a subscript: assert_sandboxed is\n        # also driven directly with hand-built envs (test_cov_harness), where a missing key is a\n        # PROBLEM to report rather than a crash here.\n        \"HOME\": env.get(\"HOME\", \"\"),\n",
+  "new": "",
+  "after": "    }",
+  "tests": [
+    "test/test_tru.py::test_tru_11b_the_pre_flight_gate_refuses_an_unsandboxed_home"
+  ],
+  "note": "KIND=removal: HOME leaves the sandbox-checked derived paths, so a harness env pointing it at the REAL home passes pre-flight -- and the engine's default-account config file is $HOME/.claude.json, USER's live 226 KB config, rewritten while his sessions run. This is the load-bearing half of the safety property: the must-be-SET check (arm tru-11) catches an ABSENT home, only this one catches a real one. Driven through assert_sandboxed directly, because removing the sandbox makes the gate refuse the whole suite and an arm named on an ordinary test would be UNSCORED rather than killed. ANCHOR RE-DERIVED on the F4 comment fix (same unit): the comment above this entry described the REVERTED CLAUDE_CONFIG_DIR mechanism and was corrected, which moved the anchor text. The arm's meaning is unchanged -- removing the entry lets a REAL home pass the gate."
+}

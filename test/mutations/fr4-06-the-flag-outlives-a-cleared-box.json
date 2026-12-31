@@ -1,0 +1,13 @@
+{
+  "id": "fr4-06-the-flag-outlives-a-cleared-box",
+  "unit": "FR4",
+  "kind": "widening",
+  "file": "cct/boxstuck.py",
+  "old": "            clear(cfg, name)\n            return\n",
+  "new": "            return\n",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_the_monitor_heals_a_stuck_flag"
+  ],
+  "note": "the stuck flag stayed after the box was emptied (Fable 4 #8).",
+  "after": "        _check(cfg, world, name, rec, time.time())"
+}

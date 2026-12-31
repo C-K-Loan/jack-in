@@ -1,0 +1,10 @@
+# SYNTHETIC: a dialog cct has no wording for: a session screen with NO input box (opencode hides it while anything waits).
+
+     ▣  Build · Fake Model
+
+  ┃
+  ┃  Some future dialog title
+  ┃  Do the thing?
+  ┃
+  ┃   Yes   No
+  ┃

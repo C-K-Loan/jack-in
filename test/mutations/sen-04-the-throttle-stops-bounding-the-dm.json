@@ -1,0 +1,13 @@
+{
+  "id": "sen-04-the-throttle-stops-bounding-the-dm",
+  "unit": "SEN",
+  "kind": "widening",
+  "file": "cct/alerts.py",
+  "old": "        last = _ts(seen.get(key))\n        if last is not None and 0 <= now - last < THROTTLE_WINDOW:\n            return False\n",
+  "new": "",
+  "tests": [
+    "test/test_sen.py::test_sen_04_the_throttle_bounds_the_dm_and_never_the_record"
+  ],
+  "note": "KIND=widening: one DM per unknown sender per hour becomes one DM per unknown SEND, so the storm the sentinel exists to report becomes a storm it emits.",
+  "after": "        fresh: dict[str, float] = {}"
+}

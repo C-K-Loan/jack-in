@@ -1,0 +1,14 @@
+example.com:443 503 vpn-unconfined broker not confined (invented)
+example.com:443 503 vpn-frozen vpn exit not verified: invented freeze
+router:443 403 rules router: single-label name (a local name)
+example.com:22 403 rules port 22 is not allowed (web-vpn ports: [80, 443])
+127.0.0.1:443 403 rules 127.0.0.1: 127.0.0.1 is not a public address
+93.184.216.34:443 503 vpn-down vpn path down
+example.com:443 503 vpn-down vpn path down
+93.184.216.34:443 502 vpn-500 vpn proxy answered 500
+example.com:443 502 vpn-dns DoH resolver unreachable
+example.com:443 403 rules example.com does not resolve
+example.com:443 403 rules example.com does not resolve
+example.com:443 403 rules example.com does not resolve
+example.com:443 403 rules example.com: 127.0.0.1 is not a public address
+local 503 ctl-down ctl relay down

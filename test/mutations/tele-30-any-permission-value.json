@@ -1,0 +1,13 @@
+{
+  "id": "tele-30-any-permission-value",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "if same and isinstance(first, str) and first in allowed:",
+  "new": "if same:",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_a_value_off_the_list_is_named_and_never_carried"
+  ],
+  "note": "bypass or an unknown mode travels"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cbr-11-the-pane-command-skips-the-check",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        cellbrowser.check_launch(host, org, fleet, eng.name)  # refuses a browser it may not have\n",
+  "new": "",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_12_the_pane_command_refuses_before_any_container"
+  ],
+  "note": "The launch check is not wired.",
+  "after": "        box.confine(org, fleet, cwd)  # a fleet cell works inside its project folder only"
+}

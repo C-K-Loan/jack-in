@@ -1,0 +1,13 @@
+{
+  "id": "cor-07-a-unicode-digit-reaches-int",
+  "unit": "COR",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "    if not (raw.isascii() and raw.isdigit()):",
+  "new": "    if not raw.isdigit():  # mutant: '\u00b2'.isdigit() is True and int() raises",
+  "tests": [
+    "test/test_cor.py::test_cor_06_every_int_off_argv_is_a_usage_refusal_never_a_traceback"
+  ],
+  "note": "str.isdigit accepts superscripts and other Unicode digits that int() refuses, so the guard without the ASCII half lets the original traceback back through. COR-06 passes '\u00b2' to peek, log and _hb-loop.",
+  "after": ""
+}

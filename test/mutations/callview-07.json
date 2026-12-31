@@ -1,0 +1,13 @@
+{
+  "id": "callview-07",
+  "unit": "CALLVIEW",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "        callview.gate(cfg, World(cfg), \"peek\", names.slug(argv[0]), argv)",
+  "new": "        pass",
+  "tests": [
+    "test/test_callview_readers.py::test_a_private_name_and_an_unknown_one_answer_alike"
+  ],
+  "note": "peek tells a private name apart.",
+  "after": ""
+}

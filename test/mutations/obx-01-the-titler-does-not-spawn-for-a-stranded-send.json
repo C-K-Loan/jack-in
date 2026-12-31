@@ -1,0 +1,13 @@
+{
+  "id": "obx-01-the-titler-does-not-spawn-for-a-stranded-send",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        or _outbox().has_rows(cfg, name)\n",
+  "new": "",
+  "tests": [
+    "test/test_obx.py::test_obx_25_a_revive_replays_a_stranded_row_before_handover"
+  ],
+  "note": "MEASURED (OBX-25 before this clause existed: row kept, nothing typed, no bus row). The titler is the revive path's only hook, and the surrounding condition does not fire on a plain resume -- the same hole inb-03 closes for parked mail. A target whose sender died while it was dormant is caught up only here; without this clause the stranded row waits for a monitor pass or the next send, and a plain `cct <name>` wake delivers nothing.",
+  "unit": "OUTBOX-JOURNAL-99",
+  "after": "        # `adopt --self`: the titler's first good resume is what ends the claim"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "scap-01-the-cap-counts-the-claimed-from-not-the-proven-caller",
+  "unit": "SCAP",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    who = privacy.proven_caller(cfg) or sender\n",
+  "new": "    who = sender\n",
+  "after": "    if not _known_agent(cfg, world, who):",
+  "tests": [
+    "test/test_sendcaps.py::test_cap_14_the_cap_counts_the_proven_caller_not_a_claimed_from"
+  ],
+  "note": "rev-sec 1226c: `--from victim` would spend the victim's burst budget (20 sends make victim wait), and a --from that is no known agent would leave the caller's cap on the same host. The cap is counted on the session the process tree proves, else the claimed name."
+}

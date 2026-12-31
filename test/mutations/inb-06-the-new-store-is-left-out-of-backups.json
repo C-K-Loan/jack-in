@@ -1,0 +1,13 @@
+{
+  "id": "inb-06-the-new-store-is-left-out-of-backups",
+  "kind": "removal",
+  "file": "cct/backup.py",
+  "old": "            cfg.inbox_dir,\n",
+  "new": "",
+  "tests": [
+    "test/test_inb.py::test_inb_11_a_parked_message_is_included_in_a_backup_snapshot"
+  ],
+  "note": "THE SPEC SAID THIS WAS FREE AND IT IS NOT. 'new store -> backup.py picks it up free' is false: _sources is an EXPLICIT list of dirs, not a walk of CCT_DIR, so a new store under cct_dir is invisible to backup until named. A parked on-wake message can sit for days waiting on an agent that may never wake, so the one store whose entire purpose is holding UNDELIVERED messages would have been the one a restore silently lost. (#99 reflowed the tuple to one source per line when the outbox dir joined it; the outbox line has its own arm, obx-02.)",
+  "unit": "ON-WAKE-INBOX",
+  "after": "            cfg.outbox_dir,  # #99: a stranded send is undelivered mail too"
+}

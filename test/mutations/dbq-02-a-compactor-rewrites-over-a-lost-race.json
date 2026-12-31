@@ -1,0 +1,13 @@
+{
+  "id": "dbq-02-a-compactor-rewrites-over-a-lost-race",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "        if not _same_inode(fh.fileno(), p):\n            return  # someone else compacted meanwhile; their result stands",
+  "new": "        if False:\n            return  # someone else compacted meanwhile; their result stands",
+  "tests": [
+    "test/test_db.py::test_db_19b_an_appender_that_finds_the_inode_replaced_reopens_the_new_file"
+  ],
+  "note": "Two compactors: the one that finds the inode replaced stands down, or it rewrites the file from rows it read before the other's result.",
+  "after": ""
+}

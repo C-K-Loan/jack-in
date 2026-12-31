@@ -1,0 +1,13 @@
+{
+  "id": "sbm-05-the-folders-org-is-forgotten",
+  "unit": "SBM",
+  "kind": "removal",
+  "file": "cct/membership.py",
+  "old": "    here = \"\" if old[0] else _cwd_org(cfg, old[2])\n",
+  "new": "    here = \"\"\n",
+  "tests": [
+    "test/test_membership.py::test_mbr_42_an_agent_whose_fleet_has_no_org_leaves_its_folders_sandbox"
+  ],
+  "note": "An agent in no org runs under the sandbox of the org folder it is in.",
+  "after": "    return old[0] or here, new[0] or here"
+}

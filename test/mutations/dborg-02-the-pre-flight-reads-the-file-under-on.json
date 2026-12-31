@@ -1,0 +1,13 @@
+{
+  "id": "dborg-02-the-pre-flight-reads-the-file-under-on",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/orgs.py",
+  "old": "    if db.enabled(cfg, \"orgs\"):\n        _refusal(\n            \"org add-fleet\",\n            db.preflight(",
+  "new": "    if False:\n        _refusal(\n            \"org add-fleet\",\n            db.preflight(",
+  "tests": [
+    "test/test_db.py::test_db_28_register_org_refuses_an_unknown_org_before_and_after_the_roster"
+  ],
+  "note": "DESIGN-DB \u00a73.3: under ON the pre-flight runs the ops against the replica, so an unknown org is refused before any hop or roster row; the file path would accept anything.",
+  "after": "cfg, _membership_ops(cfg, org, fleet, create_org=create_org)),"
+}

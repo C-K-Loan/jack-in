@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""cct-flipper: the Flipper Zero in the cell (cli passthrough, storage, screen).
+
+The cell's device sits at /dev/cct/dev0 (a stable in-box path -- the host's ttyACMx churn
+never crosses the boundary). While the grant says transmit=filtered (the default, FLIPPER.md
+rule 2) only the calls in flipper_rpc.METHODS run; the caller's environment does not count.
+All logic lives in flipper_rpc.py beside this script; this file only boots it.
+"""
+
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+
+from flipper_rpc import main  # noqa: E402
+
+sys.exit(main(sys.argv[1:]))

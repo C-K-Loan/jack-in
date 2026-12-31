@@ -1,0 +1,17 @@
+{
+ "-": {
+  "args_file": "CCT_APT=\nCCT_PIP=\nCCT_NPM=\nCCT_TOOLS_LABEL=none\n",
+  "build": "sudo -u cct-org-acme-lab env XDG_RUNTIME_DIR=/run/user/$(id -u cct-org-acme-lab) podman build --label cct.tools=none -t cct-org-agent -f $d/Containerfile $d",
+  "key": "220ffd547e3a0209"
+ },
+ "build": {
+  "args_file": "CCT_APT=build-essential pkg-config\nCCT_PIP=\nCCT_NPM=\nCCT_TOOLS_LABEL=44575cf5b285\n",
+  "build": "sudo -u cct-org-acme-lab env XDG_RUNTIME_DIR=/run/user/$(id -u cct-org-acme-lab) podman build --build-arg CCT_APT='build-essential pkg-config' --label cct.tools=44575cf5b285 -t cct-org-agent -f $d/Containerfile $d",
+  "key": "c52509ad676939aa"
+ },
+ "flipper,sqlite,build,media": {
+  "args_file": "CCT_APT=build-essential pkg-config sqlite3 imagemagick\nCCT_PIP=pyserial protobuf flipperzero-protobuf\nCCT_NPM=\nCCT_TOOLS_LABEL=e1a0ef995d16\n",
+  "build": "sudo -u cct-org-acme-lab env XDG_RUNTIME_DIR=/run/user/$(id -u cct-org-acme-lab) podman build --build-arg CCT_APT='build-essential pkg-config sqlite3 imagemagick' --build-arg CCT_PIP='pyserial protobuf flipperzero-protobuf' --label cct.tools=e1a0ef995d16 -t cct-org-agent -f $d/Containerfile $d",
+  "key": "1fbea8c29101377b"
+ }
+}

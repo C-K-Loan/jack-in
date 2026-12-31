@@ -1,0 +1,13 @@
+{
+  "id": "m18-15-a-proven-queue-verdict-is-rc-5-again",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    return EXIT_OK if queued else EXIT_UNCONFIRMED\n",
+  "new": "    return EXIT_UNCONFIRMED\n",
+  "tests": [
+    "test/test_vfy.py::test_vfy_04_queued_is_reported_from_the_targets_own_record"
+  ],
+  "note": "A proven queue verdict reverting to rc 5 makes retrying scripts duplicate the queued message.",
+  "after": ""
+}

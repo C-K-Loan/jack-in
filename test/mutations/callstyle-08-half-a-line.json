@@ -1,0 +1,13 @@
+{
+  "id": "callstyle-08-half-a-line",
+  "unit": "CALLSTYLE",
+  "kind": "widening",
+  "file": "plugins/calls/style.py",
+  "old": "tail = tail.partition(b\"\\n\")[2]",
+  "new": "tail = tail",
+  "tests": [
+    "test/test_calls_style.py::test_up_to_both_parts_a_file_is_whole_and_half_a_line_is_never_given"
+  ],
+  "note": "Half a key or half a rule reaches the app.",
+  "after": "  # also half a key, which no mask would know"
+}

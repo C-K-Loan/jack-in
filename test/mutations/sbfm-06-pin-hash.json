@@ -1,0 +1,13 @@
+{
+  "id": "sbfm-06-pin-hash",
+  "unit": "SBM",
+  "kind": "widening",
+  "file": "plugins/sbie/sbiecfg.py",
+  "old": "SHA256.fullmatch(pins[k])",
+  "new": "SHA256.match(pins[k])",
+  "tests": [
+    "test/test_sbie_fullmatch.py::test_a_pinned_hash_with_a_last_newline_is_not_taken"
+  ],
+  "note": "A pin with a newline is taken.",
+  "after": ""
+}

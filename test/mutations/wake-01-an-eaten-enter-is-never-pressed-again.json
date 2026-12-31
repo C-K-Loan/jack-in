@@ -1,0 +1,13 @@
+{
+  "id": "wake-01-an-eaten-enter-is-never-pressed-again",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    return bool(\n        entered\n        and not ipc_sock  # IPC pressed no Enter, so none can have been eaten\n        and not re_entered\n        and outcome not in (QUEUED, POPPED)",
+  "new": "    return False and bool(  # mutant: the eaten Enter is never pressed again\n        entered\n        and not ipc_sock  # IPC pressed no Enter, so none can have been eaten\n        and not re_entered\n        and outcome not in (QUEUED, POPPED)",
+  "tests": [
+    "test/test_snd.py::test_snd_22_an_eaten_enter_is_pressed_again_and_confirms"
+  ],
+  "note": "THE DEFECT VERBATIM. Measured twice against a dormant session: cct send auto-resumes the target, types, presses Enter, and the Enter is EATEN while the engine is still painting its resume screen - so the payload sits UNSUBMITTED on the input line while the sender is told rc 5 DELIVERED-UNCONFIRMED, DO NOT RETRY. No human attached, the input line held exactly the sent text, and one manual Enter ran it within 2 s. The second Enter is the one retry that cannot duplicate, because the licence is POSITIVE: our own text is still rendered in the box, so it has neither run nor queued. The killing case also counts turns and physical copies, so a mutant that duplicates instead of confirming cannot pass either. RE-ANCHORED 2026-10-12: wake-02's attached-client term landed INSIDE this arm's original anchor block, so the anchor stopped resolving. The condition head is now the anchor and the mutant short-circuits the whole layer with a preceding `if False:` branch - same mutation, same killing test. The mutant injects `False and` into the condition HEAD rather than prefixing a bodyless branch: a prefix mutant there is a SyntaxError, which would fail COLLECTION and look like a kill while proving nothing.",
+  "unit": "WAKE-SUBMIT",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "db-22-a-skew-inside-the-band-is-noted",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if abs(skew) <= SKEW_NOTE_S:\n        return\n    marker",
+  "new": "    if False:\n        return\n    marker",
+  "tests": [
+    "test/test_db.py::test_db_30_a_clock_skew_is_noted_once_a_day_and_never_refused"
+  ],
+  "note": "A clock skew is noted only past 30 s; inside the band nothing is said and no marker written (ordinary NTP drift must not nag).",
+  "after": " = os.path.join(cfg.db_dir, \"skew-note.json\")"
+}

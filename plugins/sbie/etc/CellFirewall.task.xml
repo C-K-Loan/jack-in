@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<!--
+  PROPOSAL (nothing here runs from the PR; the box host's admin reviews and registers it). The SYSTEM scheduled task that makes the cell
+  firewall rules for boxd (design 12.11). No trigger: it only runs when the boxd user starts it (`schtasks /run /tn
+  @TASK@`), and the security descriptor lets ONLY SYSTEM, Administrators and that one user start it.
+
+  Replace <BOXD_USER_SID> with the SID of the account boxd runs as, then:
+    1. Copy plugins/sbie/etc/CellFirewall-helper.ps1 next to New-CellFirewallRule.ps1 in @DATA@\boxd\ (admin-write only).
+    2. mkdir @DATA@\boxd\spool, spool\req, spool\res. ACLs (no inheritance):
+         spool, spool\res : SYSTEM F, Administrators F, <boxd user> RX     (boxd reads results, can NOT write them)
+         spool\req        : SYSTEM F, Administrators F, <boxd user> M      (boxd writes and removes its requests)
+    3. Register-ScheduledTask -TaskName @TASK@ -Xml (Get-Content -Raw -Encoding UTF8 .\CellFirewall.task.xml)
+       (as an administrator). The file is UTF-8 on disk (it is ASCII), but the declaration says UTF-16 on purpose: the task
+       service gets the XML as a UTF-16 string, and a declaration of UTF-8 there fails with 0x8004131a "unable to switch
+       the encoding" (RC12 live log 0.8). `schtasks /create /xml` reads the FILE bytes and needs real UTF-16LE with a BOM
+       (`(Get-Content -Raw .\CellFirewall.task.xml) | Set-Content -Encoding Unicode t.xml`), so use Register above.
+  Right after, `Get-ScheduledTask @TASK@ | Get-ScheduledTaskInfo` must work and, as the boxd user,
+  `schtasks /run /tn @TASK@` must start it. Any other non-admin user must get "Access is denied".
+-->
+<Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>Cell firewall helper: validates boxd's spool requests and runs New-CellFirewallRule.ps1 (design 12.11)</Description>
+    <SecurityDescriptor>D:(A;;FA;;;SY)(A;;FA;;;BA)(A;;GRGX;;;&lt;BOXD_USER_SID&gt;)</SecurityDescriptor>
+  </RegistrationInfo>
+  <Triggers />
+  <Principals>
+    <Principal id="System">
+      <UserId>S-1-5-18</UserId>
+      <RunLevel>HighestAvailable</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>Queue</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <AllowHardTerminate>true</AllowHardTerminate>
+    <StartWhenAvailable>false</StartWhenAvailable>
+    <AllowStartOnDemand>true</AllowStartOnDemand>
+    <Enabled>true</Enabled>
+    <Hidden>true</Hidden>
+    <ExecutionTimeLimit>PT2M</ExecutionTimeLimit>
+    <Priority>7</Priority>
+  </Settings>
+  <Actions Context="System">
+    <Exec>
+      <Command>powershell.exe</Command>
+      <Arguments>-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "@DATA@\boxd\CellFirewall-helper.ps1"</Arguments>
+    </Exec>
+  </Actions>
+</Task>

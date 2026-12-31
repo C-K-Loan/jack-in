@@ -1,0 +1,13 @@
+{
+  "id": "callpage-07-an-old-connection-keeps-it",
+  "unit": "CALLINTO",
+  "kind": "removal",
+  "file": "plugins/calls/dash.py",
+  "old": "    if c.into and body.get(\"n\", 1) != c.n:",
+  "new": "    if False:",
+  "after": "  # an older connection neither keeps the call alive nor goes on",
+  "tests": [
+    "test/test_calls_into.py::test_an_older_connection_does_not_keep_the_call"
+  ],
+  "note": "two pages, one lease."
+}

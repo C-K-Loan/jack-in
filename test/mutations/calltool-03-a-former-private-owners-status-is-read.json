@@ -1,0 +1,13 @@
+{
+  "id": "calltool-03-a-former-private-owners-status-is-read",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/tools.py",
+  "old": "return {} if privacy.row_hidden(cfg, rec, who, (m.get(\"fleet\"),), caller=\"\") else rec",
+  "new": "return rec",
+  "tests": [
+    "test/test_calls_tools.py::test_a_status_of_an_earlier_private_owner_of_the_name_is_not_read"
+  ],
+  "note": "A reused name shows what a private agent wrote under it.",
+  "after": ""
+}

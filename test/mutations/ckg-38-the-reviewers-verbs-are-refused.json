@@ -1,0 +1,13 @@
+{
+  "id": "ckg-38-the-reviewers-verbs-are-refused",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "\"merge-base\", \"merge-tree\"",
+  "new": "\"log\"",
+  "after": "),",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_reading_is_allowed_in_the_checkout"
+  ],
+  "note": "reading the live checkout must not need a way around the guard"
+}

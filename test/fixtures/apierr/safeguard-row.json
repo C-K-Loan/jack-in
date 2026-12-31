@@ -1,0 +1,39 @@
+{
+  "parentUuid": "00000031-0000-4000-8000-000000000031",
+  "isSidechain": false,
+  "type": "assistant",
+  "uuid": "00000032-0000-4000-8000-000000000032",
+  "timestamp": "2026-12-03T10:00:00.000Z",
+  "message": {
+    "id": "00000033-0000-4000-8000-000000000033",
+    "model": "<synthetic>",
+    "role": "assistant",
+    "stop_details": {
+      "type": "refusal",
+      "category": "reasoning_extraction",
+      "explanation": "This sample request was flagged by a safeguard. The text is made up for a test."
+    },
+    "stop_reason": "refusal",
+    "stop_sequence": "",
+    "type": "message",
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "API Error: The model's safeguards flagged this message [reasoning_extraction]. Sample text: edit the message or start a new session."
+      }
+    ]
+  },
+  "requestId": "req_sample",
+  "error": "invalid_request",
+  "isApiErrorMessage": true,
+  "userType": "external",
+  "entrypoint": "cli",
+  "cwd": "/tmp/x",
+  "sessionId": "00000034-0000-4000-8000-000000000034",
+  "version": "2.1.300",
+  "gitBranch": "main"
+}

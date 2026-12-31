@@ -1,0 +1,83 @@
+#!/bin/sh
+# cct-tmux-theme [light|dark|auto] -- set the cct status-bar colours as tmux user options.
+#
+# The footer in docs/tmux.conf.example reads #{@c_bg} #{@c_fg} ... instead of hard-coded hex, so
+# one place decides whether it is readable on a light or a dark terminal. Theme, first hit wins:
+#   1. the argument (light|dark; `auto` or nothing falls through)
+#   2. CCT_THEME=light|dark|auto in the environment or in ~/.cct/config
+#   3. auto: COLORFGBG ("fg;bg", the terminal's own hint) from the tmux global environment or ours,
+#      then (only when run by hand on a tty) an OSC 11 background query, then on macOS the
+#      system appearance; with no signal at all it is dark (the previous behaviour).
+# Run it from ~/.tmux.conf:  run-shell -b "cct-tmux-theme auto"   and re-run on attach:
+#   set-hook -g client-attached 'run-shell -b "cct-tmux-theme auto"'
+# `cct-tmux-theme --print light|dark|auto` prints the resolved theme and sets nothing.
+
+arg=${1:-auto}
+print_only=
+if [ "$arg" = "--print" ]; then print_only=1; arg=${2:-auto}; fi
+
+cfg_theme() {
+    f=${CCT_PROFILE:-$HOME/.cct/config}
+    [ -r "$f" ] || return 0
+    sed -n 's/^\(export \)\{0,1\}CCT_THEME=//p' "$f" | tail -n 1 | tr -d "\"' "
+}
+
+from_colorfgbg() {
+    v=$1
+    [ -n "$v" ] || return 1
+    bg=${v##*;}
+    case "$bg" in
+    '' | *[!0-9]*) return 1 ;;
+    esac
+    # 0-6 and 8 are dark backgrounds; 7 and 9-15 are light (xterm's 16-colour palette)
+    if [ "$bg" -le 6 ] || [ "$bg" -eq 8 ]; then echo dark; else echo light; fi
+}
+
+from_osc11() {
+    [ -t 0 ] && [ -t 1 ] || return 1
+    old=$(stty -g 2>/dev/null) || return 1
+    stty raw -echo min 0 time 3 2>/dev/null
+    printf '\033]11;?\033\\' >/dev/tty
+    reply=$(dd bs=64 count=1 2>/dev/null | tr -d '\000')
+    stty "$old" 2>/dev/null
+    rgb=${reply#*rgb:}
+    [ "$rgb" != "$reply" ] || return 1
+    r=${rgb%%/*}; rest=${rgb#*/}; g=${rest%%/*}; b=${rest#*/}; b=${b%%[!0-9a-fA-F]*}
+    [ -n "$r" ] && [ -n "$g" ] && [ -n "$b" ] || return 1
+    # first two hex digits of each channel; luma > 128 => light
+    lum=$(( (0x$(echo "$r" | cut -c1-2) * 299 + 0x$(echo "$g" | cut -c1-2) * 587 + 0x$(echo "$b" | cut -c1-2) * 114) / 1000 ))
+    if [ "$lum" -gt 128 ]; then echo light; else echo dark; fi
+}
+
+detect() {
+    t=$(from_colorfgbg "$(tmux show-environment -g COLORFGBG 2>/dev/null | sed 's/^COLORFGBG=//')") && { echo "$t"; return; }
+    t=$(from_colorfgbg "${COLORFGBG:-}") && { echo "$t"; return; }
+    t=$(from_osc11) && { echo "$t"; return; }
+    if [ "$(uname)" = Darwin ]; then
+        if defaults read -g AppleInterfaceStyle >/dev/null 2>&1; then echo dark; else echo light; fi
+        return
+    fi
+    echo dark
+}
+
+theme=$arg
+case "$theme" in light | dark) ;; *) theme=${CCT_THEME:-$(cfg_theme)} ;; esac
+case "$theme" in light | dark) ;; *) theme=$(detect) ;; esac
+
+if [ -n "$print_only" ]; then echo "$theme"; exit 0; fi
+
+if [ "$theme" = light ]; then   # Catppuccin Latte
+    set -- bg '#eff1f5' fg '#4c4f69' name '#1e66f5' sep '#acb0be' label '#6c6f85' value '#5c5f77' \
+        cur '#40a02b' hb '#d20f39' border '#ccd0da' borderact '#9ca0b0'
+else                            # Catppuccin Mocha (the previous colours)
+    set -- bg '#181825' fg '#cdd6f4' name '#89b4fa' sep '#45475a' label '#6c7086' value '#a6adc8' \
+        cur '#a6e3a1' hb '#f38ba8' border '#313244' borderact '#45475a'
+fi
+while [ $# -ge 2 ]; do
+    tmux set -g "@c_$1" "$2"
+    shift 2
+done
+tmux set -g @cct_theme "$theme"
+tmux set -g status-style "bg=#{@c_bg},fg=#{@c_label}"
+tmux set -g pane-border-style "fg=#{@c_border}"
+tmux set -g pane-active-border-style "fg=#{@c_borderact}"

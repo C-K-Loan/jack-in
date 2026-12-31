@@ -1,0 +1,13 @@
+{
+  "id": "callpress-28-a-call-nobody-watches",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "    if not said:  # an older audio service",
+  "new": "    if not said:\n        return 0\n    if not said:  # an older audio service",
+  "tests": [
+    "test/test_call_press.py::test_an_audio_service_that_asks_nothing_gets_no_call"
+  ],
+  "note": "With the old service and the new helper a call would run unwatched.",
+  "after": " asks nothing: its call would run unwatched"
+}

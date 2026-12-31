@@ -1,0 +1,13 @@
+{
+  "id": "lost-06-voice-is-not-asked-after-the-wait",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "        _refuse_voice_to_private(cfg, target, from_override)\n        headless.",
+  "new": "        headless.",
+  "tests": [
+    "test/test_lost_send.py::test_lost_05_what_changed_during_the_lock_wait_is_asked_again"
+  ],
+  "note": "A voice send would wake an agent made private during the wait.",
+  "unit": "LOST-SEND",
+  "after": "refuse_private_target(cfg, world, target, from_override)"
+}

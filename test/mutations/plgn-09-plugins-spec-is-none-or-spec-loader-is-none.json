@@ -1,0 +1,13 @@
+{
+  "id": "plgn-09-plugins-spec-is-none-or-spec-loader-is-none",
+  "unit": "PLGN",
+  "kind": "removal",
+  "file": "cct/plugins.py",
+  "old": "    if spec is None or spec.loader is None",
+  "new": "    if (spec is None or spec.loader is None) and False",
+  "tests": [
+    "test/test_plg.py::test_plg_10e_a_spec_that_cannot_be_built_is_refused"
+  ],
+  "note": "REMOVAL: the guard `spec is None or spec.loader is None` never fires, so `raise CctError( f\"cct: plugin '{name}' has no importable __init__.py (spec build failed)\", EXIT_USAGE, )` is skipped.",
+  "after": ":"
+}

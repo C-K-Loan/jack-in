@@ -1,0 +1,13 @@
+{
+  "id": "bf-01-fast-never-reaches-the-remote",
+  "kind": "removal",
+  "file": "cct/remote.py",
+  "old": "        env[\"CCT_SEND_FAST\"] = \"1\"",
+  "new": "        pass  # mutant: --fast stops at the local host",
+  "tests": [
+    "test/test_rmt.py::test_bf_01_fast_crosses_the_hop_as_an_env_prefix"
+  ],
+  "note": "Part A. --fast is exactly the flag the fleet needs ACROSS the hop (host-b), and the measured reason it cannot travel as a flag is that semver_tuple('1.1.0-dev') is (1,1,0) for every build in this series: a gate at >=1.1.0 ships an unknown flag to a peer that reads it as a session name, and a gate at >=1.2.0 never fires. The env prefix needs no gate and keeps the C8-frozen surface untouched.",
+  "unit": "BUSY-FAST",
+  "after": ""
+}

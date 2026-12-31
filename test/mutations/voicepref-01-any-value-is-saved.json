@@ -1,0 +1,13 @@
+{
+  "id": "voicepref-01-any-value-is-saved",
+  "unit": "VOICEPREF",
+  "kind": "widening",
+  "file": "dash/voiceprefs.py",
+  "old": "k not in CHOICES or v not in CHOICES[k]",
+  "new": "k not in CHOICES",
+  "tests": [
+    "test/test_voice_prefs.py::test_anything_else_is_refused_and_nothing_is_written"
+  ],
+  "note": "A browser's free text is stored.",
+  "after": " for k, v in req.items()):"
+}

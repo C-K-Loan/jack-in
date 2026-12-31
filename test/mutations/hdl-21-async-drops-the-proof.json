@@ -1,0 +1,13 @@
+{
+  "id": "hdl-21-async-drops-the-proof",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "        if mode == \"async\" and cfg.env.get(\"CCT_HEADLESS_AS\"):",
+  "new": "        if False and mode == \"async\" and cfg.env.get(\"CCT_HEADLESS_AS\"):",
+  "tests": [
+    "test/test_headless.py::test_hd_21_every_failed_proof_is_one_refusal"
+  ],
+  "note": "REMOVAL: async drops the proof",
+  "after": ""
+}

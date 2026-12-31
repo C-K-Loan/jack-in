@@ -1,0 +1,13 @@
+{
+  "id": "lgn-04-a-waiter-rotates-the-new-file",
+  "unit": "LGN",
+  "kind": "removal",
+  "file": "cct/errlog.py",
+  "old": " > MAX_BYTES and _is_live(fh, p):",
+  "new": " > MAX_BYTES:",
+  "tests": [
+    "test/test_log_generations.py::test_lg_08_a_writer_that_waited_through_a_rotation_does_not_rotate_the_new_file"
+  ],
+  "note": "The size is the moved file's, not the new one's.",
+  "after": ""
+}

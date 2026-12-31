@@ -1,0 +1,13 @@
+{
+  "id": "wed-03-errors-are-called-idle",
+  "unit": "WED",
+  "kind": "widening",
+  "file": "cct/wedge.py",
+  "old": "if state not in (\"idle\", \"idle_bg\", \"input_busy\", \"blocked\"):",
+  "new": "if False:",
+  "tests": [
+    "test/test_wedge.py::test_wed_01_all_conditions_and_config_boundary"
+  ],
+  "note": "The named regression must detect this weakened WEDGED observation or public warning.",
+  "after": ""
+}

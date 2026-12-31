@@ -1,0 +1,13 @@
+{
+ "id": "callpage-01-the-page-learns-where",
+ "unit": "CALLINTO",
+ "kind": "widening",
+ "file": "plugins/calls/dash.py",
+ "old": "    return {\"into\": names} if names else {}",
+ "new": "    return {\"into\": names, \"where\": into.listed(_profile())} if names else {}",
+ "after": "",
+ "tests": [
+  "test/test_calls_into.py::test_the_page_is_told_the_names_only_and_a_bad_list_is_not_none"
+ ],
+ "note": "the page gets names, never the ssh host or the socket."
+}

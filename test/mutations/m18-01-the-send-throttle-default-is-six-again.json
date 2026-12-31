@@ -1,0 +1,13 @@
+{
+  "id": "m18-01-the-send-throttle-default-is-six-again",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/config.py",
+  "old": "    send_throttle: float = 0.0\n",
+  "new": "    send_throttle: float = 6.0\n",
+  "tests": [
+    "test/test_cov_unit.py::test_the_send_throttle_defaults_to_off_and_the_env_still_sets_it"
+  ],
+  "note": "The dataclass default is the second site of the default (the env default is the first, covered by the same test through from_env).",
+  "after": "    send_lock_timeout: float = ("
+}

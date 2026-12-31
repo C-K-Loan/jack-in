@@ -1,0 +1,13 @@
+{
+  "id": "eid-01-recovered-engine-is-not-an-ancestry-anchor",
+  "unit": "EID",
+  "kind": "removal",
+  "file": "cct/provenance.py",
+  "old": "        name = engine_ancestor(cfg, world)",
+  "new": "        name = \"\"",
+  "tests": [
+    "test/test_workerid.py::test_eid_01_real_fork_and_worker_send_without_identity_environment"
+  ],
+  "after": "",
+  "note": "A real recovered fork loses its own derived identity when the surviving engine is omitted."
+}

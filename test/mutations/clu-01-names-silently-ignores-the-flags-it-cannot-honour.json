@@ -1,0 +1,13 @@
+{
+  "id": "clu-01-names-silently-ignores-the-flags-it-cannot-honour",
+  "unit": "CLU",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "        for bad, why in (\n            (\"--all\", \"the name query is already the WHOLE mapping store, so there is no subset\"),\n            (\"--unscoped\", \"scoping applies to the adoptable scan, which --names does not run\"),\n            (\"--table\", \"--names emits one name per line; there is no table\"),\n            (\"--plain\", \"--names is already plain; --json is the other form\"),\n        ):\n            if bad in argv:\n                raise usage(f\"cct ls: --names does not combine with {bad} \u2014 {why}\")\n",
+  "new": "",
+  "after": "        return fleet.ls_names(",
+  "tests": [
+    "test/test_clu.py::test_clu_02_names_refuses_every_flag_it_cannot_honour"
+  ],
+  "note": "SND-24's rule, armed on a flag of my own: a flag accepted for a verb must REACH its body or be REFUSED. Without this block `cct ls --names --all` parses, drops --all on the floor and prints the whole store, which is indistinguishable from honouring it -- the shape `ls --josn` had before CLI-HARDEN c, and the shape --from and --file had for whole units. The name query has no table to render and no scope to narrow, so these are not combinations to implement; they are combinations to refuse by name. AFTER RE-DERIVED before handover: I hand-wrote `after: \"\"` instead of computing it with mutate.trailing_context, and the step-0 drift check caught it. A trailing context typed from memory is the same class as a named baseline -- the field exists to detect an anchor that grew, so a guessed value disarms exactly the check it belongs to."
+}

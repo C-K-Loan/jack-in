@@ -1,0 +1,13 @@
+{
+  "id": "cgr-01-test-mode-drops-the-cgroup",
+  "kind": "removal",
+  "file": "cct/runner.py",
+  "old": "    refuse_test_mode(cfg)\n    if cfg.test_mode:",
+  "new": "    if cfg.test_mode:",
+  "tests": [
+    "test/test_runner.py::test_run_21_test_mode_with_no_fake_named_refuses_instead_of_dropping_the_cgroup"
+  ],
+  "note": "A caller with CCT_TEST_MODE=1 and no fake got the NullRunner: no cgroup although the host says CCT_CGROUP=on.",
+  "unit": "CGR",
+  "after": "  # a test never reaches the real user manager: only a named fake"
+}

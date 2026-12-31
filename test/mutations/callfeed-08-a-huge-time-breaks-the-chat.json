@@ -1,0 +1,13 @@
+{
+  "id": "callfeed-08-a-huge-time-breaks-the-chat",
+  "unit": "CALLFEED",
+  "kind": "widening",
+  "file": "plugins/calls/feed.py",
+  "old": ", OverflowError, RecursionError):",
+  "new": "):",
+  "tests": [
+    "test/test_calls_feed.py::test_a_row_another_program_wrote_never_speaks_as_the_human_or_breaks_the_chat"
+  ],
+  "note": "One bad row makes the chat fail at every load.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "pud-28-the-callers-records-hide-a-newer-one",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/opencodeid.py",
+  "old": "        for view in privacy.views(cfg)\n        for store in",
+  "new": "        for view in (cfg,)\n        for store in",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_50_a_newer_record_of_the_host_still_shows_its_session_id"
+  ],
+  "note": "A newer cct's private record would not guard its session.",
+  "after": " (view, mapping_mod.archive_config(view))"
+}

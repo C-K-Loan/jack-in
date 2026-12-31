@@ -1,0 +1,27 @@
+{
+  "id": "dbs-11-dash-tests-read-host-profile",
+  "unit": "DBS",
+  "kind": "removal",
+  "file": "dash/tests/_bootstrap.py",
+  "hunks": [
+    {
+      "old": "    CCT_PROFILE=str(PROFILE),\n",
+      "new": "",
+      "after": "    CCT_DIR=str(ROOT / \"cct\"),"
+    },
+    {
+      "old": "    CCT_DIR=str(ROOT / \"cct\"),\n",
+      "new": "",
+      "after": "    CCT_DB_DIR=str(ROOT / \"db\"),"
+    },
+    {
+      "old": "    CCT_DB_DIR=str(ROOT / \"db\"),\n",
+      "new": "",
+      "after": "    CCT_DB=\"off\","
+    }
+  ],
+  "tests": [
+    "test/test_dbstatus.py::test_dbs_16_dash_test_harness_isolates_both_readers_from_host_profile"
+  ],
+  "note": "Every test process must pin its own profile and both DB paths, even with inherited live settings."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callson-13-a-script-takes-the-request-back",
+  "unit": "CALLSON",
+  "kind": "widening",
+  "file": "plugins/calls/dash.py",
+  "old": "    if not app.browser_like(h.headers):\n        return 403",
+  "new": "    if False:\n        return 403",
+  "tests": [
+    "test/test_calls_on.py::test_only_the_owners_page_may"
+  ],
+  "note": "Any script turns the first half.",
+  "after": ", {\"ok\": False, \"error\": \"only the dashboard's own page turns calls on\"}"
+}

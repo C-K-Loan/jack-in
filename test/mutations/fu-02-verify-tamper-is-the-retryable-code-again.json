@@ -1,0 +1,13 @@
+{
+  "id": "fu-02-verify-tamper-is-the-retryable-code-again",
+  "unit": "FU",
+  "kind": "widening",
+  "file": "cct/verify.py",
+  "old": "    return EXIT_OK if ok else EXIT_TAMPER\n",
+  "new": "    return EXIT_OK if ok else 3  # mutant: a script retries a verification\n",
+  "tests": [
+    "test/test_lgr.py::test_lgr_16_the_forgery_cluster_separates_tamper_from_truncation"
+  ],
+  "note": "#59: rc 3 is the RETRYABLE send class; a tamper verdict under it tells a script to try again. The lgr tamper cases now run with check=7.",
+  "after": ""
+}

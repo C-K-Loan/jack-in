@@ -1,0 +1,13 @@
+{
+  "id": "uninst-06-another-disk-fails-midway",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "cct/uninstall.py",
+  "old": "        if os.path.lexists(path) and os.lstat(path).st_dev != here:\n",
+  "new": "        if False:\n",
+  "after": "            raise failed(",
+  "tests": [
+    "test/test_uninstall.py::test_another_disk_refuses_before_the_first_step"
+  ],
+  "note": "the rename fails after the hooks are gone"
+}

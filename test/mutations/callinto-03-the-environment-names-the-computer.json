@@ -1,0 +1,13 @@
+{
+  "id": "callinto-03-the-environment-names-the-computer",
+  "unit": "CALLINTO",
+  "kind": "widening",
+  "file": "plugins/calls/into.py",
+  "old": "    text = \"\"\n",
+  "new": "    text = os.environ.get(KEY, \"\")\n",
+  "after": "    try:",
+  "tests": [
+    "test/test_calls_into.py::test_the_list_is_read_from_the_profile_file_only"
+  ],
+  "note": "only the profile file may say where a voice goes."
+}

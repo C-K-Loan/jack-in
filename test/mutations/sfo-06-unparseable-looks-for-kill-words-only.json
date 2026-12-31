@@ -1,0 +1,13 @@
+{
+  "id": "sfo-06-unparseable-looks-for-kill-words-only",
+  "unit": "SFO",
+  "kind": "removal",
+  "file": "cct/killguard.py",
+  "old": "        return [_UNPARSEABLE] if _names(_KILL_WORD, text) else []",
+  "new": "        return [_UNPARSEABLE] if _names(re.compile(r\"\\bp?kill\\b\"), text) else []",
+  "tests": [
+    "test/test_killguard.py::test_kg_unparseable_is_refused_for_every_kill_form"
+  ],
+  "note": "loginctl terminate-user and systemctl exit passed when the command could not be parsed.",
+  "after": ""
+}

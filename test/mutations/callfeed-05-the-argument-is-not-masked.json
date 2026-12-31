@@ -1,0 +1,13 @@
+{
+  "id": "callfeed-05-the-argument-is-not-masked",
+  "unit": "CALLFEED",
+  "kind": "widening",
+  "file": "plugins/calls/feed.py",
+  "old": "short = \" \".join(mask(arg)[",
+  "new": "short = \" \".join((arg)[",
+  "tests": [
+    "test/test_calls_feed.py::test_what_looks_like_a_key_is_masked_before_it_is_kept"
+  ],
+  "note": "A key in a command reaches the bar and the chat.",
+  "after": ": ARG_MAX * 2].split())"
+}

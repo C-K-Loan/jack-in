@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-01-any-users-file-is-a-ticket",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/smoketicket.py",
+  "old": " or st.st_uid != ROOT",
+  "new": "",
+  "tests": [
+    "test/test_calls_smoke.py::test_only_a_file_of_root_counts"
+  ],
+  "note": "A file of any user counts as root's ticket.",
+  "after": " or st.st_mode & 0o022:"
+}

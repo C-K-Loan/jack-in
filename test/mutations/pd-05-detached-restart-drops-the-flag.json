@@ -1,0 +1,13 @@
+{
+  "id": "pd-05-detached-restart-drops-the-flag",
+  "unit": "PD",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if pty is not None:\n        argv.append(\"--pty\" if pty else \"--no-pty\")",
+  "new": "    if False:\n        argv.append(\"--pty\" if pty else \"--no-pty\")",
+  "tests": [
+    "test/test_pd.py::test_pd_08_self_restart_converts_and_forwards_the_flag"
+  ],
+  "note": "The named behavioral regression must reject this change to default/override/conversion semantics.",
+  "after": ""
+}

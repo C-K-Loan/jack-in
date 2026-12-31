@@ -1,0 +1,13 @@
+{
+  "id": "pud-08-the-caller-names-the-human",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "frozenset.intersection(*(human_labels(v) for v in (*own, cfg)))",
+  "new": "human_labels(cfg)",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_39_the_caller_cannot_name_a_private_agent_the_human"
+  ],
+  "note": "With a map folder that lacks the agent holding the human's label, its text would show as the human's.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cwm-08-the-migration-stomps-a-session-that-moved-itself",
+  "unit": "CWM",
+  "kind": "removal",
+  "file": "cct/cwdmig.py",
+  "old": "        if str(prev.get(\"cwd\") or \"\") != old:\n            return {}  # someone else moved it meanwhile: their value wins, not the snapshot's\n        return {\"cwd\": new}",
+  "new": "        return {\"cwd\": new}",
+  "tests": [
+    "test/test_cwm.py::test_cwm_16_applying_the_plan_never_stomps_a_session_that_moved_meanwhile"
+  ],
+  "note": "KIND=removal: the compare-and-set becomes a blind write, so a session that moved its own cwd between the survey and the write (cct switch, cct branch --cwd, a respawn) has the stale snapshot value written over its own choice.",
+  "after": ""
+}

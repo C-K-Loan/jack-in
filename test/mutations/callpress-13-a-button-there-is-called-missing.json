@@ -1,0 +1,13 @@
+{
+  "id": "callpress-13-a-button-there-is-called-missing",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "                there = there or not isinstance(e, NotShown)\n",
+  "new": "",
+  "tests": [
+    "test/test_call_press.py::test_a_hand_on_the_mouse_stops_the_click"
+  ],
+  "note": "The host would drop it after a refused start, though a voice call may be on.",
+  "after": "                continue"
+}

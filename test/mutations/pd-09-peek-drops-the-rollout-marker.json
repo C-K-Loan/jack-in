@@ -1,0 +1,13 @@
+{
+  "id": "pd-09-peek-drops-the-rollout-marker",
+  "unit": "PD",
+  "kind": "removal",
+  "file": "cct/peek.py",
+  "old": "                **({\"pty\": True} if m.get(\"pty\") else {}),",
+  "new": "                **{},",
+  "tests": [
+    "test/test_pd.py::test_pd_01_fresh_default_and_explicit_precedence"
+  ],
+  "note": "The named behavioral regression must reject this change to default/override/conversion semantics.",
+  "after": ""
+}

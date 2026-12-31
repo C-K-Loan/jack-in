@@ -1,0 +1,13 @@
+{
+  "id": "clr-14-cellreport-org-is-none",
+  "unit": "CLR",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "    if org is None",
+  "new": "    if (org is None) and False",
+  "tests": [
+    "test/test_cellreport.py::test_cr_25_usage_errors"
+  ],
+  "note": "REMOVAL: the guard `org is None` never fires, so `raise usage(f\"cct org cell-report: no such org {rest[0]!r} (cct org ls)\")` is skipped.",
+  "after": ":"
+}

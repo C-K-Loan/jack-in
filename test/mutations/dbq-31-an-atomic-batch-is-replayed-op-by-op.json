@@ -1,0 +1,13 @@
+{
+  "id": "dbq-31-an-atomic-batch-is-replayed-op-by-op",
+  "unit": "DB-122",
+  "kind": "widening",
+  "file": "cct/dbq.py",
+  "old": "        results = _ship(cfg, ops, atomic=True, out=out, judge=judge)",
+  "new": "        results = _ship(cfg, ops, atomic=False, out=out, judge=judge)",
+  "tests": [
+    "test/test_dbq_commit.py::test_a_refused_batch_replays_whole_and_tells_its_writer_once"
+  ],
+  "note": "A replay asks what the writer asked: all of the batch or nothing.",
+  "after": ""
+}

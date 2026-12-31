@@ -1,0 +1,13 @@
+{
+  "id": "callclick-17-no-second-session-to-compare",
+  "unit": "CALLCLICK",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into-press",
+  "old": "            raise Refused(\"the session's name was not compared with another one: enrol `other`\")",
+  "new": "            pass",
+  "after": "",
+  "tests": [
+    "test/test_call_into_press.py::test_no_click[<lambda>-not compared with another one]"
+  ],
+  "note": "the picture may show what every session has."
+}

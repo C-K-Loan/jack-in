@@ -1,0 +1,13 @@
+{
+  "id": "ckg-34-a-default-command-word-is-not-a-variable",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": " or \"${\" in head:",
+  "new": ":",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "${VCS:-x} merge: only $NAME and $(...) heads were looked at"
+}

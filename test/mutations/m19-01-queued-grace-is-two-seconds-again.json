@@ -1,0 +1,13 @@
+{
+  "id": "m19-01-queued-grace-is-two-seconds-again",
+  "unit": "M19",
+  "kind": "widening",
+  "file": "cct/config.py",
+  "old": "_QUEUED_GRACE_DEFAULT = 0.0  #",
+  "new": "_QUEUED_GRACE_DEFAULT = 2.0  #",
+  "tests": [
+    "test/test_fr3.py::test_fr3_10_the_queued_grace_is_zero_by_default"
+  ],
+  "note": "a busy send must not wait 2 s on a proven queue record.",
+  "after": " seconds; see Config.send_queued_grace"
+}

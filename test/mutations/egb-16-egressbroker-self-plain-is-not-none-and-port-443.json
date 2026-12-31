@@ -1,0 +1,13 @@
+{
+  "id": "egb-16-egressbroker-self-plain-is-not-none-and-port-443",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "        if self.plain is not None and port == 443",
+  "new": "        if (self.plain is not None and port == 443) and False",
+  "tests": [
+    "test/test_httpfwd.py::test_hfw_14_refused_requests_never_reach_gluetun"
+  ],
+  "note": "REMOVAL: the guard `self.plain is not None and port == 443` never fires, so `return self._refuse(403, \"port 443 is TLS: use CONNECT, not plain http\", target, 0, tk)` is skipped.",
+  "after": ":  # and 443 always gets the TLS check"
+}

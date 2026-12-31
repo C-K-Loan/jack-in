@@ -1,0 +1,13 @@
+{
+  "id": "fhf-13-a-failed-clone-leaves-its-tmp-behind",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "    if tmp:\n        with contextlib.suppress(OSError):\n            os.unlink(tmp)",
+  "new": "    if False:  # mutant: the partial clone stays on disk\n        pass",
+  "tests": [
+    "test/test_fhf.py::test_fhf_13b_a_mid_write_failure_leaves_no_tmp_behind"
+  ],
+  "note": "The debris half of finding 2, and the reviewer flagged the weakness of its OWN first probe here: an unwritable directory fails at open(), so no .tmp ever exists and a tmp check there is VACUOUS. The killing test fails AFTER the tmp is written (fsync raising ENOSPC, the real shape), which is measured to leave <dst>.jsonl.tmp inside the engine's projects tree where nothing globs for it.",
+  "unit": "FHF-FIXES",
+  "after": ""
+}

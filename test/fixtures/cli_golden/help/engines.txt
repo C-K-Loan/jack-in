@@ -1,0 +1,3 @@
+cct engines [engine] [--json]
+  is each engine installed and signed in, and why a spawn would fail (local, read-only)
+[exit 0]

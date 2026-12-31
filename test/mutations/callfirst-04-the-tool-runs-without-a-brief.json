@@ -1,0 +1,13 @@
+{
+  "id": "callfirst-04-the-tool-runs-without-a-brief",
+  "unit": "CALLFIRST",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "    if not brief or \"code\" not in brief:\n        return text, failed\n",
+  "new": "    brief = {\"code\": None, **(brief or {})}\n",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_25_a_brief_that_fails_is_the_answer_and_the_tool_does_not_run"
+  ],
+  "note": "A failed brief is the answer; the tool is not asked again.",
+  "after": "    answer, why = question(name, arguments, brief[\"code\"])"
+}

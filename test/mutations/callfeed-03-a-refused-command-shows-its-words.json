@@ -1,0 +1,13 @@
+{
+  "id": "callfeed-03-a-refused-command-shows-its-words",
+  "unit": "CALLFEED",
+  "kind": "widening",
+  "file": "plugins/calls/feed.py",
+  "old": "line[\"arg\"] = \"\"",
+  "new": "pass",
+  "tests": [
+    "test/test_calls_feed.py::test_a_refused_command_shows_none_of_its_words"
+  ],
+  "note": "A command refused for naming a credential is shown.",
+  "after": ""
+}

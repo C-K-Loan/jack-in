@@ -1,0 +1,38 @@
+{
+ "disabled": "error 1: cct: the egress unit of cell acme-lab is disabled (`cct org egress-unit acme-lab enable` re-enables it): launch blocked",
+ "never_up": "error 1: cct: the egress broker of org acme-lab did not come up (<HOME>/.cct/egress-sock/acme-lab/proxy.sock)",
+ "spawned": [
+  {
+   "argv": [
+    "<PYTHON>",
+    "<REPO>/bin/cct",
+    "org",
+    "egress-serve",
+    "acme-lab"
+   ],
+   "env_extra": {
+    "CCT_DIR": "<HOME>/.cct"
+   }
+  },
+  {
+   "argv": [
+    "<PYTHON>",
+    "<REPO>/bin/cct",
+    "org",
+    "egress-serve",
+    "acme-lab",
+    "--fleet",
+    "kiln"
+   ],
+   "env_extra": {
+    "CCT_DIR": "<HOME>/.cct"
+   }
+  }
+ ],
+ "unit_never_up": "error 1: cct: the egress unit of cell acme-lab did not come up (<HOME>/.cct/egress-sock/acme-lab/proxy.sock)",
+ "unit_started": [
+  "start cct-egress-acme-lab.service",
+  "start cct-egress-acme-lab.service"
+ ],
+ "web_vpn_without_unit": "error 1: cct: cell acme-lab is web-vpn: its broker needs the AF_UNIX unit (`cct org egress-unit acme-lab install`); launch blocked"
+}

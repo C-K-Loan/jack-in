@@ -1,0 +1,13 @@
+{
+  "id": "labdisk-01-a-built-in-deny-root-goes",
+  "unit": "LABDISK",
+  "kind": "removal",
+  "file": "cct/runnerplan.py",
+  "old": "DENY_PATHS = (\"/mnt\", \"/media\")",
+  "new": "DENY_PATHS = (\"/mnt\",)",
+  "tests": [
+    "test/test_cellscope.py::test_cs_11_every_cell_script_denies_the_folders_data_disks_are_mounted_under"
+  ],
+  "note": "A cell user could read every disk mounted under /media.",
+  "after": ""
+}

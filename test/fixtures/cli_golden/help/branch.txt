@@ -1,0 +1,9 @@
+cct branch <topic> ["<question>"] [--from <p>] [--cwd d] [--allow-topdir] [--as <name>] [--no-brief] [--new] [--pty|--no-pty]
+  fork a child conversation off a parent (inherits its account + fleet)
+cct: usage: cct branch <topic> "<question>" [--from <parent>] [--cwd <dir>]
+                      [--allow-topdir] [--as <final-name>] [--no-brief] [--new]
+       <topic> is NORMALIZED first (lowercased, spaces → hyphens); the branch name is
+       <parent>-branch-<topic> unless --as names it, and is capped at 64 chars either way.
+       --no-brief forks an IDLE clone (no <question> needed) — WAIT for its pane to render
+       before sending to it: a first send to a still-booting session can double-deliver.
+[exit 0]

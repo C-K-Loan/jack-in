@@ -1,0 +1,13 @@
+{
+  "id": "clu-05-the-retry-fires-on-any-nonzero-rc",
+  "unit": "CLU",
+  "kind": "widening",
+  "file": "cct/cli.py",
+  "old": "    if rc != EXIT_FAILED or not routed:\n        return None",
+  "new": "    if rc == EXIT_OK or not routed:\n        return None",
+  "after": "",
+  "tests": [
+    "test/test_clu.py::test_clu_11_the_one_retry_is_rc3_only"
+  ],
+  "note": "THE RC-CONTRACT ARM, and the mutation is the natural way to write it: 'it failed, so try the other host'. rc 5 is not a failure -- it is UNCONFIRMED, meaning the message may already be queued in that pane, and a second hop DOUBLES it. This is the same boundary the rc-5 advice states in words ('once this command has exited, nothing re-sends'), so an arm that makes the code disagree with its own documented contract is exactly what the unit needs to prove it does not. KIND=widening, not removal: the guard is not deleted, it is LOOSENED onto ground the rule excludes -- which is what pins the BOUNDARY rather than merely proving a guard exists somewhere (docs/GATE.md standing widening rule)."
+}

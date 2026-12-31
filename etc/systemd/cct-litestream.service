@@ -1,0 +1,18 @@
+# User unit for the cct DB primary's Litestream replication (DESIGN-DB.md §6.1).
+# Install (PRIMARY host only; lingering must be on so it runs without a login):
+#   cp etc/systemd/cct-litestream.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now cct-litestream.service
+# Restore: `cct db restore --from-litestream [--timestamp T]` stops this unit, restores, checks,
+# and starts it again; never replace primary.sqlite under a running replicate.
+[Unit]
+Description=cct DB primary — Litestream replication
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=%h/.local/bin/litestream replicate -config %h/.config/cct/litestream.yml
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

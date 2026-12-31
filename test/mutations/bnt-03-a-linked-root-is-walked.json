@@ -1,0 +1,14 @@
+{
+  "id": "bnt-03-a-linked-root-is-walked",
+  "unit": "BNT",
+  "kind": "removal",
+  "file": "cct/transcriptbackup.py",
+  "old": "        if fixed and not beneath.real(fixed, root):",
+  "new": "        if False:",
+  "tests": [
+    "test/test_beneath.py::test_bnt_03_a_linked_folder_does_not_walk_the_host",
+    "test/test_backup_tooloutput.py::test_bto_05_names_links_and_empty_fleets_do_not_open_a_private_folder"
+  ],
+  "note": "a folder link used as a transcript root lists the host folder behind it",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dbs-05-delete-resurrects",
+  "unit": "DBS",
+  "kind": "removal",
+  "file": "cct/dbstatus.py",
+  "old": "    deleted = int(op[\"op\"] == \"drop\")",
+  "new": "    deleted = 0",
+  "tests": [
+    "test/test_dbstatus.py::test_dbs_01_primary_ownership_replay_checks_and_tombstone"
+  ],
+  "note": "A deleted session remains absent after snapshots and replay.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "mbr-20-a-refused-restart-keeps-the-key",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "            raise CctError(f\"{e}{_key_aside(cfg, name, key_file)}\", e.exit_code) from None",
+  "new": "            raise",
+  "after": "",
+  "tests": [
+    "test/test_membership.py::test_mbr_43_a_refused_restart_leaves_no_private_key_in_the_agents_folder"
+  ],
+  "note": "The refusal stops the next launch only: auth.json of an earlier one still gives an outsider the private fleet's key."
+}

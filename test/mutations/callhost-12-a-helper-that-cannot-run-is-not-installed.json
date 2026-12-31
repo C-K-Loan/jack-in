@@ -1,0 +1,13 @@
+{
+  "id": "callhost-12-a-helper-that-cannot-run-is-not-installed",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-host",
+  "old": "if isinstance(proc, FileNotFoundError):",
+  "new": "if isinstance(proc, OSError):",
+  "tests": [
+    "test/test_call_host.py::test_a_helper_that_is_there_but_cannot_run_refuses_the_call"
+  ],
+  "note": "The call would go on, with tools, in whatever chat is open.",
+  "after": ""
+}

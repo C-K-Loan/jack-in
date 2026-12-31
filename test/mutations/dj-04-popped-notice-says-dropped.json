@@ -1,0 +1,13 @@
+{
+  "id": "dj-04-popped-notice-says-dropped",
+  "unit": "DJ",
+  "kind": "widening",
+  "file": "cct/queuewatch.py",
+  "old": "    if verdict == \"popped\":\n        return (",
+  "new": "    if False:\n        return (",
+  "tests": [
+    "test/test_fr3.py::test_fr3_05_a_popall_notice_says_the_text_may_be_in_the_input_box"
+  ],
+  "note": "popped text may be in the box.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "pud-19-find-shows-every-row-while-undecided",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/transcriptbackup.py",
+  "old": "    if privacy.undecided(cfg) or not views:\n        hidden = rows\n    elif private",
+  "new": "    if not views:\n        hidden = rows\n    elif private",
+  "tests": [
+    "test/test_backupflag.py::test_tp_90_while_the_list_is_lost_only_the_human_finds_a_transcript"
+  ],
+  "note": "With no source naming a fleet, find and restore would show agents every private conversation.",
+  "after": " or any(backupflag.Ids(v).private for v in views):"
+}

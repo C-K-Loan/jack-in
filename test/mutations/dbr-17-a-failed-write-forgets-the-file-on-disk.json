@@ -1,0 +1,13 @@
+{
+  "id": "dbr-17-a-failed-write-forgets-the-file-on-disk",
+  "unit": "DBR",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "on_disk or mirrors.get(key)",
+  "new": "mirrors.get(key)",
+  "tests": [
+    "test/test_dbreports.py::test_dbr_mirror_writes_that_fail_twice_do_not_turn_the_file_into_a_hand_edit"
+  ],
+  "note": "Two failed writes must not turn the old mirror into a hand edit.",
+  "after": ""
+}

@@ -1,0 +1,3 @@
+cct human-log [--since ISO] [--until ISO] [--all] [--json]
+  when the human typed to an agent here (metadata only; bench/harness need --all)
+[exit 0]

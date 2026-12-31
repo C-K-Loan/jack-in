@@ -1,0 +1,13 @@
+{
+  "id": "callview-06",
+  "unit": "CALLVIEW",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "        return callview.top(cfg, World(cfg), argv)",
+  "new": "        pass",
+  "tests": [
+    "test/test_callview_readers.py::test_top_lists_no_private_agent_folder_tag_or_uuid"
+  ],
+  "note": "top is the normal one on a call.",
+  "after": ""
+}

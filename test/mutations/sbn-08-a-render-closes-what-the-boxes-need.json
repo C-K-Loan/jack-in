@@ -1,0 +1,13 @@
+{
+  "id": "sbn-08-a-render-closes-what-the-boxes-need",
+  "unit": "SBN",
+  "kind": "removal",
+  "file": "plugins/sbie/sbieiso.py",
+  "old": "        if closed and (bad :=",
+  "new": "        if False and (bad :=",
+  "tests": [
+    "test/test_sbie_closed_root_files.py::test_a_name_that_closes_what_the_boxes_need_is_refused_at_the_render"
+  ],
+  "note": "The admin would learn it only when boxd refuses to start.",
+  "after": " check_ini_text(done, roots, exceptions, closed)):"
+}

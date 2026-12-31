@@ -1,0 +1,7 @@
+{
+  "message": "OVERNIGHT GRIND (human asleep): peek workers idle >20 min without a report and unblock them",
+  "interval_s": 1800,
+  "duration_s": 36000,
+  "started_at": 1791687846,
+  "expired_at": 1791724038
+}

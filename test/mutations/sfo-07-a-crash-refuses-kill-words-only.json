@@ -1,0 +1,13 @@
+{
+  "id": "sfo-07-a-crash-refuses-kill-words-only",
+  "unit": "SFO",
+  "kind": "removal",
+  "file": "cct/killguard.py",
+  "old": "        named = _names(_KILL_WORD, command)",
+  "new": "        named = _names(re.compile(r\"\\bp?kill\\b\"), command)",
+  "tests": [
+    "test/test_killguard.py::test_kg_hook_main_allows_and_a_crash_refuses_only_kills"
+  ],
+  "note": "loginctl terminate-user passed when the analysis crashed.",
+  "after": ""
+}

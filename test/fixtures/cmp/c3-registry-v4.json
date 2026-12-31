@@ -1,0 +1,30 @@
+{
+  "version": 4,
+  "project": "acorn",
+  "agents": {
+    "3f2a9c74-1b6e-4d8a-9e0f-5c7d2a4b8e1c": {
+      "name": "acorn-dev",
+      "session_id": "3f2a9c74-1b6e-4d8a-9e0f-5c7d2a4b8e1c",
+      "role": "dev",
+      "fleet": "acorn",
+      "engine": "claude",
+      "model": "",
+      "cwd": "/tmp/x/acorn",
+      "tmux": "acorn-dev",
+      "working_on": "sample work",
+      "updated_at": "2026-07-10T10:00:00Z"
+    },
+    "acorn-ocdev": {
+      "name": "acorn-ocdev",
+      "session_id": "",
+      "role": "dev",
+      "fleet": "acorn",
+      "engine": "opencode",
+      "model": "sample/model",
+      "cwd": "/tmp/x/acorn",
+      "tmux": "acorn-ocdev",
+      "working_on": "sample work",
+      "updated_at": "2026-07-10T10:00:00Z"
+    }
+  }
+}

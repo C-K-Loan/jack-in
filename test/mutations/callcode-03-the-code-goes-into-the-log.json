@@ -1,0 +1,13 @@
+{
+  "id": "callcode-03-the-code-goes-into-the-log",
+  "unit": "CALLCODE",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "if self.code not in json.dumps(args):",
+  "new": "if True:",
+  "tests": [
+    "test/test_calls_toolsock.py::test_the_code_is_in_no_log_row_and_on_no_command_line"
+  ],
+  "note": "Arguments that hold the code are not logged or run.",
+  "after": ""
+}

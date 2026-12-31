@@ -1,0 +1,4 @@
+
+the runner for org acme-lab/fleet kiln is `container` but CCT_RUNNER_CONTAINER is not on here. Turn it on, or `cct org set-runner acme-lab scope`. Not starting an agent that would run unconfined.
+the runner for org acme-lab is `container` but the org image carries only opencode, claude, not 'codex'. Use one of them (`--engine`), or `cct org set-runner acme-lab scope`.
+

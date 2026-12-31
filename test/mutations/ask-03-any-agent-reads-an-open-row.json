@@ -1,0 +1,13 @@
+{
+  "id": "ask-03-any-agent-reads-an-open-row",
+  "unit": "ASKLEDGER",
+  "kind": "widening",
+  "file": "cct/askledger.py",
+  "old": "return a[\"active\"] and bool(mine) and mine in _fleet_of(cfg, a[\"owner\"])",
+  "new": "return True",
+  "tests": [
+    "test/test_askledger.py::test_who_may_read_an_open_row"
+  ],
+  "note": "An agent of another fleet would read the row.",
+  "after": ""
+}

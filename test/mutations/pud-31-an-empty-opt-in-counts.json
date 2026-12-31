@@ -1,0 +1,14 @@
+{
+  "id": "pud-31-an-empty-opt-in-counts",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/userhooks.py",
+  "old": " - {\"\", privacy.UNPLACED}  # by name only",
+  "new": "  # by name only",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_51_a_hook_opt_in_covers_every_private_fleet_of_the_agent",
+    "test/test_privacy_sources.py::test_ps_52_while_the_list_is_lost_only_a_named_fleet_gets_a_hook"
+  ],
+  "note": "The empty setting would opt in every agent without a fleet.",
+  "after": ""
+}

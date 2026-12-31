@@ -1,0 +1,13 @@
+{
+  "id": "uninst-01-an-agent-applies-it",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "cct/uninstall.py",
+  "old": "    if who:\n        raise",
+  "new": "    if False:\n        raise",
+  "after": " CctError(f\"cct uninstall: refused: only the human may apply it ({who})\", EXIT_BLOCKED)",
+  "tests": [
+    "test/test_uninstall.py::test_only_the_human_applies"
+  ],
+  "note": "an agent takes cct off the account"
+}

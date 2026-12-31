@@ -1,0 +1,13 @@
+{
+  "id": "flake-01-the-report-write-assumes-its-directory-again",
+  "unit": "FLAKE",
+  "kind": "removal",
+  "file": "test/conftest.py",
+  "old": "    # THE REPORT DIRECTORY IS RE-ASSERTED, NOT ASSUMED, and the reason is a measured red rather\n    # than defensiveness. `X07State.__init__` creates `x07/` unconditionally, so the only way it\n    # can be gone by now is that something retired this process's sandbox MID-RUN -- which\n    # `test_pytest_sessionfinish_escalates_hard` did, by calling the real `pytest_sessionfinish`\n    # with `_retire_sandbox` unstubbed (fixed in the same commit as this line). The run then\n    # PASSED every test and died here in teardown, turning a green run red at an exit path outside\n    # pytest's own rc handling. `_retire_sandbox` states the principle this violated: a cleanup\n    # that fails a green run is worse than the litter. The same holds for a REPORT.\n    # It is recorded, never swallowed: a missing directory is a SOFT finding (non-gating, printed),\n    # so the anomaly still reaches a reader instead of being healed in silence.\n    if not os.path.isdir(X07.x07_dir):\n        X07.soft.append({\"check\": \"x07-dir-vanished-midrun\", \"observed\": X07.x07_dir})\n        os.makedirs(X07.x07_dir, exist_ok=True)",
+  "new": "    # arm: the report write assumes its directory again",
+  "tests": [
+    "test/test_cov_harness.py::test_sweep_and_report_survives_a_sandbox_retired_under_it"
+  ],
+  "note": "THE SHAPE THIS REVERTS TO IS THE ONE THAT SHIPPED, so this is a fix-revert and not a hypothetical. `_sweep_and_report` wrote `report.json` into a directory it assumed still existed. `X07State.__init__` creates `x07/` unconditionally, so the only way it can be gone is that something retired this process's sandbox MID-RUN -- which test_pytest_sessionfinish_escalates_hard did, by calling the real pytest_sessionfinish with _retire_sandbox unstubbed. The run then PASSED EVERY TEST and died in teardown with FileNotFoundError, past pytest's rc handling, so the process exited 1 with no terminal summary. Under xdist it hid in a worker whose teardown never reaches the controller's exit code, which is why the full gate stayed green while narrow selections were red and the cost landed on other agents' lanes. `_retire_sandbox` states the principle this violated -- a cleanup that fails a green run is worse than the litter -- and a REPORT deserves the same. ARMED ON THE HEAL AND ITS RECORD TOGETHER: the named test asserts both that the write does not raise and that the anomaly leaves a SOFT finding, because a guard that healed silently would pass a test written only against the crash and would hide the next instance.",
+  "after": ""
+}

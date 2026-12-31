@@ -1,0 +1,13 @@
+{
+  "id": "own-02-the-heal-ignores-the-shared-index",
+  "unit": "OWN",
+  "kind": "removal",
+  "file": "cct/registry.py",
+  "old": "    for reg, k, ent in (index if index is not None else registry_index(cfg)).get(name, []):\n",
+  "new": "    for reg, k, ent in registry_index(cfg).get(name, []):  # mutant: rebuilt per call\n",
+  "tests": [
+    "test/test_cov_unit.py::test_own_03_heal_uses_a_shared_index_and_reads_each_registry_once"
+  ],
+  "note": "A heal that rebuilds the index per call reads every registry per session per pass again, the O(sessions x repos) cost the index exists to remove. OWN-03 counts registry reads under a shared index and expects zero.",
+  "after": "        if reg in seen:"
+}

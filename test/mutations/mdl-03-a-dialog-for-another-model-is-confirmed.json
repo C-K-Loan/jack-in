@@ -1,0 +1,13 @@
+{
+  "id": "mdl-03-a-dialog-for-another-model-is-confirmed",
+  "unit": "MDL",
+  "kind": "removal",
+  "file": "cct/modelswitch.py",
+  "old": "        if asked == LABELS[model] and not confirmed:",
+  "new": "        if asked is not None and not confirmed:",
+  "tests": [
+    "test/test_mdl.py::test_mdl_03_a_dialog_for_another_model_is_cancelled_not_confirmed"
+  ],
+  "note": "Enter is pressed only on a dialog naming the requested model.",
+  "after": ""
+}

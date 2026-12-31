@@ -1,0 +1,3 @@
+cct rollout [--apply] [<name>...]
+  live pty faces still on pre-deploy code; --apply reloads idle ones (engine untouched); exit 3 unless every face is proven current (stale, hung, missing, commit unknown)
+[exit 0]

@@ -1,0 +1,3 @@
+cct register "<desc>" [--project p --fleet f --org o --name s --also n --create-org --engine e -m|--model m] | --headless --name s --project p [--fleet f]
+  register this agent (or --name <s>) in the fleet roster; --headless: a pane-less identity (kind=call) whose sends are stored in its inbox
+[exit 0]

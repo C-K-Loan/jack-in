@@ -1,0 +1,13 @@
+{
+  "id": "callhost-11-a-refused-start-keeps-the-call",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-host",
+  "old": "            if why := self.begun(now, readable):\n                return why\n",
+  "new": "            self.begun(now, readable)\n",
+  "tests": [
+    "test/test_call_host.py::test_a_start_that_does_not_work_refuses_the_call"
+  ],
+  "note": "Tools and sound would run although no new chat was confirmed.",
+  "after": "        else:"
+}

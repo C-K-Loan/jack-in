@@ -1,0 +1,13 @@
+{
+  "id": "pvt-05-privacy-who",
+  "unit": "PVT",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "    if who",
+  "new": "    if (who) and False",
+  "tests": [
+    "test/test_privacy.py::test_pv_02_set_private_is_human_only_and_audited"
+  ],
+  "note": "REMOVAL: the guard `who` never fires, so `raise CctError( f\"cct org set-private: refused: only the human may turn a fleet's privacy on or off\" f\" ({who})\", EXIT_B` is skipped.",
+  "after": ":"
+}

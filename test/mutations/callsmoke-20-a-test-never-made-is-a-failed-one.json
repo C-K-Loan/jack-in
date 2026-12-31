@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-20-a-test-never-made-is-a-failed-one",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/smoke.py",
+  "old": "        if not smoke.asked:",
+  "new": "        if False:",
+  "tests": [
+    "test/test_calls_smoke.py::test_stopped_before_the_offer_is_no_result"
+  ],
+  "note": "Ctrl-C at the password question is recorded as a failed call.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "relv-02-any-feature-list-is-trusted",
+  "unit": "RELV",
+  "kind": "widening",
+  "file": "cct/remote.py",
+  "old": "    if isinstance(remote_v, PeerVersion) and RELAY_SEND_FEATURE in remote_v.features:",
+  "new": "    if isinstance(remote_v, PeerVersion):",
+  "tests": [
+    "test/test_rmt.py::test_rmt_11_the_peer_feature_decides_not_the_release_number"
+  ],
+  "note": "A peer that does not advertise the flags would read --from as a session name.",
+  "after": ""
+}

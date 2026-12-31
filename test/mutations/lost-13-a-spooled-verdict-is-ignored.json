@@ -1,0 +1,13 @@
+{
+  "id": "lost-13-a-spooled-verdict-is-ignored",
+  "kind": "removal",
+  "file": "cct/sendledger.py",
+  "old": "        _apply_locked(cfg, msg_id, None)  # a verdict still in the spool counts\n",
+  "new": "",
+  "tests": [
+    "test/test_lost_send.py::test_lost_29_a_spooled_verdict_counts_at_the_check_in"
+  ],
+  "note": "The rc 3 `--status` answered may still wait in the spool.",
+  "unit": "LOST-SEND",
+  "after": "        rec = _read(cfg, msg_id)  # an archived record that is done stays done"
+}

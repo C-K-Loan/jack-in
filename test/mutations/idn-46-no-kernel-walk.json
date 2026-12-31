@@ -1,0 +1,13 @@
+{
+  "id": "idn-46-no-kernel-walk",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    elif claims_human(cfg, o) and (real := provenance_mod.kernel_agent(cfg)):\n",
+  "new": "    elif claims_human(cfg, o) and (real := \"\"):\n",
+  "tests": [
+    "test/test_idn.py::test_idn_43e_every_way_to_the_humans_name_asks_the_kernel"
+  ],
+  "note": "The environment picks the tmux server that is asked: CCT_TMUX_SOCKET=x hides the agent.",
+  "after": "        return real, _kernel_grade(real)"
+}

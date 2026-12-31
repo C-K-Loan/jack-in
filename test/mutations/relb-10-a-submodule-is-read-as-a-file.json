@@ -1,0 +1,13 @@
+{
+  "id": "relb-10-a-submodule-is-read-as-a-file",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "scripts/build_pyz.py",
+  "old": "        if not mode.startswith(\"100\"):",
+  "new": "        if mode == \"120000\":",
+  "after": "",
+  "tests": [
+    "test/test_release_build.py::test_a_submodule_is_refused"
+  ],
+  "note": "a submodule entry is packed as a file"
+}

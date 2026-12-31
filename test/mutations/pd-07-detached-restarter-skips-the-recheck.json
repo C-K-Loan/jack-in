@@ -1,0 +1,13 @@
+{
+  "id": "pd-07-detached-restarter-skips-the-recheck",
+  "unit": "PD",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    time.sleep(0.3)  # let the caller's output flush\n    _refuse_unready_conversion(cfg, world, name, pty)",
+  "new": "    time.sleep(0.3)  # let the caller's output flush",
+  "tests": [
+    "test/test_pd.py::test_pd_07_detached_race_and_kill_timeout_refuse"
+  ],
+  "note": "The named behavioral regression must reject this change to default/override/conversion semantics.",
+  "after": ""
+}

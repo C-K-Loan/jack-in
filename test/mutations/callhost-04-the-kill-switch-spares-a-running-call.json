@@ -1,0 +1,13 @@
+{
+  "id": "callhost-04-the-kill-switch-spares-a-running-call",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-host",
+  "old": "c.step(read, write) or switched_off() or",
+  "new": "c.step(read, write) or",
+  "tests": [
+    "test/test_call_host.py::test_the_kill_switch_ends_a_call"
+  ],
+  "note": "`cct calls off` would only block new calls.",
+  "after": " (self.stop and \"the service stopped\")"
+}

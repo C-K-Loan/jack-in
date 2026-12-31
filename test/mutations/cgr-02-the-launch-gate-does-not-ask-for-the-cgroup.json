@@ -1,0 +1,13 @@
+{
+  "id": "cgr-02-the-launch-gate-does-not-ask-for-the-cgroup",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        isolate, scope_org = _scope_runner(cfg, fleet, cwd)\n        isolate.prepare(scope_org, fleet)\n",
+  "new": "        pass\n",
+  "tests": [
+    "test/test_runner.py::test_run_22_the_launch_gate_asks_before_anything_is_stopped"
+  ],
+  "note": "Without the early question a restart stops the agent first and is refused only at the relaunch.",
+  "unit": "CGR",
+  "after": "    return pty and not contained"
+}

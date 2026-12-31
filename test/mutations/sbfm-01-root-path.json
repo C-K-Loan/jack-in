@@ -1,0 +1,13 @@
+{
+  "id": "sbfm-01-root-path",
+  "unit": "SBM",
+  "kind": "widening",
+  "file": "plugins/sbie/sbieroots.py",
+  "old": "_PATH.fullmatch(value) or any",
+  "new": "_PATH.match(value) or any",
+  "tests": [
+    "test/test_sbie_fullmatch.py::test_a_root_path_with_a_last_newline_is_refused"
+  ],
+  "note": "A root path from the config keeps a last newline.",
+  "after": "(part in (\".\", \"..\") for part in value.split(\"\\\\\")):"
+}

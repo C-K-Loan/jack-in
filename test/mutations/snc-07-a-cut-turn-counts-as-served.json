@@ -1,0 +1,13 @@
+{
+  "id": "snc-07-a-cut-turn-counts-as-served",
+  "unit": "SNC",
+  "kind": "widening",
+  "file": "cct/transcriptbackup.py",
+  "old": "        if limit == own:",
+  "new": "        if limit:",
+  "tests": [
+    "test/test_cell_snapshot.py::test_snc_10_only_a_full_turn_moves_the_order_on"
+  ],
+  "note": "a cell stopped on the rest of the budget counts as served and may never be backed up",
+  "after": "  # a cut turn does not count; written first: this run may be killed"
+}

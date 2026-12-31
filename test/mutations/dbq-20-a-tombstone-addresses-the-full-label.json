@@ -1,0 +1,13 @@
+{
+  "id": "dbq-20-a-tombstone-addresses-the-full-label",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "    writer = str(op.get(\"writer\") or \"\").split(\"@\")[0]",
+  "new": "    writer = str(op.get(\"writer\") or \"\")",
+  "tests": [
+    "test/test_db.py::test_db_23_a_replayed_op_the_primary_refuses_leaves_a_tombstone_and_a_bus_row"
+  ],
+  "note": "Address queue refusals to the writer name without the host suffix; absent/human writers go to the operator.",
+  "after": ""
+}

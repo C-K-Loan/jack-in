@@ -1,0 +1,13 @@
+{
+  "id": "callhost-33-an-empty-cookie-file-is-kept",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/host-setup.sh",
+  "old": "    cookie_ok || die \"ABORT: $COOKIE has no",
+  "new": "    true || die \"ABORT: $COOKIE has no",
+  "tests": [
+    "test/test_calls_host_setup.py::test_a_cookie_file_without_a_cookie_stops_it"
+  ],
+  "note": "Xvfb lets every local user in with such a file.",
+  "after": " cookie for $DISPLAY_NO, and a screen with such a file lets every local user in. Move it away and run this again.\""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callears-02-stored-after-the-end",
+  "unit": "CALLEARS",
+  "kind": "widening",
+  "file": "plugins/calls/ears.py",
+  "old": "if self.closed or self.over():\n                return\n            text",
+  "new": "if self.closed:\n                return\n            text",
+  "tests": [
+    "test/test_calls_ears.py::test_calls_switched_off_while_the_service_works_stores_nothing"
+  ],
+  "note": "Words are stored after calls were switched off.",
+  "after": " = \" \".join(str(res.get(\"text\") or \"\").split())[:TEXT_MAX]  # one line, one speaker"
+}

@@ -1,0 +1,4 @@
+cct sandbox-model [show | usage | brief | template <org> | box-proxy[-unit] | box-allow | claude-proxy|claude-key|claude-unit <org> <fleet>]
+  the sandbox orgs' model (OpenRouter or local): settings, and the key's own USD budget
+usage: cct sandbox-model [show | usage | brief | template <org> | box-proxy | box-proxy-unit [show|install] | box-allow | claude-proxy|claude-key|claude-unit <org> <fleet>]
+[exit 0]

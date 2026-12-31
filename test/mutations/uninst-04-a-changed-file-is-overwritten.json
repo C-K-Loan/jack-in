@@ -1,0 +1,13 @@
+{
+  "id": "uninst-04-a-changed-file-is-overwritten",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "cct/uninstall.py",
+  "old": "        if real.read_bytes() != before:\n",
+  "new": "        if False:\n",
+  "after": "            tmp.unlink()",
+  "tests": [
+    "test/test_uninstall.py::test_a_file_that_changes_while_it_is_edited_is_left"
+  ],
+  "note": "another writer's change is lost"
+}

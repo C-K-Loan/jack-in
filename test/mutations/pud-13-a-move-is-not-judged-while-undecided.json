@@ -1,0 +1,13 @@
+{
+  "id": "pud-13-a-move-is-not-judged-while-undecided",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/membership.py",
+  "old": "        or privacy.undecided(cfg)  # the list is lost: any fleet may be a private one\n",
+  "new": "",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_44_only_the_human_moves_an_agent_into_a_fleet_while_the_list_is_lost"
+  ],
+  "note": "With the list lost an agent could join any fleet, a private one included.",
+  "after": "        or (cfg.env.get(\"CCT_SANDBOX_ORGS\") or \"\").strip()"
+}

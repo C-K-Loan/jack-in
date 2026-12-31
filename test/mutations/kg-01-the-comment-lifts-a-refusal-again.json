@@ -1,0 +1,13 @@
+{
+  "id": "kg-01-the-comment-lifts-a-refusal-again",
+  "unit": "KG",
+  "kind": "removal",
+  "file": "cct/killguard.py",
+  "old": "    return [r for seg in parsed for r in _check_segment(seg, ctx)]\n",
+  "new": "    return [] if \"cct-allow-kill\" in text else [r for seg in parsed for r in _check_segment(seg, ctx)]\n",
+  "tests": [
+    "test/test_killguard.py::test_kg_no_comment_lifts_a_refusal"
+  ],
+  "note": "The override was typed by the agent the guard had just refused.",
+  "after": ""
+}

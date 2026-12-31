@@ -1,0 +1,13 @@
+{
+  "id": "hdl-11-proof-under-an-agent",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "        if provenance.kernel_agent(cfg) or ",
+  "new": "        if False and provenance.kernel_agent(cfg) or ",
+  "tests": [
+    "test/test_headless.py::test_hd_23_not_under_an_agent_and_only_the_accounts_own_registry"
+  ],
+  "note": "REMOVAL: proof under an agent",
+  "after": "not is_headless_name(Cfg.from_env(own), name):"
+}

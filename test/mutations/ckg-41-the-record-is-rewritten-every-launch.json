@@ -1,0 +1,13 @@
+{
+  "id": "ckg-41-the-record-is-rewritten-every-launch",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/killguard.py",
+  "old": "    if holds(old):\n",
+  "new": "    if False:\n",
+  "after": "        return old",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_without_an_account_link_the_first_record_stands"
+  ],
+  "note": "the fallback record follows the last launch"
+}

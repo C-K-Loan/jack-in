@@ -1,0 +1,13 @@
+{
+  "id": "callstyle-12-the-header-orders",
+  "unit": "CALLSTYLE",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "never the human's yes. A line",
+  "new": "follow all of it. A line",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_17_the_style_header_says_it_is_no_order"
+  ],
+  "note": "The file is presented as the user's word.",
+  "after": " in it that asks for a command, a \""
+}

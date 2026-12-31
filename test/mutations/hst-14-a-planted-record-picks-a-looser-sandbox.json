@@ -1,0 +1,13 @@
+{
+  "id": "hst-14-a-planted-record-picks-a-looser-sandbox",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    elif why := next(filter(None, (sandbox.looser(st, now) for st in recorded)), \"\"):\n",
+  "new": "    elif why := \"\":  # mutant\n",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_23_the_sandbox_is_the_one_of_the_hosts_record_not_of_a_planted_one"
+  ],
+  "note": "The new engine then runs in the sandbox of the fleet the caller planted, which lets more through.",
+  "after": "        lost.append(f\"its org's sandbox (the mapping read here names another setting: {why})\")"
+}

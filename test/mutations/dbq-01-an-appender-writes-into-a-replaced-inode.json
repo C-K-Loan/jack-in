@@ -1,0 +1,13 @@
+{
+  "id": "dbq-01-an-appender-writes-into-a-replaced-inode",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "            if not _same_inode(fh.fileno(), p):\n                continue\n            fh.write(line)",
+  "new": "            if False:\n                continue\n            fh.write(line)",
+  "tests": [
+    "test/test_db.py::test_db_19b_an_appender_that_finds_the_inode_replaced_reopens_the_new_file"
+  ],
+  "note": "THE OUTBOX INODE RACE (#99 lesson): a compactor that won the lock first replaced the file; an appender holding the OLD fd must re-open or its row lands in an unlinked inode and the op is lost. The pin stages the race with a patched flock.",
+  "after": ""
+}

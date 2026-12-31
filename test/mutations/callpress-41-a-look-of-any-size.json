@@ -1,0 +1,13 @@
+{
+  "id": "callpress-41-a-look-of-any-size",
+  "unit": "CALLPRESS",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-press",
+  "old": "        if (ew, eh) != (w, h):\n",
+  "new": "        if False:\n",
+  "tests": [
+    "test/test_call_press.py::test_a_bad_other_look_refuses"
+  ],
+  "note": "A picture of another size would be taken as a look, though the checks are made for one size.",
+  "after": "            raise Refused(f\"{path} is not the size of {name}.ppm\")"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "rlk-02-registry-discovery-looks-one-level-deep-again",
+  "unit": "RLK",
+  "kind": "removal",
+  "file": "cct/registry.py",
+  "old": "    found = glob.glob(os.path.join(cfg.agent_root, \"*\", cfg.registry_file)) + glob.glob(\n        os.path.join(cfg.agent_root, \"*\", \"*\", cfg.registry_file)\n    )\n",
+  "new": "    found = glob.glob(os.path.join(cfg.agent_root, \"*\", cfg.registry_file))\n",
+  "tests": [
+    "test/test_rlk.py::test_rlk_06_registry_discovery_sees_both_depths_and_dedupes_the_symlink"
+  ],
+  "note": "KIND=removal: the depth-2 glob is dropped, so discovery looks one level under the agent root again. After the reorg that level holds ORG FOLDERS, not projects, so every registry below one disappears. Measured on the live tree 2026-11-09: 60 files at depth 1 and 104 at depth 2, 40 of those inodes reachable at both depths through the compat symlinks, leaving 37 registries and 73 agent names genuinely invisible. The consumers are resolve's typo-guard candidate set (a degraded hint) and fleetreport's _caller_role, which answers '' for an agent it cannot find and so drops its role from a USER-facing report.",
+  "after": "    found += glob.glob(os.path.join(cfg.cct_dir, \"registry\", \"*\", cfg.registry_file))"
+}

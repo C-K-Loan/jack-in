@@ -1,0 +1,13 @@
+{
+  "id": "cbr-06-the-launch-does-not-check-again",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/cellbrowser.py",
+  "old": "    why = conflicts(cfg, eff, org, fleet)\n    if engine",
+  "new": "    why: list[str] = []\n    if engine",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_10_every_launch_checks_again"
+  ],
+  "note": "Rows changed behind the setting.",
+  "after": " != \"opencode\":"
+}

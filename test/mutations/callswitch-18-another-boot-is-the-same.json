@@ -1,0 +1,13 @@
+{
+  "id": "callswitch-18-another-boot-is-the-same",
+  "unit": "CALLSWITCH",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into",
+  "old": "        if then and boot() not in (\"\", then):\n            return False\n",
+  "new": "",
+  "after": "        return processes().get(self.app[0], (0, 0))[1] == self.app[1]",
+  "tests": [
+    "test/test_call_into.py::test_a_note_that_cannot_be_read_is_an_open_call"
+  ],
+  "note": "pids are used again after a start of the computer."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "wed-02-fresh-mail-is-wedged",
+  "unit": "WED",
+  "kind": "widening",
+  "file": "cct/wedge.py",
+  "old": "0 <= ts < now - cfg.wedge_minutes * 60",
+  "new": "0 <= ts <= now",
+  "tests": [
+    "test/test_wedge.py::test_wed_01_all_conditions_and_config_boundary"
+  ],
+  "note": "The named regression must detect this weakened WEDGED observation or public warning.",
+  "after": "]"
+}

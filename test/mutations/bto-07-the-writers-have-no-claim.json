@@ -1,0 +1,13 @@
+{
+  "id": "bto-07-the-writers-have-no-claim",
+  "unit": "BTO",
+  "kind": "removal",
+  "file": "cct/transcriptbackup.py",
+  "old": "known or writers, link=link",
+  "new": "known, link=link",
+  "tests": [
+    "test/test_backup_tooloutput.py::test_bto_08_a_private_fleet_with_backup_on_keeps_its_claim_to_the_files"
+  ],
+  "note": "a private agent's tool output is tagged as nobody's: any agent may find and restore it",
+  "after": ") | more"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "hist-06-the-orphans-are-settled-under-the-ledger-lock",
+  "kind": "removal",
+  "file": "cct/sendledger.py",
+  "old": "    for msg_id in recent:  # after the lock: settle takes it again for each record it ends\n        settle(cfg, msg_id)\n",
+  "new": "        for msg_id in recent:\n            settle(cfg, msg_id)\n",
+  "tests": [
+    "test/test_bus_segments.py::test_seg_25_one_cleanup_archives_the_old_and_settles_the_orphans"
+  ],
+  "note": "flock is per open file: each settle would wait on its own process and spool.",
+  "unit": "BUS-HISTORY",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ar-01-signature-narrowed-to-one-label",
+  "unit": "AUTO-RESUME",
+  "kind": "widening",
+  "file": "cct/autoresume.py",
+  "old": "_SIGNATURE = (\"resume from summary\", \"resume full session as-is\")",
+  "new": "_SIGNATURE = (\"resume from summary\",)",
+  "tests": [
+    "test/test_ar.py::test_ar_01_the_signature_needs_both_labels"
+  ],
+  "note": "WIDENING: one label is enough to call a pane the resume picker, so any pane merely QUOTING a label - a transcript, an editor, cct's own scrollback - would be typed into.",
+  "after": ""
+}

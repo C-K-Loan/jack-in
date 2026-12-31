@@ -1,0 +1,9 @@
+# SYNTHETIC: made-up content in the layout of an idle opencode 1.19.6 pane with a long folder and one agent
+     ▣  Build · fake-model · 4.2s
+
+  ┃
+  ┃
+  ┃                                                            /srv/cct-cells/demo--agent-a-0a1b2c/project
+  ┃  Build · fake-model Fake Provider
+  ╹▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+   /srv/cct-cells/demo--agent-a-0a1b2c/project                    29.3K  ctrl+p commands    • OpenCode 1.19.6

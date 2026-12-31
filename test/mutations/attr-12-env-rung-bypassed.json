@@ -1,0 +1,13 @@
+{
+  "id": "attr-12-env-rung-bypassed",
+  "unit": "SND-ATTR-FALLBACK",
+  "kind": "removal",
+  "file": "cct/provenance.py",
+  "old": "    if sig.env_name:\n        return sig.env_name, ENV_ASSERTED",
+  "new": "    if False:\n        return sig.env_name, ENV_ASSERTED",
+  "tests": [
+    "test/test_attr.py::test_attr_06_the_env_rung_labels_a_send_and_never_identifies_self"
+  ],
+  "note": "Rung 1 must keep answering when it can - that is what makes the change ADDITIVE and keeps the 98 iso.run_in call sites meaningful.  RE-AIMED 2026-10-20 (IDN): the ladder became ancestry-primary and this arm's anchor moved with the code it pins. The BEHAVIOUR is unchanged, so the arm was re-aimed rather than retired. TWO changes: the anchor moved into provenance.decide, AND THE PROPERTY NARROWED -- it was 'rung 1 must keep answering when it can', it is now 'the env rung answers when ancestry is SILENT'. The old note credited env PRECEDENCE with keeping the 98 iso.run_in sites meaningful, which was wrong: _pane_table reads the CONFIGURED socket while run_in points TMUX at the ISO socket, so ancestry is silent in the harness. Its named test was renamed with the reversal, so the reference is updated here too. NARROWED AGAIN: the env rung labels a SEND when ancestry is silent; it no longer identifies self.",
+  "after": ""
+}

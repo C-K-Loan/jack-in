@@ -1,0 +1,13 @@
+{
+  "id": "ask-01-a-private-owner-gets-words",
+  "unit": "ASKLEDGER",
+  "kind": "widening",
+  "file": "cct/askledger.py",
+  "old": "return not (a[\"stamp\"] or privacy.is_private(cfg, a[\"owner\"]) or privacy.undecided(cfg))",
+  "new": "return True",
+  "tests": [
+    "test/test_askledger.py::test_a_private_owners_ask_holds_no_words_and_is_left_out_for_everybody_else"
+  ],
+  "note": "A private fleet's ask would hold words in a file every agent can open.",
+  "after": ""
+}

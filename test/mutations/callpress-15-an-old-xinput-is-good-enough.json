@@ -1,0 +1,13 @@
+{
+  "id": "callpress-15-an-old-xinput-is-good-enough",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "(major.value, minor.value) < (2, 1)",
+  "new": "(major.value, minor.value) < (2, 0)",
+  "tests": [
+    "test/test_call_press.py::test_a_display_that_cannot_tell_input_refuses_the_start"
+  ],
+  "note": "An open menu of the app would hide every click from the watch.",
+  "after": ":"
+}

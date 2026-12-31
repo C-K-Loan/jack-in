@@ -1,0 +1,3 @@
+cct worktree-clean <name> [--base <ref>] [--cwd <repo>]
+  move a merged agent's worktree aside (refuses with uncommitted work; never deletes)
+[exit 0]

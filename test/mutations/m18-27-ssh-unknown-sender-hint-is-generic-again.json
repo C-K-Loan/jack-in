@@ -1,0 +1,13 @@
+{
+  "id": "m18-27-ssh-unknown-sender-hint-is-generic-again",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/provenance.py",
+  "old": "        hint = (\n            \"fix: ssh <host> 'CCT_SEND_ORIGIN=<your-session> cct send <name> ...' \"\n",
+  "new": "        hint = (\n            \"fix: pass --from <session> or relay with `cct send host:name` \"\n",
+  "tests": [
+    "test/test_ident.py::test_ident_ssh_unknown_sender_names_the_fix_in_one_line"
+  ],
+  "note": "The ssh sender must be told the command, not a generic hint.",
+  "after": "            \"(or pass --from <session>), or relay with `cct send host:name`\""
+}

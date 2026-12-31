@@ -1,0 +1,13 @@
+# SYNTHETIC (P0 2026-12-15): multi-question tabs, Other row typed in, cancel footer
+────────────────────────────────────────────────────────────────────────
+← ☐ Library  ☐ Style  ✔ Submit →
+
+Which library should we use?
+
+  1. React
+  2. Vue
+  3. abc▌
+────────────────────────────────────────────────────────────────────────
+  4. Chat about this
+
+Esc to cancel · Tab to amend

@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-02-a-file-others-can-write",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/smoketicket.py",
+  "old": " or st.st_mode & 0o022",
+  "new": "",
+  "tests": [
+    "test/test_calls_smoke.py::test_only_a_file_of_root_counts"
+  ],
+  "note": "A ticket file that others can write counts.",
+  "after": ":"
+}

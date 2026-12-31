@@ -1,0 +1,13 @@
+{
+  "id": "callpress-48-install-drops-the-looks",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-recal",
+  "old": "                if same:\n",
+  "new": "                if False:\n",
+  "tests": [
+    "test/test_call_recal.py::test_install_keeps_the_other_looks_of_an_unchanged_picture"
+  ],
+  "note": "New pictures of another button would silently lose the known looks.",
+  "after": "                    put(f\"{P.IMAGES}/{os.path.basename(path)}\", P.trusted(path))"
+}

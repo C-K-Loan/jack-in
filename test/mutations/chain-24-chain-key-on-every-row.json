@@ -1,0 +1,13 @@
+{
+  "id": "chain-24-chain-key-on-every-row",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "    return out if len(out) > 1 else []",
+  "new": "    return out",
+  "tests": [
+    "test/test_chain.py::test_chain_36_a_session_that_never_moved_carries_no_chain_anywhere"
+  ],
+  "note": "One file is not a chain. Emitting it makes the key appear on all 389 rows of a real ls, which is shape-drift against the frozen envelope for zero information (CONTRACT-1 pin ii), and puts a lineage line on every peek.",
+  "unit": "ROLLOVER-DERIVE",
+  "after": ""
+}

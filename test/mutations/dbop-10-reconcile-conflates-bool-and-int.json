@@ -1,0 +1,13 @@
+{
+  "id": "dbop-10-reconcile-conflates-bool-and-int",
+  "unit": "DBOP",
+  "kind": "removal",
+  "file": "cct/dbsmall.py",
+  "old": "if key in prior and not dbconflicts.same(prior[key], value)",
+  "new": "if key in prior and prior[key] != value",
+  "tests": [
+    "test/test_dbops.py::test_dbop_08_reconcile_reports_every_conflicting_row_side_by_side"
+  ],
+  "note": "Recovery cannot treat true and 1 as the same setting and silently adopt a conflicting value.",
+  "after": ""
+}

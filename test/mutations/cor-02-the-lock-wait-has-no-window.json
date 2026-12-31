@@ -1,0 +1,13 @@
+{
+  "id": "cor-02-the-lock-wait-has-no-window",
+  "unit": "COR",
+  "kind": "removal",
+  "file": "cct/throttle.py",
+  "old": "    deadline = time.monotonic() + timeout\n    while not _try_lock(fh):",
+  "new": "    deadline = time.monotonic()  # mutant: a busy lock is refused at once, never waited for\n    while not _try_lock(fh):",
+  "tests": [
+    "test/test_cor.py::test_cor_08_a_hung_holder_of_the_injection_lock_is_reported_not_waited_on_forever"
+  ],
+  "note": "The deadline is what makes the timeout a WINDOW rather than a try-once: without it every send that meets a busy lock (the normal case on a fleet) fails rc 3. COR-08's second half releases the lock inside the window and expects the throttle to go through.",
+  "after": ""
+}

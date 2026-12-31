@@ -1,0 +1,13 @@
+{
+  "id": "rel-05-a-box-without-fetch-addr-is-made",
+  "unit": "REL",
+  "kind": "widening",
+  "file": "cct/runnerplan.py",
+  "old": "  fetch_secrets || exit 2\n  mkdir -p \"$HOME/state\"\n",
+  "new": "  mkdir -p \"$HOME/state\"\n",
+  "tests": [
+    "test/test_runnerplan.py::test_rpl_cct_enter_makes_no_box_with_fetch_on_and_no_fetch_addr"
+  ],
+  "note": "cct-enter creates no box with fetch on and no fetch_addr secret.",
+  "after": "  n=$#; i=1"
+}

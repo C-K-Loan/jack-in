@@ -1,0 +1,13 @@
+{
+  "id": "dbbus-12-the-drainer-ships-a-disabled-bus",
+  "unit": "DBBUS",
+  "kind": "widening",
+  "file": "cct/dbq.py",
+  "old": "        if s in db.STORES and not db.enabled(cfg, s):",
+  "new": "        if s != \"bus\" and s in db.STORES and not db.enabled(cfg, s):",
+  "tests": [
+    "test/test_dbbus.py::test_dbbus_16_store_rollback_leaves_queue_pending"
+  ],
+  "note": "The per-store rollback leaves already queued bus records pending.",
+  "after": ""
+}

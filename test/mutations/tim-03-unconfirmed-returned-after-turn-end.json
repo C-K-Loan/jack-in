@@ -1,0 +1,13 @@
+{
+  "id": "tim-03-unconfirmed-returned-after-turn-end",
+  "unit": "TIMING",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    return EXIT_OK if queued else EXIT_UNCONFIRMED\n\n\ndef _gated_body(",
+  "new": "    time.sleep(25)\n    return EXIT_OK if queued else EXIT_UNCONFIRMED\n\n\ndef _gated_body(",
+  "after": "msg: str | None) -> str:",
+  "tests": [
+    "test/test_eao.py::test_eao_01_live_repro_one_copy_and_unconfirmed_rc"
+  ],
+  "note": "keeps rc 5 and the DELIVERED-UNCONFIRMED stderr but returns only after the 30 s busy window has ended, so the queued copy has already run: turns_at_return == 0 (the counted replacement for `elapsed < 14`) is the assertion that reds, and it is asserted FIRST so it is the one exercised."
+}

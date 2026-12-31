@@ -1,0 +1,13 @@
+{
+  "id": "db-37-a-private-dir-is-not-0700",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    privdirs.makedirs(path)\n    os.chmod(path, 0o700)",
+  "new": "    privdirs.makedirs(path)",
+  "tests": [
+    "test/test_db.py::test_db_01_init_creates_the_primary_and_is_idempotent_unless_wiped"
+  ],
+  "note": "The primary host's umask is 0002; the db dir is chmod'ed 0700 explicitly so the registry is not group-readable.",
+  "after": ""
+}

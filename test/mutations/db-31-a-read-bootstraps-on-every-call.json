@@ -1,0 +1,14 @@
+{
+  "id": "db-31-a-read-bootstraps-on-every-call",
+  "unit": "DB-122",
+  "kind": "widening",
+  "file": "cct/db.py",
+  "old": "        if not os.path.isfile(p):\n            if not bootstrap:",
+  "new": "        if True:\n            if not bootstrap:",
+  "tests": [
+    "test/test_db.py::test_db_10_reads_never_touch_the_network_and_say_their_age",
+    "test/test_db.py::test_db_11_bootstrap_pulls_exactly_once_or_refuses_naming_pull"
+  ],
+  "note": "R9: ONE bootstrap pull when there is no replica at all; every later read is network-free (a read that hops is a read that can hang).",
+  "after": ""
+}

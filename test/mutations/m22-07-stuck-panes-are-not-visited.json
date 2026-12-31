@@ -1,0 +1,13 @@
+{
+  "id": "m22-07-stuck-panes-are-not-visited",
+  "unit": "M22",
+  "kind": "removal",
+  "file": "cct/monitor.py",
+  "old": "_PARKED_STATES = (\"idle\", \"idle_bg\", \"input_busy\")",
+  "new": "_PARKED_STATES = (\"idle\", \"idle_bg\")",
+  "tests": [
+    "test/test_m22_tick.py::test_m22a_the_tick_visits_a_stuck_pane_that_the_sweep_skipped"
+  ],
+  "note": "an input_busy pane never got a replay, an age flag or an alert (M22 A).",
+  "after": ""
+}

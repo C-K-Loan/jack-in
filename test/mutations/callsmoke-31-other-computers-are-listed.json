@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-31-other-computers-are-listed",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/dash.py",
+  "old": "\"--host\", host, \"--no-subfleets\", ",
+  "new": "\"--no-subfleets\", ",
+  "tests": [
+    "test/test_calls_smoke.py::test_the_ls_of_a_test_call_shows_one_fleet_of_this_computer"
+  ],
+  "note": "Other computers are listed.",
+  "after": "\"--fleet\", fleet), \"\", False"
+}

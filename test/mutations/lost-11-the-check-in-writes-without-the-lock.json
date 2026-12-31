@@ -1,0 +1,13 @@
+{
+  "id": "lost-11-the-check-in-writes-without-the-lock",
+  "kind": "widening",
+  "file": "cct/sendledger.py",
+  "old": "        if not held:\n            return False\n        _apply_locked(cfg, msg_id, None)",
+  "new": "        _apply_locked(cfg, msg_id, None)",
+  "tests": [
+    "test/test_lost_send.py::test_lost_25_a_child_that_cannot_write_its_record_sends_nothing"
+  ],
+  "note": "An unlocked check-in could overwrite an rc 3 a caller has already read.",
+  "unit": "LOST-SEND",
+  "after": "  # a verdict still in the spool counts"
+}

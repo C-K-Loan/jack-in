@@ -1,0 +1,13 @@
+{
+  "id": "db-39-export-rewrites-an-unchanged-mirror",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if cur_sha == new_sha:\n        mirrors[\"orgs.json\"] = new_sha\n        dbalerts.mirror(cfg, path, None)\n        return \"unchanged\"",
+  "new": "    if False:\n        mirrors[\"orgs.json\"] = new_sha\n        dbalerts.mirror(cfg, path, None)\n        return \"unchanged\"",
+  "tests": [
+    "test/test_db.py::test_db_16_a_hand_edited_mirror_is_never_overwritten_until_adopted_or_forced"
+  ],
+  "note": "An export whose bytes already sit on disk writes nothing (the dash watches the file's mtime).",
+  "after": ""
+}

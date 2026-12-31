@@ -1,0 +1,13 @@
+{
+  "id": "callpress-08-the-motion-not-with-the-button",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "        self.tst.XTestFakeMotionEvent(self.d, -1, x, y, 0)\n        self.tst.XTestFakeButtonEvent(self.d, 1, 1, 0)\n",
+  "new": "        self.tst.XTestFakeButtonEvent(self.d, 1, 1, 0)\n",
+  "tests": [
+    "test/test_call_press.py::test_the_button_goes_down_where_it_was_checked"
+  ],
+  "note": "A hand on the mouse would choose where the click lands.",
+  "after": "        self.x.XSync(self.d, 0)"
+}

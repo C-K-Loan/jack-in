@@ -1,0 +1,13 @@
+{
+  "id": "callrecal-08-a-leftover-picture-is-not-said",
+  "unit": "CALLRECAL",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-recal",
+  "old": "taken over from {folder}, differs from installed",
+  "new": "new",
+  "tests": [
+    "test/test_call_recal.py::test_every_file_of_the_set_is_named"
+  ],
+  "note": "A person would not see that root changes a picture nobody grabbed today.",
+  "after": "\")"
+}

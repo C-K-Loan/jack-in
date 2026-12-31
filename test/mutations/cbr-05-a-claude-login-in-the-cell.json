@@ -1,0 +1,13 @@
+{
+  "id": "cbr-05-a-claude-login-in-the-cell",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/cellbrowser.py",
+  "old": "            elif CLAUDE_SECRET in names:\n",
+  "new": "            elif False:\n",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_08_a_claude_login_token_in_the_cell"
+  ],
+  "note": "A login to a real account in reach of any page.",
+  "after": "                why = [f\"the cell holds the {CLAUDE_SECRET} secret, a login to a real account\"]"
+}

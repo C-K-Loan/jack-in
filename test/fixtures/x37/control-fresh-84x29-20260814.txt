@@ -1,0 +1,29 @@
+
+ ▐▛███▜▌   Claude Code v2.1.300
+▝▜█████▛▘  Sample model · sample plan
+  ▘▘ ▝▝    /tmp/x
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────
+❯ [from agent-b@host-a] up report keeps a steady shape for this test and noth
+  from a live pane because each word was picked from a short neutral list the
+  finished and wrote its summary to the scratch folder while the next check read
+  row in order so that the made up report keeps a steady shape for this tes
+  here comes from a live pane because each word was picked from a short neutrals
+  step finished and wrote its summary to the scratch folder while the next che
+  sample row in order so that the made up report keeps a stea
+────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)

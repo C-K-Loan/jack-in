@@ -1,0 +1,13 @@
+{
+  "id": "prv-04-switch-ignores-the-legacy-default",
+  "unit": "PRV",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    supervised = bool(m.get(\"pty\", cfg.pty_default))",
+  "new": "    supervised = bool(m.get(\"pty\"))",
+  "tests": [
+    "test/test_prv.py::test_prv_04_in_place_switch_uses_default_and_persists_mode"
+  ],
+  "note": "In-place respawn bypasses create_session; legacy absence must still convert on both self and other switches.",
+  "after": ""
+}

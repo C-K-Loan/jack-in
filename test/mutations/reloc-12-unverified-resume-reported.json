@@ -1,0 +1,13 @@
+{
+  "id": "reloc-12-unverified-resume-reported",
+  "unit": "RELOC",
+  "kind": "removal",
+  "file": "cct/relocate.py",
+  "old": "            _verify(cfg, world, name, m)\n",
+  "new": "            pass\n",
+  "tests": [
+    "test/test_relocate.py::test_reloc_20_verification_failure_is_reported_and_never_journaled_as_verified"
+  ],
+  "note": "Launch success cannot be reported as verified when the pane never returns ready.",
+  "after": "        except (CctError, OSError) as e:  # noqa: PERF203 -- every member needs its own verdict"
+}

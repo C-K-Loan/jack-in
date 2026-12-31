@@ -1,0 +1,8 @@
+# SYNTHETIC: a claude in the middle of a turn
+     for this test and nothing here comes from a live pane because ea
+     'sample output…'
+✻ Perambulating… (41s · ↓ 1.9k tokens)
+─────────────────────────────────────────────────────────────── agent-a ──
+❯ 
+──────────────────────────────────────────────────────────────────────────
+  ⏵⏵ bypass permissions on (shift+tab to cycle) · esc to interrupt · ←…

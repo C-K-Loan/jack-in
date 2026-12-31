@@ -1,0 +1,28 @@
+# One module per line (file name under dash/srv/). `make dash-cov` requires 100% line+branch for each.
+# A module joins this list in the slice that creates it; gaps close with new test files or QA-04-tagged pragmas.
+__init__.py
+facade.py
+config.py
+cctnames.py
+livestate.py
+common.py
+orgs.py
+transcripts.py
+declared.py
+profile.py
+remote.py
+reports.py
+journal.py
+repos.py
+usage.py
+humanlog.py
+inbox.py
+wake.py
+plugins.py
+machines.py
+rfb.py
+ws.py
+cellview.py
+cellroutes.py
+cellframe.py
+embed.py

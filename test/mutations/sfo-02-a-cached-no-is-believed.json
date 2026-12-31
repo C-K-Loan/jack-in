@@ -1,0 +1,13 @@
+{
+  "id": "sfo-02-a-cached-no-is-believed",
+  "unit": "SFO",
+  "kind": "removal",
+  "file": "cct/runner.py",
+  "old": "                if fh.read().strip() == \"ok\":\n                    return True",
+  "new": "                return fh.read().strip() == \"ok\"",
+  "tests": [
+    "test/test_runner.py::test_run_09_a_no_is_never_cached_and_a_planted_no_is_not_believed"
+  ],
+  "note": "A planted `no` refused every launch for ten minutes (before: dropped every limit).",
+  "after": ""
+}

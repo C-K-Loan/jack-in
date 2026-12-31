@@ -1,0 +1,13 @@
+{
+  "id": "prm-06-the-generic-layer-fires-on-an-unproven-idle",
+  "unit": "PRM",
+  "kind": "removal",
+  "file": "cct/prompts.py",
+  "old": "        idle is True",
+  "new": "        idle is not False",
+  "tests": [
+    "test/test_prm.py::test_prm_07_generic_needs_every_proof"
+  ],
+  "note": "A probe that could not answer (None) must never report a prompt: the net never guesses.",
+  "after": ""
+}

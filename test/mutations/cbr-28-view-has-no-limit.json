@@ -1,0 +1,13 @@
+{
+  "id": "cbr-28-view-has-no-limit",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/runnerplan.py",
+  "old": "  exec timeout -k 5 3660 podman exec -i",
+  "new": "  exec podman exec -i",
+  "tests": [
+    "test/test_runnerplan.py::test_rpl_70_view_runs_one_fixed_command_without_a_tty"
+  ],
+  "note": "The dash cannot signal the root sudo child.",
+  "after": " -w / \"$user\" /usr/local/bin/cct-view"
+}

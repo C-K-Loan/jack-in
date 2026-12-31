@@ -1,0 +1,5 @@
+# SYNTHETIC (cannot be triggered live)
+ You've hit your limit · resets 9pm
+ What do you want to do?
+ ❯ 1. Stop and wait for limit to reset
+   2. Upgrade your plan

@@ -1,0 +1,13 @@
+{
+  "id": "callview-10",
+  "unit": "CALLVIEW",
+  "kind": "removal",
+  "file": "cct/callview.py",
+  "old": "    return not privacy.row_hidden(cfg, rec, who_wrote, fleets, caller=\"\")",
+  "new": "    return True",
+  "tests": [
+    "test/test_callview_readers.py::test_project_leaves_out_what_a_private_agent_registered"
+  ],
+  "note": "A private project is listed.",
+  "after": ""
+}

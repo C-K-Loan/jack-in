@@ -1,0 +1,13 @@
+{
+  "id": "ccl-02-a-doubled-key-is-read-one-way",
+  "unit": "CCL",
+  "kind": "removal",
+  "file": "plugins/cellclaude/vet.py",
+  "old": "    if len(out) != len(pairs):\n",
+  "new": "    if False:  # mutant: the last of two equal keys wins\n",
+  "tests": [
+    "test/test_cellclaude.py::test_ccl_07_a_body_two_parsers_could_read_in_two_ways_is_refused"
+  ],
+  "note": "Two parsers may pick different values of a doubled key.",
+  "after": "        raise Refused(\"the body: a field is there twice\")"
+}

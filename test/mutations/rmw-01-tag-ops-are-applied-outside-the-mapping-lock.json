@@ -1,0 +1,13 @@
+{
+  "id": "rmw-01-tag-ops-are-applied-outside-the-mapping-lock",
+  "unit": "RMW",
+  "kind": "removal",
+  "file": "cct/tags.py",
+  "old": "    tags = list(mapping_mod.set_fields(cfg, name, merge=apply).get(\"tags\") or [])\n",
+  "new": "    tags = list(mapping_mod.set_fields(cfg, name, **apply(m)).get(\"tags\") or [])  # mutant: applied to the copy read before the lock\n",
+  "tests": [
+    "test/test_rmw.py::test_rmw_01_tag_ops_apply_to_the_record_as_it_is_under_the_lock"
+  ],
+  "note": "Applying the ops to the list read before the lock is the lost-update shape: two concurrent `cct tag` calls each write their own copy and one tag vanishes. RMW-01 runs +b and -keep concurrently and expects both.",
+  "after": "    for note in notes:"
+}

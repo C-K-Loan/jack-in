@@ -1,0 +1,13 @@
+{
+  "id": "stk-05-history-uncapped",
+  "kind": "removal",
+  "file": "cct/status.py",
+  "old": "    return history[-HISTORY_CAP:]\n",
+  "new": "    return history\n",
+  "tests": [
+    "test/test_stk.py::test_stk_05_history_caps_at_50_newest_last"
+  ],
+  "note": "The 50-row cap gone: a long-lived agent's status file grows without bound, and this record is READ on every ls/who render for every agent in the fleet.",
+  "after": "",
+  "unit": "SET-TASK"
+}

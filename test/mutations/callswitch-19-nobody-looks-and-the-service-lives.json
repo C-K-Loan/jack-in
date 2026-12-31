@@ -1,0 +1,13 @@
+{
+  "id": "callswitch-19-nobody-looks-and-the-service-lives",
+  "unit": "CALLSWITCH",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into",
+  "old": "        self.stop = self.stop or not self.switch.is_alive()  # nobody looks: systemd starts us again\n",
+  "new": "",
+  "after": "        if not self.call and self.switch.mode == \"parked\" and not self.switch.open():",
+  "tests": [
+    "test/test_call_into.py::test_a_switch_that_fails_ends_the_service"
+  ],
+  "note": "the app is silent at the desk without a word."
+}

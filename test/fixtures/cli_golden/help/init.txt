@@ -1,0 +1,3 @@
+cct init [--human NAME] [--root DIR] [--yes]
+  first run: check this host, write a profile
+[exit 0]

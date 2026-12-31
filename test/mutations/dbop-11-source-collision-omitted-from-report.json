@@ -1,0 +1,13 @@
+{
+  "id": "dbop-11-source-collision-omitted-from-report",
+  "unit": "DBOP",
+  "kind": "removal",
+  "file": "cct/dbmappingimport.py",
+  "old": "            if result[\"outcome\"] == db.REFUSED and not rows:",
+  "new": "            if False:",
+  "tests": [
+    "test/test_dbops.py::test_dbop_11_mapping_report_covers_source_collisions_before_first_db"
+  ],
+  "note": "A refused source collision must be reported even when no existing DB row can supply comparison values.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "pst-12-send-human-silently-drops-no-attribution",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "    \"no_attribution\": (\n        \"cct send-human: --_no-attribution does not apply to the human feed — the human \"\n        \"needs to know who is talking.\"\n    ),\n",
+  "new": "",
+  "tests": [
+    "test/test_pst.py::test_pst_07_send_human_refuses_the_no_attribution_flag"
+  ],
+  "note": "THE SAME SHAPE AS inb-15, TWO LINES ABOVE IT, and the reviewer was right that leaving this one unarmed was inconsistent: _parse_send_flags accepts --_no-attribution for BOTH verbs, _send_human_cli never receives it, so without the refusal the flag is DROPPED and looks exactly like it worked. By this unit's own F10 reasoning a dropped flag is worse than a refusal, and on the human feed the dropped meaning is 'hide who is talking', which is the opposite of what this unit exists to guarantee. THE KILLING TEST ONLY EXISTS BECAUSE THE REVIEWER PREDICTED THE COVERAGE RED BEFORE MEASURING IT: nothing invoked the refusal, so it shipped as uncovered statements rather than a failing test -- the same class as F5 one unit earlier, same author. The mechanical check is the grep rule pointed at a FLAG instead of an emitted string: grep the test tree for the literal the CLI accepts, and zero invocations means no test drives it. CONTEXT RE-RECORDED 2026-10-21: the SND --fast refusal (5d5beea) was inserted AFTER this anchor, so the stored trailing context moved while the anchor itself still resolved 1x -- the RE-RECORD case, not re-aim. Confirmed the arm still KILLS test_pst_07 (mutant rc 1) BEFORE re-recording, because re-recording a drifted context without that check is exactly how a grown anchor gets blessed, which is the defect the drift check exists to catch. New context derived via mutate.trailing_context, not retyped.",
+  "unit": "PANE-STAMP",
+  "after": "    \"fast\": ("
+}

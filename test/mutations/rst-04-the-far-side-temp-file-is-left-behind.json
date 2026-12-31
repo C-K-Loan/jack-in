@@ -1,0 +1,14 @@
+{
+  "id": "rst-04-the-far-side-temp-file-is-left-behind",
+  "unit": "RST",
+  "kind": "removal",
+  "file": "cct/remote.py",
+  "old": "trap \\'rm -f \"$f\"\\' EXIT; ",
+  "new": "",
+  "tests": [
+    "test/test_relay_stdin.py::test_rst_01_a_long_body_crosses_the_relay_over_stdin_whole_and_once",
+    "test/test_relay_stdin.py::test_rst_04_the_stdin_line_reads_the_body_then_sends_by_file_and_cleans_up"
+  ],
+  "note": "The far-side 0600 temp file holds the whole message: it is removed whatever the send's verdict.",
+  "after": "'"
+}

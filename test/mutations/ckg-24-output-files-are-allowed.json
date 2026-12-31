@@ -1,0 +1,13 @@
+{
+  "id": "ckg-24-output-files-are-allowed",
+  "unit": "CKG",
+  "kind": "widening",
+  "file": "cct/checkoutguard.py",
+  "old": "    return not any(map(_OUTPUT.fullmatch, args))",
+  "new": "    return bool(args) or True",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_every_other_verb_or_form_is_a_write"
+  ],
+  "note": "git log --output=<file> overwrites a file"
+}

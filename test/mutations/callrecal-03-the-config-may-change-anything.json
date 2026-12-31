@@ -1,0 +1,13 @@
+{
+  "id": "callrecal-03-the-config-may-change-anything",
+  "unit": "CALLRECAL",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-recal",
+  "old": "    if fixed(conf) != fixed(now):",
+  "new": "    if False:",
+  "tests": [
+    "test/test_call_recal.py::test_a_config_may_change_positions_only"
+  ],
+  "note": "The set could name another user or title.",
+  "after": ""
+}

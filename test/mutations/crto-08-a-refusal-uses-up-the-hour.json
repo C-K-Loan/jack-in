@@ -1,0 +1,13 @@
+{
+  "id": "crto-08-a-refusal-uses-up-the-hour",
+  "unit": "CRTO",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "            to, why = receiver(self.cfg, self.agent)\n            if not to:  # before the slot: a missing setting does not use up the cell's hour\n                return 502, f\"refused\\t{why}\"\n            if not self.take_slot():\n                return 429, f\"refused\\tover {RATE_PER_HOUR} reports per hour\"\n",
+  "new": "            if not self.take_slot():\n                return 429, f\"refused\\tover {RATE_PER_HOUR} reports per hour\"\n            to, why = receiver(self.cfg, self.agent)\n            if not to:  # before the slot: a missing setting does not use up the cell's hour\n                return 502, f\"refused\\t{why}\"\n",
+  "tests": [
+    "test/test_cellreport.py::test_cr_15_without_the_key_or_the_account_config_nothing_is_sent"
+  ],
+  "note": "A missing setting would use up the ten reports.",
+  "after": "            why = self.deliver(self.cfg, self.agent, f\"{label(self.agent)} {line}\", to)"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bto-01-the-shared-folder-ignores-private-agents",
+  "unit": "BTO",
+  "kind": "removal",
+  "file": "cct/transcriptbackup.py",
+  "old": "    return any(not backupflag._cell_user(cfg, r) for r in recs)",
+  "new": "    return any(False for r in recs)",
+  "tests": [
+    "test/test_backup_tooloutput.py::test_bto_03_the_shared_folder_and_the_private_agents_engine_or_cell",
+    "test/test_backup_tooloutput.py::test_bto_04_skipping_the_shared_folder_is_one_visible_line"
+  ],
+  "note": "the host's shared tool-output folder is backed up although a private agent writes there",
+  "after": "  # noqa: SLF001"
+}

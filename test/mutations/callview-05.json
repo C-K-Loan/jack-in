@@ -1,0 +1,13 @@
+{
+  "id": "callview-05",
+  "unit": "CALLVIEW",
+  "kind": "removal",
+  "file": "cct/callview.py",
+  "old": "        if not privacy.hidden(cfg, (name,), (m.get(\"fleet\"), e.get(\"fleet\")), caller=\"\"):",
+  "new": "        if True:",
+  "tests": [
+    "test/test_callview.py::test_who_on_a_call_names_no_private_agent"
+  ],
+  "note": "who lists a private agent on a call.",
+  "after": ""
+}

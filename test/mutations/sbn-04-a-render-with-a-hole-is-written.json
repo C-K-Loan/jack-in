@@ -1,0 +1,13 @@
+{
+  "id": "sbn-04-a-render-with-a-hole-is-written",
+  "unit": "SBN",
+  "kind": "removal",
+  "file": "plugins/sbie/sbieetc.py",
+  "old": "    if left:\n",
+  "new": "    if False:\n",
+  "tests": [
+    "test/test_sbie_names.py::test_a_render_that_cannot_finish_writes_nothing"
+  ],
+  "note": "A script with a placeholder would be deployed.",
+  "after": "        raise ValueError(f\"not filled in: {left[0].decode()}\")"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "rlk-06-ls-scope-drops-every-project-inside-an-org-folder",
+  "unit": "RLK",
+  "kind": "removal",
+  "file": "cct/adopt.py",
+  "old": "    if d == root or os.path.dirname(d) == root:\n        return True\n    parent = os.path.dirname(d)\n    return os.path.dirname(parent) == root and os.path.basename(parent) in orgs.folders(cfg)\n",
+  "new": "    return d == root or os.path.dirname(d) == root\n",
+  "tests": [
+    "test/test_rlk.py::test_rlk_12_cct_ls_scope_reaches_a_project_inside_an_org_folder"
+  ],
+  "note": "KIND=removal: CONTRACT-2a goes back to root+1lvl, which after the reorg is the ORG level, so every project inside an org drops out of `cct ls` scope. The rule realpaths first, so even the compat symlinks still at the root resolve to the deeper path and fall out with it; the standalone audit flagged 62 sessions [broken] for exactly this reason. The arm must not pass by widening instead: the org-folder membership test is what keeps a stray nested checkout out of scope.",
+  "after": ""
+}

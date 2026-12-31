@@ -1,0 +1,13 @@
+{
+  "id": "spc-01-a-plain-pane-ends-the-window-early",
+  "unit": "SPAWN-CONFIRM",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "if not m.get(\"pty\") or engine not in",
+  "new": "if engine not in",
+  "tests": [
+    "test/test_lc_confirm.py::test_a_plain_pane_or_a_cell_keeps_the_full_window"
+  ],
+  "note": "a death in a plain pane or cell may never be reported",
+  "after": " (\"claude\", \"codex\"):"
+}

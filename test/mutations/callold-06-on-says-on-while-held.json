@@ -1,0 +1,13 @@
+{
+  "id": "callold-06-on-says-on-while-held",
+  "unit": "CALLOLD",
+  "kind": "widening",
+  "file": "plugins/calls/switch.py",
+  "old": "    if oldhost.held():\n        print",
+  "new": "    if False:\n        print",
+  "tests": [
+    "test/test_calls_switch.py::test_an_old_host_holds_the_switch_until_root_lets_go"
+  ],
+  "note": "`cct calls on` says on while the old service keeps calls off.",
+  "after": "(f\"cct calls: still off. One step is left, for the person:\\n  sudo {oldhost.RELEASE}\")"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "inb-14-the-drain-counts-rows-read-not-rows-injected",
+  "kind": "widening",
+  "file": "cct/inbox.py",
+  "old": "        return injected\n",
+  "new": "        return len(parked)\n",
+  "tests": [
+    "test/test_inb.py::test_inb_15_a_row_with_no_body_is_never_typed_as_a_bare_enter"
+  ],
+  "note": "The caller PRINTS this number to the operator. len(parked) counts every row READ, including the bodyless rows the loop deliberately skips, so two rows on disk with one real body were reported as 'delivered 2 parked on-wake message(s)'. That is INB-17's own reasoning one row up -- a count reported as a delivery is what someone later builds a wrong theory on -- and it held only for the all-junk case, because rows() returns [] there while a bodyless row is a valid dict. Count what you typed.",
+  "unit": "ON-WAKE-INBOX",
+  "after": "        finally:"
+}

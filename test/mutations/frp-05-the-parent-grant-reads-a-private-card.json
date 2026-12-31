@@ -1,0 +1,13 @@
+{
+  "id": "frp-05-the-parent-grant-reads-a-private-card",
+  "unit": "FRP",
+  "kind": "removal",
+  "file": "cct/fleetreport.py",
+  "old": "    return not (privacy.is_private_fleet(cfg, fleet) or privacy.is_private_fleet(cfg, home))",
+  "new": "    return True",
+  "tests": [
+    "test/test_frp.py::test_frp_42_no_grant_when_either_side_is_private"
+  ],
+  "note": "A write reads the card back, which `show` refuses for a private fleet.",
+  "after": ""
+}

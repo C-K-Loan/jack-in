@@ -1,0 +1,13 @@
+{
+  "id": "fr3-03-rows-before-never-read",
+  "unit": "FR3",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    if (m or {}).get(\"engine\") != \"codex\":\n        return ()\n    return tuple(",
+  "new": "    if (m or {}).get(\"engine\") != \"codex\":\n        return ()\n    return () and tuple(",
+  "tests": [
+    "test/test_fr3.py::test_fr3_06b_rows_before_is_read_for_codex_only"
+  ],
+  "note": "the baseline is read before typing.",
+  "after": "engines.codex_queued_rows(obs.pane_text()))"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "inb-09-on-wake-is-silently-dropped-across-a-host-hop",
+  "kind": "removal",
+  "file": "cct/remote.py",
+  "old": "    if row.get(\"on_wake\"):\n        args.append(\"--on-wake\")  # the far side PARKS for a dormant target; guarded in _send_cmd\n",
+  "new": "",
+  "tests": [
+    "test/test_inb.py::test_inb_10_on_wake_crosses_the_relay_and_the_far_side_parks_with_attribution"
+  ],
+  "note": "A DROPPED --on-wake REVIVES THE REMOTE AGENT, the one thing the flag exists to prevent. Since the relay carries it as a real flag (guarded on the far side by the on-wake-send feature), dropping it from the relayed `cct send` argv makes the far side deliver and revive instead of parking.",
+  "unit": "ON-WAKE-INBOX",
+  "after": "    device = \"\""
+}

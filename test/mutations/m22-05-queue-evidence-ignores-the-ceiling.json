@@ -1,0 +1,13 @@
+{
+  "id": "m22-05-queue-evidence-ignores-the-ceiling",
+  "unit": "M22",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "or (until and ts > until)",
+  "new": "",
+  "tests": [
+    "test/test_m22_twin.py::test_m22b_evidence_after_the_ceiling_is_not_the_rows_own"
+  ],
+  "note": "queue events newer than the ceiling still counted (M22 B).",
+  "after": ":"
+}

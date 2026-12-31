@@ -1,0 +1,13 @@
+{
+  "id": "sbm-11-the-add-fleet-verb-is-not-judged",
+  "unit": "SBM",
+  "kind": "removal",
+  "file": "cct/dbcli.py",
+  "old": "        membership.check_add_fleet(cfg, \"cct org add-fleet\", rest[0], rest[1])\n",
+  "new": "",
+  "tests": [
+    "test/test_membership.py::test_mbr_48_a_fleet_in_no_org_is_judged_when_it_joins_one"
+  ],
+  "note": "add-fleet writes through orgs.add_fleet, past check_ops.",
+  "after": "        changed = orgs.add_fleet("
+}

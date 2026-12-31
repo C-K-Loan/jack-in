@@ -1,0 +1,13 @@
+{
+  "id": "ckg-27-linked-worktrees-are-refused-too",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "            return not (linked and os.path.isdir(os.path.join(self.git_dir, *parts[:2])))",
+  "new": "            return True",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_allowed"
+  ],
+  "note": "a linked worktree's own git directory is where devs work"
+}

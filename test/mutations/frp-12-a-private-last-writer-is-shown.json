@@ -1,0 +1,13 @@
+{
+  "id": "frp-12-a-private-last-writer-is-shown",
+  "unit": "FRP",
+  "kind": "widening",
+  "file": "cct/fleetreport.py",
+  "old": "        del rep[\"updated_by\"]",
+  "new": "        pass",
+  "tests": [
+    "test/test_frp.py::test_frp_56_updated_by_is_hidden_once_private_and_a_bad_one_is_refused"
+  ],
+  "note": "A private agent's name must not be shown on a card.",
+  "after": ""
+}

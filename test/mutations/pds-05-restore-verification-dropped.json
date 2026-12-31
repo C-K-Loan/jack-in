@@ -1,0 +1,13 @@
+{
+  "id": "pds-05-restore-verification-dropped",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/ptydraft.py",
+  "old": "        elif phase == \"restoring\" and (self.blind or same_text(current, text)):\n",
+  "new": "        elif phase == \"restoring\":\n",
+  "after": "            f.tracker.restore_bytes(raw)",
+  "tests": [
+    "test/test_pds.py::test_pds_02_holds_new_keys_until_byte_exact_restore_is_verified"
+  ],
+  "note": "Held keys release only after the screen verifies the original draft."
+}

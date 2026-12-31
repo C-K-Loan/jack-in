@@ -1,0 +1,13 @@
+{
+  "id": "callhost-22-the-hold-is-told-after-the-end-press",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-host",
+  "old": "            self.flush()\n        if self.starting:",
+  "new": "        if self.starting:",
+  "tests": [
+    "test/test_call_host.py::test_the_client_hears_of_the_hold_before_the_end_press"
+  ],
+  "note": "The tools would serve the other chat for as long as the press takes.",
+  "after": ""
+}

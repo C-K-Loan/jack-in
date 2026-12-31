@@ -1,0 +1,13 @@
+{
+  "id": "topx-01-every-keystroke-re-snapshots",
+  "unit": "TOPX",
+  "kind": "removal",
+  "file": "cct/top.py",
+  "old": "            if now >= next_refresh:\n                if now >= next_unmanaged:",
+  "new": "            if True:  # mutant: a keystroke is a tick again\n                if now >= next_unmanaged:",
+  "tests": [
+    "test/test_topx.py::test_topx_03_keystrokes_redraw_and_only_the_timer_re_snapshots"
+  ],
+  "note": "The defect #15 names: typing a filter at 200 sessions spawned hundreds of tmux processes per character. TOPX-03 types five keys inside one interval and counts one snapshot.",
+  "after": "  # the 36k-file walk, on its own slower clock"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "pst-11-a-verified-stamp-is-doubled",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    claim = _FROM_STAMP.match(msg)\n",
+  "new": "    claim = None  # mutant: never detect an existing stamp, so always prefix\n",
+  "tests": [
+    "test/test_pst.py::test_pst_03_a_relays_own_true_stamp_passes_through_undoubled"
+  ],
+  "note": "THE ORIGINAL INTENT OF SND-13, ARMED ON ITS OWN (architect's condition at the amendment, 2026-10-20): the engine's own verified stamp must never be doubled. Suppressing claim detection sends every message down the always-prefix branch, so a relay re-sending text it already attributed arrives as '[from a@host] [from a@host] relayed'. WHY THIS ARM AND NOT pst-03: removing the equality branch does NOT double anything, because the replace path below re-renders a matching claim into the identical string -- that is why pst-03 is pointed at the REFLOW property instead. So the surviving half of the retired rule needed a different mutation to pin it, and without the architect's condition I would have handed off believing pst-03 covered it. An amendment that retires a rule owes the part of the rule that survives its own arm. ID RENUMBERED FROM pst-06 (reviewer nit): arm ids and TEST_SPEC case ids share a namespace in a mutate log, so 'pst-06 KILLED' read as 'spec case PST-06 is pinned' when PST-06 is the end-to-end pane-versus-bus case and this arm's killer is test_pst_03. Numbered outside the spec's case range on purpose. My own lesson about retired wording applies to identifiers too: the place a reader looks must not say something false.",
+  "unit": "PANE-STAMP",
+  "after": "    if claim is None:"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callinto-09-an-unanswered-hang-up-is-an-end",
+  "unit": "CALLINTO",
+  "file": "plugins/calls/dash.py",
+  "after": "        reading.cancel()",
+  "kind": "removal",
+  "old": "        if self.far and \"end\" not in self.info:\n            self.info[\"app_error\"] = into.MAYBE\n",
+  "new": "",
+  "tests": [
+    "test/test_calls_into.py::test_a_far_service_that_never_says_the_end_leaves_it_open"
+  ],
+  "note": "nobody said that the app's call is over."
+}

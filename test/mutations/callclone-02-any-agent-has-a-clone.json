@@ -1,0 +1,13 @@
+{
+  "id": "callclone-02-any-agent-has-a-clone",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/clones.py",
+  "old": "    if not fits or not project",
+  "new": "    if not project",
+  "tests": [
+    "test/test_calls_clones.py::test_private_unknown_and_unfit_get_one_answer"
+  ],
+  "note": "A dev or a throwaway could be called as a master.",
+  "after": " or orgs.org_of_fleet(cfg, fleet) is None:"
+}

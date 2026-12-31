@@ -1,0 +1,16 @@
+{
+  "id": "attr-05-ladder-hands-undecidable-the-human-label",
+  "unit": "SND-ATTR-FALLBACK",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    if (\n        sig.ancestry_verdict == SELF_BARE\n        and has_controlling_tty()\n        and not agent_runtime_env(cfg.env)\n    ):",
+  "new": "    if True:",
+  "tests": [
+    "test/test_attr.py::test_attr_04_cct_human_reservation_holds_under_every_undecidable",
+    "test/test_attr.py::test_attr_05_bare_path_is_real_on_a_host_without_cct_human",
+    "test/test_attr.py::test_attr_11_undecidable_stamps_unknown_agent_end_to_end",
+    "test/test_attr.py::test_attr_12_undecidable_is_not_laundered_across_a_host_boundary"
+  ],
+  "note": "THE TRUST BOUNDARY: the verdict is consulted but ignored, so undecidable borrows CCT_HUMAN again. Locally a mislabel; across a host boundary it becomes the RMT-11 origin, which is rung 1 on arrival. RE-ANCHORED 2026-10-05 by SND-ORIGIN: the rung gained two further conditions (a controlling terminal and the absence of an agent-runtime marker), so the one-line anchor stopped resolving. The mutation is unchanged in meaning - `if True:` still hands EVERY verdict, undecidable included, the human label.  RE-AIMED 2026-10-20 (IDN): the ladder became ancestry-primary and this arm's anchor moved with the code it pins. The BEHAVIOUR is unchanged, so the arm was re-aimed rather than retired. The verdict is read off the gathered signals rather than a local variable, and ruff split the guard across lines; the widening is identical.",
+  "after": ""
+}

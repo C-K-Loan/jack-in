@@ -1,0 +1,14 @@
+{
+  "id": "callpress-32-anybody-may-run-it",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "        if me.pw_name != user:",
+  "new": "        if False:",
+  "tests": [
+    "test/test_call_press.py::test_runs_only_as_the_call_hosts_user",
+    "test/test_call_press.py::test_the_config_names_the_user"
+  ],
+  "note": "The helper would click for any user.",
+  "after": ""
+}

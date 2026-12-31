@@ -1,0 +1,13 @@
+{
+  "id": "sen-18-the-alert-author-is-not-a-reserved-identity",
+  "unit": "SEN",
+  "kind": "widening",
+  "file": "cct/names.py",
+  "old": "_RESERVED_IDENTITIES = frozenset([\"unknown-agent\", \"cct-sentinel\", \"human-cli\"])",
+  "new": "_RESERVED_IDENTITIES = frozenset([\"unknown-agent\", \"human-cli\"])",
+  "after": "",
+  "tests": [
+    "test/test_sen.py::test_sen_19_the_alert_author_is_a_reserved_identity"
+  ],
+  "note": "KIND=widening: the alarm's own author name becomes spawnable again, so a session can be created as `cct-sentinel` and its sends resolve by ANCESTRY -- carrying ESTABLISHED provenance under the alert author's name, which OUTRANKS the real sentinel's CLAIMED rows. Forged alerts on a channel readers have been trained to trust. Same disposal and same arm shape as attr-13 for unknown-agent; armed separately because the two literals are independent members of one frozenset and dropping either is invisible until someone spawns the name. Note the mutant also restores the exact pre-unit-G line, so this arm doubles as the regression marker for the respin the architect required at 7c2b99c."
+}

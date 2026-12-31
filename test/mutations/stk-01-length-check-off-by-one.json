@@ -1,0 +1,13 @@
+{
+  "id": "stk-01-length-check-off-by-one",
+  "kind": "widening",
+  "file": "cct/status.py",
+  "old": "        if len(value) > TEXT_MAX:\n",
+  "new": "        if len(value) > TEXT_MAX + 1:\n",
+  "tests": [
+    "test/test_stk.py::test_stk_01_task_over_limit_refused_with_the_number"
+  ],
+  "note": "The length check USER ruled on, moved by one. 81 chars would be accepted and stored, which is the silent-truncation class in reverse: the limit exists so a status line stays readable in a table, and an off-by-one is exactly the drift nobody notices by eye.",
+  "after": "            raise usage(",
+  "unit": "SET-TASK"
+}

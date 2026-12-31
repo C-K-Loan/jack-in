@@ -1,0 +1,13 @@
+{
+  "id": "idn-20-a-mismatching-origin-is-validated",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/provenance.py",
+  "old": "        if sig.origin_fit == FIT_OK:\n            return claim, VALIDATED\n",
+  "new": "        if sig.origin_fit in (FIT_OK, FIT_MISMATCH):  # mutant: the ghost is validated\n            return claim, VALIDATED\n",
+  "tests": [
+    "test/test_idn.py::test_idn_20_a_claim_that_fits_the_stores_cwd_is_validated_and_a_mismatch_is_refused"
+  ],
+  "note": "A cwd that does not fit exactly must DOWNGRADE to claimed (never validate, never refuse): an honest worktree worker keeps sending, a ghost is never stamped validated.",
+  "after": "        return claim, BRIDGED if sig.bridge_host else CLAIMED"
+}

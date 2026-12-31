@@ -1,0 +1,13 @@
+{
+  "id": "chain-07-adopt-index-ignores-chains",
+  "unit": "FORK-COMPACT",
+  "kind": "removal",
+  "file": "cct/adopt.py",
+  "old": "        for n, m in rows.items():\n            for u in transcripts.chain_of(cfg, m, memo=memo):\n                out.setdefault(u, n)",
+  "new": "",
+  "tests": [
+    "test/test_chain.py::test_chain_13_adopting_a_rolled_uuid_owned_by_a_dormant_session_is_refused"
+  ],
+  "note": "ADP-09's fd check cannot cover this (the engine does not hold its transcript open), and neither can the live-owner test, which only walks LIVE sessions. For a DORMANT owner the managed index is the only thing between adopt and a duplicate registration. Originally aimed at the live test and SURVIVED: that path is carried by live_owner_of_uuid, so the index change rode for free until it was pinned on the half only it can see. RE-ANCHORED 2026-10-04 when the per-invocation memo added a kwarg to this call. Caught by the gate's count==1 check, not by me: I edited a line an arm anchors on and did not re-run the anchor audit. The count check was sufficient HERE because the edit made the anchor match ZERO times; the prefix-survival class it cannot see is the one the new `after` field covers. RE-ANCHORED 2026-12-23 (X14): the index now takes the whole chain_of, history included.",
+  "after": ""
+}

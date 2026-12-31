@@ -1,0 +1,13 @@
+{
+  "id": "egb-15-egressbroker-self-plain-is-none-and-port-80",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "        if self.plain is None and port == 80",
+  "new": "        if (self.plain is None and port == 80) and False",
+  "tests": [
+    "test/test_httpfwd.py::test_hfw_14_refused_requests_never_reach_gluetun"
+  ],
+  "note": "REMOVAL: the guard `self.plain is None and port == 80` never fires, so `return self._refuse( 403, \"port 80 is plain http: send the request, not CONNECT\", target, 0, tk )` is skipped.",
+  "after": ":  # port 80 always goes through the HTTP parser"
+}

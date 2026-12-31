@@ -1,0 +1,13 @@
+{
+  "id": "attr-09-restart-guard-ignores-undecidable",
+  "unit": "SND-ATTR-FALLBACK",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if self_nm == name or verdict == SELF_UNKNOWN:\n        why = \"SELF\" if self_nm == name else \"an UNVERIFIABLE self\"\n        print(\n            f\"cct: restarting {why} \u2014 detached relauncher takes over; \"",
+  "new": "    if self_nm == name:\n        why = \"SELF\"\n        print(\n            f\"cct: restarting {why} \u2014 detached relauncher takes over; \"",
+  "tests": [
+    "test/test_attr.py::test_attr_15_self_restart_under_an_undecidable_identity_uses_the_relauncher"
+  ],
+  "note": "The guard floor: undecidable falls through to the NON-self path, which kill-waits the pane it is running in. Measured pre-fix: the session does not come back and cct never writes a byte.",
+  "after": ""
+}

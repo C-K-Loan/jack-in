@@ -1,0 +1,13 @@
+{
+  "id": "clr-08-cellreport-not-0-size-max-body",
+  "unit": "CLR",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "        if not 0 <= size <= MAX_BODY",
+  "new": "        if (not 0 <= size <= MAX_BODY) and False",
+  "tests": [
+    "test/test_cellreport.py::test_cr_04_oversize_is_refused_not_cut"
+  ],
+  "note": "REMOVAL: the guard `not 0 <= size <= MAX_BODY` never fires, so `return self._refuse(413, \"body too large\", size)` is skipped.",
+  "after": ":"
+}

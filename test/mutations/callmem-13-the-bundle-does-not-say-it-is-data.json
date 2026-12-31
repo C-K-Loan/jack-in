@@ -1,0 +1,13 @@
+{
+  "id": "callmem-13-the-bundle-does-not-say-it-is-data",
+  "unit": "CALLMEM",
+  "kind": "removal",
+  "file": "plugins/calls/memory.py",
+  "old": "            \"about\": ABOUT,\n",
+  "new": "",
+  "tests": [
+    "test/test_calls_memory.py::test_a_note_with_line_separators_is_stored_and_read_again"
+  ],
+  "note": "The bundle says it holds data that agents can write.",
+  "after": "            **self._style(),"
+}

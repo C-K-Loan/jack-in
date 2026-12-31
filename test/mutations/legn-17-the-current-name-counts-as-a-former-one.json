@@ -1,0 +1,13 @@
+{
+  "id": "legn-17-the-current-name-counts-as-a-former-one",
+  "unit": "LEGN",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": " if n != name)",
+  "new": ")",
+  "tests": [
+    "test/test_calls_adopt.py::test_a_former_name_that_is_the_setting_is_not_moved"
+  ],
+  "note": "CCT_CALL_NAME may still be the old name: then that agent is the call agent and stays.",
+  "after": ""
+}

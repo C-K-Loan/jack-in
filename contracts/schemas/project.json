@@ -1,0 +1,20 @@
+{
+  "$comment": "<cct_dir>/projects.json holds {v, projects:{name: project}}; this schema is ONE project row (cct/tasks.py, #65). `name` is the registry key (a RES-23 name: ~/Agent/<name>). `tier` follows acme's four tiers; `review_target` is the session a review request goes to. Readers: the dash Tasks view, `cct project ls|show`. Writers: `cct project register` and the one-time import.",
+  "type": "object",
+  "required": ["v", "name", "fleet", "tier", "path", "status", "source", "updated_at"],
+  "properties": {
+    "v": {"type": "integer", "enum": [1]},
+    "name": {"type": "string", "pattern": "[a-z0-9][a-z0-9-]*"},
+    "fleet": {"type": "string"},
+    "tier": {"type": "string", "enum": ["tier1_bare", "tier2_dev", "tier3_live", "tier4_product"]},
+    "review_target": {"type": "string"},
+    "path": {"type": "string"},
+    "org": {"type": "string"},
+    "display_name": {"type": "string"},
+    "status": {"type": "string", "enum": ["active", "dormant", "archived"]},
+    "source": {"type": "string", "enum": ["cct", "tracker"]},
+    "registered_by": {"type": "string"},
+    "created_at": {"type": "string"},
+    "updated_at": {"type": "string"}
+  }
+}

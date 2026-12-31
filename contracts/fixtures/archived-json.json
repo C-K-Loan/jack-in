@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "archived": [
+    {
+      "name": "example-dev",
+      "tmux_name": "example-dev",
+      "uuid": "example-conversation",
+      "archive": {
+        "state": "archived",
+        "by": "human-cli",
+        "host": "example-host",
+        "at": 1794268800,
+        "why": "old missing transcript"
+      },
+      "archive_history": []
+    }
+  ]
+}

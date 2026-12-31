@@ -1,0 +1,13 @@
+{
+  "id": "fu-06-untracked-files-dirty-the-tree",
+  "unit": "FU",
+  "kind": "removal",
+  "file": "scripts/gate_preflight.py",
+  "old": "    rc, status = _git(repo, \"status\", \"--porcelain\", \"--untracked-files=no\")\n",
+  "new": "    rc, status = _git(repo, \"status\", \"--porcelain\")  # mutant: untracked files refuse the gate\n",
+  "tests": [
+    "test/test_gpf.py::test_gpf_train73_untracked_files_do_not_dirty_the_tree_but_a_tracked_edit_does"
+  ],
+  "note": "Only tracked modifications are 'what the gate would measure'; an untracked scratch file must not block a gate (it is reported in a NOTE line).",
+  "after": "    if rc != 0:"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "rlk-09-a-fork-falls-back-to-the-locked-root-again",
+  "unit": "RLK",
+  "kind": "removal",
+  "file": "cct/branch.py",
+  "old": "    bcwd = cwd or str(m.get(\"cwd\") or \"\")\n    # `parent`, because the cwd being gated is the PARENT's record: that is the one a repoint\n    # has to fix, and a fork named in the refusal would not exist yet to repoint.\n    return _usable_cwd(\n        cfg, bcwd, str(m.get(\"fleet\") or \"\"), str(m.get(\"project\") or \"\"), name=parent\n    )",
+  "new": "    bcwd = cwd or str(m.get(\"cwd\") or \"\") or cfg.agent_root\n    return bcwd if os.path.isdir(bcwd) else cfg.agent_root",
+  "tests": [
+    "test/test_rlk.py::test_rlk_15_a_fork_inherits_an_org_folder_not_the_locked_root"
+  ],
+  "note": "KIND=removal: `cct branch` goes back to its pre-lock contract, 'a parent whose dir has since been deleted still branches, it just lands at the agent root'. The root is chmod a-w now, so the fork launches where it cannot write AND that value is cloned into its transcript as the fork's recorded cwd, which the eleven fallbacks then hand back on every later resume. ANCHOR RE-AIMED (CWM): the gate call grew a `name=parent` argument and a comment above it, so the old anchor stopped resolving. The PAYLOAD is unchanged -- it still deletes the whole gate and restores the pre-lock fallback.",
+  "after": ""
+}

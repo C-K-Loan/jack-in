@@ -1,0 +1,13 @@
+{
+  "id": "prc-02-a-bad-byte-is-no-profile",
+  "unit": "PRC",
+  "kind": "removal",
+  "file": "cct/config.py",
+  "old": "            why = \"EILSEQ: not valid UTF-8\"\n            break\n",
+  "new": "            return \"\"\n",
+  "tests": [
+    "test/test_profile_closed.py::test_prc_03_real_files_a_directory_and_bad_bytes"
+  ],
+  "note": "A decode error is an unreadable profile, not an absent one.",
+  "after": "        except OSError as e:"
+}

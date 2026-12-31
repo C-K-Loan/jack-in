@@ -1,0 +1,13 @@
+{
+  "id": "dbr-15-fresh-keeps-top-level-extensions",
+  "unit": "DBR",
+  "kind": "widening",
+  "file": "cct/fleetreport.py",
+  "old": "    rep: dict[str, Any] = {} if fresh else prev",
+  "new": "    rep: dict[str, Any] = prev",
+  "tests": [
+    "test/test_dbreports.py::test_dbr_12_top_level_extensions_survive_script_import_merge_and_mirrors"
+  ],
+  "note": "Fresh replacement deliberately drops opaque top-level fields as file mode does.",
+  "after": ""
+}

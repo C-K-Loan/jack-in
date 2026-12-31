@@ -1,0 +1,13 @@
+{
+  "id": "adself-01-an-old-transcript-is-the-running-one",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "cct/adoptself.py",
+  "old": "    if time.time() - os.path.getmtime(jf) > _FRESH_S:",
+  "new": "    if False:",
+  "after": "",
+  "tests": [
+    "test/test_adoptself.py::test_the_transcript_must_be_this_folders_and_fresh"
+  ],
+  "note": "any old conversation of the folder can be claimed"
+}

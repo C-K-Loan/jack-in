@@ -1,0 +1,13 @@
+{
+  "id": "dbs-15-alias-import-erases-live-status",
+  "unit": "DBS",
+  "kind": "removal",
+  "file": "cct/dbstatus.py",
+  "old": "                if record(cfg, _body(op)[\"session_name\"], identifier) != before[prior_ident]:\n                    raise usage(\"cct agent-status import: status changed during preparation; retry\")\n",
+  "new": "",
+  "tests": [
+    "test/test_dbstatus.py::test_dbs_21_legacy_alias_import_cannot_replace_an_intervening_live_write"
+  ],
+  "note": "A live write through another filename must survive an import of this identity.",
+  "after": "                op[\"args\"][\"ident\"] = ident"
+}

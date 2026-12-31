@@ -1,0 +1,13 @@
+{
+  "id": "dbq-05-compaction-unlinks-a-journal-with-live-rows",
+  "unit": "DB-122",
+  "kind": "widening",
+  "file": "cct/dbq.py",
+  "old": "        if not live:\n            with contextlib.suppress(OSError):\n                os.unlink(p)\n            return",
+  "new": "        if True:\n            with contextlib.suppress(OSError):\n                os.unlink(p)\n            return",
+  "tests": [
+    "test/test_db.py::test_db_19_queue_rows_open_before_the_hop_sent_before_it_closed_after"
+  ],
+  "note": "Compaction unlinks the journal only when nothing is in flight; otherwise it keeps every row of the live ops.",
+  "after": ""
+}

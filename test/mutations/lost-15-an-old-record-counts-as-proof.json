@@ -1,0 +1,13 @@
+{
+  "id": "lost-15-an-old-record-counts-as-proof",
+  "kind": "widening",
+  "file": "cct/sendledger.py",
+  "old": "        if rec.get(\"checks_in\"):\n",
+  "new": "        if True:\n",
+  "tests": [
+    "test/test_lost_send.py::test_lost_22_a_record_from_before_the_check_in_proves_nothing"
+  ],
+  "note": "A child of an older cct could type without checking in.",
+  "unit": "LOST-SEND",
+  "after": "            return {"
+}

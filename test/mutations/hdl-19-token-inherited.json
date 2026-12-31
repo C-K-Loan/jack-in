@@ -1,0 +1,13 @@
+{
+  "id": "hdl-19-token-inherited",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/config.py",
+  "old": "        process_env.pop(\"CCT_HEADLESS_TOKEN\", None)\n",
+  "new": "",
+  "tests": [
+    "test/test_headless.py::test_hd_20_a_proven_session_sends_as_itself"
+  ],
+  "note": "REMOVAL: token inherited",
+  "after": "        process_env.pop(\"CCT_ATTACH_ID\", None)  # one remote attach's id, and its reconnect marker"
+}

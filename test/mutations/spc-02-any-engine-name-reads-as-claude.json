@@ -1,0 +1,13 @@
+{
+  "id": "spc-02-any-engine-name-reads-as-claude",
+  "unit": "SPAWN-CONFIRM",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": " or engine not in (\"claude\", \"codex\"):",
+  "new": ":",
+  "tests": [
+    "test/test_lc_confirm.py::test_only_claude_and_codex_by_name_can_end_it"
+  ],
+  "note": "live_composer reads an unknown engine as claude",
+  "after": ""
+}

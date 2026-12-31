@@ -1,0 +1,13 @@
+{
+  "id": "hbi-04-undecidable-keyed-on-token-presence-again",
+  "kind": "removal",
+  "file": "cct/heartbeat.py",
+  "old": "    return _row_verdict(cfg, st) == HB_UNKNOWN",
+  "new": "    return not (isinstance(st, dict) and isinstance(st.get(\"hb_token\"), str) and st[\"hb_token\"])",
+  "tests": [
+    "test/test_hb.py::test_hb_20_a_live_pid_whose_tok_never_appeared_is_undecidable_not_dead"
+  ],
+  "note": "THE DEFECT ITSELF, reverted to the shipped text. Keyed on 'the row carries a token' rather than 'the pid can be attributed', so 'token + pid alive + .tok absent' fell through to ALREADY_DEAD: no SIGTERM (correct), but no warning, no marker, and the row UNLINKED, leaving a live beater with no record anywhere and an operator told it stopped.",
+  "unit": "HBI",
+  "after": ""
+}

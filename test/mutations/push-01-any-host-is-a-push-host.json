@@ -1,0 +1,13 @@
+{
+  "id": "push-01-any-host-is-a-push-host",
+  "unit": "PUSH",
+  "kind": "widening",
+  "file": "cct/pushstore.py",
+  "old": "    if not HOST_RE.fullmatch(host):\n",
+  "new": "    if not host:\n",
+  "tests": [
+    "test/test_pushstore.py::test_only_apples_push_hosts_are_accepted"
+  ],
+  "note": "A subscription could point the dash at any host.",
+  "after": "        return None"
+}

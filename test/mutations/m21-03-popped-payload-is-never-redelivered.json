@@ -1,0 +1,13 @@
+{
+  "id": "m21-03-popped-payload-is-never-redelivered",
+  "unit": "M21",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "            deliver(str(rec[\"payload\"]))",
+  "new": "            pass",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_inject_recovers_a_popped_cct_payload_and_tells_its_sender"
+  ],
+  "note": "the recovered payload must be delivered ahead of the new message, not dropped.",
+  "after": ""
+}

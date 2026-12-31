@@ -1,0 +1,13 @@
+{
+  "id": "prm-03-an-agent-may-answer-a-prompt",
+  "unit": "PRM",
+  "kind": "removal",
+  "file": "cct/promptcli.py",
+  "old": "    if refusal:",
+  "new": "    if False:",
+  "tests": [
+    "test/test_prm.py::test_prm_28_a_non_human_caller_is_refused_before_anything"
+  ],
+  "note": "answer is human-only by measured bareness, the same test as `cct model`.",
+  "after": ""
+}

@@ -1,0 +1,19 @@
+{
+  "id": "vfy-15-grace-expiry-reports-the-arming-verdict",
+  "unit": "VFY",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "hunks": [
+    {
+      "old": "            return seen, jf  # proven held, grace spent: do not make the sender wait it out",
+      "new": "            return QUEUED, jf  # proven held, grace spent: do not make the sender wait it out",
+      "after": ""
+    }
+  ],
+  "old": "",
+  "new": "",
+  "tests": [
+    "test/test_vfy.py::test_vfy_15_a_removal_seen_during_the_queued_grace_is_not_reported_as_queued"
+  ],
+  "note": "THE LOST MESSAGE AS SHIPPED. The BUSY-FAST grace is a polling window, and on expiry it returned the LITERAL verdict that armed it instead of `seen`, discarding a removal the same loop had already recorded. That is not a mislabelled rc: send's re-send has exactly ONE trigger (outcome == REMOVED and _remove_is_terminal(...)) and its QUEUED arm BREAKS out of the attempt loop, so a removal converted to QUEUED makes the re-send UNREACHABLE and the payload is gone - under a DELIVERED-QUEUED line that promises 'cct re-sends automatically when it can prove that'. Neither candidate cause survived: the attempt budget is irrelevant (break fires on the FIRST QUEUED, at 4 attempts or 4000) and _remove_is_terminal is never consulted. Observed four times as a vfy-05 'flake' (d50a2f0, 9fccfed, b23ea38, 9fccfed again) because the arming window is only the gap between the target's enqueue and remove appends, which is why it read as load. vfy-15 is deterministic: the fake observer's wait_tick appends the removal and then sleeps past the grace, so expiry and removal are ordered by construction, and it pins all three verdicts - REMOVED on a discard, QUEUED while still held (vfy-04's rc 5 contract), QUEUED for an ABSORBED remove (rev-05's inversion guard)."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "inb-07-a-newer-store-generation-is-parsed-anyway",
+  "kind": "removal",
+  "file": "cct/inbox.py",
+  "old": "                    schema_mod.check(rec, \"inbox\")  # FORWARD-REFUSE a newer store (VER-02)\n",
+  "new": "",
+  "tests": [
+    "test/test_inb.py::test_inb_07_a_newer_store_is_forward_refused"
+  ],
+  "note": "VER-02 forward-refuse, and it matters more here than for a read-only artifact because the DRAIN REWRITES: it clears the file after injecting. Parsing a generation this cct does not understand and then deleting it destroys messages a newer cct wrote. The killing test also asserts the file still EXISTS after the refusal, so a mutant that raises but consumes cannot pass.",
+  "unit": "ON-WAKE-INBOX",
+  "after": "                    out.append(rec)"
+}

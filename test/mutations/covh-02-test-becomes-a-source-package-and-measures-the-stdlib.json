@@ -1,0 +1,13 @@
+{
+  "id": "covh-02-test-becomes-a-source-package-and-measures-the-stdlib",
+  "unit": "COVH",
+  "kind": "widening",
+  "file": "pyproject.toml",
+  "old": "source_pkgs = [\"cct\"]\nsource = [\"${COV_PLUGINS_ROOT-.}/test\", \"${COV_PLUGINS_ROOT-.}/scripts\", \"${COV_PLUGINS_ROOT-.}/plugins\"]",
+  "new": "source_pkgs = [\"cct\", \"test\", \"scripts\"]  # arm: the tidy-up trap",
+  "tests": [
+    "test/test_qa.py::test_coverage_config_cannot_silently_exclude_files"
+  ],
+  "note": "THE OPPOSITE TIDY-UP, and the reason the split needs a comment as well as a test. `test` as a PACKAGE name is the STDLIB's: measured on this host, `import test` with PYTHONPATH=REPO returns /usr/lib/python3.10/test/__init__.py, because a regular package anywhere on sys.path beats this repo's __init__-less namespace directory (PEP 420). So this arm does not merely relocate a name -- it points the gate at CPython's own test suite and drops ours from measurement. Armed separately from covh-01 because a single arm covering both directions would pass for the wrong reason: either edit alone must be caught.",
+  "after": ""
+}

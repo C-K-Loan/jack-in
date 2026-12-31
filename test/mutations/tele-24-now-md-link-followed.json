@@ -1,0 +1,13 @@
+{
+  "id": "tele-24-now-md-link-followed",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "    ok = os.path.isfile(path) and not os.path.islink(path)",
+  "new": "    ok = os.path.isfile(path)",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_now_md_that_is_a_link_there_or_here_is_not_followed"
+  ],
+  "note": "a NOW.md link carries a private file out"
+}

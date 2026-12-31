@@ -1,0 +1,13 @@
+{
+  "id": "ckg-02-dash-c-is-not-followed",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "                cwds = self.move(cwds, value)\n            elif flag in _PLACE_FLAGS:",
+  "new": "                pass\n            elif flag in _PLACE_FLAGS:",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "git -C <checkout> merge from another folder is judged by that folder"
+}

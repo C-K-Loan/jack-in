@@ -1,0 +1,13 @@
+{
+  "id": "egb-14-egressbroker-why",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "        addrs, why = decide(st, host, port, self.server.resolve(host, port), home)\n        if why",
+  "new": "        addrs, why = decide(st, host, port, self.server.resolve(host, port), home)\n        if (why) and False",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_quiet_the_cell_cannot_tell_an_internal_name_from_no_name"
+  ],
+  "note": "REMOVAL: the guard `why` never fires, so `return self._refuse(403, why, f\"{host}:{port}\", 0, tk)` is skipped.",
+  "after": ":  # one text for \"no such name\" and \"private\": the two would map the home network"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "dbq-10-a-replayed-refusal-leaves-no-tombstone",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "        if replay and refused:",
+  "new": "        if False:",
+  "tests": [
+    "test/test_db.py::test_db_23_a_replayed_op_the_primary_refuses_leaves_a_tombstone_and_a_bus_row",
+    "test/test_dbq_lost_refusal.py::test_a_found_answer_to_a_refused_first_try_is_tombstoned"
+  ],
+  "note": "A queued op the primary refuses has no caller left to hear it: the tombstone + bus row to the writer are the only record.",
+  "after": ""
+}

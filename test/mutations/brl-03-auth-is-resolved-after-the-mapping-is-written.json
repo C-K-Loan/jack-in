@@ -1,0 +1,49 @@
+{
+  "id": "brl-03-auth-is-resolved-after-the-mapping-is-written",
+  "unit": "BRL",
+  "kind": "removal",
+  "file": "cct/branch.py",
+  "old": "    auth_env = _auth_env(cfg, eng, bacct)\n",
+  "new": "    auth_env: dict[str, str] = {}\n",
+  "tests": [
+    "test/test_brl.py::test_brl_04_a_refused_auth_env_leaves_no_orphan_fork_mapping"
+  ],
+  "note": "Resolving the auth env below the upsert, with no clean-up after a refusal, restores the orphan: a refused fork leaves a dormant branch mapping with a uuid nothing will ever host. BRL-04 makes _auth_env refuse and expects no mapping. The arm is the four hunks together: resolve late, and do not undo.",
+  "after": "",
+  "hunks": [
+    {
+      "old": "    auth_env = _auth_env(cfg, eng, bacct)\n",
+      "new": "    auth_env: dict[str, str] = {}\n",
+      "after": "    # RESOLVED BEFORE THE CLONE, because the clone is written into the tree THE ENGINE will read:"
+    },
+    {
+      "old": "    \"\"\"Clone the conversation, write the mapping, start the pane. Returns the fork's mapping.\"\"\"\n",
+      "new": "    \"\"\"Clone the conversation, write the mapping, start the pane. Returns the fork's mapping.\"\"\"\n    from .lifecycle import _auth_env\n\n",
+      "after": "    from .lifecycle import _launch_pane, _spawner_uuid, launch_command, yolo_forever"
+    },
+    {
+      "old": "    print(\n        f\"cct: forking '{f.parent}'",
+      "new": "    f = f._replace(auth_env=_auth_env(cfg, f.eng, f.account))  # mutant: AFTER the mapping write\n    print(\n        f\"cct: forking '{f.parent}'",
+      "after": " \u2192 branch '{f.name}' ({_context_note(cfg, f.puuid)}, \""
+    },
+    {
+      "old": "            _undo_fork(cfg, fork)\n",
+      "new": "            pass\n",
+      "after": "        raise"
+    }
+  ],
+  "inert_hunks": {
+    "1": {
+      "kind": "EQUIVALENT-UNDER-CURRENT-DATA",
+      "why": "an import nothing uses unless hunk 2 is applied."
+    },
+    "2": {
+      "kind": "EQUIVALENT-UNDER-CURRENT-DATA",
+      "why": "alone it is a NameError without hunk 1, and with it a second, idempotent resolution: the early one still refuses first."
+    },
+    "3": {
+      "kind": "EQUIVALENT-UNDER-CURRENT-DATA",
+      "why": "the early resolution refuses before anything is written, so there is nothing to undo."
+    }
+  }
+}

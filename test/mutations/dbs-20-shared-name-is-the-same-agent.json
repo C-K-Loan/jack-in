@@ -1,0 +1,13 @@
+{
+  "id": "dbs-20-shared-name-is-the-same-agent",
+  "unit": "DBS",
+  "kind": "removal",
+  "file": "cct/dbstatus.py",
+  "old": "_MINE = \"(ident = :ident OR ident = :name OR",
+  "new": "_MINE = \"(ident = :ident OR session_name = :name OR",
+  "tests": [
+    "test/test_dbstatus.py::test_dbs_25_a_row_left_under_the_old_name_survives_the_next_agent"
+  ],
+  "note": "A new agent under a used name deletes the renamed agent's row.",
+  "after": " (identifier = :identifier AND identifier != :name))\""
+}

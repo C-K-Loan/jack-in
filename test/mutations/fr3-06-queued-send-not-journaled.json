@@ -1,0 +1,13 @@
+{
+  "id": "fr3-06-queued-send-not-journaled",
+  "unit": "FR3",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    if (queued or popped) and kind != \"alert\":  # an alert about a lost message is not watched\n        # a later send reports a loss; a POPPED text is also what proves a box's text is ours\n        queuewatch.record(cfg, target, payload, since, sender, popped=popped, party=real)\n",
+  "new": "    pass\n",
+  "tests": [
+    "test/test_vfy.py::test_vfy_12_a_proven_queue_verdict_does_not_burn_the_verify_budget"
+  ],
+  "note": "a queued send is journaled.",
+  "after": "    if held:"
+}

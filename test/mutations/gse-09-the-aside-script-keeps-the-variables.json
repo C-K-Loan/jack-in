@@ -1,0 +1,13 @@
+{
+  "id": "gse-09-the-aside-script-keeps-the-variables",
+  "unit": "GSE",
+  "kind": "removal",
+  "file": "cct/move.py",
+  "old": "{{ {gitsafe.UNSET}[ -f {d}/.git ]",
+  "new": "{{ [ -f {d}/.git ]",
+  "after": " \"",
+  "tests": [
+    "test/test_gitsafe.py::test_the_target_scripts_act_on_the_named_repo"
+  ],
+  "note": "worktree repair fixes the other repo's links, so the moved repo's worktrees are orphaned"
+}

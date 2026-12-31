@@ -1,0 +1,13 @@
+{
+  "id": "calltool-31-another-callers-orders-are-shown",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/orders.py",
+  "old": "(r[\"by\"], r[\"by_id\"]) == by",
+  "new": "r[\"by\"] == by[0]",
+  "tests": [
+    "test/test_calls_tools.py::test_a_caller_hears_only_its_own_orders"
+  ],
+  "note": "A clone hears the orders of an earlier clone with its name.",
+  "after": " and r[\"to_id\"] in names"
+}

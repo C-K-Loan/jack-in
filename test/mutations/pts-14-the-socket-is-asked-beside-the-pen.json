@@ -1,0 +1,13 @@
+{
+  "id": "pts-14-the-socket-is-asked-beside-the-pen",
+  "unit": "PTY",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    ipc_mode = \"\" if pty_mode else ipc.wanted(cfg, engines.get(cfg, engine_name), transport)\n",
+  "new": "    ipc_mode = ipc.wanted(cfg, engines.get(cfg, engine_name), transport)  # mutant: ipc first\n",
+  "tests": [
+    "test/test_pts.py::test_pts_15_auto_takes_the_pen_over_a_live_socket_and_ipc_finds_the_engine_via_the_pen"
+  ],
+  "note": "Ruling 4's order: with both carriers live, `auto` must ride the pen; asking for the socket too puts the ipc branch first at the inject site. PTS-15 pins the row and the stdin arrival.",
+  "after": "    ipc_sock = ipc.socket_for(cfg, world, target, pty_roots) if ipc_mode else None"
+}

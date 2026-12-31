@@ -1,0 +1,13 @@
+{
+  "id": "pd-08-forks-ignore-the-fresh-default",
+  "unit": "PD",
+  "kind": "removal",
+  "file": "cct/branch.py",
+  "old": "    supervised = cfg.pty_default if pty is None else pty",
+  "new": "    supervised = bool(pty)",
+  "tests": [
+    "test/test_pd.py::test_pd_09_fork_and_fleet_launches_follow_the_same_default"
+  ],
+  "note": "The named behavioral regression must reject this change to default/override/conversion semantics.",
+  "after": ""
+}

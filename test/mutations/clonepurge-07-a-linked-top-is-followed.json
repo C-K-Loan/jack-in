@@ -1,0 +1,13 @@
+{
+  "id": "clonepurge-07-a-linked-top-is-followed",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "cct/transcriptpurge.py",
+  "old": "    if os.path.islink(top):\n",
+  "new": "    if False:\n",
+  "tests": [
+    "test/test_backupflag.py::test_bf_38_links_names_and_unreadable_files_are_left"
+  ],
+  "note": "Folders elsewhere would be removed.",
+  "after": "        plan.left.append(f\"{top}: is a link; nothing in it was read\")"
+}

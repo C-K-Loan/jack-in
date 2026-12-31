@@ -1,0 +1,13 @@
+{
+  "id": "cor-03-a-process-named-sshd-is-sshd",
+  "unit": "COR",
+  "kind": "removal",
+  "file": "cct/provenance.py",
+  "old": "        if rd(f\"/proc/{pid}/comm\").strip() in _SSHD_NAMES and is_sshd(pid):",
+  "new": "        if rd(f\"/proc/{pid}/comm\").strip() in _SSHD_NAMES:  # mutant: comm alone, forgeable by prctl",
+  "tests": [
+    "test/test_cor.py::test_cor_09_a_process_that_merely_calls_itself_sshd_is_no_sshd_ancestor"
+  ],
+  "note": "comm is whatever the process set with prctl(PR_SET_NAME); a same-uid agent can call itself sshd and acquire a bridged provenance. COR-09 injects an exe check that says no and expects no sshd ancestor.",
+  "after": ""
+}

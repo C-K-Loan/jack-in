@@ -1,0 +1,34 @@
+# REAL capture 2026-12-15 (Haiku probe, claude AskUserQuestion, own pane): navigate
+
+ ▐▛███▛█   Claude Code v2.1.348
+▝▜██████▀  Haiku 5.5 · Claude API
+ ▝▝   ▝▝   /tmp/claude-1000/s/963125020828/scratchpad/probe-cwd
+
+⚠ Allow rule "Read(*)" adds nothing to Read's default, which already runs without asking in
+  the working directories. "Read" alone allows every path. Older versions of Claude Code treat
+  "Read(*)" as "Read", and this version will too if Anthropic turns this change off.
+
+❯ /rename p0-form-probe
+  ⎿  Session renamed to: p0-form-probe
+
+❯ Call the AskUserQuestion tool once with one question and exactly 2 options (A, B), then
+  wait for the answer. Do nothing else.
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────
+  Ask · Choice
+
+  Which option do you want?
+  ❯ 1. A
+       Option A
+    2. B
+       Option B
+    3. Type something else
+
+  ↑/↓ to navigate · enter to select · esc to cancel
+────────────────────────────────────────────────────────────────────────────── p0-form-probe ─

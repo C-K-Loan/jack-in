@@ -1,0 +1,13 @@
+{
+  "id": "clonepurge-03-a-reused-name-takes-the-old-clones",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "cct/transcriptpurge.py",
+  "old": "ids.then({\"fleet\": r[0], \"started_at\": r[1]}) in mine",
+  "new": "r[0] == fleet",
+  "tests": [
+    "test/test_backupflag.py::test_bf_33_an_earlier_fleet_of_the_name_keeps_its_clones"
+  ],
+  "note": "A new fleet of an old name would delete the old fleet's clones.",
+  "after": "]"
+}

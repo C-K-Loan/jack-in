@@ -1,0 +1,13 @@
+{
+  "id": "gate-06-preflight-probe-downgraded-to-a-warning",
+  "unit": "GATE",
+  "kind": "widening",
+  "file": "_scripts/gate.sh",
+  "old": "|| { echo \"PREFLIGHT FAIL: no ssh client on PATH — IDN-08/IDN-17 invoke 'ssh -G' for real\"; return 1; }",
+  "new": "|| echo \"PREFLIGHT WARN: no ssh client on PATH\"  # arm: warns instead of failing",
+  "tests": [
+    "test/test_gate.py::test_gr_14_the_gate_preflight_probes_for_the_ssh_client"
+  ],
+  "note": "ARMS THE FAIL-CLOSED HALF, WHICH gate-05 CANNOT REACH. gate-05 REMOVES the probe, so GR-14's presence assertion kills it and the fail-closedness assertion is never exercised -- the half that matters more, because a WARNING lets the leg run and report the opaque `assert '' == '127.0.0.1'` instead of the missing binary, which is the exact failure the probe exists to prevent. cct-rev-lastact pointed out that gate-05 would not catch a downgrade; this is that gap closed rather than noted. It also pins the window fix: with GR-14 bounded at the next BLANK LINE instead of the probe's own brace group, a future mode 6 below it would have supplied the PREFLIGHT FAIL and return 1 that this arm deletes, and the arm would SURVIVE.",
+  "after": ""
+}

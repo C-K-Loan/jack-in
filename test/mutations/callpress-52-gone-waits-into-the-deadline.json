@@ -1,0 +1,13 @@
+{
+  "id": "callpress-52-gone-waits-into-the-deadline",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "        if time.monotonic() >= until or time_left() < LAST_S:\n            raise Refused(",
+  "new": "        if time.monotonic() >= until:\n            raise Refused(",
+  "tests": [
+    "test/test_call_press.py::test_a_button_that_stays_is_not_waited_for_past_the_last_seconds"
+  ],
+  "note": "The alarm would end the run before it says that the call may be on.",
+  "after": "f\"{STILL_ON}: `{name}` was clicked and did not go away\")"
+}

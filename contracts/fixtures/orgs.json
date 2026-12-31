@@ -1,0 +1,7 @@
+{
+  "v": 1,
+  "orgs": [
+    {"org": "Example", "mission": "Build useful tools", "fleets": ["example", "example-physical"]}
+  ],
+  "hidden": {"fleets": ["retired-fleet"], "agent_prefixes": ["old-agent"]}
+}

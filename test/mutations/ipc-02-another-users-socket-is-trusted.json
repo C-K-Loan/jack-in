@@ -1,0 +1,13 @@
+{
+  "id": "ipc-02-another-users-socket-is-trusted",
+  "unit": "IPC",
+  "kind": "removal",
+  "file": "cct/ipc.py",
+  "old": "            if stat.S_ISSOCK(st.st_mode) and st.st_uid == os.getuid():\n",
+  "new": "            if stat.S_ISSOCK(st.st_mode):  # mutant: any user's socket counts\n",
+  "tests": [
+    "test/test_ipc.py::test_ipc_train82_a_socket_owned_by_another_uid_is_never_returned"
+  ],
+  "note": "A world-writable socket dir lets another local user pre-create <pid>.sock and receive the message bodies cct types to it.",
+  "after": "                return path"
+}

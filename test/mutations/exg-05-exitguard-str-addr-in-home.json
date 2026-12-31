@@ -1,0 +1,13 @@
+{
+  "id": "exg-05-exitguard-str-addr-in-home",
+  "unit": "EXG",
+  "kind": "removal",
+  "file": "cct/exitguard.py",
+  "old": "    if str(addr) in home",
+  "new": "    if (str(addr) in home) and False",
+  "tests": [
+    "test/test_exitguard.py::test_exg_04_exit_equal_to_the_home_ip_freezes"
+  ],
+  "note": "REMOVAL: the guard `str(addr) in home` never fires, so `return \"\", \"\", \"exit IP equals the home IP (the VPN is not carrying the traffic)\"` is skipped.",
+  "after": ":"
+}

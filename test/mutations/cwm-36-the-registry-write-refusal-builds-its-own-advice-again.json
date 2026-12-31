@@ -1,0 +1,15 @@
+{
+  "id": "cwm-36-the-registry-write-refusal-builds-its-own-advice-again",
+  "unit": "CWM",
+  "kind": "widening",
+  "file": "cct/registry.py",
+  "old": "        subject, fix = orgs.folder_gap(cfg, fleet=fleet, project=repo)\n        fix_line = f\" Fix: `{fix}`.\" if fix else \"\"\n        raise failed(\n            f\"cct: refusing to create {d_reg} for {repo!r}'s registry \u2014 the agent root holds \"\n            f\"only org folders and is write-locked, and {subject}.{fix_line}\"\n        )",
+  "new": "        who = f\"fleet {fleet!r}\" if fleet else f\"project {repo!r}\"  # arm: builds its own advice\n        why = \"\" if fleet else \" (and the name is a directory in no org, or in more than one)\"\n        raise failed(\n            f\"cct: refusing to create {d_reg} for {repo!r}'s registry \u2014 the agent root holds \"\n            f\"only org folders and is write-locked, and no org folder is known for {who}{why}. \"\n            f\"Fix: `cct org add-fleet <Org> {fleet or repo}`.\"\n        )",
+  "tests": [
+    "test/test_rlk.py::test_rlk_23_the_two_hardcoded_refusals_now_read_the_single_source",
+    "test/test_rlk.py::test_rlk_20_one_location_is_resolved_once_and_a_write_refuses_where_a_read_degrades",
+    "test/test_qa.py::test_no_refusal_site_builds_its_own_org_folder_advice"
+  ],
+  "note": "REVIEWER G1, AND THE SHAPE THIS REVERTS TO IS THE ONE THAT SHIPPED, so it is a fix-revert and not a hypothetical. `registry.upsert` built its own two-branch sentence and hardcoded `add-fleet <Org> {fleet or repo}`: with no fleet that interpolates a PROJECT name into a fleet-membership command. The reviewer drove the whole loop -- the refusal names the command, `orgs.add_fleet` SUCCEEDS and files the project as a fleet, `_org_of_fleet` then answers for a project name, and the identical call refuses identically, so the advice returns the advice. This is the worse of the two sites: by registry.py's own comment the call lands after the pane is already up, and it offers no `--cwd` alternative. Three killers on purpose, because the mutant breaks three different claims: rlk_23 reads the project refusal's words, rlk_20 reads the AMBIGUOUS-name case (`docs` in two org folders), and the QA census catches the hardcoded advice string no matter which site grows it back.",
+  "after": ""
+}

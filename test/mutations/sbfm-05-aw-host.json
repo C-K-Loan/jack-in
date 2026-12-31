@@ -1,0 +1,13 @@
+{
+  "id": "sbfm-05-aw-host",
+  "unit": "SBM",
+  "kind": "widening",
+  "file": "plugins/sbie/sbiecfg.py",
+  "old": "_AW_HOST.fullmatch(host)",
+  "new": "_AW_HOST.match(host)",
+  "tests": [
+    "test/test_sbie_fullmatch.py::test_an_activitywatch_host_with_a_last_newline_is_refused"
+  ],
+  "note": "The heartbeat host keeps a newline.",
+  "after": ":"
+}

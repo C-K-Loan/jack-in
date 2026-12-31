@@ -1,0 +1,13 @@
+{
+  "id": "calltwin-04-a-private-row-is-briefed",
+  "unit": "CALLTWIN",
+  "kind": "widening",
+  "file": "plugins/calls/brief.py",
+  "old": "and not privacy.is_private_fleet(cfg, r[\"fleet\"])",
+  "new": "and r[\"fleet\"]",
+  "tests": [
+    "test/test_calls_clones.py::test_the_brief_of_a_clone_has_only_what_may_be_served"
+  ],
+  "note": "cct drops the rows of a private fleet.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "pud-35-the-human-is-refused-while-undecided",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "        if not privacy.is_no_agent(cfg, who):",
+  "new": "        if True:",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_47_the_human_still_writes_to_a_pane_less_inbox_while_the_list_is_lost"
+  ],
+  "note": "Nobody, the human included, could write to a pane-less inbox.",
+  "after": "  # the human and cct write while the list is lost"
+}

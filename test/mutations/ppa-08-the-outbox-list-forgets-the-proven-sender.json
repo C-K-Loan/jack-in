@@ -1,0 +1,13 @@
+{
+  "id": "ppa-08-the-outbox-list-forgets-the-proven-sender",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "(out[\"from\"], out[\"to\"], r.get(\"party\"))",
+  "new": "(out[\"from\"], out[\"to\"])",
+  "tests": [
+    "test/test_proven_party.py::test_ppa_09_the_outbox_list_hides_the_text_and_not_the_claim"
+  ],
+  "note": "The waiting text is as private as the logged one.",
+  "unit": "PRIVACY",
+  "after": ""
+}

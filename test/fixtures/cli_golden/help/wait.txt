@@ -1,0 +1,3 @@
+cct wait --children [--any|--all] [--timeout S] [--idle] [--fresh | --since-turn N] [--name <me>] [--json] | --idle <name>... [--any|--all] [--timeout S] | --orphans
+  block until the sessions I spawned report done, or any named peer goes idle (rc 0 done, 20 needs answer, 21 timeout, 22 refused, 23 no signal, 24 peer gone); --orphans lists live children whose spawner is gone
+[exit 0]

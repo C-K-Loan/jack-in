@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-34-a-fleet-of-the-clip-proves-it",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/smokeproof.py",
+  "old": " and not places(f, clip)",
+  "new": "",
+  "tests": [
+    "test/test_calls_smokeproof.py::test_a_fleet_that_proves_nothing_is_left_out"
+  ],
+  "note": "A fleet of the clip proves it.",
+  "after": ""
+}

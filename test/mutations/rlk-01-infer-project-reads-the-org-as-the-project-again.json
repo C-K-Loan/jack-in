@@ -1,0 +1,13 @@
+{
+  "id": "rlk-01-infer-project-reads-the-org-as-the-project-again",
+  "unit": "RLK",
+  "kind": "removal",
+  "file": "cct/names.py",
+  "old": "    if first in set(org_folders):\n        return slug(tail.split(\"/\", 1)[0]) if tail else \"global\"\n    return slug(first)\n",
+  "new": "    return slug(first)\n",
+  "tests": [
+    "test/test_rlk.py::test_rlk_01_infer_project_reads_the_project_not_the_org"
+  ],
+  "note": "KIND=removal: the org discriminator is dropped, so the FIRST component under the agent root is taken as the project again. After the root lock that component is the ORG for every moved project, which is the defect exactly: measured on the live tree, cct/swarm-dashboard read as 'cct' and acme/acme-benching as 'acme', collapsing every project in an org onto one name on the bus, in task rows and in registry keys. The legacy depth-1 and global rows of the table are the CONTROL and stay green under this revert; the three nested rows are the claim and go red.",
+  "after": ""
+}

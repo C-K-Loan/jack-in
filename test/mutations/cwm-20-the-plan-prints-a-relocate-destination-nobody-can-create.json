@@ -1,0 +1,13 @@
+{
+ "id": "cwm-20-the-plan-prints-a-relocate-destination-nobody-can-create",
+ "unit": "CWM",
+ "kind": "removal",
+ "file": "cct/cwdmig.py",
+ "old": "        withheld = _withheld_dest(cfg, real)\n        if withheld:\n            return \"\", withheld\n        return real, \"the realpath does not exist\"",
+ "new": "        return real, \"the realpath does not exist\"",
+ "tests": [
+  "test/test_cwm.py::test_cwm_32_a_destination_nobody_could_create_is_withheld_and_the_row_says_why"
+ ],
+ "note": "KIND=removal: back to printing `cct relocate ~/Agent/linux ~/Agent/infra/linux`, a command that cannot succeed because `infra` is not an org folder and the root is chmod a-w. The reader who pastes it fails and then reaches for `agent-root mkdir ~/Agent/infra`, which puts back the one top-level folder the lock exists to prevent (reviewer D5).",
+ "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callpage-09-half-a-line-is-an-offer",
+  "unit": "CALLINTO",
+  "kind": "removal",
+  "file": "plugins/calls/dash.py",
+  "old": "    if not line.endswith(\"\\n\"):\n        return None\n",
+  "new": "",
+  "after": "    try:",
+  "tests": [
+    "test/test_calls_into.py::test_only_a_whole_offer_line_is_an_offer"
+  ],
+  "note": "a cut line is the end."
+}

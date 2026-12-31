@@ -1,0 +1,13 @@
+{
+  "id": "lgn-03-the-loser-leaves-its-empty-name",
+  "unit": "LGN",
+  "kind": "removal",
+  "file": "cct/errlog.py",
+  "old": "            os.unlink(kept)  # our own empty reservation\n",
+  "new": "            pass\n",
+  "tests": [
+    "test/test_log_generations.py::test_lg_07_a_rotation_that_fails_never_costs_the_row"
+  ],
+  "note": "A disk that refuses would gain one empty file per row.",
+  "after": "        return False"
+}

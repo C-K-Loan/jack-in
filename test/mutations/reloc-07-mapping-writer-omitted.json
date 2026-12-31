@@ -1,0 +1,13 @@
+{
+  "id": "reloc-07-mapping-writer-omitted",
+  "unit": "RELOC",
+  "kind": "removal",
+  "file": "cct/relocate.py",
+  "old": "            mapping.set_fields(cfg, name, cwd=g.target)\n",
+  "new": "            pass  # mutant: the mapping keeps the old cwd\n",
+  "tests": [
+    "test/test_relocate.py::test_reloc_01_exact_prefix_near_miss_dual_store_and_idempotency"
+  ],
+  "note": "Both canonical and mirror cwds must change through the existing writer.",
+  "after": "        except CctError as e:  # renamed or damaged; the folder has moved, so finish the others"
+}

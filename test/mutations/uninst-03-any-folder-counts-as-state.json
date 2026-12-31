@@ -1,0 +1,13 @@
+{
+  "id": "uninst-03-any-folder-counts-as-state",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "cct/uninstall.py",
+  "old": "        if not any(os.path.lexists(path / mark) for mark in _STATE_MARKS):\n",
+  "new": "        if False:\n",
+  "after": "            raise failed(f\"cct uninstall: {path} does not look like cct's state; not moved\")",
+  "tests": [
+    "test/test_uninstall.py::test_a_state_folder_that_is_not_safe_is_not_moved"
+  ],
+  "note": "a user's folder is moved away"
+}

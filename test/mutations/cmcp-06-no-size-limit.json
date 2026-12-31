@@ -1,0 +1,13 @@
+{
+  "id": "cmcp-06-no-size-limit",
+  "unit": "CMCP",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "if len(line) > LINE_MAX:",
+  "new": "if len(line) > 2 * LINE_MAX:",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_04_a_bad_request_gets_one_error_and_the_next_one_works"
+  ],
+  "note": "a too long line is parsed",
+  "after": ""
+}

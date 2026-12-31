@@ -1,0 +1,13 @@
+{
+  "id": "dbop-01-child-env-freezes-profile",
+  "unit": "DBOP",
+  "kind": "removal",
+  "file": "cct/config.py",
+  "old": "        return dict(self.process_env)",
+  "new": "        return dict(self.env)",
+  "tests": [
+    "test/test_dbops.py::test_dbop_01_resolved_profile_never_becomes_inherited_env"
+  ],
+  "note": "Only explicit process environment may be inherited; profile values remain live configuration.",
+  "after": ""
+}

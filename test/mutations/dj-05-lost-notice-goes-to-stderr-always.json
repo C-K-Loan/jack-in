@@ -1,0 +1,13 @@
+{
+  "id": "dj-05-lost-notice-goes-to-stderr-always",
+  "unit": "DJ",
+  "kind": "widening",
+  "file": "cct/queuewatch.py",
+  "old": "    if sender and sender not in (\"human-cli\", \"unknown-agent\"):",
+  "new": "    if False:",
+  "tests": [
+    "test/test_fr3.py::test_fr3_06d_tell_routes_to_the_sender_and_falls_back_to_stderr"
+  ],
+  "note": "the sender is told, not the next process.",
+  "after": ""
+}

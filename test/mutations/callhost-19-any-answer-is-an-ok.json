@@ -1,0 +1,13 @@
+{
+  "id": "callhost-19-any-answer-is-an-ok",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-host",
+  "old": "        if said != \"ok\" or self.asked is None:",
+  "new": "        if self.asked is None:",
+  "tests": [
+    "test/test_call_host.py::test_a_look_that_is_not_ok_holds_the_call"
+  ],
+  "note": "The call would go on in the other chat.",
+  "after": ""
+}

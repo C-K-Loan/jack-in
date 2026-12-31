@@ -1,0 +1,28 @@
+{
+  "name": "kanban",
+  "version": "1",
+  "description": "A board over the cct task rows in the dash.",
+  "dash": {
+    "get_routes": ["/api/kanban"],
+    "post_routes": ["/api/kanban/move"],
+    "panel": "kanban"
+  },
+  "requires": {
+    "python": {"stdlib": true},
+    "host": {"os": ["linux", "macos"]},
+    "binaries": [
+      {"name": "cct", "hard": false, "what": "moving a card runs `cct task status`"},
+      {"name": "gh", "hard": false, "what": "PR state of the cards"}
+    ],
+    "credentials": [
+      {"name": "GitHub token", "from": "external", "hard": false, "what": "read access to the mapped repos: gh's own login, else CCT_PLUGIN_KANBAN_GH_TOKEN_FILE (0600), else CCT_PLUGIN_KANBAN_GH_TOKEN_CMD, for example `secret-tool get git_token`"}
+    ],
+    "config": [
+      {"key": "CCT_PLUGIN_KANBAN_GH_TOKEN_FILE", "default": null, "what": "token file, mode 0600, the dash user's"},
+      {"key": "CCT_PLUGIN_KANBAN_GH_TOKEN_CMD", "default": null, "what": "command printing the token; used when no file is set"}
+    ],
+    "network": [
+      {"kind": "outbound", "address": "github.com:443", "scope": "internet", "what": "through gh only"}
+    ]
+  }
+}

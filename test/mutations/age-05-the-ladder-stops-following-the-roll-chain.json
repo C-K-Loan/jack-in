@@ -1,0 +1,13 @@
+{
+  "id": "age-05-the-ladder-stops-following-the-roll-chain",
+  "unit": "AGE",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "        terminal, _hops = terminal_uuid(cfg, uuid, memo=memo)\n        jf = find_transcript(cfg, terminal)",
+  "new": "        jf = find_transcript(cfg, uuid)",
+  "tests": [
+    "test/test_age.py::test_age_05_recency_follows_the_roll_chain"
+  ],
+  "note": "REMOVAL: back to resolving the SPAWN uuid, which a mapping keeps forever. `find_transcript` returns hits[0] for one uuid and follows nothing, so a rolled session's recency sits in a file the stored uuid does not name: 3 of 570 rows on USER's store, understated by up to 29.2 h. The near-miss matters -- the rolled file's newest stamp is the `continued-in` MARKER's own timestamp, so this arm returns a plausible-looking value, not an obvious one.",
+  "after": ""
+}

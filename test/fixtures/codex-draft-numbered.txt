@@ -1,0 +1,10 @@
+# SYNTHETIC capture: a human DRAFT that starts with a numbered item, on the codex composer
+# (S4-r1 finding 1). No real pane was opened for this file; the layout is verified
+# codex-idle/codex-draft. What it pins: a codex DIALOG paints its choices as a consecutive
+# numbered LIST (test/fixtures codex-trust/hooks/update-dialog: `1.` `2.` `3.` with the
+# selected row carrying the prompt glyph), while a human drafting a list types ONE such row.
+# So the number is not a menu: this whole line is INPUT and a send must not clear it.
+  Worked for 5s • 8:16 PM
+› 1. fix the flaky test in test_snd
+  gpt-5.5 medium · ~/Agent/example-project
+  ← for agents · ? for shortcuts

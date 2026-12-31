@@ -1,0 +1,13 @@
+{
+  "id": "dbcli-05-snapshot-streams-without-the-flag",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbcli.py",
+  "old": "    if not opts.get(\"--stdout\"):\n        raise usage(f\"cct db snapshot: the snapshot goes to stdout; pass --stdout \u2014 {DB_USAGE}\")",
+  "new": "    if False:\n        raise usage(f\"cct db snapshot: the snapshot goes to stdout; pass --stdout \u2014 {DB_USAGE}\")",
+  "tests": [
+    "test/test_db.py::test_db_02_apply_runs_on_the_primary_only_and_pull_on_a_replica_only"
+  ],
+  "note": "`cct db snapshot` writes a binary database to stdout only when told; a bare call must not dump it into a terminal.",
+  "after": ""
+}

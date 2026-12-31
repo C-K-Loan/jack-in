@@ -1,0 +1,13 @@
+{
+  "id": "m21-06-sweep-consumes-an-entry-still-in-a-box",
+  "unit": "M21",
+  "kind": "widening",
+  "file": "cct/queuewatch.py",
+  "old": "        if verdict in (\"dropped\", \"popped\") and _in_box(cfg, rec):",
+  "new": "        if False and verdict in (\"dropped\", \"popped\") and _in_box(cfg, rec):",
+  "tests": [
+    "test/test_fr3.py::test_fr3_23_the_sweep_never_consumes_an_entry_whose_text_is_still_in_a_box"
+  ],
+  "note": "the sweep must not expire the proof that a box's text is ours (M21c b).",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "rlk-07-the-launch-guard-ignores-a-locked-root-it-was-handed",
+  "unit": "RLK",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if cwd and os.path.isdir(cwd) and not _is_locked_root(cfg, cwd):\n",
+  "new": "    if cwd and os.path.isdir(cwd):\n",
+  "tests": [
+    "test/test_rlk.py::test_rlk_13_the_root_is_substituted_at_the_launch_not_only_when_the_cwd_is_gone"
+  ],
+  "note": "KIND=removal: the shared gate `_usable_cwd` checks only that the cwd exists. The agent root exists, so all eleven `or cfg.agent_root` fallbacks walk past it and the engine launches in a write-locked directory -- the EACCES this unit exists for, one step later. Both helpers stay correct under this mutation, which is why the test drives create_session rather than them. RE-AIMED when the guard moved out of create_session into `_usable_cwd` so `cct switch`'s in-place respawn could share it; the payload is the same condition.",
+  "after": "        return cwd"
+}

@@ -1,0 +1,3 @@
+# SYNTHETIC: a pane that matches nothing in the table
+loading plugins...
+resolving workspace

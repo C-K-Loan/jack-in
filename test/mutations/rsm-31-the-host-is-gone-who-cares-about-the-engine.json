@@ -1,0 +1,13 @@
+{
+  "id": "rsm-31-the-host-is-gone-who-cares-about-the-engine",
+  "unit": "RSM",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if not m.get(\"pty\"):\n        return True\n",
+  "new": "    if True:  # mutant: never wait for the engine\n        return True\n",
+  "tests": [
+    "test/test_rsm.py::test_rsm_31_kill_and_wait_outlasts_a_pty_engine_the_holder_is_still_taking_down"
+  ],
+  "note": "Under --pty the engine is the holder's child and dies up to ~5 s after the pane. A restart that returns on the pane's death resumes the transcript the dying engine still holds. RSM-31's stand-in engine outlives its host by 0.6 s and the elapsed-time pin goes red.",
+  "after": "    ident = mapping.session_ident(m, name)"
+}

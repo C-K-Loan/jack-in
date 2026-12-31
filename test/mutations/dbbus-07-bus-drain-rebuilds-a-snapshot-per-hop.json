@@ -1,0 +1,13 @@
+{
+  "id": "dbbus-07-bus-drain-rebuilds-a-snapshot-per-hop",
+  "unit": "DBBUS",
+  "kind": "widening",
+  "file": "cct/dbq.py",
+  "old": "    if want_snapshot:\n        argv.append(\"--snapshot\")",
+  "new": "    if ops:\n        argv.append(\"--snapshot\")",
+  "tests": [
+    "test/test_dbbus.py::test_dbbus_13_remote_drain_does_not_snapshot_or_export_other_stores"
+  ],
+  "note": "Bus-only queue batches avoid full snapshots.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "tele-28-archived-private-agent-by-name-only",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "        private = privacy.is_private(cfg, other) or privacy.is_private_fleet(\n            cfg, str(m.get(\"fleet\") or \"\")\n        )",
+  "new": "        private = privacy.is_private(cfg, other)",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_an_archived_private_agent_closes_its_folder_by_its_fleet"
+  ],
+  "note": "the folder of an archived private agent can be copied"
+}

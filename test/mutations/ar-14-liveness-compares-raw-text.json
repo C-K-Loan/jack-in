@@ -1,0 +1,31 @@
+{
+  "id": "ar-14-liveness-compares-raw-text",
+  "unit": "AUTO-RESUME",
+  "kind": "widening",
+  "file": "cct/autoresume.py",
+  "old": "        return opt[2] if opt and _fits_menu(rows, i) else \"\"",
+  "new": "        return opt[0] if opt and _fits_menu(rows, i) else \"\"",
+  "tests": [
+    "test/test_ar.py::test_ar_02d_a_spinner_on_the_marked_row_is_not_movement",
+    "test/test_ar.py::test_ar_02e_a_spinner_on_the_target_row_is_not_movement_either"
+  ],
+  "note": "AR-R1. WIDENING liveness back to raw-text comparison: a spinner on the marked row reads as movement, so an animation proves liveness and Enter lands on a row the selection never left. Two fixtures: ar_02d discriminates on the STEP COUNT (marker on the summary row, so raw text also ends unverified), ar_02e on the OUTCOME (marker on the TARGET row, where raw text confirms - measured 'answered' pre-fix). TWO HUNKS: AR-R1 is one guard spanning two lines (identity return AND the in->== compare). Reverting only the return could not match anything, so it survived while proving nothing - the half-revert is a state the product never had.",
+  "hunks": [
+    {
+      "old": "        return opt[2] if opt and _fits_menu(rows, i) else \"\"",
+      "new": "        return opt[0] if opt and _fits_menu(rows, i) else \"\"",
+      "after": ""
+    },
+    {
+      "old": "        if proven_live and want == marked:",
+      "new": "        if proven_live and want in marked:",
+      "after": ""
+    }
+  ],
+  "inert_hunks": {
+    "1": {
+      "kind": "EQUIVALENT-UNDER-CURRENT-DATA",
+      "why": "hunk 1: `want in marked` equals `want == marked` ONLY WHILE no option label contains another as a substring - true for today's three labels. `==` is the defence against a future option whose text contains an existing one: the day a fourth label is added, this hunk stops being inert AND the `in` form becomes a bug. Re-check when _OPTION_LABELS changes."
+    }
+  }
+}

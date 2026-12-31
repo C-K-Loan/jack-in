@@ -1,0 +1,13 @@
+{
+  "id": "hgl-06-a-damaged-list-is-replaced-by-anyone",
+  "unit": "HGL",
+  "kind": "removal",
+  "file": "cct/sandbox.py",
+  "old": "            out.append(f\"replaces a damaged {k} list\")",
+  "new": "            continue",
+  "tests": [
+    "test/test_sandbox.py::test_sbx_18_a_damaged_list_is_the_humans_to_replace"
+  ],
+  "note": "What a damaged list held is unknown.",
+  "after": ""
+}

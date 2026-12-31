@@ -1,0 +1,13 @@
+{
+  "id": "sen-08-a-failed-alert-is-recorded-as-delivered",
+  "unit": "SEN",
+  "kind": "widening",
+  "file": "cct/alerts.py",
+  "old": "    if rc not in (EXIT_OK, EXIT_UNCONFIRMED):\n        return _failed(cfg, dest, key, route, f\"rc {rc}\")\n",
+  "new": "",
+  "tests": [
+    "test/test_sen.py::test_sen_07_a_failed_alert_is_recorded_and_never_raised"
+  ],
+  "note": "KIND=widening: messaging.send and remote.send report failure as an EXIT CODE, not an exception, so without this the record says the alert went out while nothing left the box. The first version of this module had exactly that hole.",
+  "after": "    return True"
+}

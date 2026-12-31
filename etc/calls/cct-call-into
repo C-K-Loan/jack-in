@@ -1,0 +1,724 @@
+#!/usr/bin/python3 -I
+"""A call into a session of the Claude app on this computer's own desktop: its sound.
+
+docs/CALLS-BRIDGE.md, "A call into a session". Runs as the human's own user, in their session, with
+nothing of root's. It is cct-call-host (loaded from beside this file: the socket, one client, the
+ask/ok watch, the limits) with a switch in front of it. The app always uses two devices that lie in
+the sound server itself (cct-call-into.pipewire.conf); what is behind them changes:
+
+  desk    MIC gets the human's own microphone, and only while the app records. What the app plays
+          goes to their speaker.
+  call    MIC gets the caller, and nobody else.
+  parked  MIC gets nothing, and what the app plays goes nowhere.
+
+Each change goes through parked. The two ways of the desk are children that die with this process,
+so when it dies the app is parked. A call that began is open until the end button was pressed and
+seen gone, or that app is gone. While it is open, also after a restart of this service, the app
+stays off every microphone and speaker but ours, and every new call is refused.
+
+The switch reads the sound server and moves the app's own streams. It never touches another
+program's stream or the human's default devices. It presses nothing: PRESS does, and without it no
+call starts.
+"""
+
+import argparse
+import contextlib
+import ctypes
+import fcntl
+import hashlib
+import importlib.machinery
+import importlib.util
+import json
+import os
+import re
+import select
+import signal
+import struct
+import subprocess
+import sys
+import threading
+import time
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+
+
+def _host():
+    """The audio service beside this file, as a module: its rules, not a copy of them."""
+    loader = importlib.machinery.SourceFileLoader("cct_call_host", f"{HERE}/cct-call-host")
+    mod = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+    loader.exec_module(mod)
+    return mod
+
+
+sys.dont_write_bytecode = True
+H = _host()
+HELLO = "cct-call-into 1"  # plugins/calls/into.py waits for it
+IN, MIC, OUT = (
+    "cct-into-in",
+    "cct-into-mic",
+    "cct-into-out",
+)  # the sink behind MIC; what the app uses
+CAPTURE = f"{MIC}.capture"  # the stream that carries IN to MIC, in the sound server
+DESK = "cct-into-desk"  # our two ways of the desk begin with it
+DEVICES = {"PULSE_SOURCE": MIC, "PULSE_SINK": OUT}  # what the app must have been started with
+WORDS = ("input", "window", "session", "lock", "noend")  # the press helper's, besides ok and wait
+NOTIFY = "org.freedesktop.Notifications"
+PROC = "/proc"
+PACTL_S = 2  # how long the sound server may take for one answer
+LOOK_S = 1  # the streams are looked at this often while a call is open, and at every change
+IDLE_S = 10  # and at the desk, besides every change
+CHANGE = re.compile(
+    rb"on (source-output|sink-input|sink|source|server) "
+)  # a client is our own look
+SETTLE_S = 1  # how long our own way of the desk may take to be gone
+LISTEN_S = 10  # the app must record from MIC this soon after the press, and never stop for longer
+TRY_S = 600  # a start of this service presses the end button only for a call that is younger
+NO_CLICK = 40  # what the press helper ends with when no button went down, and never else
+STALE_S = 3  # a look older than this is no look
+WHY = {  # why a call is held, besides those of cct-call-host
+    "stray": "the Claude app used another microphone or speaker than the call's",
+    "feed": "another program played into the call's microphone",
+    "graph": "the sound system stopped or changed",
+    "deaf": "the Claude app does not listen to the call",
+    "app": "the Claude app was closed or started again",
+    "lock": "the computer was locked or its screen went dark",
+    "session": "another session is on the screen, or something covers its name",
+    "noend": "the Claude app did not start its call",
+    "unknown": "a program that cannot be told apart from the app uses a microphone or speaker",
+}
+
+
+# ---- the app's processes
+def processes():
+    """{pid: (parent, start time)} of every process."""
+    out = {}
+    for name in os.listdir(PROC):
+        if name.isdigit():
+            with (
+                contextlib.suppress(OSError, ValueError, IndexError),
+                open(f"{PROC}/{name}/stat") as f,
+            ):
+                rest = f.read().rpartition(")")[2].split()  # the name before it can hold anything
+                out[int(name)] = (int(rest[1]), int(rest[19]))
+    return out
+
+
+def boot():
+    """Which start of the computer this is; "" when that cannot be read."""
+    try:
+        with open(f"{PROC}/sys/kernel/random/boot_id") as f:
+            return f.read().strip()
+    except OSError:
+        return ""
+
+
+def running(program, all_):
+    """The pids among `all_` that run the app, also one whose file an update has replaced."""
+    mine = set()
+    for pid in all_:
+        with contextlib.suppress(OSError):
+            if os.readlink(f"{PROC}/{pid}/exe").removesuffix(" (deleted)") == program:
+                mine.add(pid)
+    return mine
+
+
+def the_app(program):
+    """-> ((pid, start time) of the one running app, the pids of all its processes), or None."""
+    all_ = processes()
+    mine = running(program, all_)
+    first = [pid for pid in mine if all_[pid][0] not in mine]
+    if len(first) != 1:
+        return None
+    family, more = set(), set(first)
+    while more:  # also those whose program cannot be read: a sandbox hides it, not their parent
+        family |= more
+        more = {pid for pid, (parent, _) in all_.items() if parent in more} - family
+    return (first[0], all_[first[0]][1]), family
+
+
+def started_right(pid):
+    """Whether the app was started with our devices. Its environment holds secrets: nothing but
+    these two names is looked at, and nothing of it is kept or said."""
+    try:
+        with open(f"{PROC}/{pid}/environ", "rb") as f:
+            words = f.read().split(b"\0")
+    except OSError:
+        return False
+    return all(f"{name}={value}".encode() in words for name, value in DEVICES.items())
+
+
+# ---- the sound server
+def pactl(*words):
+    """-> what it says, or None when it does not work."""
+    try:
+        r = subprocess.run(
+            ["pactl", *words], capture_output=True, timeout=PACTL_S, check=False,
+            env={**os.environ, "LC_ALL": "C.UTF-8"},
+        )  # fmt: skip
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return r.stdout if r.returncode == 0 else None
+
+
+class Stream:
+    """One program's recording (`way` "source") or playing (`way` "sink") stream."""
+
+    def __init__(self, way, row, devices):
+        self.way, self.index = way, int(row["index"])
+        self.device = devices.get(row[way], "")
+        self.mute = bool(row.get("mute"))
+        props = row.get("properties") or {}
+        self.name = str(props.get("node.name", ""))
+        pid = str(props.get("application.process.id", ""))
+        self.pid = int(pid) if pid.isdigit() else None
+
+    @property
+    def ours(self):
+        """Whether it is a way of the desk, or the one from IN to MIC."""
+        return self.name == CAPTURE or self.name.partition(".")[2].startswith(DESK)
+
+    def home(self):
+        """The device it must be on when it is the app's."""
+        return MIC if self.way == "source" else OUT
+
+
+def streams():
+    """Every stream there is, or None: no answer, or a device of ours is missing."""
+    try:
+        got = json.loads(pactl("-f", "json", "list") or b"null")
+        sinks, sources = ({d["index"]: d["name"] for d in got[k]} for k in ("sinks", "sources"))
+        if not {IN, OUT} <= set(sinks.values()) or MIC not in sources.values():
+            return None
+        return [Stream("source", row, sources) for row in got["source_outputs"]] + [
+            Stream("sink", row, sinks) for row in got["sink_inputs"]
+        ]
+    except (ValueError, KeyError, TypeError):
+        return None
+
+
+def strays(all_, pids):
+    """The app's streams that are on another device than ours."""
+    return [s for s in all_ if s.pid in pids and s.device != s.home()]
+
+
+def wrong(all_, pids, player):
+    """Why nobody can say that the app hears the caller and nobody else -> a key of WHY, or None.
+    `player`: the pid that may play into IN; None: nobody may."""
+    if all_ is None or not any(s.name == CAPTURE and s.device == f"{IN}.monitor" for s in all_):
+        return "graph"
+    if strays(all_, pids):
+        return "stray"
+    if any(s.device == IN and s.way == "sink" and (s.pid is None or s.pid != player) for s in all_):
+        return "feed"
+    if any(s.pid is None and not s.ours for s in all_):
+        return "unknown"
+    return None
+
+
+def recording(all_, pids):
+    return any(s.way == "source" and s.pid in pids for s in all_ or ())
+
+
+def die_with_us():
+    """For a child: it ends when this process does, also when that is killed."""
+    parent, prctl = os.getpid(), ctypes.CDLL(None).prctl  # looked up before the fork
+
+    def pre():
+        prctl(1, signal.SIGKILL)  # PR_SET_PDEATHSIG
+        if os.getppid() != parent:
+            os._exit(1)
+
+    return pre
+
+
+STAY = "{ node.dont-reconnect = true }"  # ours stays on our device, or ends with it
+HEAR = "{ stream.capture.sink = true node.dont-reconnect = true }"  # what is played there
+WAYS = {
+    "mic": ["pw-loopback", "-n", f"{DESK}-mic", "-P", IN, "-o", STAY],
+    "out": ["pw-loopback", "-n", f"{DESK}-out", "-C", OUT, "-i", HEAR],
+}  # fmt: skip
+
+
+class Switch(threading.Thread):
+    """What is behind the app's two devices. The thread looks at the streams, the service's own loop
+    changes `mode`. The children are started by the thread, so the kernel ends them with it."""
+
+    def __init__(self, program, note):
+        super().__init__(daemon=True, name="switch")
+        self.program, self.note = program, note
+        self.lock = threading.Lock()
+        self.mode = "parked"
+        self.ways = {}  # the ways of the desk that are open: name -> process
+        self.moved = set()  # streams of the app that were moved to ours: (way, index)
+        self.muted = set()  # and those that did not stay there
+        self.player = None  # the pid that plays the caller, once it runs
+        self.app = None  # the app the open call is in: (pid, start time)
+        self.seen = (0.0, "graph")  # when the streams were last looked at in a call, and wrong()
+        self.listened = 0.0  # when the app was last seen to record from MIC
+        self.events = None  # `pactl subscribe`
+        self.since = 0.0  # when it was started: it does not say when it began to listen
+        self.poke, self.poked = os.pipe()
+        self.over = False
+
+    # -- the service's loop
+    def set(self, mode):
+        """Parked first, whatever comes then: the human's microphone is off when this returns."""
+        with self.lock:
+            self.mode = "parked"
+            for name in list(self.ways):
+                self.shut(name)
+            self.mode = mode
+        os.write(self.poked, b".")
+
+    def take(self):
+        """From desk to call -> why not, or None. From here on the call is open."""
+        if self.open():
+            return "the last call may still be on in the Claude app: end it there"
+        if not os.access(H.PRESS, os.X_OK):
+            return "the press helper is not installed"
+        app = the_app(self.program)
+        if not app:
+            return "the Claude app is not running, or more than once"
+        if not started_right(app[0][0]):
+            return "the Claude app was not started with the call's devices"
+        before = streams()
+        if before is None:
+            return "the call's sound devices are not there"
+        if recording(before, app[1]):
+            return "the Claude app is using the microphone"
+        if strays(before, app[1]):  # the human chose that device: it is not ours to change now
+            return WHY["stray"]
+        self.app, self.player, self.seen, self.listened = app[0], None, (0.0, "graph"), 0.0
+        self.set("parked")
+        until = time.monotonic() + SETTLE_S
+        while why := wrong(streams(), app[1], None):
+            if time.monotonic() >= until:
+                self.app = None
+                self.set("desk")
+                return WHY[why]
+            time.sleep(0.05)
+        try:
+            self.keep()
+        except OSError as e:
+            self.app = None
+            self.set("desk")
+            return f"cannot note the call: {e.strerror}"
+        self.set("call")
+        return None
+
+    def give_back(self):
+        """The call is over in the app."""
+        for path in (self.note, f"{self.note}.tried"):
+            with contextlib.suppress(FileNotFoundError):
+                os.unlink(path)
+        self.app = self.player = None
+        self.set("desk")
+
+    def keep(self):
+        """Note the open call on disk: it outlives this process, and a power cut."""
+        with open(f"{self.note}.new", "w") as f:
+            json.dump({"boot": boot(), "pid": self.app[0], "start": self.app[1]}, f)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(f"{self.note}.new", self.note)
+
+    def open(self):
+        """Whether a call may still be on in the app. One in an app that is gone is over; with a
+        note that cannot be read, that is when no app runs at all."""
+        if not os.path.lexists(self.note):
+            return False
+        try:
+            with open(self.note) as f:
+                was = json.load(f)
+            then, self.app = str(was["boot"]), (int(was["pid"]), int(was["start"]))
+        except (OSError, ValueError, KeyError, TypeError):
+            all_ = processes()
+            return not all_ or bool(running(self.program, all_))
+        if then and boot() not in ("", then):
+            return False
+        return processes().get(self.app[0], (0, 0))[1] == self.app[1]
+
+    def may_try(self):
+        """Whether a start of the service may press the end button for the open call: once, and only
+        soon after that call began. Later the human sits there again."""
+        try:
+            if not 0 <= time.time() - os.lstat(self.note).st_mtime <= TRY_S:
+                return False
+            os.close(os.open(f"{self.note}.tried", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600))
+        except OSError:
+            return False
+        return True
+
+    def held(self, now, pressed):
+        """In a call -> why to hold it, or None; "" = not yet: no sound may pass."""
+        at, why = self.seen
+        if at and why:
+            return why
+        if at < pressed:
+            return "" if now - pressed <= STALE_S else "graph"
+        if now - at > STALE_S:
+            return "graph"
+        if self.listened < pressed:
+            return "" if now - pressed <= LISTEN_S else "deaf"
+        if at > self.listened:  # it stopped: it may have only opened its microphone again
+            return "" if now - self.listened <= LISTEN_S else "deaf"
+        return None
+
+    # -- the thread
+    def run(self):
+        try:
+            while not self.over:
+                self.wait()
+                self.look()
+        except Exception as e:  # Into.turn() sees that this thread is gone, and ends the service
+            H.log(f"the switch failed: {type(e).__name__}")
+        with self.lock:
+            for name in list(self.ways):
+                self.shut(name)
+        if self.events:
+            self.events.kill()
+            self.events.wait()
+
+    def wait(self):
+        """Until something changed in the sound server, or it is time."""
+        if self.events is None or self.events.poll() is not None:
+            try:
+                self.events = subprocess.Popen(
+                    ["pactl", "subscribe"], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                    stderr=subprocess.DEVNULL, preexec_fn=die_with_us(),
+                )  # fmt: skip
+            except OSError:
+                self.events = None
+            self.since = time.monotonic()
+        heard = [self.events.stdout] if self.events else []
+        until = time.monotonic() + self.pause(time.monotonic())
+        while (left := until - time.monotonic()) > 0:
+            ready = select.select([self.poke, *heard], [], [], left)[0]
+            if self.poke in ready:
+                os.read(self.poke, 4096)
+                return
+            if ready:
+                data = os.read(heard[0].fileno(), 65536)
+                if not data:  # the sound server is gone, or starts again
+                    self.events.wait()
+                    time.sleep(0.1)
+                    return
+                if CHANGE.search(data):
+                    return
+
+    def pause(self, now):
+        """How long to wait for a change. A new subscription may have missed one."""
+        sure = self.mode == "desk" and self.events and now - self.since > IDLE_S
+        return IDLE_S if sure else LOOK_S
+
+    def look(self):
+        """One look at the streams, and what follows from it."""
+        mode, player = self.mode, self.player
+        at = time.monotonic()
+        app, all_ = the_app(self.program), streams()
+        pids = app[1] if app else set()
+        if mode == "desk":
+            return self.desk(all_, pids)
+        for s in strays(all_ or (), pids):
+            self.cut(s)
+        if mode == "call" and player:
+            if any(s.way == "source" and s.device == MIC and s.pid in pids for s in all_ or ()):
+                self.listened = at
+            why = wrong(all_, pids, player)
+            if not app or app[0] != self.app:
+                why = why or "app"
+            if not (self.seen[0] and self.seen[1]):  # the first reason stays
+                self.seen = (at, why)
+        return None
+
+    def cut(self, s):
+        """Take a stream of the app off a device that is not ours, or mute it."""
+        kind = "source-output" if s.way == "source" else "sink-input"
+        key = s.way, s.index
+        if key in self.muted and s.mute:
+            return
+        if key in self.moved or pactl(f"move-{kind}", str(s.index), s.home()) is None:
+            self.muted.add(key)
+            pactl(f"set-{kind}-mute", str(s.index), "1")
+        self.moved.add(key)
+
+    def desk(self, all_, pids):
+        """The ways of the desk that should be open now."""
+        want = set()
+        if all_ is not None:
+            there = {(s.way, s.index) for s in all_ if s.pid in pids}
+            for way, index in self.muted & there:  # another program may have the number by now
+                kind = "source-output" if way == "source" else "sink-input"
+                pactl(f"set-{kind}-mute", str(index), "0")
+            self.muted.clear()
+            self.moved.clear()
+            want.add("out")
+            if any(s.way == "source" and s.device == MIC and s.pid in pids for s in all_):
+                want.add("mic")
+        with self.lock:
+            if self.mode != "desk":  # a call came meanwhile
+                return
+            for name in WAYS:
+                proc = self.ways.get(name)
+                if proc and (name not in want or proc.poll() is not None):
+                    self.shut(name)
+                if name in want and name not in self.ways:
+                    with contextlib.suppress(OSError):
+                        self.ways[name] = subprocess.Popen(
+                            WAYS[name], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                            stderr=subprocess.DEVNULL, preexec_fn=die_with_us(),
+                        )  # fmt: skip
+
+    def shut(self, name):
+        proc = self.ways.pop(name)
+        proc.kill()
+        proc.wait()
+
+
+# ---- the press helper
+def pressed(proc):
+    """pressed() of cct-call-host, for a helper whose one word for "no button went down" is
+    NO_CLICK: after every other end a call may be on. None: there was nothing to press."""
+    if proc is None:
+        return {"app": "not touched"}
+    if isinstance(proc, OSError):
+        return {"app": "refused", "app_error": "the press helper is not there or cannot run"}
+    try:
+        err = proc.communicate(timeout=H.PRESS_S)[1]
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.communicate()
+        return {"app": "unknown", "app_error": "the press helper did not finish"}
+    if proc.returncode == 0:
+        return {"app": "pressed"}
+    why = (err.strip().splitlines() or [f"the press helper was cut off ({proc.returncode})"])[-1]
+    return {"app": "refused" if proc.returncode == NO_CLICK else "unknown", "app_error": why[:200]}
+
+
+def sums():
+    """What the clicks go by: the first digits of a sum over the config and pictures."""
+    out = hashlib.sha256()
+    folder = os.path.expanduser("~/.cct/calls/into")
+    with contextlib.suppress(OSError):
+        for name in sorted(os.listdir(folder)):
+            with contextlib.suppress(OSError), open(f"{folder}/{name}", "rb") as f:
+                out.update(f"{name} {hashlib.sha256(f.read()).hexdigest()}\n".encode())
+    return out.hexdigest()[:12]
+
+
+def notice():
+    """Tell the human at the desktop that the app's call may still be on. Never at the beginning of
+    a call: a banner over the app ends it."""
+    with contextlib.suppress(OSError):
+        subprocess.Popen(
+            [
+                "gdbus", "call", "--session", "--timeout", "5", "--dest", NOTIFY, "--object-path",
+                "/org/freedesktop/Notifications", "--method", f"{NOTIFY}.Notify", "cct", "0", "",
+                "A phone call may still be on in the Claude app",
+                "The app has no sound until you end the call there and quit the app.",
+                "[]", "{}", "0",
+            ],
+            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )  # fmt: skip
+
+
+# ---- a call
+class Call(H.Call):
+    """The call of cct-call-host. Its sound passes only while the switch says so too."""
+
+    def __init__(self, conn, args, switch):
+        self.switch, self.pressed_at, self.ended = switch, None, False
+        super().__init__(conn, args)
+        switch.player = self.tools["pacat"].pid
+
+    def begun(self, now, readable):
+        why = super().begun(now, readable)
+        if not self.starting and not why:
+            self.pressed_at = time.monotonic()
+        return why
+
+    def ask(self, now):
+        return self.switch.held(now, self.pressed_at) or super().ask(now)
+
+    def answered(self):
+        """As there, with the words of our helper. The sound of a question that got "wait", or that
+        the switch does not let pass yet, is thrown away on both ways."""
+        data = os.read(self.start.stdout.fileno(), 4096)
+        if not data:
+            return "ended"
+        self.said += data
+        if not self.said.endswith(b"\n"):
+            return None  # the rest must come before ANSWER_S is over
+        said, self.said = self.said[:-1].decode(errors="replace"), b""
+        if said not in ("ok", "wait") or self.asked is None:
+            return said if said in WORDS else "odd"
+        _, mic, tap = self.asked
+        self.asked = None
+        if said == "ok" and self.switch.held(time.monotonic(), self.pressed_at) is None:
+            self.mic += self.new_mic[:mic]
+            for at in range(0, tap, H.FRAME):
+                if len(self.out) < H.QUEUE:
+                    self.record(b"A", self.new_tap[at : at + H.FRAME])
+        del self.new_mic[:mic]
+        del self.new_tap[:tap]
+        return None
+
+    def step(self, readable, writable):
+        why = super().step(readable, writable)
+        return why and why.removesuffix(". Call again for a new chat")
+
+    def tell(self, obj):
+        self.ended = "end" in obj and "app_error" not in obj
+        super().tell(obj)
+
+    def finish(self, why):
+        """Parked, then the end button, then the desk: only when that worked."""
+        self.silence()  # what plays the caller is all that MIC gets in a call
+        self.switch.set("parked")
+        if self.starting:  # its answer says whether a button went down: the end press goes by it
+            self.no_voice = H.pressed(self.start)["app"] == "refused"
+            self.starting = False
+        press = H.press
+        if self.no_voice:  # no button went down: an end button there now is the human's own call
+            H.press = lambda _word: None
+        try:
+            super().finish(why)
+        finally:
+            H.press = press
+        if self.ended:
+            self.switch.give_back()
+        else:
+            H.log("the app's call may still be on: it stays without a microphone")
+            notice()
+
+
+def left(conn):
+    """Whether the client is gone, also when it sent something before."""
+    look = select.poll()
+    look.register(conn, select.POLLRDHUP)
+    return bool(look.poll(0))
+
+
+class Into(H.Host):
+    """The service of cct-call-host, with the switch."""
+
+    def __init__(self, args, switch):
+        self.switch = switch
+        super().__init__(args)
+
+    def turn(self):
+        self.stop = self.stop or not self.switch.is_alive()  # nobody looks: systemd starts us again
+        if not self.call and self.switch.mode == "parked" and not self.switch.open():
+            self.switch.give_back()  # the app of the open call is gone, and its call with it
+        super().turn()
+
+    def admit(self):
+        """Take the client that knocks, or say why not. The hello comes before any look."""
+        try:
+            conn, _ = self.door.accept()
+        except OSError:  # it is gone again
+            return None
+        cred = conn.getsockopt(H.socket.SOL_SOCKET, H.socket.SO_PEERCRED, struct.calcsize("3i"))
+        pid, uid, _gid = struct.unpack("3i", cred)
+        if uid != self.uid:
+            return self.refuse(conn, f"user {uid} may not use the call audio")
+        hello = json.dumps({"hello": HELLO}).encode()
+        with contextlib.suppress(OSError):
+            conn.sendall(struct.pack(">cH", b"J", len(hello)) + hello)
+        if self.call:
+            return self.refuse(conn, "another call is on")
+        if left(conn):  # it left while it waited for the last call's end
+            return conn.close()
+        why = H.switched_off() or self.switch.take()
+        if why:
+            return self.refuse(conn, why)
+        if left(conn):  # or during the looks: nothing was pressed yet
+            self.switch.give_back()
+            return conn.close()
+        try:
+            with open(H.LIVE, "w") as f:
+                json.dump({"since": int(time.time()), "pid": pid}, f)
+            self.call = Call(conn, self.args, self.switch)
+        except OSError as e:  # nothing was pressed: the press is the last thing Call() does
+            with contextlib.suppress(FileNotFoundError):
+                os.unlink(H.LIVE)
+            self.switch.give_back()
+            return self.refuse(conn, f"cannot start the call sound: {e.filename}: {e.strerror}")
+        H.log(f"call start: process {pid}, pictures {sums()}")
+        return None
+
+
+def off(looked=H.switched_off):
+    """Why no call may run (None = it may)."""
+    why = looked()
+    return why and why.replace(
+        "calls are switched off (cct calls on)",
+        f"calls into this computer are switched off ({H.OFF})",
+    )
+
+
+def places(run, state):
+    """Our own places instead of the call host's. `run`: the sockets; `state` survives a reboot."""
+    for folder in (run, state):
+        os.makedirs(folder, mode=0o700, exist_ok=True)
+        st = os.lstat(folder)
+        if st.st_uid != os.getuid() or st.st_mode & 0o077 or os.path.islink(folder):
+            raise SystemExit(f"cct-call-into: {folder} must be your own folder, closed to others")
+    H.SOCK, H.LIVE, H.OFF = f"{run}/audio.sock", f"{run}/live", f"{state}/into-off"
+    H.PRESS, H.HOLDS = f"{HERE}/cct-call-into-press", {**H.HOLDS, **WHY}
+    H.switched_off, H.pressed = off, pressed
+    lock = open(f"{run}/lock", "w")  # noqa: SIM115  held until the process ends
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        raise SystemExit("cct-call-into: another one runs already") from None
+    return lock, f"{state}/into-open"
+
+
+def begin(switch):
+    """What the last instance left: a call that may be on is ended, or the app stays parked."""
+    with contextlib.suppress(FileNotFoundError):
+        os.unlink(H.LIVE)
+    if switch.open():
+        if not switch.may_try():
+            H.log("a call may still be on since before this start: quit the Claude app to end it")
+            notice()
+            return
+        done = H.pressed(H.press("end"))
+        H.log(f"a call may be on since before this start; app: {done}")
+        if "app_error" in done:
+            notice()
+            return
+    switch.give_back()
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--app", default="/usr/bin/claude-desktop", help="the app's program")
+    args = ap.parse_args(argv)
+    args.mic, args.out = IN, OUT
+    lock, note = places(
+        f"/run/user/{os.getuid()}/cct-call-into", os.path.expanduser("~/.cct/calls")
+    )
+    switch = Switch(os.path.realpath(args.app), note)
+    with lock:
+        switch.start()
+        begin(switch)
+        host = Into(args, switch)
+
+        def stop(_sig, _frame):
+            host.stop = True
+
+        for sig in (signal.SIGTERM, signal.SIGINT):
+            signal.signal(sig, stop)
+        H.log(f"ready on {H.SOCK}")
+        host.run()
+        failed = not switch.is_alive()
+        switch.over = True
+        switch.set("parked")
+        switch.join(PACTL_S * 3)
+    return int(failed)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

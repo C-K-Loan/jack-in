@@ -1,0 +1,13 @@
+{
+  "id": "age-09-the-clock-is-read-once-per-row-again",
+  "unit": "AGE",
+  "kind": "removal",
+  "file": "cct/top.py",
+  "old": "    return 0.0 if secs >= 1 << 62 else now - secs",
+  "new": "    return 0.0 if secs >= 1 << 62 else time.time() - secs",
+  "tests": [
+    "test/test_cov_top.py::test_sort_rows_all_keys"
+  ],
+  "note": "REMOVAL: back to reading the clock PER ROW, which is how this shipped. Two old-peer rows with the SAME rendered age then get epochs differing by microseconds (measured 1.4us), so the first tuple element never ties and AGE-08's name tiebreak is UNREACHABLE for exactly the rows the fallback exists to serve. The surviving order is reverse INPUT order: sort_rows([zulu,abel]) gave [abel,zulu] and sort_rows([abel,zulu]) gave [zulu,abel], while the docstring claimed names A->Z. Found by cct-rev-lastact. The named test catches it ONLY because it now asserts BOTH input permutations -- the single-permutation version passed on fixture order alone.",
+  "after": ""
+}

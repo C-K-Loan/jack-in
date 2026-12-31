@@ -1,0 +1,13 @@
+{
+  "id": "dbq-34-a-replayed-op-is-not-marked",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "    return [{**r[\"line\"], \"replay\": True} for r in rows]",
+  "new": "    return [r[\"line\"] for r in rows]",
+  "tests": [
+    "test/test_dbq_order.py::test_an_older_spawn_never_replays_over_a_newer_one"
+  ],
+  "note": "Without the mark the primary cannot tell a late replay from a live write.",
+  "after": ""
+}

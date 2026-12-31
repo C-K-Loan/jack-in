@@ -1,0 +1,13 @@
+{
+  "id": "pud-26-the-shared-store-is-searched-while-undecided",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/opencodeid.py",
+  "old": "(privacy.private_fleets(cfg) or privacy.undecided(cfg))",
+  "new": "privacy.private_fleets(cfg)",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_12_no_shared_opencode_store_is_searched_beside_a_possible_private_agent"
+  ],
+  "note": "A neighbour's session would be found while nobody can say who is private.",
+  "after": ":"
+}

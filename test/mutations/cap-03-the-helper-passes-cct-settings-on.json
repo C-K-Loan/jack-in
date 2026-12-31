@@ -1,0 +1,13 @@
+{
+  "id": "cap-03-the-helper-passes-cct-settings-on",
+  "unit": "CAP",
+  "kind": "removal",
+  "file": "scripts/cct_human_proof.py",
+  "old": " if not k.startswith(\"CCT_\")}",
+  "new": " if k}",
+  "tests": [
+    "test/test_humanproof.py::test_hp_11_helper_writes_the_proof_and_drops_to_the_human"
+  ],
+  "note": "A CCT_DIR an agent left in the terminal would choose the org the human's command hits.",
+  "after": ", \"HOME\": home}"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "sbfm-11-sid",
+  "unit": "SBM",
+  "kind": "widening",
+  "file": "plugins/sbie/sbieiso.py",
+  "old": "_SID.fullmatch(sid)",
+  "new": "_SID.match(sid)",
+  "tests": [
+    "test/test_sbie_fullmatch.py::test_a_sid_with_a_last_newline_is_refused"
+  ],
+  "note": "A sid with a newline splits an ini line.",
+  "after": ":"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "reloc-04-attached-client-killed",
+  "unit": "RELOC",
+  "kind": "widening",
+  "file": "cct/relocate.py",
+  "old": "if world.tmux.is_attached(name):",
+  "new": "if False:",
+  "tests": [
+    "test/test_relocate.py::test_reloc_08_restart_attached_refuses_before_mutations"
+  ],
+  "note": "An attached human must cause refusal before the first kill or filesystem mutation.",
+  "after": ""
+}

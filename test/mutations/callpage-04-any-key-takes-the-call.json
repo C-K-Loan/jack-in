@@ -1,0 +1,13 @@
+{
+ "id": "callpage-04-any-key-takes-the-call",
+ "unit": "CALLINTO",
+ "kind": "removal",
+ "file": "plugins/calls/dash.py",
+ "old": "if not (mine and any(k and hmac.compare_digest(key, k) for k in (c.rejoin, c.before))) or",
+ "new": "if not mine or",
+ "after": " c.held or c.ended.is_set() or not c.rejoining.acquire(blocking=False):",
+ "tests": [
+  "test/test_calls_into.py::test_a_wrong_key_takes_nothing_up"
+ ],
+ "note": "call_id is no secret."
+}

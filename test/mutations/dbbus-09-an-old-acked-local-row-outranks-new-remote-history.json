@@ -1,0 +1,13 @@
+{
+  "id": "dbbus-09-an-old-acked-local-row-outranks-new-remote-history",
+  "unit": "DBBUS",
+  "kind": "widening",
+  "file": "cct/dbbus.py",
+  "old": "                if found is not None:",
+  "new": "                if found is not None and key in rows:",
+  "tests": [
+    "test/test_dbbus.py::test_dbbus_10_union_hot_overlay_old_local_rows_and_stale_replica"
+  ],
+  "note": "Acknowledged rows outside the LIMIT are not pending.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "snd-26-the-residue-clear-ignores-attribution",
+  "unit": "SND",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "    if not attributed:\n",
+  "new": "    if False:\n",
+  "after": "        # NO REWRITER, NO ARGUMENT. An unattributed send is not prefix-less (the beat carries",
+  "tests": [
+    "test/test_snd.py::test_snd_25_our_own_residue_is_cleared_and_a_human_draft_never_is"
+  ],
+  "note": "KIND=widening: the residue clear is extended onto UNATTRIBUTED sends, where its safety argument does not hold. What licenses a C-u is the FORGED-PREFIX REWRITER, not the presence of a prefix -- `_pane_attribution` skips it whole when attribute is False, while on the attributed branch a `[from <name>]` opener survives only on an exact match with the resolved attribution and is otherwise REPLACED. The beat DOES carry a prefix (`[heartbeat] <msg>`); nothing stands behind it. The hazard is also MOST reachable there, not least: the beat body arrives as one literal token (HB-06), so it is a short fixed known string -- what a person types verbatim while debugging heartbeats -- and clearing a human draft is the class that wedged a pane for 45 minutes on 2026-10-22. The mutant additionally restores the hot-path capture_pane per beat that surfaced the gap as a test_hb_01 timeout. `if False:` rather than deleting the block, so the arm is a one-line scope widening instead of a reindent."
+}

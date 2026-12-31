@@ -1,0 +1,13 @@
+{
+  "id": "calltool-12-a-late-answer-is-given",
+  "unit": "CALLTOOL",
+  "kind": "removal",
+  "file": "plugins/calls/toolsock.py",
+  "old": "if self.closed.is_set():\n                return False\n            conn.settimeout",
+  "new": "if False:\n                return False\n            conn.settimeout",
+  "tests": [
+    "test/test_calls_toolsock.py::test_an_answer_that_comes_after_the_hang_up_is_dropped"
+  ],
+  "note": "An answer goes out after the hang-up.",
+  "after": "(REQUEST_S)"
+}

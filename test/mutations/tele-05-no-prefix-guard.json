@@ -1,0 +1,13 @@
+{
+  "id": "tele-05-no-prefix-guard",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "    if size >= 0 and (size > os.path.getsize(local) or _sha(local, size) != sha):",
+  "new": "    if False:",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_a_diverged_copy_on_the_target_is_never_overwritten"
+  ],
+  "note": "turns made on the target are overwritten"
+}

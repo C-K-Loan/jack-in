@@ -1,0 +1,13 @@
+{
+  "id": "rol-02-a-face-without-a-holder-reloads",
+  "unit": "ROL",
+  "kind": "removal",
+  "file": "cct/ptyhost.py",
+  "old": "        if self.holder is None:\n            reason = \"no-holder\"\n        elif self.inject",
+  "new": "        if False:  # mutant: no holder check\n            reason = \"no-holder\"\n        elif self.inject",
+  "tests": [
+    "test/test_rol.py::test_rol_02_a_face_reloads_only_when_nothing_can_fall_into_the_gap"
+  ],
+  "note": "Nobody respawns a face whose holder is gone, and the engine lives under that face only.",
+  "after": " is not None or self.to_engine.buf:"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "m18-21-a-short-row-vouches-for-any-payload",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/engines.py",
+  "old": "(len(r) >= 12 or r == flat)",
+  "new": "(len(r) >= 1 or r == flat)",
+  "tests": [
+    "test/test_cxq.py::test_cxq_04_a_stray_short_row_cannot_vouch_for_a_long_payload"
+  ],
+  "note": "A 2-character row would prove any payload that starts with it.",
+  "after": ")"
+}

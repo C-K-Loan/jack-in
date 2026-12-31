@@ -1,0 +1,13 @@
+{
+  "$comment": "One VALUE of the agents map. The map KEY is not the session name (it is the registry's own key): look an entry up by its `name` field, never by key.",
+  "name": "demo-manager",
+  "session_id": "0a847e88-e64f-485f-85b6-c2e6470d0a9f",
+  "role": "manager",
+  "fleet": "demo",
+  "engine": "claude",
+  "model": "",
+  "cwd": "/home/user/Agent/demo",
+  "tmux": "demo-manager",
+  "working_on": "delivery owner: cct rebuild",
+  "updated_at": "2026-07-11T04:37:20Z"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "mbr-23-an-unproven-member-starts-helpers-outside",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "dict.fromkeys((proven, _spawner_fleet(cfg, world) or proven))",
+  "new": "(proven,)",
+  "tests": [
+    "test/test_membership.py::test_mbr_37_an_unproven_member_cannot_start_a_helper_outside"
+  ],
+  "note": "An agent started before the strict proof could spawn out of its private fleet or cell.",
+  "after": ":"
+}

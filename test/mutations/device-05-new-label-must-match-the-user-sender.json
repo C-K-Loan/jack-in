@@ -1,0 +1,13 @@
+{
+  "id": "device-05-new-label-must-match-the-user-sender",
+  "unit": "DEVICE",
+  "kind": "removal",
+  "file": "cct/display.py",
+  "old": "    return bool(new.fullmatch(value)) and sender.partition(\"@\")[0] in names",
+  "new": "    return bool(new.fullmatch(value))",
+  "tests": [
+    "test/test_dash_device.py::test_device_03_park_preserves_display_for_drain"
+  ],
+  "note": "The new `user@<device>` label is only valid when the actual sender is USER's own origin.",
+  "after": ""
+}

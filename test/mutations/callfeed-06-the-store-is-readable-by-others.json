@@ -1,0 +1,13 @@
+{
+  "id": "callfeed-06-the-store-is-readable-by-others",
+  "unit": "CALLFEED",
+  "kind": "widening",
+  "file": "plugins/calls/feed.py",
+  "old": "os.O_CREAT, 0o600)",
+  "new": "os.O_CREAT, 0o644)",
+  "tests": [
+    "test/test_calls_feed.py::test_the_chat_keeps_every_call_for_good"
+  ],
+  "note": "Other users of the host read the call lines.",
+  "after": ""
+}

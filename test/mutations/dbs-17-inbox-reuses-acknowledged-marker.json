@@ -1,0 +1,13 @@
+{
+  "id": "dbs-17-inbox-reuses-acknowledged-marker",
+  "unit": "DBS",
+  "kind": "removal",
+  "file": "cct/dbstatus.py",
+  "old": "            if _outcome(con, op):\n                continue",
+  "new": "            if False:\n                continue",
+  "tests": [
+    "test/test_dbstatus.py::test_dbs_20_acknowledged_alias_marker_never_masks_a_newer_row"
+  ],
+  "note": "All-record scans must ignore acknowledged alias markers too.",
+  "after": ""
+}

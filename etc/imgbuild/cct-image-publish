@@ -1,0 +1,73 @@
+#!/bin/sh
+# cct-image-publish <key>: build the org-agent image ONCE, as the builder identity
+# (cct-imgbuild), and leave the publishable pair for this key where root can install it.
+#
+# Installed root:root 0755 as /usr/local/libexec/cct-image-publish (the provisioning
+# proposal, docs/ISOLATION.md). The sudoers line authorizes EXACTLY this path with one
+# 16-hex argument, so this script is the one and only thing the operator can run as the
+# builder without a password; it validates its argument and refuses everything else.
+#
+# NOTHING is taken from the environment: every path is hard-coded and PATH is set here,
+# so the script behaves identically whatever the caller's environment kept or forged
+# (the proposed sudoers line keeps sudo's defaults env_reset/secure_path and grants no
+# SETENV; docs/ISOLATION.md has the exact line).
+#
+# Inputs (prepared by the operator's provisioning step, root-owned 0644, read-only for
+# the builder): /var/lib/cct-imgbuild/publish/<key>/ holds the org-agent build context
+# plus cct-image-args (CCT_APT=, CCT_PIP=, CCT_NPM=, CCT_BROWSER=, CCT_DESKTOP=, CCT_TOOLS_LABEL= — the tools row and
+# its cct.tools label, made by cct from its fixed catalog).
+# Output (builder-owned, picked up by root, which revalidates it before installing):
+# /var/lib/cct-imgbuild/.cct-img-publish/<key>/image.oci (an oci-archive saved BY IMAGE
+# ID, never by the re-pointable tag) and image.meta (tar=<sha256>, digest=<manifest
+# digest>, id=<image id>).
+set -eu
+[ "$#" = 1 ] || { echo "cct-image-publish: usage: cct-image-publish <key>" >&2; exit 64; }
+key=$1
+case "$key" in *[!0-9a-f]*) exit 64;; esac
+[ "${#key}" = 16 ] || exit 64
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+stage=/var/lib/cct-imgbuild/publish/$key
+pub=/var/lib/cct-imgbuild/.cct-img-publish
+out=$pub/$key
+install -d -m 0700 "$pub"
+# same-key publishes serialize on one lock: a torn pair can never be published
+exec 9>>"$pub/.lock"
+flock 9
+install -d -m 0700 "$out"
+export XDG_RUNTIME_DIR=/run/user/$(id -u)
+[ -f "$stage/cct-image-args" ] && [ -f "$stage/Containerfile" ] || exit 65
+# the args file is root-owned; parsed, never sourced (no code execution from a file)
+CCT_APT=$(sed -n 's/^CCT_APT=\(.*\)$/\1/p' "$stage/cct-image-args" | head -n 1)
+CCT_PIP=$(sed -n 's/^CCT_PIP=\(.*\)$/\1/p' "$stage/cct-image-args" | head -n 1)
+CCT_NPM=$(sed -n 's/^CCT_NPM=\(.*\)$/\1/p' "$stage/cct-image-args" | head -n 1)
+CCT_TOOLS_LABEL=$(sed -n 's/^CCT_TOOLS_LABEL=\(.*\)$/\1/p' "$stage/cct-image-args" | head -n 1)
+# the browser row's epoch (a date), or nothing; an unknown shape is refused
+CCT_BROWSER=$(sed -n 's/^CCT_BROWSER=\(.*\)$/\1/p' "$stage/cct-image-args" | head -n 1)
+case "$CCT_BROWSER" in
+  ''|[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;;
+  *) exit 65;;
+esac
+CCT_DESKTOP=$(sed -n 's/^CCT_DESKTOP=\(.*\)$/\1/p' "$stage/cct-image-args" | head -n 1)
+case "$CCT_DESKTOP" in
+  ''|on) ;;
+  *) exit 65;;
+esac
+case "$CCT_TOOLS_LABEL" in
+  none) ;;
+  ????????????) case "$CCT_TOOLS_LABEL" in *[!0-9a-f]*) exit 65;; esac;;  # exactly 12 hex
+  *) exit 65;;
+esac
+podman build \
+  --build-arg CCT_APT="$CCT_APT" --build-arg CCT_PIP="$CCT_PIP" --build-arg CCT_NPM="$CCT_NPM" \
+  --build-arg CCT_BROWSER="$CCT_BROWSER" --build-arg CCT_DESKTOP="$CCT_DESKTOP" \
+  --label cct.tools="$CCT_TOOLS_LABEL" -t cct-org-agent -f "$stage/Containerfile" "$stage" || exit 66
+# the ID is captured and everything below addresses IT: a tag can be re-pointed, an ID cannot
+iid=$(podman image inspect --format '{{.Id}}' cct-org-agent) || exit 66
+dg=$(podman image inspect --format '{{.Digest}}' "$iid") || exit 66
+[ -n "$iid" ] && [ -n "$dg" ] || exit 66
+podman save --format oci-archive -o "$out/image.oci" "$iid" || exit 66
+sha=$(sha256sum "$out/image.oci" | cut -d' ' -f 1)
+[ -n "$sha" ] || exit 66
+printf 'tar=%s\ndigest=%s\nid=%s\n' "$sha" "$dg" "$iid" > "$out/image.meta"
+exit 0

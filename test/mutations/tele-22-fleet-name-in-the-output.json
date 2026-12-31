@@ -1,0 +1,13 @@
+{
+  "id": "tele-22-fleet-name-in-the-output",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "                \"cct teleport: an isolated fleet has no agent and no folder on this host: \"",
+  "new": "                f\"cct teleport: isolated fleet '{scope}' has no agent and no folder on this host: \"",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_the_empty_fleet_line_names_no_fleet_and_comes_once_per_run"
+  ],
+  "note": "a private fleet's name is printed"
+}

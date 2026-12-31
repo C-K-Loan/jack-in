@@ -1,0 +1,13 @@
+{
+  "id": "sbn-07-a-bad-config-list-starts",
+  "unit": "SBN",
+  "kind": "removal",
+  "file": "plugins/sbie/sbiemain.py",
+  "old": " or cfg.closed_root_files_error",
+  "new": "",
+  "tests": [
+    "test/test_sbie_closed_root_files.py::test_a_bad_list_stops_the_start_and_the_render_and_is_not_repeated"
+  ],
+  "note": "A typo would leave every listed file open in silence.",
+  "after": ""
+}

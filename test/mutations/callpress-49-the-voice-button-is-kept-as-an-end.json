@@ -1,0 +1,13 @@
+{
+  "id": "callpress-49-the-voice-button-is-kept-as-an-end",
+  "unit": "CALLPRESS",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-press",
+  "old": "        if crop and not flat(crop[2]) and not no_end(crop):\n",
+  "new": "        if crop and not flat(crop[2]):\n",
+  "tests": [
+    "test/test_call_press.py::test_the_voice_button_or_new_chat_is_never_kept_as_an_end_button"
+  ],
+  "note": "Added, it would make every hang-up start a call.",
+  "after": "            found.append((min(differing(crop[2], rgb) for rgb in refs[name][2]), name, crop))"
+}

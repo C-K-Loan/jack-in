@@ -1,0 +1,13 @@
+{
+  "id": "callpress-05-the-click-under-the-grab",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "        x, y = look(screen, title, at, ref, tol=tol)\n",
+  "new": "        x, y = look(screen, title, at, ref, tol=tol)\n        screen.move(x, y)\n        screen.button(True)\n        screen.button(False)\n",
+  "tests": [
+    "test/test_call_press.py::test_the_click_is_made_without_the_grab"
+  ],
+  "note": "The app does not take a click made under the grab.",
+  "after": "    screen.move(x, y)"
+}

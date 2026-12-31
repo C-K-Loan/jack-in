@@ -1,0 +1,20 @@
+{
+  "$comment": "One line of the message bus (`cfg.bus`, default ~/.cct/messages.jsonl, CCT_BUS) as written by cct/bus.py. The seven leading keys are always present; status/target_state/confirm/identity keys are additive and absent when empty; `receipt` (#112 PR-3) is present only on rows the pty-host pen typed (`target_state: pty`): `written=N echo=observed|none|placeholder [echo_ms=M] [cleared=K] [queued=Q]`. Readers: dash logs + send-status, swarm-board timeline, `cct peek` bus views.",
+  "type": "object",
+  "required": ["ts", "from", "to", "project", "priority", "kind", "text"],
+  "properties": {
+    "ts": {"type": "string"},
+    "from": {"type": "string"},
+    "to": {"type": "string"},
+    "project": {"type": "string"},
+    "priority": {"type": "string"},
+    "kind": {"type": "string"},
+    "text": {"type": "string"},
+    "status": {"type": "string"},
+    "target_state": {"type": "string"},
+    "confirm": {"type": "string"},
+    "provenance": {"type": "string"},
+    "typed_ts": {"type": "string"},
+    "receipt": {"type": "string"}
+  }
+}

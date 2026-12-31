@@ -1,0 +1,13 @@
+{
+  "id": "dbq-07-the-primarys-usage-refusal-is-called-unreachable",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "    if r.returncode == 1 and said_no:\n        return usage(tail)",
+  "new": "    if False:\n        return usage(tail)",
+  "tests": [
+    "test/test_db.py::test_db_25_a_foreign_contract_or_a_newer_op_format_is_refused_hard"
+  ],
+  "note": "rc 1 from the hop is the primary's OWN refusal (an --atomic batch, bad input): it crosses verbatim as rc 1, not as the generic unreachable rc 3 that tells the caller to retry.",
+  "after": "  # the primary's own usage refusal (an --atomic batch, bad input)"
+}

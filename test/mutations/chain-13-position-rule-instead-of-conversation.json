@@ -1,0 +1,14 @@
+{
+  "id": "chain-13-position-rule-instead-of-conversation",
+  "unit": "FORK-COMPACT",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "    for line in rows[marker_at + 1 :]:\n        if b'\"user\"' not in line and b'\"assistant\"' not in line:\n            continue\n        try:\n            d = json.loads(line)\n        except ValueError:\n            continue\n        if (\n            isinstance(d, dict)\n            and d.get(\"type\") in (\"user\", \"assistant\")\n            and not d.get(\"isSidechain\")\n        ):\n            return None  # the session SPOKE after rolling: it came back, marker superseded\n    return nxt, when",
+  "new": "    if marker_at != len(rows) - 1:\n        return None  # POSITION rule: anything after the marker supersedes it\n    return nxt, when",
+  "tests": [
+    "test/test_chain.py::test_chain_16b_untimestamped_footer_rows_do_not_supersede_a_marker",
+    "test/test_chain.py::test_chain_16_a_mention_or_a_torn_line_is_not_a_marker"
+  ],
+  "note": "THE REJECTED RULE RESTORED. 'The marker must be the LAST non-empty row' looks exact and breaks genuine rolls AS A CLASS: a session closing out writes untimestamped last-prompt and cost-state footers AFTER the marker, so position disqualifies the marker that is still correct. Measured live - 0a1b2c3d (MAPPED as acme-paper-scout) has exactly 2 footer rows after its marker and ZERO conversation, and its successor is NEWER by 3h42m and 1200 turns, all of which this rule strands. Proposed by the reviewer, implemented by me, caught by the reviewer re-measuring; both of us had the direction backwards at first. (Re-anchored at the rollover rebase: the predicate now also yields the marker's timestamp, so the arm's tail is `return nxt, when` - the old anchor was a PREFIX of the new line and would have applied into a dangling `, when`, i.e. a mutant that dies of SyntaxError and proves nothing.)",
+  "after": ""
+}

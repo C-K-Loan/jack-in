@@ -1,0 +1,13 @@
+{
+  "id": "pts-08-the-attached-draft-guard-is-dropped-on-the-pen",
+  "unit": "HTY",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "        if pending or world.tmux.has_human_client(name):\n",
+  "new": "        if pending:  # mutant: an attached human with an empty box skips the stash\n",
+  "tests": [
+    "test/test_pts.py::test_pts_07_pty_inject_keeps_r1_s_discriminator_and_maps_the_pen_s_refusals"
+  ],
+  "note": "Attached human: verified stash-send-restore. PTS-07 pins the transaction discriminator.",
+  "after": "            from .ptydraft import send_stashed"
+}

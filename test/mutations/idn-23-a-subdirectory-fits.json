@@ -1,0 +1,13 @@
+{
+  "id": "idn-23-a-subdirectory-fits",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/provenance.py",
+  "old": "    if here == want:  # EXACT: a subdirectory of the recorded cwd is NOT a fit\n",
+  "new": "    if here == want or here.startswith(want.rstrip(os.sep) + os.sep):  # mutant: subdir fits\n",
+  "tests": [
+    "test/test_idn.py::test_idn_21_origin_fit_reads_the_mapping_or_run_record_cwd_against_the_real_cwd"
+  ],
+  "note": "Exact realpath only: a caller in a subdirectory of the recorded cwd must not be validated or granted a write identity.",
+  "after": "        return FIT_OK, recorded"
+}

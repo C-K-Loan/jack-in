@@ -1,0 +1,13 @@
+{
+  "id": "dbbus-06-arbitrary-op-ids-can-duplicate-the-same-event",
+  "unit": "DBBUS",
+  "kind": "widening",
+  "file": "cct/dbbus.py",
+  "old": "    if op[\"op_id\"] != event_id(host, source, offset, body):",
+  "new": "    if False and op[\"op_id\"] != event_id(host, source, offset, body):",
+  "tests": [
+    "test/test_dbbus.py::test_dbbus_04_primary_refuses_bad_contracts_and_event_claims"
+  ],
+  "note": "The primary validates the deterministic replay identity.",
+  "after": ""
+}

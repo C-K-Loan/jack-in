@@ -1,0 +1,13 @@
+{
+  "id": "clr-01-cellreport-len-stamps-rate-per-hour",
+  "unit": "CLR",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "        if len(stamps) >= RATE_PER_HOUR",
+  "new": "        if (len(stamps) >= RATE_PER_HOUR) and False",
+  "tests": [
+    "test/test_cellreport.py::test_cr_07_ten_an_hour_persisted_across_restarts"
+  ],
+  "note": "REMOVAL: the guard `len(stamps) >= RATE_PER_HOUR` never fires, so `return False` is skipped.",
+  "after": ":"
+}

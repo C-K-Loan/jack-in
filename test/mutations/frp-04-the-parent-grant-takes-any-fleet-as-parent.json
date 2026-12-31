@@ -1,0 +1,13 @@
+{
+  "id": "frp-04-the-parent-grant-takes-any-fleet-as-parent",
+  "unit": "FRP",
+  "kind": "widening",
+  "file": "cct/fleetreport.py",
+  "old": " or orgs.fleet_links(cfg)[0].get(fleet) != home:",
+  "new": ":",
+  "tests": [
+    "test/test_frp.py::test_frp_41_no_stored_role_no_link_or_the_wrong_direction_is_refused"
+  ],
+  "note": "Only the org registry's parent of the card's fleet gets the grant.",
+  "after": ""
+}

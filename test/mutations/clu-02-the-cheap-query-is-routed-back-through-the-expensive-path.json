@@ -1,0 +1,13 @@
+{
+  "id": "clu-02-the-cheap-query-is-routed-back-through-the-expensive-path",
+  "unit": "CLU",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "        return fleet.ls_names(\n            cfg, as_json=\"--json\" in argv, remote=\"--remote\" in argv, live=\"--live\" in argv\n        )",
+  "new": "        return fleet.ls(cfg, World(cfg), as_json=\"--json\" in argv)",
+  "after": "",
+  "tests": [
+    "test/test_clu.py::test_clu_01_the_name_query_emits_exactly_the_mapped_names"
+  ],
+  "note": "THE REUNIFICATION REGRESSION, which is the realistic one: `--names` reusing `fleet.ls` looks like a simplification and silently costs 970x (16.58s vs 17.1ms on this host), takes a World, touches tmux, runs the adopt scan, and emits headers/columns/adoptables instead of a name set. It would also reintroduce the U0 failure mode, since the expensive path is not the read-only one. Killed by the exact-set assertion, not by a timing check -- a timing assertion would be load-sensitive, and the shape of the output is the property that actually matters."
+}

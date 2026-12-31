@@ -1,0 +1,13 @@
+{
+  "id": "pc-05-a-missing-root-is-an-empty-walk",
+  "unit": "PC",
+  "kind": "removal",
+  "file": "cct/codexid.py",
+  "old": "            if pid == root or os.path.exists(",
+  "new": "            if os.path.exists(",
+  "tests": [
+    "test/test_proc_chain.py::test_an_unreadable_root_or_no_children_files_asks_ps"
+  ],
+  "note": "A root whose children cannot be read must hand the whole walk to ps; otherwise a kernel without the files yields {root} and every pane looks childless.",
+  "after": "f\"/proc/{pid}\"):"
+}

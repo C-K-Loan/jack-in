@@ -1,0 +1,13 @@
+{
+  "id": "m18-07-the-ticket-counter-never-advances",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/throttle.py",
+  "old": "            number = int(raw) + 1 if raw.isdigit() else 1\n",
+  "new": "            number = 1\n",
+  "tests": [
+    "test/test_cov_unit.py::test_same_instant_takers_get_distinct_consecutive_numbers_and_are_served_in_order"
+  ],
+  "note": "Every sender would get ticket 1: same-instant senders tie and the order is whoever the directory listing favours, which is the reorder M18 measured.",
+  "after": "            counter.seek(0)"
+}

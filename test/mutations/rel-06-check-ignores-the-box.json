@@ -1,0 +1,13 @@
+{
+  "id": "rel-06-check-ignores-the-box",
+  "unit": "REL",
+  "kind": "widening",
+  "file": "cct/runnerplan.py",
+  "old": "cct-fetch check </dev/null >/dev/null 2>&1 || {",
+  "new": "cct-fetch check </dev/null >/dev/null 2>&1 || true || {",
+  "tests": [
+    "test/test_runnerplan.py::test_rpl_cct_enter_check_of_the_fetch_settings"
+  ],
+  "note": "the deploy smoke must fail when the box says its address is bad.",
+  "after": ""
+}

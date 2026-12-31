@@ -1,0 +1,17 @@
+# SYNTHETIC multi-tab AskUserQuestion, made-up text; the active tab is in reverse video
+Before I start on the demo catalogue, one call from you:
+────────────────────────────────────────────────────────────────────────────────
+Ask  [7mDemo scope[27m  Sample use  Submit
+
+│ I have sample data for only 2 of 9 demo sources (Source A and Source B). How many of the others should I add? I would use the same
+│ pattern as for those two: sample rows, a test address, a made-up key kept in a local file, never committed.
+❯ 1. The 4 shared ones (Recommended)
+     Source A to Source D. Two of them are there already, so this adds two.
+     Every demo page reads from these four, so they show the most for the least work.
+  2. All 9, shared + single
+     Adds Source E to Source I. Widest reach.
+  3. Add one more, then look
+     I add Source C end to end.
+  4. Type something else
+
+↑/↓ to navigate · ←/→ to switch · Enter to select · Esc to cancel

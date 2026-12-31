@@ -1,0 +1,13 @@
+{
+  "id": "bxs-02-a-settling-pane-is-counted",
+  "unit": "BXS",
+  "kind": "widening",
+  "file": "cct/boxstuck.py",
+  "old": "        if _settling(cfg, name, now):\n            return\n",
+  "new": "",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_boxstuck_a_settling_pane_does_not_count_refusals"
+  ],
+  "note": "refusals on a pane that is still starting counted toward the flag.",
+  "after": "        rec = _read(cfg, name) or {\"first\": now, \"count\": 0, \"alerted\": False}"
+}

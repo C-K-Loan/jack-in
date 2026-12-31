@@ -1,0 +1,13 @@
+{
+  "id": "hdl-08-headless-not-is-headless-name-cfg-call-name",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "    if not is_headless_name(cfg, name)",
+  "new": "    if (not is_headless_name(cfg, name)) and False",
+  "tests": [
+    "test/test_headless.py::test_hd_12_pin_call_sender"
+  ],
+  "note": "REMOVAL: the guard `not is_headless_name(cfg, name)` never fires, so `raise usage( f\"the call master's MCP profile: '{CALL_NAME}' is not registered as a pane-less \" f'agent \u2014 register it fir` is skipped.",
+  "after": ":"
+}

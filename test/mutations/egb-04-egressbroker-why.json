@@ -1,0 +1,13 @@
+{
+  "id": "egb-04-egressbroker-why",
+  "unit": "EGB",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "    own, why = _own(st, entry, home)\n    if why",
+  "new": "    own, why = _own(st, entry, home)\n    if (why) and False",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_full_mode_never_dials_the_home_address"
+  ],
+  "note": "REMOVAL: the guard `why` never fires, so its refusal is skipped.",
+  "after": ":"
+}

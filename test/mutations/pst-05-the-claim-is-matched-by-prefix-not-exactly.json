@@ -1,0 +1,13 @@
+{
+  "id": "pst-05-the-claim-is-matched-by-prefix-not-exactly",
+  "kind": "widening",
+  "old": "    if claim.group(1) == attrib:\n",
+  "new": "    if attrib.startswith(claim.group(1)):\n",
+  "tests": [
+    "test/test_pst.py::test_pst_05b_a_claim_is_matched_on_the_name_not_on_a_prefix_of_it"
+  ],
+  "note": "A PREFIX MATCH REOPENS THE SPOOF for every name that happens to start with another's: an agent resolved as 'user-agent' could claim '[from user]' and be believed, because the claim is a prefix of the resolution. The comparison has to be exact on the whole name, and the killing test checks BOTH directions so a mutant cannot pass by getting one side right.",
+  "file": "cct/messaging.py",
+  "unit": "PANE-STAMP",
+  "after": "        return _one_header(msg)  # a relay's own true stamp: never doubled"
+}

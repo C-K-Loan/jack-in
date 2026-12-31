@@ -1,0 +1,14 @@
+{
+  "id": "cap-10-the-primary-trusts-the-senders-judgement",
+  "unit": "CAP",
+  "kind": "removal",
+  "file": "cct/dbsmall.py",
+  "old": "    _refuse_misjudged(con, row[\"key\"], op[\"args\"].get(\"judged\"))\n",
+  "new": "",
+  "tests": [
+    "test/test_settings_cell_gate.py::test_scg_14_a_loosening_judged_by_an_old_copy_is_refused_at_the_primary",
+    "test/test_settings_cell_gate.py::test_scg_16_a_cell_key_without_a_judgement_is_refused"
+  ],
+  "note": "An old or planted replica makes a loosening read as no change.",
+  "after": "    prior = con.execute("
+}

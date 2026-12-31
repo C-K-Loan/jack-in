@@ -1,0 +1,13 @@
+{
+  "id": "cwm-04-a-registry-write-into-the-locked-root-eacces-instead-of-refusing",
+  "unit": "CWM",
+  "kind": "removal",
+  "file": "cct/registry.py",
+  "old": "    if not os.path.isdir(d_reg) and locked_root:",
+  "new": "    if False:",
+  "tests": [
+    "test/test_rlk.py::test_rlk_20_one_location_is_resolved_once_and_a_write_refuses_where_a_read_degrades"
+  ],
+  "note": "KIND=removal: the write-side guard goes, so an unplaceable project name reaches makedirs in the chmod a-w root and the operator gets a bare EACCES after the pane is already up, instead of a refusal naming `cct org add-fleet`.",
+  "after": ""
+}

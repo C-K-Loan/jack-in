@@ -1,0 +1,10 @@
+# SYNTHETIC (2026-12-22): no capture exists. The sentence is the API's; the row glyph is assumed.
+› fix the parser
+
+■ {"type":"error","status":400,"error":{"type":
+  "invalid_request_error","message":"The 'gpt-example' model is not
+  supported when using Codex with a ChatGPT account."}}
+
+› Ask Codex to do anything
+  gpt-example medium · ~/p
+  ← for agents · ? for shortcuts

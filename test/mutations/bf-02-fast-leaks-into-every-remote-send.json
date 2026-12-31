@@ -1,0 +1,13 @@
+{
+  "id": "bf-02-fast-leaks-into-every-remote-send",
+  "kind": "widening",
+  "file": "cct/remote.py",
+  "old": "    if row.get(\"fast\"):",
+  "new": "    if True:  # mutant: every remote send becomes fast",
+  "tests": [
+    "test/test_rmt.py::test_bf_01b_a_plain_send_carries_no_fast_prefix"
+  ],
+  "note": "The TWO-SIDED half of part A. Fast mode types into a COOKING pane, which is a deliberate trade the caller opts into; making it the default for every remote send would change the delivery contract of sends nobody asked to change, and part E of the spec is exactly that question still open for USER. So the absence of the prefix is as much a property as its presence.",
+  "unit": "BUSY-FAST",
+  "after": ""
+}

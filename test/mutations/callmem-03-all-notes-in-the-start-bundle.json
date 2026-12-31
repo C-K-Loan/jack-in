@@ -1,0 +1,13 @@
+{
+  "id": "callmem-03-all-notes-in-the-start-bundle",
+  "unit": "CALLMEM",
+  "kind": "removal",
+  "file": "plugins/calls/memory.py",
+  "old": "        for n in notes[-NOTES_SHOWN:]:",
+  "new": "        for n in notes:",
+  "tests": [
+    "test/test_calls_memory.py::test_the_start_bundle_holds_the_last_five_notes_and_the_open_promises"
+  ],
+  "note": "The start bundle holds only the last NOTES_SHOWN notes.",
+  "after": ""
+}

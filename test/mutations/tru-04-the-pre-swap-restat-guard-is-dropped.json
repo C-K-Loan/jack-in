@@ -1,0 +1,13 @@
+{
+  "id": "tru-04-the-pre-swap-restat-guard-is-dropped",
+  "unit": "TRU",
+  "kind": "widening",
+  "file": "cct/trust.py",
+  "old": "        if _fingerprint(path) != before:\n            return False  # replaced under us: drop the tmp and re-read\n",
+  "new": "",
+  "after": "        os.replace(tmp, path)",
+  "tests": [
+    "test/test_tru.py::test_tru_08_a_concurrent_replace_aborts_the_swap_and_leaves_no_tmp"
+  ],
+  "note": "KIND=widening: the swap proceeds even when the file was replaced between our read and our rename, so a concurrent engine write is CLOBBERED -- its telemetry delta silently lost from a live config. MEASURED why a lock is not the answer instead: sampling every 2 s for 6 minutes caught 6 writes and THE INODE CHANGED EVERY TIME, so the engine writes tmp+rename and an flock on the path guards an inode nobody will write to again. The re-stat is the only guard available against a writer that takes no lock of ours."
+}

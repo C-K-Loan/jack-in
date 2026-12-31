@@ -1,0 +1,13 @@
+{
+  "id": "calltool-22-a-hold-keeps-the-words",
+  "unit": "CALLTOOL",
+  "kind": "removal",
+  "file": "plugins/calls/dash.py",
+  "old": "                        self.ears = None\n                        self.frames.clear()\n",
+  "new": "                        self.frames.clear()\n",
+  "tests": [
+    "test/test_calls_toolsock.py::test_the_helper_passes_a_hold_on_at_once_and_drops_what_waits"
+  ],
+  "note": "What the other chat says would be written down.",
+  "after": "                        reply(word)"
+}

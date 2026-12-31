@@ -1,0 +1,13 @@
+{
+  "id": "callclone-01-an-agent-makes-a-clone",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/clones.py",
+  "old": "    if who:\n        _audit(cfg, clone, who, \"refused\"",
+  "new": "    if False:\n        _audit(cfg, clone, who, \"refused\"",
+  "tests": [
+    "test/test_calls_clones.py::test_an_agent_makes_no_clone"
+  ],
+  "note": "An agent could make itself a voice that speaks for a master.",
+  "after": ", {})"
+}

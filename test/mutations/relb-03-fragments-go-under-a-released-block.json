@@ -1,0 +1,13 @@
+{
+  "id": "relb-03-fragments-go-under-a-released-block",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "scripts/changelog_assemble.py",
+  "old": "    if fragments and not head[0].startswith(\"## [Unreleased]\"):",
+  "new": "    if False:",
+  "after": "",
+  "tests": [
+    "test/test_release_build.py::test_a_fragment_that_cannot_be_placed_is_an_error"
+  ],
+  "note": "new entries are filed under a version already out"
+}

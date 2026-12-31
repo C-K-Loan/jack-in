@@ -1,0 +1,13 @@
+{
+  "id": "callpress-53-a-moved-end-button-is-kept",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "                if moved := moved_by(screen, title, points, refs):\n",
+  "new": "                if moved := None:\n",
+  "tests": [
+    "test/test_call_press.py::test_a_moved_end_button_is_said_and_not_kept"
+  ],
+  "note": "A picture from another height would be added and never match at the point.",
+  "after": "                    note = f\"; the `{moved[0]}` button moved by {moved[1]}: grab new positions\""
+}

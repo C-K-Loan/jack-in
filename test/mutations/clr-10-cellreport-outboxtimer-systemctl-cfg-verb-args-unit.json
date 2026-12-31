@@ -1,0 +1,13 @@
+{
+  "id": "clr-10-cellreport-outboxtimer-systemctl-cfg-verb-args-unit",
+  "unit": "CLR",
+  "kind": "removal",
+  "file": "cct/cellreport.py",
+  "old": "    if outboxtimer.systemctl(cfg, verb, *args, unit)",
+  "new": "    if (outboxtimer.systemctl(cfg, verb, *args, unit)) and False",
+  "tests": [
+    "test/test_cellreport.py::test_cr_23_inactive_unit_status"
+  ],
+  "note": "REMOVAL: the guard `outboxtimer.systemctl(cfg, verb, *args, unit)` never fires, so `raise CctError(f\"cct org cell-report: `systemctl --user {verb} {unit}` failed\", 1)` is skipped.",
+  "after": ":"
+}

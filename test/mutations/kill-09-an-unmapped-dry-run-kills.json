@@ -1,0 +1,13 @@
+{
+  "id": "kill-09-an-unmapped-dry-run-kills",
+  "unit": "KILL",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if dry_run:\n        print(f\"cct kill: would kill '{name}'; it has no cct mapping",
+  "new": "    if False:\n        print(f\"cct kill: would kill '{name}'; it has no cct mapping",
+  "tests": [
+    "test/test_kill_unmapped.py::test_kill_06_a_dry_run_says_whose_kill_it_is_and_changes_nothing"
+  ],
+  "note": "A dry run must change nothing: no kill, no audit row.",
+  "after": ", so only the human may\")"
+}

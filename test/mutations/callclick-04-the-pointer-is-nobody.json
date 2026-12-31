@@ -1,0 +1,13 @@
+{
+  "id": "callclick-04-the-pointer-is-nobody",
+  "unit": "CALLCLICK",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-into-press",
+  "old": "        return super().touched() or self.pointer() != self.put",
+  "new": "        return super().touched()",
+  "after": "",
+  "tests": [
+    "test/test_call_into_press.py::test_what_stops_a_call"
+  ],
+  "note": "a hand on the mouse is a person."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "calltool-09-a-sending-tool-is-let-in",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "\"replies\": ((\"since\", int, False),),",
+  "new": "\"replies\": ((\"since\", int, False),),\n    \"send\": ((\"name\", str, True),),",
+  "tests": [
+    "test/test_calls_toolsock.py::test_a_wrong_question_runs_nothing"
+  ],
+  "note": "The dash passes on a tool that is not one of the readers.",
+  "after": ""
+}

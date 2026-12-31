@@ -1,0 +1,13 @@
+{
+  "id": "reloc-17-overlapping-sources-reused",
+  "unit": "RELOC",
+  "kind": "widening",
+  "file": "cct/relocate.py",
+  "old": "if dst in sources:",
+  "new": "if False:",
+  "tests": [
+    "test/test_relocate.py::test_reloc_23_encoded_destination_overlaps_another_source"
+  ],
+  "note": "A destination that is another planned source would move an already relocated transcript twice and strand the first mapping.",
+  "after": ""
+}

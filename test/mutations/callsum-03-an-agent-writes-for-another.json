@@ -1,0 +1,13 @@
+{
+  "id": "callsum-03-an-agent-writes-for-another",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/summary.py",
+  "old": "        if of and of != me:\n",
+  "new": "        if False:\n",
+  "tests": [
+    "test/test_calls_summary.py::test_nobody_else_writes_or_reads"
+  ],
+  "note": "An agent could speak in another master's voice clone.",
+  "after": "            raise CctError("
+}

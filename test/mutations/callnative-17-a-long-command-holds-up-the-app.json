@@ -1,0 +1,13 @@
+{
+  "id": "callnative-17-a-long-command-holds-up-the-app",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "for name in SLOW_S):",
+  "new": "for name in ()):",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_13_a_long_command_does_not_hold_up_the_next_question"
+  ],
+  "note": "Nothing else can be asked while a command runs.",
+  "after": "  # the next one need not wait"
+}

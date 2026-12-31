@@ -1,0 +1,13 @@
+{
+  "id": "callcode-01-a-second-conversation-gets-the-code",
+  "unit": "CALLCODE",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "code is None and not self.given:",
+  "new": "code is None:",
+  "tests": [
+    "test/test_calls_toolsock.py::test_the_brief_gives_the_code_once_and_then_only_to_who_has_it"
+  ],
+  "note": "The brief gives the code once per call.",
+  "after": ""
+}

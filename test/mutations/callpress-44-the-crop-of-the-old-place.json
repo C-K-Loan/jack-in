@@ -1,0 +1,13 @@
+{
+  "id": "callpress-44-the-crop-of-the-old-place",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "    dy = min(near, key=lambda one: min(differing(one[1], rgb) for rgb in known))[0]\n",
+  "new": "    dy = 0\n",
+  "tests": [
+    "test/test_call_press.py::test_a_picture_that_is_no_known_look_is_refused_and_kept_for_its_user"
+  ],
+  "note": "A moved button would be kept cut in half, and added so.",
+  "after": "    with contextlib.suppress(Refused), grabbed(screen):"
+}

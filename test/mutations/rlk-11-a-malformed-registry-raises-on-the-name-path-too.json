@@ -1,0 +1,13 @@
+{
+ "id": "rlk-11-a-malformed-registry-raises-on-the-name-path-too",
+ "unit": "RLK",
+ "kind": "removal",
+ "file": "cct/orgs.py",
+ "old": "    try:\n        doc, _facts = registry_doc(cfg)\n    except Exception:  # noqa: BLE001 - a malformed or unreachable registry must not raise here\n        return {}",
+ "new": "    doc, _facts = registry_doc(cfg)",
+ "tests": [
+  "test/test_rlk.py::test_rlk_17_a_malformed_registry_degrades_every_name_and_refuses_every_path"
+ ],
+ "note": "KIND=removal: the NAMES side loses its degrade and an unreadable org registry raises instead. That breaks the split the whole unit is built on: a bus row whose project cannot be derived is still a bus row, and `project_of_cwd` sits on the send and pty-host paths, so this turns a bad registry into a failed send rather than a less precise project label. Paths must refuse; names must not. (Re-anchored for the CWM sha: the read moved out of `_folder_map` into `_resolver_doc` when #153 made the DB the folder's store, and the guard moved with it. cwm-19 reverts the SOURCE on these same lines; this arm reverts the GUARD.)",
+ "after": ""
+}

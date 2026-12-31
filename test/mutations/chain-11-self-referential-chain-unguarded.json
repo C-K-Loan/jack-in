@@ -1,0 +1,13 @@
+{
+  "id": "chain-11-self-referential-chain-unguarded",
+  "unit": "FORK-COMPACT",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "        if not nxt or nxt in seen:  # terminal, or a corrupt self-reference",
+  "new": "        if not nxt:  # terminal, or a corrupt self-reference",
+  "tests": [
+    "test/test_chain.py::test_chain_03_a_self_referential_chain_terminates"
+  ],
+  "note": "A file naming ITSELF walks to the hop cap and answers with a uuid that is not the terminal one. Bounded, so not a hang - but wrong, and on every resolve.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "db-04-readers-take-a-lock",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "        f\"file:{path}?mode=ro\" + (\"&immutable=1\" if immutable else \"\"), uri=True, timeout=5.0",
+  "new": "        f\"file:{path}?mode=ro\", uri=True, timeout=5.0",
+  "tests": [
+    "test/test_db.py::test_db_14_readers_are_immutable_and_only_db_py_opens_sqlite_writable"
+  ],
+  "note": "immutable=1 is what makes a replica read lock-free: SQLite takes no shared lock and checks for no journal, so a pull can never wait on a reader and a reader can never be stalled. The pin holds BEGIN EXCLUSIVE on the file; a plain mode=ro reader blocks until its 5 s timeout.",
+  "after": ""
+}

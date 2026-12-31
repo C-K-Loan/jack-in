@@ -1,0 +1,13 @@
+{
+  "id": "secstore-13-an-unreadable-store-drops-the-queued-row",
+  "unit": "SECSTORE",
+  "kind": "removal",
+  "file": "cct/handoff.py",
+  "old": "return (EXIT_FAILED, f\"not copied, {_NO_STORE}: {e}\")",
+  "new": "return (EXIT_USAGE, f\"not copied, {_NO_STORE}: {e}\")",
+  "tests": [
+    "test/test_handoff.py::test_hof_09e_a_locked_store_keeps_the_row_and_the_outbox_says_why"
+  ],
+  "note": "A locked store is no fault of the file: the row waits.",
+  "after": ""
+}

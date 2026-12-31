@@ -1,0 +1,13 @@
+{
+  "id": "callmem-14-an-old-call-without-a-note-is-asked-for",
+  "unit": "CALLMEM",
+  "kind": "removal",
+  "file": "plugins/calls/memory.py",
+  "old": "            if calls[call]:  # only this one",
+  "new": "            if calls[call] and call not in noted:  # only this one",
+  "tests": [
+    "test/test_calls_memory.py::test_only_the_last_call_is_asked_for_and_only_when_it_has_no_note"
+  ],
+  "note": "Only the last call that had lines is asked for; older calls without a note stay as they are.",
+  "after": ": older calls without a note stay as they are"
+}

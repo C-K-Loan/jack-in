@@ -1,0 +1,13 @@
+{
+  "id": "pud-39-the-mirror-permits-a-purge",
+  "unit": "PUD",
+  "kind": "widening",
+  "file": "cct/transcriptpurge.py",
+  "old": " and not privacy.is_inferred(cfg, fleet)\n",
+  "new": "\n",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_56_only_the_stores_own_word_would_permit_a_purge"
+  ],
+  "note": "What only hides text would permit a delete.",
+  "after": "    except (CctError, OSError, ValueError, sqlite3.Error) as e:"
+}

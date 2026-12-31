@@ -1,0 +1,13 @@
+{
+  "id": "ux-17-a-verb-eats-its-own-help-flag",
+  "unit": "UX",
+  "kind": "removal",
+  "file": "cct/cli.py",
+  "old": "    if argv[1:2] and argv[1] in (\"--help\", \"-h\"):\n        one = commands.help_for(sub)\n        if one:\n            print(one)\n            return EXIT_OK\n",
+  "new": "",
+  "after": "    if sub in _DISPATCH:",
+  "tests": [
+    "test/test_ux.py::test_ux_17_every_verb_answers_help_instead_of_eating_it"
+  ],
+  "note": "The removal restores the original bug exactly: no verb answers --help, and the verbs that join free text SWALLOW it. What makes it worth an arm is that the broken behaviour is SILENT and rc 0 -- `cct set-task --help` printed a confirmation and recorded '--help' as the agent's work -- so only a read-back assertion can catch it. An arm keyed on the exit code would have survived, and so would the spec line (UX-03) that claimed this worked all along."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "tele-34-modes-onto-a-home-folder",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "if _forbidden(folder, at) or at.startswith(",
+  "new": "if False and at.startswith(",
+  "after": "folder.rstrip(\"/\") + \"/\"):",
+  "tests": [
+    "test/test_teleport.py::test_no_modes_onto_a_home_or_settings_folder"
+  ],
+  "note": "wide mode over a whole home"
+}

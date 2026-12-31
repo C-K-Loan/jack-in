@@ -1,0 +1,13 @@
+{
+ "id": "cwm-15-the-migration-hands-down-the-shared-string-not-the-row",
+ "unit": "CWM",
+ "kind": "widening",
+ "file": "cct/cwdmig.py",
+ "old": "        by_file.setdefault(c.where, {})[c.who] = (c.old, c.new)",
+ "new": "        by_file.setdefault(c.where, {})[c.old] = (c.old, c.new)",
+ "tests": [
+  "test/test_cwm.py::test_cwm_29_one_eligible_row_authorises_itself_and_nothing_else"
+ ],
+ "note": "KIND=widening: collapsing a file's changes by `old` loses one row per cwd string, so two rows with different fleets both take whichever org was collapsed last and a derived write contradicts its own recorded fleet (reviewer C1 outcome (b)).",
+ "after": ""
+}

@@ -1,0 +1,6 @@
+cct handoff <file|dir> [--note <text>] [--to <org>/<fleet>] [--max-mb <n>] [--force-path]
+  hand a file to the human for review (handoff tree + inbox notice, not ~/Downloads); 'handoff ls' lists recent ones
+cct: usage: cct handoff <file|dir> [--note <text>] [--to <org>/<fleet>] [--max-mb <n>]
+                      [--force-path]
+       cct handoff ls [--json]
+[exit 0]

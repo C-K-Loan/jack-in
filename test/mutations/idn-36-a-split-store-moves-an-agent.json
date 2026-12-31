@@ -1,0 +1,13 @@
+{
+  "id": "idn-36-a-split-store-moves-an-agent",
+  "unit": "IDN",
+  "kind": "removal",
+  "file": "cct/tmuxctl.py",
+  "old": "    if prev and (not store_vouches(cfg) or live_elsewhere(cfg, name, prev)):\n",
+  "new": "    if prev and live_elsewhere(cfg, name, prev):  # mutant: any store may move an agent\n",
+  "after": "        return str(prev.get(\"tmux_socket\") or \"\")",
+  "tests": [
+    "test/test_idn.py::test_idn_36_a_made_up_store_cannot_move_a_recorded_agent"
+  ],
+  "note": "CCT_DIR made up beside the real CCT_MAP_DIR: the spawn wrote the caller's server into the real record and locked the agent out."
+}

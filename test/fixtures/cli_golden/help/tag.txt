@@ -1,0 +1,3 @@
+cct tag <name> [+tag -tag ...] [--dry-run]
+  add / remove tags on a session
+[exit 0]

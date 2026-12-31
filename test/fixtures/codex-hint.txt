@@ -1,0 +1,8 @@
+# SYNTHETIC capture: the EMPTY codex composer, i.e. the engine's own placeholder. Layout and
+# SGR from the REAL capture dash/tests/fixtures/codex-idle-prompt-row.ansi; no real pane was
+# opened for this file. `codex-hint.ansi` is the same pane with the escapes: the placeholder
+# is DIM (SGR 2), which is what tells it from a human's draft next to it.
+  Worked for 5s • 8:16 PM
+› Ask Codex to do anything
+  gpt-5.5 medium · ~/Agent/example-project
+  ← for agents · ? for shortcuts

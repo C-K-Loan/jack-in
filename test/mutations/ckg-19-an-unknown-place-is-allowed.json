@@ -1,0 +1,13 @@
+{
+  "id": "ckg-19-an-unknown-place-is-allowed",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "        elif None in held and self.concerned:",
+  "new": "        elif False:",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "cd \"$UNSET\" && git merge from the checkout: cannot tell must refuse"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "snc-06-every-run-starts-at-the-first-cell",
+  "unit": "SNC",
+  "kind": "removal",
+  "file": "cct/transcriptbackup.py",
+  "old": "    return states[k:] + states[:k]",
+  "new": "    return states",
+  "tests": [
+    "test/test_cell_snapshot.py::test_snc_09_the_next_run_starts_at_the_cell_that_was_cut"
+  ],
+  "note": "stuck cells starve the same later cells on every run",
+  "after": ""
+}

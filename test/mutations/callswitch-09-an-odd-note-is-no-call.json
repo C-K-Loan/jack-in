@@ -1,0 +1,13 @@
+{
+  "id": "callswitch-09-an-odd-note-is-no-call",
+  "unit": "CALLSWITCH",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-into",
+  "old": "            return not all_ or bool(running(self.program, all_))",
+  "new": "            return False",
+  "after": "",
+  "tests": [
+    "test/test_call_into.py::test_a_note_that_cannot_be_read_is_an_open_call"
+  ],
+  "note": "unreadable means open."
+}

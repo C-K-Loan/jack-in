@@ -1,0 +1,13 @@
+{
+  "id": "namehint-11-voice-on-wake-parks-for-nobody",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "            namehint.refuse_voice_unknown(cfg, world, \"send\", target, from_override)\n",
+  "new": "",
+  "tests": [
+    "test/test_namehint.py::test_on_wake_to_a_name_with_no_record_tells_a_voice_front_end_nothing"
+  ],
+  "note": "The park refusal's own words and rc told a voice caller an unknown name from a private one.",
+  "unit": "NAMEHINT",
+  "after": "            return _park_on_wake("
+}

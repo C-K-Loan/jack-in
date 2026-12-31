@@ -1,0 +1,13 @@
+{
+  "id": "tru-03-an-already-trusted-cwd-is-rewritten-anyway",
+  "unit": "TRU",
+  "kind": "widening",
+  "file": "cct/trust.py",
+  "old": "        if entry.get(TRUST_KEY) is True:\n            return \"already\"  # IDEMPOTENT: no write at all, so writes are O(new cwds)\n",
+  "new": "",
+  "after": "        disposition = \"flipped\" if TRUST_KEY in entry else \"added\"",
+  "tests": [
+    "test/test_tru.py::test_tru_04_an_already_trusted_cwd_is_not_written_at_all"
+  ],
+  "note": "KIND=widening: every spawn rewrites the engine's config even when the cwd is already trusted, so writes become O(spawns) instead of O(new cwds). That matters beyond waste: the read-modify-swap races a file the engine replaces by rename, and idempotency is what bounds the exposure to once per never-before-seen directory. A restart storm would rewrite a 226 KB file per spawn, each one a fresh chance to lose the engine's concurrent delta. The architect made this REQUIRED, not optional."
+}

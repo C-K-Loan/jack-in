@@ -1,0 +1,13 @@
+{
+  "id": "pty-03-a-human-draft-is-typed-over",
+  "unit": "PTY",
+  "kind": "widening",
+  "file": "cct/ptyhost.py",
+  "old": "        if self.tracker.pending and not clear:\n",
+  "new": "        if False and self.tracker.pending and not clear:  # mutant: inject over a draft\n",
+  "tests": [
+    "test/test_pty.py::test_pty_24_a_human_draft_refuses_the_pen_until_cleared"
+  ],
+  "note": "The compose tracker exists so the pen never does what keystroke delivery had to guard against with pane reads: typing into a line a human is composing. Removing the refusal merges the agent's message into the human's draft (the engine receives `my draftagent message`) and answers `ok` for it.",
+  "after": "            _send_json("
+}

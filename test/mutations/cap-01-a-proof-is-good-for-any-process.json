@@ -1,0 +1,14 @@
+{
+  "id": "cap-01-a-proof-is-good-for-any-process",
+  "unit": "CAP",
+  "kind": "removal",
+  "file": "cct/humanproof.py",
+  "old": "            if said == (uid, argv_sha, pid, start) and",
+  "new": "            if said[:2] == (uid, argv_sha) and",
+  "tests": [
+    "test/test_humanproof.py::test_hp_30_the_proof_is_good_for_the_one_process_root_started",
+    "test/test_humanproof.py::test_hp_04_a_proof_for_something_else_is_refused"
+  ],
+  "note": "An agent repeats the approved words with its own CCT_DIR while the proof is fresh.",
+  "after": " now < float(row[\"expires\"]):"
+}

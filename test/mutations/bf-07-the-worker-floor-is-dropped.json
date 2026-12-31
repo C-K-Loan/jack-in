@@ -1,0 +1,13 @@
+{
+  "id": "bf-07-the-worker-floor-is-dropped",
+  "kind": "removal",
+  "file": "cct/broadcast.py",
+  "old": "    workers = max(1, min(cfg.broadcast_workers, len(targets)))\n",
+  "new": "    workers = min(cfg.broadcast_workers, len(targets))\n",
+  "tests": [
+    "test/test_brc2.py::test_bf_07_a_zero_worker_setting_degrades_to_sequential_not_a_crash"
+  ],
+  "note": "CCT_BROADCAST_WORKERS is read straight off the environment, so 0 is operator-reachable, and ThreadPoolExecutor(max_workers=0) raises ValueError -- a tuning knob set to zero would crash the whole broadcast instead of meaning 'sequential'. The floor is what makes 0 degrade. The min() half of the same line is NOT armed and that is deliberate: lazy thread spawn already makes it redundant (one item uses one thread with max_workers=5, measured), so it is resource hygiene the runtime makes unobservable, and an arm on it would survive.",
+  "unit": "BUSY-FAST",
+  "after": "    with ThreadPoolExecutor(max_workers=workers) as ex:"
+}

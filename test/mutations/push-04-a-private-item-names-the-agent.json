@@ -1,0 +1,13 @@
+{
+  "id": "push-04-a-private-item-names-the-agent",
+  "unit": "PUSH",
+  "kind": "widening",
+  "file": "cct/pushstore.py",
+  "old": "        if private:\n            line, key",
+  "new": "        if not private:\n            line, key",
+  "tests": [
+    "test/test_pushstore.py::test_a_private_item_gets_the_one_fixed_line_at_most_every_four_hours"
+  ],
+  "note": "A private agent's name would reach a locked screen.",
+  "after": " = PRIVATE_LINE, \"private\""
+}

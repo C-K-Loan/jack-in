@@ -1,0 +1,13 @@
+{
+  "id": "callold-07-a-look-from-the-future",
+  "unit": "CALLOLD",
+  "kind": "widening",
+  "file": "plugins/calls/check.py",
+  "old": "asked <= at <= time.time() + AHEAD_S",
+  "new": "asked <= at",
+  "tests": [
+    "test/test_calls_check.py::test_an_old_host_is_asked_with_a_file"
+  ],
+  "note": "An answer with a time in the future counts for every later look.",
+  "after": ""
+}

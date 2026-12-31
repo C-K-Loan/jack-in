@@ -1,0 +1,13 @@
+{
+ "id": "notesync-08-a-slash-follows-a-linked-source",
+ "unit": "NOTESYNC",
+ "kind": "removal",
+ "file": "etc/notes-sync/notes-sync",
+ "old": "cfg[\"source\"]).rstrip(\"/\")",
+ "new": "cfg[\"source\"])",
+ "tests": [
+  "test/test_notes_sync.py::test_the_source_folder_must_be_real"
+ ],
+ "note": "A trailing slash would follow a linked source folder.",
+ "after": ""
+}

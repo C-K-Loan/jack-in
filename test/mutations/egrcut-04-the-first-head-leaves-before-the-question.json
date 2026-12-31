@@ -1,0 +1,13 @@
+{
+  "id": "egrcut-04-the-first-head-leaves-before-the-question",
+  "unit": "EGR",
+  "kind": "removal",
+  "file": "cct/egressbroker.py",
+  "old": "                if ended() or not self._send(up, self.plain.head",
+  "new": "                if not self._send(up, self.plain.head",
+  "tests": [
+    "test/test_egressbroker.py::test_egr_cut_12_no_head_leaves_when_the_setting_changed_during_the_dial"
+  ],
+  "note": "set-net during the dial: without the question the head still reached the now forbidden server.",
+  "after": ", tk, target, IDLE_S, ended):"
+}

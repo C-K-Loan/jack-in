@@ -1,0 +1,13 @@
+{
+  "id": "namehint-07-the-bus-keeps-the-suggestion",
+  "kind": "widening",
+  "file": "cct/cli.py",
+  "old": "        said = str(getattr(e, \"brief\", e))",
+  "new": "        said = str(e)",
+  "tests": [
+    "test/test_namehint.py::test_the_bus_row_holds_no_suggestion"
+  ],
+  "note": "Suggestions were filtered for one reader; the bus row has others.",
+  "unit": "NAMEHINT",
+  "after": "  # never the suggestions: they were for this caller"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "tele-20-agent-with-no-folder-is-nobody",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "        if broken or (mine and not cwds):",
+  "new": "        if broken:",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_a_mapping_without_a_folder_closes_the_root"
+  ],
+  "note": "a fleet with an agent nobody can place is taken as empty"
+}

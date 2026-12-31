@@ -1,0 +1,13 @@
+{
+  "id": "age-04-the-index-is-built-for-the-first-lookup",
+  "unit": "AGE",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "        _index.lookups += 1\n        if _index.lookups >= _INDEX_AFTER:",
+  "new": "        _index.lookups += 1\n        if _index.lookups >= 1:",
+  "tests": [
+    "test/test_age.py::test_age_04_the_index_is_not_built_for_one_lookup"
+  ],
+  "note": "WIDENING: a whole-store scandir to answer ONE lookup. Measured crossover (3 repeats per N, strategies alternating): N=1 glob 1.5 ms against index 46.2, a 30x regression on every `cct send`, which resolves exactly one uuid. N=32 is the dead tie (31.9 against 32.6) and N=508 is 617.6 against 104.6, which is the win this threshold protects.",
+  "after": ""
+}

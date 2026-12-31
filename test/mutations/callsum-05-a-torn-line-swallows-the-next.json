@@ -1,0 +1,13 @@
+{
+  "id": "callsum-05-a-torn-line-swallows-the-next",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/clonefile.py",
+  "old": "torn = mine.st_size and os.pread(f.fileno(), 1, mine.st_size - 1) != b\"\\n\"",
+  "new": "torn = False",
+  "tests": [
+    "test/test_calls_summary.py::test_a_cut_off_write_is_said_and_does_not_swallow_the_next"
+  ],
+  "note": "A row would be said to be kept and never be read.",
+  "after": ""
+}

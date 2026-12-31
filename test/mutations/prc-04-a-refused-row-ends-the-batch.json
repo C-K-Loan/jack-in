@@ -1,0 +1,13 @@
+{
+  "id": "prc-04-a-refused-row-ends-the-batch",
+  "unit": "PRC",
+  "kind": "removal",
+  "file": "cct/batchrecv.py",
+  "old": "                rc = cmd_send(Config.from_env(), args)\n            except CctError as e:\n",
+  "new": "                rc = cmd_send(Config.from_env(), args)\n            except KeyError as e:\n",
+  "tests": [
+    "test/test_profile_closed.py::test_prc_09_a_batched_send_refuses_its_rows_and_still_frames_them"
+  ],
+  "note": "Each row needs its own frame, or the sender cannot tell which rows ran.",
+  "after": "                print(e)"
+}

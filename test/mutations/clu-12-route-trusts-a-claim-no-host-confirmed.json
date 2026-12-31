@@ -1,0 +1,13 @@
+{
+  "id": "clu-12-route-trusts-a-claim-no-host-confirmed",
+  "unit": "CLU",
+  "kind": "widening",
+  "file": "cct/cluster.py",
+  "old": "    found, got = _ask_hosts(cfg, name, hosts)\n    # a FRESH claim from a host that did not answer still stands",
+  "new": "    _, got = _ask_hosts(cfg, name, hosts)\n    found = claims(cfg, name, hosts=hosts)\n    # a FRESH claim from a host that did not answer still stands",
+  "after": "; an answering host's answer",
+  "tests": [
+    "test/test_clu.py::test_clu_20_route_also_filters_a_claim_from_a_host_that_never_answered"
+  ],
+  "note": "KIND=widening. Re-anchored 2026-12-23 on _ask_hosts: route's candidates after the fan-out come from the answers in hand. The mutation reads the slices on disk again, so a claim a CONCURRENT cct miss wrote mid-fan-out routes a message to a peer that never answered us (CLU-20)."
+}

@@ -1,0 +1,13 @@
+# coverage rc for `make dash-cov`: measures ONLY the dash/srv package, in every dash test process
+# (each tests/test_*.py runs as its own `python3` process and starts app.py / servers as subprocesses).
+# COVERAGE_PROCESS_START=<this file> + PYTHONPATH=<repo root> make /sitecustomize.py start coverage in each of them.
+# source_pkgs (an import name, resolved after dash/ is on sys.path) so unimported modules still show as 0%.
+[run]
+branch = true
+parallel = true
+sigterm = true
+source_pkgs = srv
+# the plugins' dash.py (loaded by path as cct_dash_plugin_<name>, so only a directory finds them). `make dash-cov` sets
+# COV_PLUGINS_ROOT; its report --include holds them at 100% beside the srv/COVERED list.
+source =
+    ${COV_PLUGINS_ROOT-..}/plugins

@@ -1,0 +1,13 @@
+{
+  "id": "run-02-the-record-is-never-closed",
+  "unit": "RUN",
+  "kind": "removal",
+  "file": "cct/runs.py",
+  "old": "    finish(cfg, rec[\"uuid\"], rc)\n    return rc\n",
+  "new": "    return rc  # mutant: ended_at/rc never written\n",
+  "tests": [
+    "test/test_run.py::test_run_01_the_record_brackets_the_command_and_the_exit_code_is_ours"
+  ],
+  "note": "A record that is never closed reads as 'still running' forever: the dash counts a finished bench lane as live and `cct run ls --open` lists it. RUN-01 reads ended_at and rc back after the command exits.",
+  "after": ""
+}

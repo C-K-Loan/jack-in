@@ -1,0 +1,13 @@
+{
+  "id": "cmcp-07-the-word-is-always-the-same",
+  "unit": "CMCP",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "word = secrets.choice(WORDS)",
+  "new": "word = WORDS[0]",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_02_the_word_changes"
+  ],
+  "note": "the app could say the word without running the tool",
+  "after": ""
+}

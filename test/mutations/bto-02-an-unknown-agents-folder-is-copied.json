@@ -1,0 +1,13 @@
+{
+  "id": "bto-02-an-unknown-agents-folder-is-copied",
+  "unit": "BTO",
+  "kind": "widening",
+  "file": "cct/transcriptbackup.py",
+  "old": "return name not in known and bool(backupflag.off_fleets(cfg))",
+  "new": "return False",
+  "tests": [
+    "test/test_backup_tooloutput.py::test_bto_05_names_links_and_empty_fleets_do_not_open_a_private_folder"
+  ],
+  "note": "a private fleet without a mapped agent no longer protects the folder its agent left",
+  "after": ""
+}

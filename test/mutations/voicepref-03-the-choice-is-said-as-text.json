@@ -1,0 +1,13 @@
+{
+  "id": "voicepref-03-the-choice-is-said-as-text",
+  "unit": "VOICEPREF",
+  "kind": "widening",
+  "file": "plugins/calls/style.py",
+  "old": "return SENTENCES.get(json.loads(f.read(1024))[\"style\"], \"\")",
+  "new": "return str(json.loads(f.read(1024))[\"style\"])",
+  "tests": [
+    "test/test_voice_prefs.py::test_no_choice_says_nothing"
+  ],
+  "note": "A word of the file reaches the call agent.",
+  "after": ""
+}

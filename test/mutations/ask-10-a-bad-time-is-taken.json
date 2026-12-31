@@ -1,0 +1,13 @@
+{
+  "id": "ask-10-a-bad-time-is-taken",
+  "unit": "ASKLEDGER",
+  "kind": "widening",
+  "file": "cct/askledger.py",
+  "old": "if not _int(ev.get(\"ts\")) or (\"due\" in ev and not _int(ev[\"due\"])):",
+  "new": "if False:",
+  "tests": [
+    "test/test_askledger.py::test_one_bad_line_does_not_break_the_list"
+  ],
+  "note": "One line with ts abc breaks the list for everybody.",
+  "after": ""
+}

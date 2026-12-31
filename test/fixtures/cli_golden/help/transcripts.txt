@@ -1,0 +1,3 @@
+cct transcripts backup [--dry-run] [--host h] | find <name|uuid> | restore <uuid> --to <path> [--dry-run] | purge --fleet <org>/<fleet> (a dry run; --apply is switched off)
+  append-aware transcript backups and the DB pointer index (opt-in store; `restore` here is a backup restore, not `cct restore`)
+[exit 0]

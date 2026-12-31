@@ -1,0 +1,13 @@
+{
+  "id": "uninst-10-a-static-unit-is-started",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "cct/uninstall.py",
+  "old": "        if \"[Install]\" in u.read_text(errors=\"replace\")\n        and ",
+  "new": "        if ",
+  "after": "_systemctl(cfg, \"is-enabled\", \"-q\", u.name) == 0",
+  "tests": [
+    "test/test_uninstall.py::test_a_static_unit_is_not_started_by_the_restore"
+  ],
+  "note": "restore starts a service behind a timer"
+}

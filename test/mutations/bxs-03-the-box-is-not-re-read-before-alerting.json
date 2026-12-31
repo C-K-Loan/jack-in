@@ -1,0 +1,13 @@
+{
+  "id": "bxs-03-the-box-is-not-re-read-before-alerting",
+  "unit": "BXS",
+  "kind": "widening",
+  "file": "cct/boxstuck.py",
+  "old": "    if not _still_stuck(cfg, world, name):\n        return\n",
+  "new": "",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_boxstuck_the_box_is_re_read_before_alerting"
+  ],
+  "note": "a stale alert went out for a box that was already empty.",
+  "after": "    _tell_owner("
+}

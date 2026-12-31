@@ -1,0 +1,13 @@
+{
+  "id": "db-35-an-unreadable-candidate-crashes-the-pull",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    except sqlite3.Error as e:\n        raise failed(f\"cct db {verb}: the file is not a readable database ({e}) \u2014 {keep}\") from None",
+  "new": "    except ValueError as e:\n        raise failed(f\"cct db {verb}: the file is not a readable database ({e}) \u2014 {keep}\") from None",
+  "tests": [
+    "test/test_db.py::test_db_12_a_bad_snapshot_never_replaces_the_replica"
+  ],
+  "note": "Garbage that is not a database is a refusal with the keep-text, never a traceback (the replica is kept either way, but the operator must be told which).",
+  "after": ""
+}

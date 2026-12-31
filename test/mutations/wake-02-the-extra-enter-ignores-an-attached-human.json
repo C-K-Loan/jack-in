@@ -1,0 +1,13 @@
+{
+  "id": "wake-02-the-extra-enter-ignores-an-attached-human",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "        and not world.tmux.has_human_client(target)\n",
+  "new": "",
+  "tests": [
+    "test/test_snd.py::test_snd_22b_an_attached_human_is_never_handed_an_extra_enter"
+  ],
+  "note": "THE GUARD ON THE GUARD (architect's condition before handoff, HTY R1). Layer 5's licence is 'our own text is visibly on the input line', which is sound only while nobody is typing: our text being at the END of the line does not prove the line is ONLY ours, and an attached human may be mid-edit of a draft that happens to end with our payload because we just pasted it into their pane. Without this term the extra Enter submits THEIR text. Detached, there is nobody to be mid-edit - which is why has_human_client is the same discriminator every other refusal site in messaging.py already uses.",
+  "unit": "WAKE-SUBMIT",
+  "after": "        and _payload_still_unsubmitted(world.tmux, target, engine_name, msg)"
+}

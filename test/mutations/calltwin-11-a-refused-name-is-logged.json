@@ -1,0 +1,13 @@
+{
+  "id": "calltwin-11-a-refused-name-is-logged",
+  "unit": "CALLTWIN",
+  "kind": "widening",
+  "file": "plugins/calls/dash.py",
+  "old": "log_call(ev=\"refused\", peer=_peer(h), why=why)",
+  "new": "log_call(ev=\"refused\", peer=_peer(h), target=target, why=why)",
+  "tests": [
+    "test/test_calls_toolsock.py::test_an_offer_for_a_master_needs_the_press_helper_and_the_clone"
+  ],
+  "note": "A refused name is not logged.",
+  "after": "  # no name: it may be of a private fleet, whose purge does not clean this log"
+}

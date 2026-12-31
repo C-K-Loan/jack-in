@@ -1,0 +1,5 @@
+[
+  {"ts": "2026-06-16T15:50:59Z", "from": "demo-bench-manager", "to": "demo-bencher-table", "project": "demo-training", "priority": "normal", "kind": "send", "text": "hello"},
+  {"ts": "2026-11-03T20:31:27Z", "from": "demo-phone-rec", "to": "demo-phone-master", "project": "demo-phone", "priority": "normal", "kind": "send", "text": "hello", "target_state": "idle", "confirm": "confirmed", "provenance": "claimed", "typed_ts": "2026-11-03T20:31:22Z"},
+  {"ts": "2026-11-03T20:35:00Z", "from": "demo-dash", "to": "demo-master", "project": "demo-app", "priority": "normal", "kind": "send", "text": "hello", "status": "unconfirmed", "target_state": "cooking", "confirm": "queued"}
+]

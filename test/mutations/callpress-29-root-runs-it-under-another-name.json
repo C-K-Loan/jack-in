@@ -1,0 +1,13 @@
+{
+  "id": "callpress-29-root-runs-it-under-another-name",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "        if os.getuid() == 0:",
+  "new": "        if False:",
+  "tests": [
+    "test/test_call_press.py::test_never_runs_as_root_whatever_its_name"
+  ],
+  "note": "uid 0 whose name is the configured one would click as root.",
+  "after": "  # by number: a second name of root is root"
+}

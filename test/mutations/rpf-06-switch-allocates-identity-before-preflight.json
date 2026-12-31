@@ -1,0 +1,13 @@
+{
+  "id": "rpf-06-switch-allocates-identity-before-preflight",
+  "unit": "RPF",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "    res = _resume_res(cfg, m, name)  # the file the conversation is on NOW, not the recorded one\n",
+  "new": "    m = m if m.get(\"cct_uuid\") else mapping.set_fields(cfg, name)\n    res = _resume_res(cfg, m, name)  # the file the conversation is on NOW, not the recorded one\n",
+  "tests": [
+    "test/test_restart_preflight.py::test_rpf_05_refused_legacy_switch_does_not_allocate_a_supervisor_identity"
+  ],
+  "after": "    from .resolve import refuse_second_writer",
+  "note": "The legacy supervisor identity is allocated before the switch's cwd check, so a gone-cwd refusal has already written: the test observes changed mapping artifacts after the refusal."
+}

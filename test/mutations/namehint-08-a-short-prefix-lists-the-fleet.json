@@ -1,0 +1,13 @@
+{
+  "id": "namehint-08-a-short-prefix-lists-the-fleet",
+  "kind": "widening",
+  "file": "cct/namehint.py",
+  "old": "    if len(want) >= _PREFIX_MIN:\n",
+  "new": "    if want:\n",
+  "tests": [
+    "test/test_namehint.py::test_typo_and_half_name_are_suggested_never_acted_on"
+  ],
+  "note": "`cct kill a` would list half the fleet.",
+  "unit": "NAMEHINT",
+  "after": "        found += [n for n in sorted(have) if n.startswith(want) and n not in found]"
+}

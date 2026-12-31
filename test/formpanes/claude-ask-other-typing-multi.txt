@@ -1,0 +1,12 @@
+# SYNTHETIC (P0 2026-12-15): multi-select, Other row typed in, no cursor glyph
+────────────────────────────────────────────────────────────────────────
+ ☐ Features
+
+Which features?
+
+  1. [ ] Auth
+  2. [✔] Logging
+  3. [ ] hello▌
+  4. Submit
+
+Enter to submit · Esc to cancel

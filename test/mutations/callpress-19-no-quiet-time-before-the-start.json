@@ -1,0 +1,13 @@
+{
+  "id": "callpress-19-no-quiet-time-before-the-start",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "    time.sleep(QUIET_S)  # a click just before the watch has changed the page by now\n    chat.untouched()\n",
+  "new": "    chat.untouched()\n",
+  "tests": [
+    "test/test_call_press.py::test_a_click_of_somebody_else_stops_the_start"
+  ],
+  "note": "A click just before the watch opens a chat that then hears the call.",
+  "after": ""
+}

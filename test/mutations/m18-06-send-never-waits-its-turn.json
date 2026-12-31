@@ -1,0 +1,13 @@
+{
+  "id": "m18-06-send-never-waits-its-turn",
+  "unit": "M18",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "    try:\n        queue.wait()\n",
+  "new": "    try:\n        pass\n",
+  "tests": [
+    "test/test_x.py::test_x_01d_a_send_waits_behind_an_earlier_ticket_and_goes_when_it_is_released"
+  ],
+  "note": "Taking a ticket but never waiting on it is the pre-M18 race: ten parallel senders reorder.",
+  "after": "        # REVIVE-WAIT: a JUST-RESUMED pane has no verified state, so fast mode's \"inject over"
+}

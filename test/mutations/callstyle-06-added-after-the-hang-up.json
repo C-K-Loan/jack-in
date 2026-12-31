@@ -1,0 +1,13 @@
+{
+  "id": "callstyle-06-added-after-the-hang-up",
+  "unit": "CALLSTYLE",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "                if self.closed.is_set():\n                    answer",
+  "new": "                if False:\n                    answer",
+  "tests": [
+    "test/test_calls_style.py::test_nothing_is_added_once_the_call_is_over"
+  ],
+  "note": "A line is written after the call ended.",
+  "after": " = {\"error\": \"no call is up\"}"
+}

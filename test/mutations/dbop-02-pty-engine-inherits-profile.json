@@ -1,0 +1,13 @@
+{
+  "id": "dbop-02-pty-engine-inherits-profile",
+  "unit": "DBOP",
+  "kind": "removal",
+  "file": "cct/ptyholder.py",
+  "old": "        env = self.cfg.child_env()",
+  "new": "        env = dict(self.cfg.env)",
+  "tests": [
+    "test/test_dbops.py::test_dbop_02_running_pty_engine_sees_next_profile_change_and_queues_status"
+  ],
+  "note": "The real PTY engine cannot inherit a resolved DB allowlist from its holder.",
+  "after": ""
+}

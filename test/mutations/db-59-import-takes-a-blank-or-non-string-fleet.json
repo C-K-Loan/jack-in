@@ -1,0 +1,13 @@
+{
+  "id": "db-59-import-takes-a-blank-or-non-string-fleet",
+  "unit": "DB-122",
+  "kind": "widening",
+  "file": "cct/db.py",
+  "old": "            if isinstance(f, str) and f:\n                fleets.setdefault(f, org)",
+  "new": "            if True:\n                fleets.setdefault(f, org)",
+  "tests": [
+    "test/test_db.py::test_db_09_import_dry_run_warns_and_writes_nothing_and_replace_is_opt_in"
+  ],
+  "note": "An import skips fleet entries that are not non-empty strings instead of planning ops for them.",
+  "after": "  # the dash: a fleet belongs to the FIRST org naming it"
+}

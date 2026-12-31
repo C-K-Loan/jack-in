@@ -1,0 +1,14 @@
+{
+  "id": "clu-21-a-silent-old-claim-beside-a-found-one-is-ignored",
+  "unit": "CLU",
+  "kind": "removal",
+  "file": "cct/cluster.py",
+  "old": "    if silent and found:\n        _refuse_ambiguous(name, [*found, *silent])\n",
+  "new": "",
+  "after": "    if silent:",
+  "tests": [
+    "test/test_orgs_host.py::test_a_silent_old_claim_next_to_a_confirmed_one_is_refused_as_ambiguous",
+    "test/test_orgs_host.py::test_a_fresh_claim_beside_a_stale_silent_one_is_refused_as_ambiguous"
+  ],
+  "note": "rev-sec 1226c: a host that does not answer proves nothing; its old claim next to a found one is a second claimant (main refuses two claimants), not a footnote."
+}

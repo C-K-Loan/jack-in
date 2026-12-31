@@ -1,0 +1,14 @@
+{
+  "id": "pud-06-a-planted-former-name-owns-the-text",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "        return [hit for v in _known(cfg).host for n in names",
+  "new": "        return [hit for v in _known(cfg).views for n in names",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_36_a_planted_former_name_does_not_make_the_text_ones_own",
+    "test/test_privacy_sources.py::test_ps_41_a_planted_mapping_does_not_place_an_agent_the_host_does_not_know"
+  ],
+  "note": "A planted own mapping with former_name=<private agent> would make its text the caller's own.",
+  "after": " if (hit := _index(v).get(n))]"
+}

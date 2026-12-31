@@ -1,0 +1,13 @@
+{
+  "id": "db-08-a-case-variant-org-is-created-alongside",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if have is not None:\n        if have[\"org\"] != org:\n            raise RefusedError(",
+  "new": "    if have is not None:\n        if False:\n            raise RefusedError(",
+  "tests": [
+    "test/test_db.py::test_db_04_org_names_are_case_insensitive_and_keep_their_authored_spelling"
+  ],
+  "note": "Org names are case-insensitive: adding 'Tracker' when 'Tracker' exists is a refusal naming the existing spelling, not a noop that hides the collision.",
+  "after": ""
+}

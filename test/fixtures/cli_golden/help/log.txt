@@ -1,0 +1,3 @@
+cct log [n] [project] [--json]
+  recent fleet activity log
+[exit 0]

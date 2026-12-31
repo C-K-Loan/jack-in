@@ -1,0 +1,13 @@
+{
+  "id": "fr4-01-recent-typed-proof-is-startswith",
+  "unit": "FR4",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "now - t < _ECHO_WINDOW and box.startswith",
+  "new": "True and box.startswith",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_an_edited_or_doubled_popped_message_is_refused_never_cleared"
+  ],
+  "note": "an edited or doubled popped message was cleared as our own echo (Fable 4 #1).",
+  "after": "(_squash(x)))"
+}

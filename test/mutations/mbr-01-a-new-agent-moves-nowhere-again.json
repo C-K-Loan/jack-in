@@ -1,0 +1,14 @@
+{
+  "id": "mbr-01-a-new-agent-moves-nowhere-again",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "        membership.check_agent(cfg, cmd, name, was, fleet)",
+  "new": "        membership.check_agent(cfg, cmd, name, fleet, fleet)",
+  "tests": [
+    "test/test_membership.py::test_mbr_22_an_outsider_cannot_spawn_into_a_private_fleet",
+    "test/test_membership.py::test_mbr_23_a_sender_that_cannot_be_resolved_is_no_member"
+  ],
+  "note": "The P0 of the 12-26 fail-open sweep: a name with no record was judged as already being in the fleet it asked for, so any agent could put a new member into a private fleet and read its text through it.",
+  "after": ""
+}

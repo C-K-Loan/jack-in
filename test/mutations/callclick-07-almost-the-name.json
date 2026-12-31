@@ -1,0 +1,13 @@
+{
+  "id": "callclick-07-almost-the-name",
+  "unit": "CALLCLICK",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-into-press",
+  "old": "self.refs[\"session\"], exact=True)",
+  "new": "self.refs[\"session\"])",
+  "after": "",
+  "tests": [
+    "test/test_call_into_press.py::test_no_click[pixel-does not show the button]"
+  ],
+  "note": "one pixel can be another name."
+}

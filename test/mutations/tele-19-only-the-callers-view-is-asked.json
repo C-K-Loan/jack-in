@@ -1,0 +1,13 @@
+{
+  "id": "tele-19-only-the-callers-view-is-asked",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "    for view in privacy.views(cfg):",
+  "new": "    for view in (cfg,):",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_an_agent_in_a_second_view_closes_its_folder"
+  ],
+  "note": "an agent registered in another view is not seen and its fleet taken as empty"
+}

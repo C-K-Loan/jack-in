@@ -1,0 +1,13 @@
+{
+  "id": "pds-21-a-stuck-send-never-names-the-chip",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "                if receipt and receipt.get(\"submitted\") is False\n                else \"\"\n",
+  "new": "                if False  # mutant: the chip sentence is unreachable again\n                else \"\"\n",
+  "tests": [
+    "test/test_pds.py::test_pds_36_a_stuck_send_names_the_chip_and_never_says_the_keyboard_is_held"
+  ],
+  "note": "M12: 0 of 13 stuck sends printed the chip wording.",
+  "after": "            )"
+}

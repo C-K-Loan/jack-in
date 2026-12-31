@@ -1,0 +1,13 @@
+{
+  "id": "callfirst-07-call-brief-is-not-listed",
+  "unit": "CALLFIRST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "        return {\"tools\": list(TOOLS.values())}",
+  "new": "        return {\"tools\": list(TOOLS.values())[1:]}",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_30_the_app_sees_call_brief_in_the_list_like_the_other_tools"
+  ],
+  "note": "The app finds call_brief in tools/list.",
+  "after": ""
+}

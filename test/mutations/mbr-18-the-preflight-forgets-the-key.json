@@ -1,0 +1,13 @@
+{
+  "id": "mbr-18-the-preflight-forgets-the-key",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    if (sa.engine or prev.get(\"engine\")) != \"opencode\":\n        return\n",
+  "new": "    return\n",
+  "after": "    model = spawn_model(cfg, \"opencode\", res.mode, sa.model, prev, res.name)",
+  "tests": [
+    "test/test_membership.py::test_mbr_37_an_outsider_never_gets_a_private_fleets_key"
+  ],
+  "note": "cct move stops and archives its source on the target's yes, so the preflight must refuse the key as well."
+}

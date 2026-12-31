@@ -1,0 +1,13 @@
+{
+  "id": "gse-08-an-explicit-variable-is-lost",
+  "unit": "GSE",
+  "kind": "removal",
+  "file": "cct/gitsafe.py",
+  "old": "{**repo, **(env or {})}",
+  "new": "{**repo}",
+  "after": ", capture_output=True, text=True,",
+  "tests": [
+    "test/test_gitsafe.py::test_a_git_variable_reaches_git_only_as_an_argument"
+  ],
+  "note": "a caller that names a variable on purpose must get it"
+}

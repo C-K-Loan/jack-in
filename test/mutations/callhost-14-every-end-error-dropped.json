@@ -1,0 +1,13 @@
+{
+  "id": "callhost-14-every-end-error-dropped",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-host",
+  "old": "self.no_voice and \"no end button found\" in done.get(\"app_error\", \"\")",
+  "new": "self.no_voice",
+  "tests": [
+    "test/test_call_host.py::test_after_a_refused_start_only_a_missing_end_button_is_no_news"
+  ],
+  "note": "A voice call that stays on would not even be logged.",
+  "after": ":"
+}

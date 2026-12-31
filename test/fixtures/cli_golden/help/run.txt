@@ -1,0 +1,5 @@
+cct run --fleet <f> --name <lane> [--project p] [--engine e] -- <cmd...>
+  register a headless engine run under a fleet (uuid -> lane), run it; `run ls` lists
+cct: usage: cct run --fleet <f> --name <lane> [--project p] [--engine e] -- <command...>
+       cct run ls [--fleet f] [--open] [--json]
+[exit 0]

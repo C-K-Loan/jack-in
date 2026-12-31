@@ -1,0 +1,30 @@
+[
+  {
+    "v": 1,
+    "id": "demo-1",
+    "project": "demo",
+    "num": 1,
+    "title": "write the golden tests",
+    "description": "",
+    "status": "todo",
+    "priority": "high",
+    "assigned_to": "",
+    "role_for": "",
+    "depends_on": [],
+    "ref": "",
+    "created_by": "",
+    "source": "cct",
+    "created_at": "{TIME}",
+    "updated_at": "{TIME}",
+    "closed_at": "",
+    "history": [
+      {
+        "ts": "{TIME}",
+        "by": "",
+        "status": "todo",
+        "note": ""
+      }
+    ]
+  }
+]
+[exit 0]

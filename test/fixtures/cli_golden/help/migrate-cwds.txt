@@ -1,0 +1,4 @@
+cct migrate-cwds [--apply] [--out <file>]
+  classify stored cwds the root lock made unusable; repoint the derivable ones
+cct: usage: cct migrate-cwds [--apply] [--out <file>]
+[exit 0]

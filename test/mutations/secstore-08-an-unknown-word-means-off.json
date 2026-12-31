@@ -1,0 +1,13 @@
+{
+  "id": "secstore-08-an-unknown-word-means-off",
+  "unit": "SECSTORE",
+  "kind": "removal",
+  "file": "cct/payloadgate.py",
+  "old": "return any(v.strip().lower() not in (\"\", \"0\", \"off\") for v in asked)",
+  "new": "return any(v.strip() == \"1\" for v in asked)",
+  "tests": [
+    "test/test_payloadgate.py::test_pgt_06g_either_side_may_ask_for_the_check_and_the_caller_cannot_switch_it_off"
+  ],
+  "note": "A typo must not switch the check off quietly.",
+  "after": ""
+}

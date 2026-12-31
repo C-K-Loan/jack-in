@@ -1,0 +1,13 @@
+{
+  "id": "pty-01-a-foreign-launch-token-attaches-to-the-old-engine",
+  "unit": "PTY",
+  "kind": "widening",
+  "file": "cct/ptyholder.py",
+  "old": "        elif req.get(\"launch\") != self.launch:\n",
+  "new": "        elif False and req.get(\"launch\") != self.launch:  # mutant: any token may attach\n",
+  "tests": [
+    "test/test_pty.py::test_pty_13_a_face_from_another_launch_is_refused_and_the_old_engine_shut_down"
+  ],
+  "note": "The supersession token is the ONLY thing that stops an in-place `switch` (new account, same argv) from attaching its new face to the OLD engine and silently keeping the old account. Without it the foreign fake face is handed the master dup with `ok: true` instead of `superseded`, and the old pair is never taken down.",
+  "after": "            # SUPERSEDED: a face from a DIFFERENT launch (an in-place switch respawned the"
+}

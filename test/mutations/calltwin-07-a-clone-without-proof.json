@@ -1,0 +1,13 @@
+{
+  "id": "calltwin-07-a-clone-without-proof",
+  "unit": "CALLTWIN",
+  "kind": "widening",
+  "file": "plugins/calls/dash.py",
+  "old": "            if not proof:\n",
+  "new": "            if False:\n",
+  "tests": [
+    "test/test_calls_toolsock.py::test_a_clone_is_made_only_by_the_pages_press"
+  ],
+  "note": "No proof of the press, no clone.",
+  "after": "                return None, \"the dashboard cannot prove the press, so no voice clone is called\""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "age-08-the-whole-tuple-is-reversed-again",
+  "unit": "AGE",
+  "kind": "widening",
+  "file": "cct/top.py",
+  "old": "    return sorted(rows, key=lambda r: _sort_key(r, by, now))",
+  "new": "    return sorted(rows, key=lambda r: _sort_key(r, by, now), reverse=(by == \"activity\"))",
+  "tests": [
+    "test/test_age.py::test_age_08_every_sort_is_ascending_and_activity_is_freshest_first"
+  ],
+  "note": "WIDENING: `reverse=` restored on top of the already-negated numeric, which flips the direction back to OLDEST-FIRST and inverts the name tiebreak with it. Both halves of the original defect in one expression: `sort_rows` documented \"freshest first\" and did the opposite, and the tiebreak ran descending under activity while ascending under every other sort. RE-AIMED 2026-10-20 for the same reason as age-07: the single-clock-read fix threads `now` through this call, so the anchor matched 0x.",
+  "after": ""
+}

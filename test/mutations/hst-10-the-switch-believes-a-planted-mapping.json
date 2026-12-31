@@ -1,0 +1,13 @@
+{
+  "id": "hst-10-the-switch-believes-a-planted-mapping",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    for rec in [m, *_host_records(cfg, name)]:\n",
+  "new": "    for rec in [m]:  # mutant: the record the caller chose\n",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_19_a_planted_mapping_does_not_open_the_switch_of_a_cell"
+  ],
+  "note": "CCT_MAP_DIR with a planted mapping that names an uncontained fleet then respawns a live cell's pane on the host.",
+  "after": "        fleet, cwd = str(rec.get(\"fleet\") or \"\"), str(rec.get(\"cwd\") or \"\")"
+}

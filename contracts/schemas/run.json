@@ -1,0 +1,23 @@
+{
+  "$comment": "<cct_dir>/runs/<uuid>.json, written by `cct run --fleet <f> --name <lane> -- <cmd...>` (cct/runs.py, #55) BEFORE the command starts and closed with its exit code. `uuid` is minted by cct and handed to engines that take one (claude: --session-id), so the transcript carries it; for other engines it is cct's run id. `ended_at` empty + `rc` null = still running (or died without closing). Readers: `cct ls --all --json` (the additive `runs` list carries the join keys), the usage dashboard, the dash, acme.",
+  "type": "object",
+  "required": ["v", "uuid", "name", "fleet", "project", "engine", "owner", "host", "argv", "cwd", "pid", "started_at", "ended_at", "rc"],
+  "properties": {
+    "v": {"type": "integer", "enum": [1]},
+    "uuid": {"type": "string", "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"},
+    "name": {"type": "string", "pattern": "[a-z0-9][a-z0-9-]*"},
+    "fleet": {"type": "string", "pattern": "[a-z0-9][a-z0-9-]*"},
+    "project": {"type": "string"},
+    "engine": {"type": "string"},
+    "owner": {"type": "string"},
+    "host": {"type": "string"},
+    "argv": {"type": "array", "items": {"type": "string"}},
+    "cwd": {"type": "string"},
+    "pid": {"type": "integer", "minimum": 0},
+    "pid_start": {"type": "string"},
+    "pid_ticks": {"type": "string"},
+    "started_at": {"type": "string"},
+    "ended_at": {"type": "string"},
+    "rc": {"type": ["integer", "null"]}
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "inb-21-dm-is-readmitted-to-the-send-kind-allow-list",
+  "unit": "ON-WAKE-INBOX",
+  "kind": "widening",
+  "file": "_scripts/bus_unconfirmed_rate.py",
+  "old": "_SEND_KINDS = frozenset({\"send\", \"broadcast\", \"alert\"})",
+  "new": "_SEND_KINDS = frozenset({\"send\", \"dm\", \"broadcast\", \"alert\"})",
+  "tests": [
+    "test/test_inb.py::test_inb_30_a_dm_row_is_not_counted_as_a_confirmed_delivery"
+  ],
+  "note": "WIDENING: `dm` back in the allow-list, which is how this defect shipped. dm is the HUMAN FEED (monitor.py logs a login alert with to=\"human\"), never a pane delivery, so it cannot carry a pane-delivery status -- measured 779 dm rows on the live bus, ZERO with delivered-unconfirmed or delivered-queued, 779 of 779 status-absent, all landing in the `confirmed` remainder. The arm exists because the membership can regress SILENTLY: this is a list that was correct when written, the fourth such thing of 2026-10-20, and the reviewer made it a lane condition for exactly that reason. GR-13 catches the same regression structurally; this arm proves a TEST catches it too, which is the half a gate rule does not give you. ANCHOR RE-DERIVED on the SND-SENTINEL respin (2026-10-24): the allow-list grew a THIRD legitimate kind, `alert` (alerts.py's unknown-sender DM sends with kind=\"alert\"), so the stored one-line anchor matched 0x. The arm's meaning is unchanged -- it still readmits `dm`, the kind send() does NOT emit, to a list whose invariant is equality with what it does.",
+  "after": ""
+}

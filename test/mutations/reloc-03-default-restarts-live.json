@@ -1,0 +1,13 @@
+{
+  "id": "reloc-03-default-restarts-live",
+  "unit": "RELOC",
+  "kind": "widening",
+  "file": "cct/relocate.py",
+  "old": "selected = [g for g in groups if restart_live or not g.live]",
+  "new": "selected = groups",
+  "tests": [
+    "test/test_relocate.py::test_reloc_05_live_shared_directory_skipped_while_dormant_child_moves"
+  ],
+  "note": "Live writers and their dormant directory peers must remain untouched without the explicit flag.",
+  "after": ""
+}

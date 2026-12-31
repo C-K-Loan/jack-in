@@ -1,0 +1,13 @@
+{
+  "id": "dbsm-10-migration-leaves-db-at-schema-five",
+  "unit": "DBSM",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "SCHEMA_VERSION = 11",
+  "new": "SCHEMA_VERSION = 5",
+  "tests": [
+    "test/test_dbsmall_edges.py::test_dbsm_21_schema_five_migration_keeps_status_and_transcript_rows"
+  ],
+  "note": "The new stores must be usable after upgrading from a populated schema 5.",
+  "after": ""
+}

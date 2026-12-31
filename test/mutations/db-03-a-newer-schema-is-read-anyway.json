@@ -1,0 +1,13 @@
+{
+  "id": "db-03-a-newer-schema-is-read-anyway",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if have > SCHEMA_VERSION:\n        raise failed(\n            f\"cct db: this {what} is schema {have}",
+  "new": "    if False:\n        raise failed(\n            f\"cct db: this {what} is schema {have}",
+  "tests": [
+    "test/test_db.py::test_db_12_a_bad_snapshot_never_replaces_the_replica"
+  ],
+  "note": "VER-02 for a SQLite file: a newer user_version is refused, never parsed or rewritten (a downgrade could corrupt it).",
+  "after": ", but this cct understands only up to schema \""
+}

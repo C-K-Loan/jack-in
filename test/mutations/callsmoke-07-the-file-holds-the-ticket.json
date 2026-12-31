@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-07-the-file-holds-the-ticket",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-smoke-ticket",
+  "old": "f.write(hashlib.sha256(ticket.encode()).hexdigest())",
+  "new": "f.write(ticket)",
+  "tests": [
+    "test/test_calls_smoke.py::test_a_ticket_is_taken_once"
+  ],
+  "note": "Everyone can read the ticket.",
+  "after": ""
+}

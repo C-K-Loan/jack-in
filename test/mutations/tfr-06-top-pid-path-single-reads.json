@@ -1,0 +1,13 @@
+{
+  "id": "tfr-06-top-pid-path-single-reads",
+  "unit": "PERF",
+  "kind": "widening",
+  "file": "cct/framed.py",
+  "old": "_FRAMED_FMTS = (_FMT_DEAD, _FMT_CURSOR, _FMT_PID, _FMT_PATH)",
+  "new": "_FRAMED_FMTS = (_FMT_DEAD, _FMT_CURSOR)",
+  "tests": [
+    "test/test_tfr.py::test_tfr_16_top_serves_pane_pid_and_path_from_the_frame_too"
+  ],
+  "note": "inbound.detect's two displays cost one exec per live row again.",
+  "after": ""
+}

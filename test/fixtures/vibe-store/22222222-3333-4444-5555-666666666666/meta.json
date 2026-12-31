@@ -1,0 +1,22 @@
+{
+  "session_id": "22222222-3333-4444-5555-666666666666",
+  "parent_session_id": null,
+  "start_time": "2026-12-12T01:10:00.000000+00:00",
+  "end_time": "2026-12-12T01:10:00.000000+00:00",
+  "environment": {
+    "working_directory": "/tmp/x"
+  },
+  "origin_directory": "/tmp/x",
+  "username": "user",
+  "title": null,
+  "title_source": "auto",
+  "config": {
+    "active_model": "fake",
+    "model_name": "fake-model"
+  },
+  "context_tokens": null,
+  "runtime": "local",
+  "artifacts": [],
+  "repository_root": "/tmp/x",
+  "checkout_root": "/tmp/x"
+}

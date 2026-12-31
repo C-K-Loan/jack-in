@@ -1,0 +1,13 @@
+{
+  "id": "calltool-01-a-private-agent-is-visible",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/tools.py",
+  "old": "if not privacy.hidden(cfg, (name,), (m.get(\"fleet\"),), caller=\"\")",
+  "new": "if m",
+  "tests": [
+    "test/test_calls_tools.py::test_a_private_name_and_an_unknown_one_get_the_same_answer"
+  ],
+  "note": "A call hears about private fleets, and can tell a private name from an unknown one.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "sen-16-an-unknown-agent-origin-is-laundered-into-a-claim",
+  "unit": "SEN",
+  "kind": "widening",
+  "file": "cct/messaging.py",
+  "old": "        if slug == UNKNOWN_AGENT:\n            # The voice tag licensed the CLAIM; with the claim dropped it would be a bare\n            # env-style assertion this side never verified, so it drops with it.\n            o = \"\"\n            voice = \"\"\n",
+  "new": "",
+  "after": "    # THE ORDER DEFECT THIS FIXES: the claim used to `return o` RIGHT HERE, so it did not merely",
+  "tests": [
+    "test/test_sen.py::test_sen_16_an_unknown_agent_origin_is_never_honoured_as_a_claim"
+  ],
+  "note": "KIND=widening: `unknown-agent@<host>` -- the label LEG 2 ITSELF MINTS -- is honoured as rung-1 origin, so a sender that could not identify itself at all arrives on the far side graded CLAIMED (or BRIDGED where the peer corroborates the host). That blinds the far side's sentinel, which fires only on UNKNOWN, and it is the ladder's own named failure: 'a guess laundered into an authoritative, propagating claim'. Armed because the mutant is invisible locally -- every send still works and the label still reads unknown-agent on THIS box; only a relay hop shows it, which is the one path with no local test. ANCHOR RE-DERIVED on respin 2 (2026-10-24): the architect ordered the drop MOVED to AFTER the validate_name choke point, so it now reads `if slug == UNKNOWN_AGENT` on the VALIDATED slug at a deeper indent, and the stored anchor matched 0x. The arm's meaning is unchanged -- it still deletes the drop, and SEN-16 still goes red because the minted label becomes rung 1 on arrival. What the move changed is the arm's BLAST RADIUS, for the better: at its old position the guard also had to be exact against unvalidated spellings, which is how cct-rev-lastact evaded it with a trailing newline; post-validation that class cannot reach it."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "ckg-18-an-unknown-verb-is-allowed",
+  "unit": "CKG",
+  "kind": "widening",
+  "file": "cct/checkoutguard.py",
+  "old": "not (allowed and allowed(args[1:]))",
+  "new": "(allowed and not allowed(args[1:]))",
+  "after": ":",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused",
+    "test/test_checkoutguard.py::test_ckg_every_other_verb_or_form_is_a_write"
+  ],
+  "note": "the allow list stops being one: merge, reset and aliases all pass"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "pds-13-restore-creates-paste-chip",
+  "unit": "PDS",
+  "kind": "widening",
+  "file": "cct/ptydraft.py",
+  "old": "        self.mark = self.face.to_engine.queue(raw) if raw else self.face.to_engine.written\n",
+  "new": "        self.mark = self.face.to_engine.queue(b\"\\x1b[200~\" + raw + b\"\\x1b[201~\") if raw else self.face.to_engine.written\n",
+  "after": "        self.deadline = time.monotonic() + self.face.cfg.pty_hold_max",
+  "tests": [
+    "test/test_pds.py::test_pds_16_restore_types_original_bytes_without_creating_a_paste_chip"
+  ],
+  "note": "Retyping a verified literal draft must not convert it into an opaque paste chip. The raw-TUI fixture collapses bracketed pastes independently of the host tracker."
+}

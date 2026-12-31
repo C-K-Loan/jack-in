@@ -1,0 +1,13 @@
+{
+  "id": "cbr-41-a-view-of-a-headless-cell",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/cellbrowser.py",
+  "old": "eff[\"browser\"] != \"desktop\":",
+  "new": "eff[\"browser\"] == \"off\":",
+  "tests": [
+    "test/test_cellbrowser.py::test_cbr_40_who_may_be_watched"
+  ],
+  "note": "Only browser=desktop offers a picture.",
+  "after": ""
+}

@@ -1,0 +1,14 @@
+{
+  "id": "attr-06-exhausted-chain-read-as-unknown",
+  "unit": "SND-ATTR-FALLBACK",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "    # chain EXHAUSTED against a table we successfully read: positive evidence of bare\n    return \"\", SELF_BARE",
+  "new": "    # chain EXHAUSTED against a table we successfully read: positive evidence of bare\n    return \"\", SELF_UNKNOWN",
+  "tests": [
+    "test/test_attr.py::test_attr_02_bare_is_positive_evidence_not_absence",
+    "test/test_attr.py::test_attr_05_bare_path_is_real_on_a_host_without_cct_human"
+  ],
+  "note": "Safe-direction damage: nobody is ever the human again, so a genuinely hand-typed send stamps unknown-agent. Pins that BARE is a real verdict and not just the absence of a match.",
+  "after": ""
+}

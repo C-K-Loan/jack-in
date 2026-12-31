@@ -1,0 +1,35 @@
+[
+  {
+    "name": "{P}alpha-dev",
+    "kind": "dormant",
+    "state": "dormant",
+    "engine": "claude",
+    "account": "",
+    "fleet": "alpha",
+    "tags": [],
+    "age": "2d",
+    "last_activity_epoch": {EPOCH},
+    "cwd": "{ROOT}",
+    "pid": 0,
+    "rss_kb": null,
+    "uuid": "{UUID}",
+    "host": ""
+  },
+  {
+    "name": "{P}bravo-dev",
+    "kind": "dormant",
+    "state": "dormant",
+    "engine": "claude",
+    "account": "",
+    "fleet": "bravo",
+    "tags": [],
+    "age": "3d",
+    "last_activity_epoch": {EPOCH},
+    "cwd": "{ROOT}",
+    "pid": 0,
+    "rss_kb": null,
+    "uuid": "{UUID}",
+    "host": ""
+  }
+]
+[exit 0]

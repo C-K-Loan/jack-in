@@ -1,0 +1,13 @@
+{
+  "id": "fu-05-the-preflight-ignores-the-declared-sha",
+  "unit": "FU",
+  "kind": "removal",
+  "file": "scripts/gate_preflight.py",
+  "old": "    if rc != 0 or now != want:\n",
+  "new": "    if rc != 0 or False:  # mutant: the declared sha is never compared\n",
+  "tests": [
+    "test/test_gpf.py::test_gpf_train73_expect_sha_compares_the_ref_tip_to_the_callers_declaration"
+  ],
+  "note": "A ref-moved check against a sha DERIVED from the ref is a tautology; the caller's declaration is the only thing that can catch a branch that moved.",
+  "after": "        return ("
+}

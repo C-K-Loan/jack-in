@@ -1,0 +1,13 @@
+{
+  "id": "pc-08-the-id-reader-takes-the-down-walk-again",
+  "unit": "PC",
+  "kind": "widening",
+  "file": "cct/codexid.py",
+  "old": "    pids = _descendants(pane_pid, parents, exact=True)\n    if pids is None:\n        return ID_UNKNOWN\n",
+  "new": "    pids = _descendants(pane_pid, parents)\n    if pids is None:\n        return ID_UNKNOWN\n",
+  "tests": [
+    "test/test_proc_chain.py::test_session_id_for_pane_never_uses_the_down_walk"
+  ],
+  "note": "A missed holder would turn two rollout files into one confident id that is persisted.",
+  "after": "    for extra in extra_roots:  # #112 PR-3: a pen's engine, reparented out from under the pane"
+}

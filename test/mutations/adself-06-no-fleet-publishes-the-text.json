@@ -1,0 +1,14 @@
+{
+  "id": "adself-06-no-fleet-publishes-the-text",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "cct/adoptself.py",
+  "old": "    if not fleet and (privacy.private_fleets(cfg) or privacy.undecided(cfg)):\n",
+  "new": "    if False:\n",
+  "after": "        raise failed(",
+  "tests": [
+    "test/test_adoptself.py::test_private_fleets_make_the_fleet_required",
+    "test/test_adoptself.py::test_a_lost_private_list_makes_the_fleet_required"
+  ],
+  "note": "an unplaceable conversation's text becomes public"
+}

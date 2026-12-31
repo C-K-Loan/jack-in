@@ -1,0 +1,13 @@
+{
+  "id": "mbr-10-a-stopped-private-agent-is-archived-before-the-target-is-asked",
+  "unit": "MBR",
+  "kind": "removal",
+  "file": "cct/move.py",
+  "old": "    elif _into_private(cfg, p):  # the one refusal a stopped agent's move can expect: ask first",
+  "new": "    elif False:",
+  "after": "",
+  "tests": [
+    "test/test_move.py::test_move_70b_a_stopped_private_agent_is_asked_about_before_it_is_archived"
+  ],
+  "note": "Only a running agent's move asked the target first; a stopped private one was archived and then refused."
+}

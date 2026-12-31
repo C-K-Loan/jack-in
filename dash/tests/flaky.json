@@ -1,0 +1,62 @@
+[
+  {
+    "test": "tests/test_voice_live.py",
+    "owner": "cct-testspeed-cl",
+    "why": "voice page test red under load in the train logs of 2026-12-08; one rerun (was one glob over all 11 voice files)",
+    "expires": "2027-01-07"
+  },
+  {
+    "test": "tests/test_voice_fire_forget.py",
+    "owner": "cct-testspeed-cl",
+    "why": "voice page test red under load in the train logs of 2026-12-08; one rerun (was one glob over all 11 voice files)",
+    "expires": "2027-01-07"
+  },
+  {
+    "test": "tests/test_voice_keep.py",
+    "owner": "cct-testspeed-cl",
+    "why": "voice page test red under load in the train logs of 2026-12-08; one rerun (was one glob over all 11 voice files)",
+    "expires": "2027-01-07"
+  },
+  {
+    "test": "tests/test_send_ui.py",
+    "owner": "cct-testspeed-cl",
+    "why": "browser timing under load (2026-12-07), passes alone",
+    "expires": "2027-01-07"
+  },
+  {
+    "test": "tests/test_chat_compact.py",
+    "owner": "cct-testspeed-cl",
+    "why": "browser timing under load (2026-12-06/07), passes alone",
+    "expires": "2027-01-07"
+  },
+  {
+    "test": "tests/test_recent_hide.py",
+    "owner": "cct-testspeed-cl",
+    "why": "browser timing under load (2026-12-07), passes alone",
+    "expires": "2027-01-07"
+  },
+  {
+    "test": "tests/test_chat_history.py",
+    "owner": "cct-testspeed-cl",
+    "why": "browser timing under load (10 gate failures 2026-12-08); one rerun while the real fix is open",
+    "expires": "2027-01-07"
+  },
+  {
+    "test": "tests/test_prompts_ui.py",
+    "owner": "cct-testspeed-cl",
+    "why": "browser timing under load (8 gate failures 2026-12-08); one rerun while the real fix is open",
+    "expires": "2027-01-07"
+  },
+  {
+    "test": "tests/test_ui_suite.py",
+    "owner": "cct-testspeed-cl",
+    "why": "browser timing under load (2 gate failures 2026-12-08)",
+    "expires": "2027-01-07"
+  },
+  {
+    "test": "tests/test_wake_on_send_ui.py",
+    "owner": "cct-testspeed-cl",
+    "why": "browser timing under load (2 gate failures 2026-12-08)",
+    "expires": "2027-01-07"
+  }
+]

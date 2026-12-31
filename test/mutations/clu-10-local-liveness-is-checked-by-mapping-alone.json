@@ -1,0 +1,13 @@
+{
+  "id": "clu-10-local-liveness-is-checked-by-mapping-alone",
+  "unit": "CLU",
+  "kind": "widening",
+  "file": "cct/cli.py",
+  "old": "    if world.mapping(local) or world.has_live(local):\n        return target, False",
+  "new": "    if world.mapping(local):\n        return target, False",
+  "after": "",
+  "tests": [
+    "test/test_clu.py::test_clu_17_the_two_boundaries_a_removal_cannot_pin"
+  ],
+  "note": "KIND=widening: the locality check survives but covers only HALF the authority, so it widens the set of names eligible for routing onto ground the rule excludes. A live tmux pane with no mapping is a real and reachable state -- an adopted or not-yet-mapped session is exactly that -- and under this mutation a message addressed to a session RUNNING ON THIS HOST is shipped to a peer that merely holds the name. The two halves are the same pair messaging.send checks, which is why the arm is written against both rather than against a third notion of 'known here'. clu-08 (removal) deletes the check and proves one exists; only this pins that it takes BOTH halves."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "sfo-08-the-shim-allows-when-the-guard-does-not-load",
+  "unit": "SFO",
+  "kind": "removal",
+  "file": "cct/killguard.py",
+  "old": "        \"    if git or kill:\\n\"",
+  "new": "        \"    if False:\\n\"",
+  "tests": [
+    "test/test_killguard.py::test_kg_shim_refuses_kills_and_git_on_any_failure"
+  ],
+  "note": "A syntax error mid-deploy switched the guard off for every agent.",
+  "after": ""
+}

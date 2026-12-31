@@ -1,0 +1,13 @@
+{
+  "id": "legn-01-a-missing-file-is-silent",
+  "unit": "LEGN",
+  "kind": "removal",
+  "file": "cct/legacy.py",
+  "old": "    return want == \"required\"\n",
+  "new": "    return False\n",
+  "tests": [
+    "test/test_legacy.py::test_the_account_can_demand_the_file_but_no_env_can_waive_it"
+  ],
+  "note": "A build without the file would drop every deny entry in silence.",
+  "after": ""
+}

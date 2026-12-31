@@ -1,0 +1,13 @@
+{
+  "id": "tele-07-any-host",
+  "unit": "TELE",
+  "kind": "removal",
+  "file": "cct/teleport.py",
+  "old": "    if host not in allowed:",
+  "new": "    if False:",
+  "after": "",
+  "tests": [
+    "test/test_teleport.py::test_only_hosts_of_the_own_profile_are_targets"
+  ],
+  "note": "a typo sends a talk to any ssh host"
+}

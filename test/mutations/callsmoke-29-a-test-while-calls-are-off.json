@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-29-a-test-while-calls-are-off",
+  "unit": "CALLSMOKE",
+  "kind": "removal",
+  "file": "plugins/calls/nightly.py",
+  "old": "    if switch.is_off():",
+  "new": "    if False:",
+  "tests": [
+    "test/test_calls_smoke.py::test_a_night_with_a_call_or_with_calls_off_is_skipped"
+  ],
+  "note": "A test while calls are off.",
+  "after": ""
+}

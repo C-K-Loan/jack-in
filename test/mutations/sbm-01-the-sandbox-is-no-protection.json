@@ -1,0 +1,13 @@
+{
+  "id": "sbm-01-the-sandbox-is-no-protection",
+  "unit": "SBM",
+  "kind": "removal",
+  "file": "cct/membership.py",
+  "old": "        or sandbox.any_on(cfg)\n",
+  "new": "",
+  "tests": [
+    "test/test_membership.py::test_mbr_41_register_keeps_a_sandboxed_agent_where_it_is"
+  ],
+  "note": "A host whose only protection is a command sandbox judges no move at all.",
+  "after": "        or any(map(_limits_row, settings.rows(cfg)))  # unreadable settings RAISE: not \"no row\""
+}

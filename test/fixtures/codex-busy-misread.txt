@@ -1,0 +1,117 @@
+# SYNTHETIC codex panes: made-up text in the shapes of real ones (codex-cli 0.162.1). Six sections;
+# a test reads one section, from its heading to the next, with the blank rows dropped.
+# What each one keeps: where the turn row, the Tip row, the pending-submission block, the consumed
+# message rows and the past-tense summary sit relative to the prompt row.
+#
+## BUSY: a Tip row directly below the turn row
+• each word was picked from a short neutral list the build step finished and wrote i
+  └ the scratch folder while the next check reads every sample row in order so thats
+    + 3 more lines (ctrl+t)
+◦ Working (39m 39s • esc to interrupt)
+  └ Tip: report keeps a steady shape for this test and nothing h
+› Ask Codex to do anything
+  gpt-5.5 medium · /tmp/x
+  ← for agents · ? for shortcuts
+
+## IDLE: a finished turn, no Tip row
+  a live pane because each word was picked from a short neutral list the
+  finished and wrote its summary to the scratch folder while the nex
+  Worked for 5s • 8:16 PM
+› Ask Codex to do anything
+  gpt-5.5 medium · /tmp/x
+  ← for agents · ? for shortcuts
+
+## QUEUED-PRODUCER: four queued messages, the turn row 18 rows above the prompt
+◦ Compacting context (8m 28s • esc to interrupt)
+• Messages to be submitted after next tool call (press esc to interrupt and send
+  immediately)
+  ↳ [from agent-a] every sample row in order so that the made ups
+    a steady shape for this test and nothing here comes from a live pane becaus
+    was picked from a short neutral list the build step finished and wrote it
+    …
+  ↳ [from agent-b] the scratch folder while the next check reads every s
+    order so that the made up report keeps a steady shape for this test
+    here comes from a live pane because each word was picked from a short neutr
+    …
+  ↳ [from agent-c] build step finished and wrote its summary to the scratch fo
+    next check reads every sample row in order so that the made up report keeps
+    for this test and nothing here comes from a live pane because each word wass
+    …
+  ↳ [from agent-d] a short neutral list the build step finished and wrote its su
+    scratch folder while the next check reads every sample row in order so that
+    report keeps a steady shape for this test and nothing here comes from as
+› Ask Codex to do anything
+  gpt-5.5 medium · /tmp/x
+  ← for agents · ? for shortcuts
+
+## QUEUED-PERF: two queued messages, a shorter block
+› [from agent-b] each word was picked from a short neutral list the build steps
+• wrote its summary to the scratch folder while the next check reads every sampl
+  └ so that the made up report keeps a steady shape for this test and nothing he
+    a live pane because each word was picked from a short neutral list the build
+    and wrote its summary to the scratch folder while the next check reads every
+    + 5 more lines (ctrl+t)
+• Working (2m 10s • esc to interrupt)
+• Messages to be submitted after next tool call (press esc to interrupt and send
+  immediately)
+  ↳ [from agent-a@host-a] SAMPLE NOTICE (made up): save the open file, list what is
+    left in the scratch folder, and wait for a word from agent-b before the next
+    sample step.
+  ↳ [from agent-c] FINISHED the second sample list in order so that the made ups
+    a steady shape for this test and nothing here comes from a live pane becau
+    was picked from a short neutral list the build step finished and wrot
+    …
+› Ask Codex to do anything
+  gpt-5.5 medium · /tmp/x
+  ← for agents · ? for shortcuts
+
+## CONSUMED-IDLE: consumed messages in the history, no pending block, no summary row
+    + 4 more lines (ctrl+t)
+› [from agent-d] ACCEPT the sample review to the scratch folder while the next check reads every sample row in order so that the made up report keeps a steady shapes
+  and nothing here comes from a live pane because each word was picked from a short neutral list the build step finished and wrote its summary to the scratch folder whi
+  check reads every sample row in order so that the made up report keeps a steady shape for this test and nothing here comes from a live pane because each word wass
+  a short neutral list the build step finished and wrote its summary to the scratch folder while the next check reads every sample row in order so that the made ups
+  a steady shape for
+• nothing here comes from a live pane because each word was picked from a short neutral list the build step finished and wrote its summary to the scratch folder whil
+  reads every sample row in order so that the made up report keeps a steady shape for this test and nothing here comes from a live pane because each word was pic
+  neutral list th
+• finished and wrote its summary to the scratch folder while the next check reads every sample row in order so that the made up report keeps a steady shape for this tests
+  └ here comes from a live pane because each word was picked from a shor
+    + 2 lines
+• the build step finished
+  └ summary to the scratch folder while the next check reads every sample row in orde
+     made up report
+     shape for this test and nothing here comes from a live pane
+     word was picked from a short neutral list the buil
+  └ and wrote its summary to the scratch folder while the next check reads every sam
+     so that the made up repor
+     shape for this test and nothing here comes from a live pane because eachs
+     from a short n
+    + 6 lines
+› [from agent-a] the build step finished and wrote its summary to the scratch folder while the next check reads every sample row in order so that the made up report
+  shape for this test and nothing here comes from a live pane because each word was picked from a short neutral list the build step finished and wrote its summary to the
+  while the next check reads every sample row in order so that the made up report keeps a steady shape for this test and nothing here comes from a live pane
+• word was picked from a short neutral list the build step finished and wrote its summary to the scratch folder while the nexts
+› Ask Codex to do anything
+  gpt-5.5 medium · /tmp/x
+  ← for agents · ? for shortcuts
+
+## DELIVERED-IDLE: a consumed message and a past-tense summary row
+› [from agent-b] every sample row in order so that the made up report keeps a s
+  └ for this test and nothing here comes from a live pane because each word wass
+      a short neutral list the build step finished and wrote its summary to thes
+      while the next check reads every sample row in order so that the made up r
+    + 2 more lines (ctrl+t)
+• a steady shape for this test and nothing here comes from a live pane because
+  picked from a short neutral list the build step finished and wrote its summary
+  folder while the next check reads every sample row in order so that t
+  keeps a steady shape for this test and nothing here comes from a live p
+  each wo
+  from a short neutral list the build step finished and wrote its summary tos
+  folder while the next check reads every sample row in order so that the m
+  keeps a steady shape for this test and nothing here comes from a live pane bec
+  was picked from a short neutral list the build s
+  Worked for 8m 16s • 9:16 PM
+› Ask Codex to do anything
+  gpt-5.5 medium · /tmp/x
+  ← for agents · ? for shortcuts

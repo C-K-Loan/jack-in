@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "demo-781",
+  "project": "demo",
+  "num": 781,
+  "title": "release merge checklist",
+  "description": "",
+  "status": "done",
+  "priority": "medium",
+  "assigned_to": "demo-release-merge",
+  "role_for": "",
+  "depends_on": [],
+  "ref": "tracker:4120",
+  "created_by": "demo-manager",
+  "source": "tracker",
+  "created_at": "2026-10-20 14:02:11",
+  "updated_at": "2026-10-21 08:15:00",
+  "closed_at": "2026-10-21 08:15:00",
+  "history": [
+    {"ts": "2026-10-20 14:02:11", "by": "demo-manager", "status": "todo", "note": ""},
+    {"ts": "2026-10-21 08:15:00", "by": "task-import", "status": "done", "note": ""}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "lrp-04-wrapped-diff-streams",
+  "unit": "LRP",
+  "kind": "removal",
+  "file": "dash/prose.py",
+  "old": "        if _DIFF_ROW.match(r):\n            return \"\"\n",
+  "new": "",
+  "tests": [
+    "test/test_prose_of.py::test_a_diff_under_a_wrapped_header_gives_nothing"
+  ],
+  "note": "REMOVAL: a tool header the terminal wrapped is not recognised as one; without the diff-row rule the header and the file's diff rows stream as prose.",
+  "after": "        body.append(r)"
+}

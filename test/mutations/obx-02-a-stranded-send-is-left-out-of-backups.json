@@ -1,0 +1,13 @@
+{
+  "id": "obx-02-a-stranded-send-is-left-out-of-backups",
+  "kind": "removal",
+  "file": "cct/backup.py",
+  "old": "            cfg.outbox_dir,  # #99: a stranded send is undelivered mail too\n",
+  "new": "",
+  "tests": [
+    "test/test_obx.py::test_obx_32_a_stranded_send_is_included_in_a_backup_snapshot"
+  ],
+  "note": "Same hazard as inb-06, same explicit list: _sources names its dirs, so the journal of UNDELIVERED sends -- the one store whose rows exist because a target was not there to receive them -- is invisible to backup until listed. A restore that drops it loses exactly the messages replay was built to keep.",
+  "unit": "OUTBOX-JOURNAL-99",
+  "after": "            cfg.db_dir,  # #122: the primary (the primary host) or this host's replica + meta"
+}

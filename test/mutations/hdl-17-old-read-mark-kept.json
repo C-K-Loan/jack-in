@@ -1,0 +1,13 @@
+{
+  "id": "hdl-17-old-read-mark-kept",
+  "unit": "HDL",
+  "kind": "removal",
+  "file": "cct/headless.py",
+  "old": "                _close_archive(cfg, name)\n",
+  "new": "",
+  "tests": [
+    "test/test_headless.py::test_hd_28_a_new_identity_starts_with_a_new_read_mark"
+  ],
+  "note": "REMOVAL: old read mark kept",
+  "after": "                os.remove(mf)"
+}

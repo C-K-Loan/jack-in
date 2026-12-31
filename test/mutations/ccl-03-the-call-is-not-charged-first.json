@@ -1,0 +1,14 @@
+{
+  "id": "ccl-03-the-call-is-not-charged-first",
+  "unit": "CCL",
+  "kind": "removal",
+  "file": "plugins/cellclaude/money.py",
+  "old": "                if spent + cost > limit:\n",
+  "new": "                if False:  # mutant: no limit\n",
+  "tests": [
+    "test/test_cellclaude.py::test_ccl_11_the_budget_is_charged_first_and_survives_a_restart",
+    "test/test_cellclaude.py::test_ccl_27_the_budget_stops_the_call_before_it_is_made"
+  ],
+  "note": "The daily budget is the only money limit of a cell.",
+  "after": "                    return \"\", ("
+}

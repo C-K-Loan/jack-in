@@ -1,0 +1,13 @@
+{
+  "id": "callclick-22-wait-lets-sound-through",
+  "unit": "CALLCLICK",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-into",
+  "old": "        if said == \"ok\" and self.switch.held(",
+  "new": "        if self.switch.held(",
+  "after": "time.monotonic(), self.pressed_at) is None:",
+  "tests": [
+    "test/test_call_into.py::test_no_sound_passes_while_the_helper_says_wait"
+  ],
+  "note": "the first words go to a page nobody looked at."
+}

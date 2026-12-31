@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-21-a-test-call-has-every-tool",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "        if self.smoke is not None:\n            serve",
+  "new": "        if False:\n            serve",
+  "tests": [
+    "test/test_calls_toolsock.py::test_a_test_call_has_an_allow_list"
+  ],
+  "note": "A test call has every tool.",
+  "after": " = self._as_smoke"
+}

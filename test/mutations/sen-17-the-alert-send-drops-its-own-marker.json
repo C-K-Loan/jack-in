@@ -1,0 +1,13 @@
+{
+  "id": "sen-17-the-alert-send-drops-its-own-marker",
+  "unit": "SEN",
+  "kind": "removal",
+  "file": "cct/alerts.py",
+  "old": "        cfg, world, dest, body, kind=\"alert\", from_override=SENTINEL_NAME, fast=True",
+  "new": "        cfg, world, dest, body, kind=\"send\", from_override=SENTINEL_NAME, fast=True",
+  "after": "",
+  "tests": [
+    "test/test_sen.py::test_sen_02_the_loop_guard_is_structural"
+  ],
+  "note": "KIND=removal: the alert's own send stops carrying the marker its loop guard keys on, so the guard still EXISTS and is simply never reached -- an arm that looks armed while enforcing nothing, which is the failure mode this one exists to rule out. The guard itself is armed separately (sen-02); this is the other half, the production REACHABILITY of it. Named on the unit case for determinism; the end-to-end consequence is SEN-17, where the alert's delivery re-enters the sentinel and a second alert row appears. Also caught downstream by GR-13, whose static enumeration of send() kinds would lose `alert` while the metric allow-list still lists it -- which is why the kind is a literal at that call site rather than the ALERT_KIND constant."
+}

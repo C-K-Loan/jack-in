@@ -1,0 +1,13 @@
+{
+  "id": "callhost-08-an-agent-switches-calls-on",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/switch.py",
+  "old": "reasons = [\"lets voice calls start again\"]",
+  "new": "reasons: list[str] = []",
+  "tests": [
+    "test/test_calls_switch.py::test_anyone_switches_off_and_only_the_human_on"
+  ],
+  "note": "An agent could undo the human's kill switch.",
+  "after": ""
+}

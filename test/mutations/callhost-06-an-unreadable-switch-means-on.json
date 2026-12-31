@@ -1,0 +1,13 @@
+{
+  "id": "callhost-06-an-unreadable-switch-means-on",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-host",
+  "old": "return f\"cannot use the kill switch ({e.filename}: {e.strerror}), so calls are off\"",
+  "new": "return None",
+  "tests": [
+    "test/test_call_host.py::test_a_kill_switch_that_cannot_be_read_means_off"
+  ],
+  "note": "A missing or closed state folder would silently disable the kill switch.",
+  "after": ""
+}

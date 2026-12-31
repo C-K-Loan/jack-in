@@ -1,0 +1,13 @@
+{
+  "id": "ckg-17-variables-are-not-expanded",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "            values = self.values.get(name) or [",
+  "new": "            values = [",
+  "after": "os.environ.get(name, m.group(0))]",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "D=<checkout>; git -C $D merge"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "push-02-any-caller-may-use-the-routes",
+  "unit": "PUSH",
+  "kind": "removal",
+  "file": "dash/app.py",
+  "old": "            why = embed.stranger(self, sys.modules[__name__])\n",
+  "new": "            why = \"\"\n",
+  "tests": [
+    "test/test_webpush_dash.py::test_the_dash_push_routes_and_sender"
+  ],
+  "note": "A device that is not the owner's could register itself.",
+  "after": "            ok = not why"
+}

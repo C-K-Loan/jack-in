@@ -1,0 +1,13 @@
+{
+  "id": "m21e-03-age-never-flags",
+  "unit": "M21e",
+  "kind": "widening",
+  "file": "cct/boxstuck.py",
+  "old": "        _span(rec) >= _AFTER_SECS\n",
+  "new": "        False\n",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_boxstuck_flags_by_age_and_falls_back_to_the_alert_target"
+  ],
+  "note": "a pane whose text spans the threshold is flagged even below any count.",
+  "after": "    )"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "db-46-an-op-format-this-cct-does-not-know-is-applied",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    schema_mod.check({\"schema\": op.get(\"dbq\", OP_FORMAT)}, \"dbq\")\n",
+  "new": "",
+  "tests": [
+    "test/test_db.py::test_db_25_a_foreign_contract_or_a_newer_op_format_is_refused_hard"
+  ],
+  "note": "VER-02 on the op line itself: a newer `dbq` format is forward-refused with the shared schema text.",
+  "after": "    if op.get(\"contract\", CONTRACT) != CONTRACT:"
+}

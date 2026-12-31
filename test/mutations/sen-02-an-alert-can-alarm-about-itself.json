@@ -1,0 +1,13 @@
+{
+  "id": "sen-02-an-alert-can-alarm-about-itself",
+  "unit": "SEN",
+  "kind": "widening",
+  "file": "cct/alerts.py",
+  "old": "    if kind == ALERT_KIND:\n        return False  # LOOP GUARD. First line, before any work: see the module docstring.\n",
+  "new": "",
+  "tests": [
+    "test/test_sen.py::test_sen_02_the_loop_guard_is_structural"
+  ],
+  "note": "KIND=widening: the local loop guard is dropped, so the alert DM re-enters the sentinel through the delivery site it rides on. Unbounded on one host, and the throttle is NOT a substitute: it bounds the RATE of a loop it cannot prevent.",
+  "after": "    if provenance != provenance_mod.UNKNOWN:"
+}

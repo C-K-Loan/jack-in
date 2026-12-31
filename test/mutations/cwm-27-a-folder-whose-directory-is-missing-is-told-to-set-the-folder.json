@@ -1,0 +1,13 @@
+{
+  "id": "cwm-27-a-folder-whose-directory-is-missing-is-told-to-set-the-folder",
+  "unit": "CWM",
+  "kind": "removal",
+  "file": "cct/orgs.py",
+  "old": "    folder = org_folder_for(cfg, fleet=fleet, project=project)\n    if folder:\n        p = os.path.join(cfg.agent_root, folder)\n        return f\"org folder {p} does not exist\", f'agent-root \"<why>\" mkdir {p}'\n",
+  "new": "    folder = org_folder_for(cfg, fleet=fleet, project=project)\n",
+  "tests": [
+    "test/test_cwm.py::test_cwm_34_the_refusal_names_the_command_that_ends_this_failure"
+  ],
+  "note": "KIND=removal: the launch gate also refuses when a folder IS recorded and its directory is not on this host (`org_dir` answers, `isdir` does not), and then the sentence claims no folder is known, which is false, and offers to set the folder that is already set. Under the root lock the directory is `agent-root`'s to create, so that is the command the refusal has to print.",
+  "after": "    org = _org_of_fleet(cfg, fleet) if fleet else None"
+}

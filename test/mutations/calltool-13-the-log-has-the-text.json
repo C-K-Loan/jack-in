@@ -1,0 +1,13 @@
+{
+  "id": "calltool-13-the-log-has-the-text",
+  "unit": "CALLTOOL",
+  "kind": "widening",
+  "file": "plugins/calls/toolsock.py",
+  "old": "result=str(answer.get(\"error\", \"ok\"))",
+  "new": "result=json.dumps(answer)",
+  "tests": [
+    "test/test_calls_toolsock.py::test_one_fixed_command_per_question_and_a_log_row_without_text"
+  ],
+  "note": "Agent text ends up in the call log.",
+  "after": ")"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "mutaterc-03-only-one-of-pytests-objection-channels-is-counted",
+  "unit": "MUTATERC",
+  "kind": "removal",
+  "file": "_scripts/mutate.py",
+  "old": "    failed = len(re.findall(r\"^FAILED \", stdout, re.MULTILINE))\n    errored = len(re.findall(r\"^ERROR \", stdout, re.MULTILINE))\n    return failed, errored",
+  "new": "    failed = len(re.findall(r\"^FAILED \", stdout, re.MULTILINE))\n    return failed, 0  # arm: one objection channel again",
+  "tests": [
+    "test/test_gate.py::test_gr_26_both_of_pytests_objection_channels_are_counted"
+  ],
+  "note": "THE SHAPE THIS REVERTS TO IS THE ONE THAT SHIPPED IN 85d9b6f, so this is a fix-revert and not a hypothetical. pytest objects through TWO channels: a failing test prints `FAILED <nodeid>`, while a test whose fixture or setup raises prints `ERROR <nodeid>` and no FAILED line at all. Counting only the first means an arm whose mutant breaks a fixture reports rc 1 with zero counted objections, which the refusal added in the same commit then scores UNSCORED although a named test DID object. Measured on user with the runner's own argv at the repo's effective verbosity (the argv's -q plus pyproject's addopts -q): ordinary assert -> rc=1 FAILED=1 ERROR=0; fixture error -> rc=1 FAILED=0 ERROR=1. FOUND POST-MERGE BY cct-rev-lastact. The direction is safe -- it cannot produce a false KILLED -- but it is DETERMINISTIC rather than transient, which is exactly what the refusal's justification assumed it would not be: 'a false UNSCORED costs one rerun' holds only if a rerun changes the reading, and here the arm can never score at all, inviting someone to weaken or delete it. ARMED ON THE COUNTER RATHER THAN THE PREDICATE because the predicate is sound and it was the INPUT that was incomplete; gr_26 drives real pytest output through `run_tests`, so this arm fails on a measurement of pytest's actual format and not on a belief about it.",
+  "after": ""
+}

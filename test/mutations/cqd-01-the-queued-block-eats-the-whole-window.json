@@ -1,0 +1,14 @@
+{
+  "id": "cqd-01-the-queued-block-eats-the-whole-window",
+  "kind": "removal",
+  "file": "cct/engines.py",
+  "old": "        if row[:1].isspace():\n            continue  # subordinate to a turn row, never one itself\n",
+  "new": "",
+  "tests": [
+    "test/test_dlg.py::test_cqd_01_a_queued_message_block_cannot_hide_the_running_turn",
+    "test/test_dlg.py::test_cqd_01b_a_second_capture_with_a_shorter_queue_also_reads_cooking"
+  ],
+  "note": "THE RESIDUAL AFTER 7443f52: 21 of 22 live codex panes read correctly and one still read busy-as-idle. Without this skip the window budget is spent on the pending-submission block codex paints between the turn row and the prompt, so the turn row is never consulted -- 17 non-blank rows up on producer, 9 on perf. The skip is what makes a block of ANY height traversable while the search stays bounded to 6 NON-indented rows; the bound is the per-row discipline that stops a transcript merely quoting 'esc to interrupt' from outranking a ready prompt. Two killing captures at different queue depths on purpose: a widened constant would have fixed perf's 9 and left producer's 17 broken, so one capture alone cannot tell a structural rule from a tuned number. Both are real captures the deployed package misreads on all three input_empty combos (architect's probe: REPRODUCES).",
+  "unit": "CODEX-QUEUED",
+  "after": "        out.append(row)"
+}

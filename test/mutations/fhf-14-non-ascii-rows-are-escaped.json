@@ -1,0 +1,13 @@
+{
+  "id": "fhf-14-non-ascii-rows-are-escaped",
+  "kind": "removal",
+  "file": "cct/transcripts.py",
+  "old": "        wfh.write(json.dumps(rec, ensure_ascii=False) + \"\\n\")",
+  "new": "        wfh.write(json.dumps(rec) + \"\\n\")  # mutant: back to the escaping default",
+  "tests": [
+    "test/test_fhf.py::test_fhf_14_a_non_ascii_row_survives_byte_for_byte"
+  ],
+  "note": "Measured on a real 21.3 MB transcript: 1,936 of 11,033 rows carry non-ASCII and the default ensure_ascii=True grew the clone by 3.11% against a parent this is supposed to REPRODUCE. The fixtures had no non-ASCII row, so nothing saw it. _title_row keeps the default deliberately: cct session names are ASCII by construction (names.py normalises), so an arm there would be inert.",
+  "unit": "FHF-FIXES",
+  "after": ""
+}

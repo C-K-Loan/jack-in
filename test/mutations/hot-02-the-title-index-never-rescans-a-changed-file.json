@@ -1,0 +1,13 @@
+{
+  "id": "hot-02-the-title-index-never-rescans-a-changed-file",
+  "unit": "HOT",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "        if isinstance(ent, list) and len(ent) in (5, 7) and ent[:2] == key:\n",
+  "new": "        if isinstance(ent, list) and len(ent) in (5, 7):  # mutant: cached forever\n",
+  "tests": [
+    "test/test_hot.py::test_hot_05_find_by_title_rescans_only_what_changed"
+  ],
+  "note": "A persisted cache that ignores the (mtime, size) it was taken at serves a renamed session its OLD title forever: resolve would then resume the wrong conversation by title. HOT-05 renames a session and expects the new title.",
+  "after": "            fresh[jf] = ent"
+}

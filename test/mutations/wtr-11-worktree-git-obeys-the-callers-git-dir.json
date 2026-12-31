@@ -1,0 +1,13 @@
+{
+  "id": "wtr-11-worktree-git-obeys-the-callers-git-dir",
+  "unit": "WTR",
+  "kind": "removal",
+  "file": "cct/worktree.py",
+  "old": "*args], env=gitsafe.clean_env(),",
+  "new": "*args], env=None,",
+  "after": "",
+  "tests": [
+    "test/test_worktree.py::test_the_callers_git_dir_does_not_aim_worktree_at_another_repo"
+  ],
+  "note": "with GIT_DIR set, `worktree add` made the worktree and branch in the other repo."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "db-10-add-fleet-takes-a-fleet-from-its-org",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    if have is not None:\n        raise RefusedError(\n            f\"fleet {fleet!r} is in org {have!r}; use",
+  "new": "    if False:\n        raise RefusedError(\n            f\"fleet {fleet!r} is in org {have!r}; use",
+  "tests": [
+    "test/test_db.py::test_db_03_add_fleet_noop_refused_and_move_fleet_is_one_row_in_one_org_always"
+  ],
+  "note": "A fleet is in exactly one org; add-fleet into another org is refused naming `cct org move-fleet`, the explicit verb for the move.",
+  "after": " `cct org move-fleet {fleet} {org}`\""
+}

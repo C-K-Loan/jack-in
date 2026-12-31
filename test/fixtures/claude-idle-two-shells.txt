@@ -1,0 +1,9 @@
+# SYNTHETIC: an idle claude, two background shells, no busy marker in the footer
+  and wrote its
+✻ Cooked for 17s · done 12:49 AM · 2 shells still running
+❯ /model
+  ⎿  Kept model as Opus 5.5
+────────────────────────────────────────────────────── agent-a ──
+❯ 
+─────────────────────────────────────────────────────────────────
+  ⏵⏵ bypass permissions on · 2 shells · ← for agents · ↓ to ma…

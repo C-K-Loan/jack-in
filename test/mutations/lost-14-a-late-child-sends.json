@@ -1,0 +1,13 @@
+{
+  "id": "lost-14-a-late-child-sends",
+  "kind": "widening",
+  "file": "cct/sendasync.py",
+  "old": "        return EXIT_FAILED\n    try:\n        with sendledger.child(mid):\n",
+  "new": "    try:\n        with sendledger.child(mid):\n",
+  "tests": [
+    "test/test_lost_send.py::test_lost_24_a_late_child_finds_the_record_ended_and_sends_nothing"
+  ],
+  "note": "The first of the two check-ins: a record that has ended sends nothing.",
+  "unit": "LOST-SEND",
+  "after": "            return run_recorded(cfg, mid, fn, create=True)"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ckg-43-an-empty-record-is-never-repaired",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/killguard.py",
+  "old": "    if old is not None:",
+  "new": "    if old:",
+  "after": "  # also an empty or damaged file (a crash, a full disk): names nothing",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_a_record_that_names_nothing_is_written_again"
+  ],
+  "note": "an empty record stays for good and no launch protects the live checkout"
+}

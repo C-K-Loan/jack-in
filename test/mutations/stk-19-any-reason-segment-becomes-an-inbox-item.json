@@ -1,0 +1,13 @@
+{
+  "id": "stk-19-any-reason-segment-becomes-an-inbox-item",
+  "unit": "STK",
+  "kind": "widening",
+  "file": "cct/status.py",
+  "old": "        for kind in _ITEM_KINDS:\n            if seg.upper().startswith(kind + \":\"):\n                items.append((kind, seg[len(kind) + 1 :].strip()))\n                break",
+  "new": "        if seg:\n            items.append((\"Q\", seg))",
+  "after": "",
+  "tests": [
+    "test/test_stk.py::test_stk_18_inbox_lists_open_items_and_writes_nothing"
+  ],
+  "note": "KIND=widening: every non-empty reason segment becomes an inbox item, so an ordinary progress note ('Rebuilding the cache.') is reported as a question. The verb then degenerates into a reprint of every status line in the fleet -- noise rather than a queue -- and the one thing it exists to do, separate items that NEED AN ANSWER from narration, is gone. Killed by the plain-segment case, which is in the test precisely because the happy path looks identical under this mutant."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "m19-02-ps-scope-shares-nothing",
+  "unit": "M19",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "    if _ps_scope[0] and memo and time.monotonic() - memo[0] < _PS_MEMO_TTL:",
+  "new": "    if False and memo and time.monotonic() - memo[0] < _PS_MEMO_TTL:",
+  "tests": [
+    "test/test_fr3.py::test_fr3_11_a_ps_snapshot_scope_shares_one_scan"
+  ],
+  "note": "one ps scan per send.",
+  "after": ""
+}

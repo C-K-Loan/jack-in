@@ -1,0 +1,13 @@
+{
+  "id": "dbq-14-a-whole-batch-refusal-closes-as-unreachable",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/dbq.py",
+  "old": "    if e.exit_code == 1:  # the primary refused the batch as a whole: nothing applied\n        for op in ops:\n            _close(cfg, op[\"store\"], op[\"op_id\"], db.REFUSED)",
+  "new": "    if False:  # mutant\n        for op in ops:\n            _close(cfg, op[\"store\"], op[\"op_id\"], db.REFUSED)",
+  "tests": [
+    "test/test_db.py::test_db_25_a_foreign_contract_or_a_newer_op_format_is_refused_hard"
+  ],
+  "note": "An --atomic batch the primary refused (rc 1) is closed `refused`, telling the journal the primary DID answer.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cwm-12-a-transcripts-own-root-cwd-is-read-as-evidence",
+  "unit": "CWM",
+  "kind": "widening",
+  "file": "cct/cwdmig.py",
+  "old": "    if not found or not os.path.isdir(found) or _is_root(cfg, found):\n        return \"\"\n    return os.path.realpath(found)",
+  "new": "    return os.path.realpath(found)",
+  "tests": [
+    "test/test_cwm.py::test_cwm_24_the_transcript_reader_takes_the_first_real_cwd_and_nothing_else"
+  ],
+  "note": "KIND=widening: the transcript's own cwd is taken as evidence whatever it says. Measured: 144 of the undecidable transcripts record /home/user/Agent THEMSELVES, so the class would fill with rows proposing the bare root — the problem restated as its own answer — and a vanished directory or an empty record would propose the process cwd via realpath('').",
+  "after": ""
+}

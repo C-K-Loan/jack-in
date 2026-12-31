@@ -1,0 +1,13 @@
+{
+  "id": "cqd-03-a-blank-row-eats-the-walk-budget",
+  "kind": "removal",
+  "file": "cct/engines.py",
+  "old": "        if not row.strip():\n            # A BLANK ROW CANNOT CARRY A MARKER, so spending budget on one can only ever lose\n            # the turn row. `classify` already filters blanks out of `rows`, so this is\n            # unreachable from the one live caller -- which is exactly why it is here: a bound\n            # that is correct only because of what its single caller happens to do is correct\n            # by coincidence, and `\"\".isspace()` is False, so the indent test below does NOT\n            # cover this case. Reviewer's catch (c2905bf review); see test_cqd_04.\n            continue\n",
+  "new": "",
+  "tests": [
+    "test/test_dlg.py::test_cqd_04_the_walk_budget_is_spent_only_on_rows_that_could_carry_a_marker"
+  ],
+  "note": "The budget is documented as NON-INDENTED, NON-BLANK, and only the first half was in the code: `\"\".isspace()` is False, so the indent test does not cover a blank row and six blanks would eat the whole budget and lose the turn row directly above them. UNREACHABLE FROM THE LIVE CALLER TODAY -- classify filters blanks out of `rows` before building the window, measured, which is why the killing test calls _turn_window DIRECTLY: a bound that holds only because of what its single caller happens to do is correct by coincidence, and the next caller inherits a silent off-by-the-whole-budget. Skipping a blank widens what the walk can SEE without widening what the bound PROTECTS, because a blank row cannot carry a marker.",
+  "unit": "CODEX-QUEUED",
+  "after": "        if row[:1].isspace():"
+}

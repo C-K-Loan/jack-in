@@ -1,0 +1,13 @@
+{
+  "id": "bto-04-a-linked-data-dir-is-judged-by-name",
+  "unit": "BTO",
+  "kind": "removal",
+  "file": "cct/transcriptbackup.py",
+  "old": "        fixed = home or (cfg.cct_dir if tools.get(root) else \"\")",
+  "new": "        fixed = home",
+  "tests": [
+    "test/test_backup_tooloutput.py::test_bto_05_names_links_and_empty_fleets_do_not_open_a_private_folder"
+  ],
+  "note": "an open agent's data dir linked to a private one is copied",
+  "after": ""
+}

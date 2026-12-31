@@ -1,0 +1,13 @@
+{
+  "id": "hst-15-the-callers-record-vouches-for-a-bare-face",
+  "unit": "HST",
+  "kind": "removal",
+  "file": "cct/lifecycle.py",
+  "old": "bool(pane) and (bool(told)",
+  "new": "bool(pane) and (bool(more)",
+  "tests": [
+    "test/test_hostcfg.py::test_hst_24_a_planted_pty_record_does_not_vouch_for_a_bare_face"
+  ],
+  "note": "A caller plants a record that names a bare engine while the host's is gone: the switch drops the sandbox without a word.",
+  "after": " or not bare)"
+}

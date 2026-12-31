@@ -1,0 +1,13 @@
+{
+  "id": "pud-42-two-unknown-fleets-are-the-same",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/where.py",
+  "old": " and (own or not privacy.undecided(cfg)):  # two unknown ones are not the same\n",
+  "new": ":\n",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_53_a_namesake_without_a_fleet_is_refused_while_the_list_is_lost"
+  ],
+  "note": "A message could leave for a namesake while nobody can say who is private.",
+  "after": "        return"
+}

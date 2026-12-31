@@ -1,0 +1,13 @@
+{
+  "id": "callsmoke-08-a-persons-call-is-hung-up",
+  "unit": "CALLSMOKE",
+  "kind": "widening",
+  "file": "plugins/calls/smoke.py",
+  "old": "        if smoke.call_id:",
+  "new": "        if True:",
+  "tests": [
+    "test/test_calls_smoke.py::test_a_refused_offer_hangs_nothing_up"
+  ],
+  "note": "A refused test ends the call that is up.",
+  "after": ""
+}

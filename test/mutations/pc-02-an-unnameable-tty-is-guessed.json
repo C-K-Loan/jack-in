@@ -1,0 +1,13 @@
+{
+  "id": "pc-02-an-unnameable-tty-is-guessed",
+  "unit": "PC",
+  "kind": "widening",
+  "file": "cct/lifecycle.py",
+  "old": "        else:\n            return None  # a tty this cannot name the way `ps` does: let `ps` decide\n",
+  "new": "        else:\n            tty = \"?\"  # a tty this cannot name the way `ps` does: let `ps` decide\n",
+  "tests": [
+    "test/test_proc_chain.py::test_an_unnameable_tty_falls_back_whole"
+  ],
+  "note": "A tty read as 'none' where ps would name one drops the tty rung of the ancestry walk silently.",
+  "after": "        out[pid] = (ppid, tty)"
+}

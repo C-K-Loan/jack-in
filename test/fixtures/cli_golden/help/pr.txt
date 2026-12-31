@@ -1,0 +1,7 @@
+cct pr open [<branch>] --body-file <f> | ready [<branch>] | status [<branch>]
+  GitHub PR of this worktree's branch via gh: draft by default; never merges
+cct: usage: cct pr open [<branch>] --body-file <f> [--title t] [--base b] [--ready] [--task <id>]
+       cct pr ready [<branch>] [--body-file <f>]
+       cct pr status [<branch>] [--task <id>] [--json]
+       (the branch must be pushed; a repo with `make prepush` needs its last line in the body; --task shows the PR on that task's row)
+[exit 0]

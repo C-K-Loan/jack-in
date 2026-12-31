@@ -1,0 +1,54 @@
+#!/usr/bin/python3 -I
+"""A stand-in for pactl on the file `graph` of the test's folder (test/test_call_into.py).
+
+`-f json list`, `subscribe` (one line when the file changes), move-* and set-*-mute; each but
+subscribe goes to pactl.log. A row with "refuses" cannot be moved, one with "stuck" does not stay."""
+
+import json
+import os
+import sys
+import time
+
+TMP = os.path.dirname(os.path.dirname(os.path.abspath(sys.argv[0])))
+GRAPH = f"{TMP}/graph"
+words = sys.argv[1:]
+if words == ["subscribe"]:
+    last = os.stat(GRAPH).st_mtime_ns
+    while os.getppid() != 1:
+        time.sleep(0.01)
+        now = os.stat(GRAPH).st_mtime_ns
+        if now != last:
+            print("Event 'change' on source-output #5", flush=True)
+            last = now
+    sys.exit(1)
+with open(f"{TMP}/pactl.log", "a") as f:
+    f.write(" ".join(words) + "\n")
+with open(GRAPH) as f:
+    graph = json.load(f)
+if words == ["-f", "json", "list"]:
+    names = ["cct-into-in.monitor", "room", "speaker", *graph["devices"]]
+    number = {name: at for at, name in enumerate(names)}
+    all_ = [{"index": at, "name": name} for name, at in number.items()]
+    rows = {
+        way: [{**row, way: number.get(row["device"], 99)} for row in graph[way]]
+        for way in ("source", "sink")
+    }
+    print(json.dumps({
+        "sinks": [d for d in all_ if d["name"] != "cct-into-mic"],
+        "sources": [d for d in all_ if d["name"] not in ("cct-into-in", "cct-into-out")],
+        "source_outputs": rows["source"], "sink_inputs": rows["sink"],
+    }))  # fmt: skip
+    sys.exit(0)
+verb, index, value = words
+way = "source" if "source-output" in verb else "sink"
+(row,) = [r for r in graph[way] if r["index"] == int(index)]
+if verb.startswith("move"):
+    if row.get("refuses"):
+        sys.exit(1)
+    if not row.get("stuck"):
+        row["device"] = value
+else:
+    row["mute"] = value == "1"
+with open(f"{GRAPH}.{os.getpid()}", "w") as f:
+    json.dump(graph, f)
+os.replace(f"{GRAPH}.{os.getpid()}", GRAPH)

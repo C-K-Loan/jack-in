@@ -1,0 +1,13 @@
+{
+  "id": "callhost-23-a-hold-cuts-a-record-in-half",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-host",
+  "old": "            del self.out[self.cut :]  # sound",
+  "new": "            del self.out[:]  # sound",
+  "tests": [
+    "test/test_call_host.py::test_a_hold_ends_the_record_that_is_half_sent_and_drops_the_rest"
+  ],
+  "note": "The client could not read the hold.",
+  "after": " it need not hear any more"
+}

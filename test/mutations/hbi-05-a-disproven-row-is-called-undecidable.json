@@ -1,0 +1,25 @@
+{
+  "id": "hbi-05-a-disproven-row-is-called-undecidable",
+  "kind": "widening",
+  "file": "cct/heartbeat.py",
+  "old": "                return HB_GONE  # different/blank token -> not this session's beater",
+  "new": "                return HB_UNKNOWN  # mutant: a disproof read as an unknown",
+  "tests": [
+    "test/test_hb.py::test_hb_17_a_disproved_identity_clears_the_row_and_spares_their_tok",
+    "test/test_cov_hb.py::test_kill_existing_spares_foreign_pid_clears_state_and_gcs_tok"
+  ],
+  "note": "THE BOUNDARY, two-sided. The fix widens exactly ONE cell (.tok ABSENT + pid alive); a blanket 'any unprovable row is undecidable' is the over-generalisation hb_17 was written against \u2014 it preserves a clearable row forever, marks a non-orphan, returns EXIT_FAILED for a stop that DID stop, and tells an operator to verify a stranger's pid. TWO HUNKS because a .tok disproves two ways (someone else's token, or ours with an acquirable lock) and reverting one leaves the other proving the property still holds.",
+  "unit": "HBI",
+  "hunks": [
+    {
+      "old": "                return HB_GONE  # different/blank token -> not this session's beater",
+      "new": "                return HB_UNKNOWN  # mutant: a disproof read as an unknown",
+      "after": ""
+    },
+    {
+      "old": "            return HB_GONE  # acquired -> writer is DEAD -> stale, spare the (recycled?) pid",
+      "new": "            return HB_UNKNOWN  # mutant: a dropped lock read as an unknown",
+      "after": ""
+    }
+  ]
+}

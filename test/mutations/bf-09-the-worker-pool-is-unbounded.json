@@ -1,0 +1,13 @@
+{
+  "id": "bf-09-the-worker-pool-is-unbounded",
+  "kind": "widening",
+  "file": "cct/broadcast.py",
+  "old": "    with ThreadPoolExecutor(max_workers=workers) as ex:\n",
+  "new": "    with ThreadPoolExecutor() as ex:\n",
+  "tests": [
+    "test/test_brc2.py::test_bf_09_concurrency_never_exceeds_the_bound"
+  ],
+  "note": "THE OTHER SIDE of the same expression, and the property that REPLACES the amended BRC-02 spec line. 'never parallel' is superseded by 'bounded-parallel across targets, exactly-once per target', and the old test pinned only the throttle's min-gap, so the claim was never actually checked. Killed by a barrier of one more party than the pool allows, which can never clear while the cap holds. It is NOT killable by counting threads or peak overlap: measured, a pool of 4 running an instant body used exactly ONE thread in 75 of 200 runs, because ThreadPoolExecutor reuses an idle thread rather than growing.",
+  "unit": "BUSY-FAST",
+  "after": "        results = list(ex.map(_one, targets))  # ex.map preserves TARGET order: stable output"
+}

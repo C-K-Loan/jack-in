@@ -1,0 +1,13 @@
+{
+  "id": "dbr-19-two-exports-share-one-stale-hash-record",
+  "unit": "DBR",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    with locked(_meta_path(cfg)):\n",
+  "new": "    with contextlib.nullcontext():\n",
+  "tests": [
+    "test/test_dbreports.py::test_dbr_two_applies_on_the_primary_never_lose_a_mirror_hash"
+  ],
+  "note": "A lost hash leaves the mirror at that old version for good.",
+  "after": "        meta = replica_meta(cfg)"
+}

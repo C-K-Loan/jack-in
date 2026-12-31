@@ -1,0 +1,13 @@
+{
+  "id": "m18-02-the-env-throttle-default-is-six-again",
+  "unit": "M18",
+  "kind": "widening",
+  "file": "cct/config.py",
+  "old": "number(\"CCT_SEND_THROTTLE\", \"0\")",
+  "new": "number(\"CCT_SEND_THROTTLE\", \"6\")",
+  "tests": [
+    "test/test_cov_unit.py::test_the_send_throttle_defaults_to_off_and_the_env_still_sets_it"
+  ],
+  "note": "from_env is what every real send reads: the 6 s default returning there is the 24 s burst M18 measured.",
+  "after": ","
+}

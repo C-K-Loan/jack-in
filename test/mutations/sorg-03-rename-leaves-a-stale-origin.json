@@ -1,0 +1,13 @@
+{
+  "id": "sorg-03-rename-leaves-a-stale-origin",
+  "kind": "removal",
+  "file": "cct/rename.py",
+  "old": "    # Descendants that cannot resolve a pane still attribute sends to this session.\n    world.tmux.set_session_env(new, \"CCT_SEND_ORIGIN\", new)\n",
+  "new": "",
+  "tests": [
+    "test/test_snd.py::test_snd_47_spawn_exports_the_origin_and_a_rename_moves_it"
+  ],
+  "note": "THE BUG I INTRODUCED AND WOULD HAVE SHIPPED, restored. CCT_SEND_ORIGIN is rung 1 of the sender ladder, above the process-tree walk, so a rename that leaves it stale makes every later send from that session - and every detached helper it launches - attribute to a name that no longer exists. Caught only because exporting it on spawn made rung 1 reachable for ordinary agents; cct-architect asked for exactly this arm: rename, then send, then assert the NEW name on the bus row.",
+  "unit": "SEND-ORIGIN",
+  "after": ""
+}

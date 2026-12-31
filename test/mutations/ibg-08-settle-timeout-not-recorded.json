@@ -1,0 +1,13 @@
+{
+  "id": "ibg-08-settle-timeout-not-recorded",
+  "kind": "removal",
+  "file": "cct/messaging.py",
+  "old": "            raise _bounced(\n                failed(\n                    \"cct send: hard total timeout — target never became \"\n                    \"ready; NOT delivered (explicit failure, never silent)\"\n                ),\n                \"settle-timeout\",\n            )",
+  "new": "            raise failed(\n                \"cct send: hard total timeout — target never became \"\n                \"ready; NOT delivered (explicit failure, never silent)\"\n            )",
+  "tests": [
+    "test/test_ibg.py::test_ibg_09_a_settle_timeout_is_marked_as_a_bounce_so_it_is_recorded_somewhere"
+  ],
+  "note": "THE STATE THIS UNIT SHIPPED IN BEFORE REVIEW: the refusal that IS the defect is recorded in no store. Unwrapped, ledger.record_blocked never runs and log_message is never reached, so a deliverable pane read as busy leaves no row anywhere - which is why the unconfirmed-send rate could not measure this fix and was confounded in its favour (a previously-bouncing send, once it goes through, lands as a confirmed no-status row and inflates the denominator). Found by cct-rev-lastact, who traced the path and then checked the live bus: 23,806 rows, three shapes, no bounce among them.",
+  "unit": "IDLE-BG",
+  "after": ""
+}

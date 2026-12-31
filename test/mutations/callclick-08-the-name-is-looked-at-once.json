@@ -1,0 +1,13 @@
+{
+  "id": "callclick-08-the-name-is-looked-at-once",
+  "unit": "CALLCLICK",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-into-press",
+  "old": "            raise Stop(\"the app's window changed\")\n        self.session()\n",
+  "new": "            raise Stop(\"the app's window changed\")\n",
+  "after": "",
+  "tests": [
+    "test/test_call_into_press.py::test_a_change_between_the_look_and_the_click"
+  ],
+  "note": "the app changes the session by itself."
+}

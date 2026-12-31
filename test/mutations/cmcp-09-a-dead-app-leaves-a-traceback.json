@@ -1,0 +1,13 @@
+{
+  "id": "cmcp-09-a-dead-app-leaves-a-traceback",
+  "unit": "CMCP",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-mcp",
+  "old": "signal.signal(signal.SIGPIPE, signal.SIG_DFL)",
+  "new": "pass",
+  "tests": [
+    "test/test_call_mcp.py::test_cmcp_06_it_ends_without_a_word_when_the_app_is_gone"
+  ],
+  "note": "every closed app writes a traceback to its log",
+  "after": "  # the app is gone: end without a traceback"
+}

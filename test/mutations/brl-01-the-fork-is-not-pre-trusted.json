@@ -1,0 +1,13 @@
+{
+  "id": "brl-01-the-fork-is-not-pre-trusted",
+  "unit": "BRL",
+  "kind": "removal",
+  "file": "cct/branch.py",
+  "old": "    _pretrust_cwd(cfg, eng, env_prefix, bcwd)\n",
+  "new": "    pass  # mutant: the trust dialog can park the fork again\n",
+  "tests": [
+    "test/test_brl.py::test_brl_03_a_fork_into_a_new_cwd_is_pre_trusted"
+  ],
+  "note": "Build order H pre-trusted every spawn; the fork never had it, and a fork into a directory the account has not trusted parks on claude's dialog. BRL-03 forks into a fresh cwd and reads the trust file.",
+  "after": "    auth_env = _auth_env(cfg, eng, bacct)"
+}

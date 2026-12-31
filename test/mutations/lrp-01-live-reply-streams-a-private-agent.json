@@ -1,0 +1,13 @@
+{
+  "id": "lrp-01-live-reply-streams-a-private-agent",
+  "unit": "LRP",
+  "kind": "removal",
+  "file": "dash/app.py",
+  "old": "    if r is None or dashprivate.is_private_row(r) or not ((r.get(\"state\") == \"live\")",
+  "new": "    if r is None or not ((r.get(\"state\") == \"live\")",
+  "tests": [
+    "test/test_live_reply_private.py::test_lrp_01_live_reply_refuses_private_fleets"
+  ],
+  "note": "REMOVAL: /api/chat/live samples the pane of any live agent; without the private-fleet check a private agent's screen text streams to whoever opens the URL.",
+  "after": " if r.get(\"remote\") else (name in tmux_sessions())):"
+}

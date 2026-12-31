@@ -1,0 +1,13 @@
+{
+  "id": "pts-07-codexid-discovery-ignores-the-extra-roots",
+  "unit": "CXID",
+  "kind": "removal",
+  "file": "cct/codexid.py",
+  "old": "    for extra in extra_roots:  # #112 PR-3: a pen's engine, reparented out from under the pane\n",
+  "new": "    for extra in ():  # mutant: the extra roots are ignored\n",
+  "tests": [
+    "test/test_pts.py::test_pts_06_ipc_and_codexid_discovery_walk_the_extra_roots_too"
+  ],
+  "note": "A penned codex loses its session id the first time its face is healed. PTS-06 pins the rollout found only under the extra root.",
+  "after": "        pids = pids | (_descendants(extra, parents, exact=True) or {extra})"
+}

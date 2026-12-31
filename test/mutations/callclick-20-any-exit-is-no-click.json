@@ -1,0 +1,13 @@
+{
+  "id": "callclick-20-any-exit-is-no-click",
+  "unit": "CALLCLICK",
+  "kind": "widening",
+  "file": "etc/calls/cct-call-into",
+  "old": "\"refused\" if proc.returncode == NO_CLICK else \"unknown\"",
+  "new": "\"refused\" if proc.returncode else \"unknown\"",
+  "after": ", \"app_error\": why[:200]}",
+  "tests": [
+    "test/test_call_into.py::test_a_start_that_ended_any_other_way_may_be_a_call"
+  ],
+  "note": "a helper that died after its click left a call on."
+}

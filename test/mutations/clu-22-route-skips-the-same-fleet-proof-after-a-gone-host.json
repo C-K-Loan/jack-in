@@ -1,0 +1,13 @@
+{
+  "id": "clu-22-route-skips-the-same-fleet-proof-after-a-gone-host",
+  "unit": "CLU",
+  "kind": "removal",
+  "file": "cct/cluster.py",
+  "old": "    for c in cached:\n        if name not in got.get(c.host, [name]):\n            _refuse_other_agent(cfg, name, c.host, found[0].host)\n",
+  "new": "",
+  "after": "    return found[0].host",
+  "tests": [
+    "test/test_orgs_host.py::test_an_old_host_that_answers_without_the_name_hands_over_only_within_one_fleet"
+  ],
+  "note": "rev-sec 1226c: reroute_after_miss hands a bare name to another host only when the DB shows the same fleet; route() must hold the same proof."
+}

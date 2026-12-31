@@ -1,0 +1,13 @@
+{
+  "id": "stk-11-additive-tail-order-scrambled",
+  "kind": "removal",
+  "file": "cct/status.py",
+  "old": "_ADDITIVE_ORDER = (\n    \"on\",\n    \"task\",\n    \"ref_type\",\n    \"ref\",\n    \"started_at\",\n    \"title_cache\",\n    \"title_cache_at\",\n    \"turn\",\n)\n",
+  "new": "_ADDITIVE_ORDER = (\n    \"task\",\n    \"on\",\n    \"ref\",\n    \"ref_type\",\n    \"title_cache\",\n    \"started_at\",\n    \"title_cache_at\",\n    \"turn\",\n)\n",
+  "tests": [
+    "test/test_stk.py::test_stk_11_frozen_prefix_then_additive_tail_in_order"
+  ],
+  "note": "C5's key ORDER is part of the contract (CMP-06 compares the golden's key list). A reordered additive tail is a shape change no behavioural test would notice, which is why the order is pinned explicitly.",
+  "after": "_ENTRY_ORDER = (\"task\", \"ref_type\", \"ref\", \"started_at\", \"ended_at\", \"outcome\")",
+  "unit": "SET-TASK"
+}

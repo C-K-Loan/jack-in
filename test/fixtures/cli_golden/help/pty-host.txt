@@ -1,0 +1,3 @@
+cct pty-host --ident <id> --launch <token> -- <engine argv>
+  run an engine under cct's PTY supervisor (default for new agents; not for direct use)
+[exit 0]

@@ -1,0 +1,13 @@
+{
+  "id": "pvt-01-privacy-is-private-cfg-name",
+  "unit": "PVT",
+  "kind": "removal",
+  "file": "cct/privacy.py",
+  "old": "    if is_private(cfg, name)",
+  "new": "    if (is_private(cfg, name)) and False",
+  "tests": [
+    "test/test_privacy.py::test_pv_05_peek_refuses_private_and_works_for_a_normal_agent"
+  ],
+  "note": "REMOVAL: the guard `is_private(cfg, name)` never fires, so `raise CctError(f\"cct {verb}: {name}: {STUB}\", EXIT_PRIVATE)` is skipped.",
+  "after": ":"
+}

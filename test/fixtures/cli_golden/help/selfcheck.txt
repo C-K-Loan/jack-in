@@ -1,0 +1,3 @@
+cct selfcheck
+  start, message and stop a fake agent in a throwaway folder: GREEN or RED
+[exit 0]

@@ -1,0 +1,4 @@
+cct outbox [--name <n>] [--json] [--flush] [--timer on|off]
+  in-flight send journal (#99): what a killed sender left behind, replayed on next idle
+usage: cct outbox [--name <target>] [--json] [--flush] [--timer on|off]
+[exit 0]

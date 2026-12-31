@@ -1,0 +1,13 @@
+{
+  "id": "stk-18-inbox-always-reads-every-agent",
+  "unit": "STK",
+  "kind": "widening",
+  "file": "cct/status.py",
+  "old": "    if show_all:",
+  "new": "    if True:",
+  "after": "",
+  "tests": [
+    "test/test_stk.py::test_stk_18_inbox_lists_open_items_and_writes_nothing"
+  ],
+  "note": "KIND=widening: the scope widens from OWN to every agent's record regardless of --all, so a bare `cct inbox` prints the whole fleet's questions and blockers. The flag still exists and the output still looks right -- it is simply always fleet-wide -- which is why only an assertion that another agent's item is ABSENT can catch it. Own-by-default is the point of the default: an inbox that shows everyone's items is a dashboard, and the agent reading it cannot tell which ones are its own to answer."
+}

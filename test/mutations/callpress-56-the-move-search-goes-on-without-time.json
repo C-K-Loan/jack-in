@@ -1,0 +1,13 @@
+{
+  "id": "callpress-56-the-move-search-goes-on-without-time",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "        if time_left() < LAST_S:  # a search takes seconds with many looks: the message comes first\n            break\n",
+  "new": "",
+  "tests": [
+    "test/test_call_press.py::test_a_slow_compare_stops_the_search_before_the_next_place[moved_by]"
+  ],
+  "note": "The search for a moved button would run into the deadline and lose the message.",
+  "after": "        with contextlib.suppress(Refused):"
+}

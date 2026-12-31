@@ -1,0 +1,25 @@
+# SYNTHETIC: made-up content in the layout of Vibe 3.2.3's tool-permission dialog
+──────────────────────────────────────────────────────────────────────────────
+
+  Ready
+
+
+> [from agent-b] run this sample command, please:
+  /bin/echo sample
+  thanks
+──────────────────────────────────────────────────────────────────────────────
+
+■ bash: /bin/echo sample
+ ⢰ Sample phrase… (1s)                                                         
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Permission for the bash tool                                                 │
+│                                                                              │
+│ echo sample                                                                  │
+│                                                                              │
+│   1. Allow once                                                              │
+│   2. Allow for this session                                                  │
+│   3. Always allow                                                            │
+│   4. Deny                                                                    │
+│ ↑↓/jk navigate  Enter select  Esc reject                                     │
+└──────────────────────────────────────────────────────────────────────────────┘
+~/work                                                         9% ctx 6.3k/71.1k

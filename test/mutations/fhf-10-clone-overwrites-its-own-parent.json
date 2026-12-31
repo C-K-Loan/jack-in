@@ -1,0 +1,13 @@
+{
+  "id": "fhf-10-clone-overwrites-its-own-parent",
+  "kind": "widening",
+  "file": "cct/transcripts.py",
+  "old": "    dst = transcript_path(cfg, dst_cwd, dst_uuid, root)\n",
+  "new": "    dst = src\n",
+  "tests": [
+    "test/test_br.py::test_br_02_parent_transcript_untouched"
+  ],
+  "note": "ONE ARM PER PROTECTED PROPERTY, not per recent bug (cct-architect's standing arm-selection check). 'The parent's transcript is untouched' is a property the clone must hold and NONE of my eight other arms could break it - they all mutate how rows are transformed, never where they land. With dst == src the fork REWRITES THE PARENT's file with the branch's session id: the parent's own resume then finds a file keyed to someone else, which is the worst outcome in the unit's whole space and the one closest to data loss. BR-02 is the case that has always asserted it. TRAILING CONTEXT re-stamped 2026-10-11 (FHF-FIXES): the anchor and the mutation are untouched; the line after it moved when the write path was guarded and made streaming.",
+  "unit": "FULL-HISTORY",
+  "after": "    tmp = dst + \".tmp\""
+}

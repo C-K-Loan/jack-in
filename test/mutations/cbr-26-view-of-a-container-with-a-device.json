@@ -1,0 +1,13 @@
+{
+  "id": "cbr-26-view-of-a-container-with-a-device",
+  "unit": "CBR",
+  "kind": "removal",
+  "file": "cct/runnerplan.py",
+  "old": "    running//*--device*|running//*--volume=/dev/*) exit 65;;  # it holds a device\n",
+  "new": "",
+  "tests": [
+    "test/test_runnerplan.py::test_rpl_72_view_is_never_for_a_root_or_devices_cell"
+  ],
+  "note": "The marker can be gone while the container still has the device.",
+  "after": "    running//*--network=none*) ;;  # every cell has this flag: the command line was really read"
+}

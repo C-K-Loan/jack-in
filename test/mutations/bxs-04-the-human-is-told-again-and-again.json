@@ -1,0 +1,13 @@
+{
+  "id": "bxs-04-the-human-is-told-again-and-again",
+  "unit": "BXS",
+  "kind": "widening",
+  "file": "cct/boxstuck.py",
+  "old": "    rec[\"human\"] = True  # claimed BEFORE the post, like `alerted`\n",
+  "new": "    rec[\"human\"] = False  # claimed BEFORE the post, like `alerted`\n",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_boxstuck_the_human_is_told_once_and_only_after_the_long_threshold"
+  ],
+  "note": "the human dash item repeated on every check.",
+  "after": "    _write(cfg, name, rec)"
+}

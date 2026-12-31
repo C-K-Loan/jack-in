@@ -1,0 +1,13 @@
+{
+  "id": "ckg-33-an-unsettled-command-word-is-not-git",
+  "unit": "CKG",
+  "kind": "removal",
+  "file": "cct/checkoutguard.py",
+  "old": "and (like_git or named):",
+  "new": "and False:",
+  "after": "",
+  "tests": [
+    "test/test_checkoutguard.py::test_ckg_refused"
+  ],
+  "note": "${GIT:-git} merge x in the checkout"
+}

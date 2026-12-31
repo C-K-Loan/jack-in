@@ -1,0 +1,13 @@
+{
+  "id": "callhost-35-any-session-may-be-ended",
+  "unit": "CALLHOST",
+  "kind": "removal",
+  "file": "etc/calls/migrate-to-user.sh",
+  "old": "  [[ $OLD == \"${runs:-cct-voice}\" ]] || die",
+  "new": "  [[ $OLD == \"${runs:-cct-voice}\" ]] || echo",
+  "tests": [
+    "test/test_calls_migrate.py::test_only_the_user_of_the_calls_is_ended"
+  ],
+  "note": "With the names swapped root would end the dashboard, every agent and tmux.",
+  "after": " \"the calls run as ${runs:-cct-voice} by $CONF, not as $OLD: its session is not ended\""
+}

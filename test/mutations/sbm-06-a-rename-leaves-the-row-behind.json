@@ -1,0 +1,13 @@
+{
+  "id": "sbm-06-a-rename-leaves-the-row-behind",
+  "unit": "SBM",
+  "kind": "removal",
+  "file": "cct/rename.py",
+  "old": "    sandbox.carry(cfg, old_fleet, new_fleet, out, dry_run=dry_run)\n",
+  "new": "",
+  "tests": [
+    "test/test_membership.py::test_mbr_43_rename_fleet_takes_the_sandbox_row_along"
+  ],
+  "note": "The hole rev-sec tried: the renamed fleet runs unsandboxed.",
+  "after": "    backupflag.note_rename(cfg, old_fleet, new_fleet, dry_run=dry_run)"
+}

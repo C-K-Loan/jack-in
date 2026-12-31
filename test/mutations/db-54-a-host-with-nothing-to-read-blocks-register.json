@@ -1,0 +1,13 @@
+{
+  "id": "db-54-a-host-with-nothing-to-read-blocks-register",
+  "unit": "DB-122",
+  "kind": "removal",
+  "file": "cct/db.py",
+  "old": "    except CctError:\n        if not bootstrap:\n            raise\n        return []",
+  "new": "    except CctError:\n        raise",
+  "tests": [
+    "test/test_db.py::test_db_25_a_foreign_contract_or_a_newer_op_format_is_refused_hard"
+  ],
+  "note": "The pre-flight is ADVISORY: a host with no replica and an unreachable primary returns [] and lets the primary decide, instead of turning a dead network into a refused register.",
+  "after": ""
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callsadopt-02-a-running-stand-in-is-moved",
+  "unit": "CALLHOST",
+  "kind": "widening",
+  "file": "plugins/calls/adopt.py",
+  "old": "        if world.has_live(name):",
+  "new": "        if False:",
+  "tests": [
+    "test/test_calls_adopt.py::test_a_running_stand_in_is_not_touched"
+  ],
+  "note": "A running agent would be renamed under its own feet.",
+  "after": ""
+}

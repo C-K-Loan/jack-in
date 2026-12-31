@@ -1,0 +1,105 @@
+$ (['acme-lab'], '')
+rc 0
+# cct-egress-acme-lab.service  (nothing is written or started by `print`)
+[Unit]
+Description=cct egress broker for cell acme-lab (unix socket, no TCP)
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+Environment="CCT_DIR=<HOME>/.cct"
+ExecStart="<REPO>/bin/cct" "org" "egress-serve" "acme-lab"
+Restart=on-failure
+RestartSec=2
+Nice=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=<HOME>/.cct/egress <HOME>/.cct/egress-sock
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=default.target
+# then, as the human:
+#   cct org egress-unit acme-lab install
+#   cct org egress-unit acme-lab enable
+$ (['acme-lab', 'status'], '')
+rc 0
+cell acme-lab: cct-egress-acme-lab.service
+  unit: down
+  socket: DOWN <HOME>/.cct/egress-sock/acme-lab/proxy.sock
+  last decision: (no decisions logged yet)
+  WARNING: lingering is off, so the unit will not restart after a reboot
+           (sudo loginctl enable-linger $USER)
+$ (['acme-lab', 'enable'], '')
+error 1: cct org egress-unit enable: no unit for this cell yet (install it first: `cct org egress-unit acme-lab install`)
+$ (['acme-lab', 'install'], 'kiln')
+rc 0
+cct org egress-unit: wrote <HOME>/.config/systemd/user/cct-egress-acme-lab--kiln.service
+systemctl daemon-reload
+units ['cct-egress-acme-lab--kiln.service']
+$ (['acme-lab', 'install'], 'kiln')
+rc 0
+cct org egress-unit: unchanged <HOME>/.config/systemd/user/cct-egress-acme-lab--kiln.service
+systemctl daemon-reload
+units ['cct-egress-acme-lab--kiln.service']
+$ (['acme-lab', 'enable'], 'kiln')
+rc 0
+cct org egress-unit: cct-egress-acme-lab--kiln.service enabled and started
+systemctl enable --now cct-egress-acme-lab--kiln.service
+units ['cct-egress-acme-lab--kiln.service']
+$ (['acme-lab', 'disable'], 'kiln')
+rc 0
+cct org egress-unit: cct-egress-acme-lab--kiln.service disabled; launches of this cell are blocked
+systemctl disable --now cct-egress-acme-lab--kiln.service
+units ['cct-egress-acme-lab--kiln.service']
+$ (['acme-lab', 'status'], 'kiln')
+rc 0
+cell acme-lab fleet kiln: cct-egress-acme-lab--kiln.service
+  unit: unit active (disabled on purpose: launches of this cell are blocked)
+  socket: DOWN <HOME>/.cct/egress-sock/acme-lab--kiln/proxy.sock
+  last decision: (no decisions logged yet)
+  WARNING: lingering is off, so the unit will not restart after a reboot
+           (sudo loginctl enable-linger $USER)
+systemctl is-active --quiet cct-egress-acme-lab--kiln.service
+units ['cct-egress-acme-lab--kiln.service']
+[
+ "egress fleet kiln: unit active"
+]
+$ (['acme-lab', 'status'], '')
+rc 0
+cell acme-lab: cct-egress-acme-lab.service
+  unit: down
+  socket: DOWN <HOME>/.cct/egress-sock/acme-lab/proxy.sock
+  last decision: (no decisions logged yet)
+  proxy: 127.0.0.1:<PORT> is taken (answers)
+  WARNING: lingering is off, so the unit will not restart after a reboot
+           (sudo loginctl enable-linger $USER)
+systemctl is-active --quiet cct-egress-acme-lab--kiln.service
+units ['cct-egress-acme-lab--kiln.service']
+$ (['acme-lab', 'status'], 'kiln')
+rc 0
+cell acme-lab fleet kiln: cct-egress-acme-lab--kiln.service
+  unit: unit inactive (disabled on purpose: launches of this cell are blocked)
+  socket: DOWN <HOME>/.cct/egress-sock/acme-lab--kiln/proxy.sock
+  last decision: (no decisions logged yet)
+  proxy: 127.0.0.1:18793 DOWN
+  exit guard: no verdict yet (the broker has not run a check)
+  WARNING: lingering is off, so the unit will not restart after a reboot
+           (sudo loginctl enable-linger $USER)
+systemctl is-active --quiet cct-egress-acme-lab--kiln.service
+units ['cct-egress-acme-lab--kiln.service']
+$ (['acme-lab', 'rm'], 'kiln')
+rc 0
+cct org egress-unit: cct-egress-acme-lab--kiln.service removed
+cct org egress-unit: launches of this cell stay blocked (it was disabled): `cct org egress-unit acme-lab --fleet kiln install`, then `enable`, lifts it
+systemctl disable --now cct-egress-acme-lab--kiln.service
+systemctl daemon-reload
+units []
+$ (['acme-lab', 'bad'], '')
+error 1: cct org egress-unit: <org> [--fleet <fleet>] [print|install|enable|disable|status|rm]
+units []
+$ (['acme-lab', 'install'], '')
+error 2: cct org egress-unit install: refused: only the human may change a cell's egress supervision (an agent pane)
+units []

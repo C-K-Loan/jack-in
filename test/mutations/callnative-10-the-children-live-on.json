@@ -1,0 +1,13 @@
+{
+  "id": "callnative-10-the-children-live-on",
+  "unit": "CALLNATIVE",
+  "kind": "widening",
+  "file": "plugins/calls/native.py",
+  "old": "os.killpg(proc.pid, signal.SIGKILL)",
+  "new": "os.kill(proc.pid, signal.SIGKILL)",
+  "tests": [
+    "test/test_calls_native.py::test_a_command_that_takes_too_long_is_ended_with_its_children"
+  ],
+  "note": "Only the shell is ended, not what it started.",
+  "after": "  # also what the command left in its group"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "chain-06-ownership-compares-stored-only",
+  "unit": "FORK-COMPACT",
+  "kind": "removal",
+  "file": "cct/resolve.py",
+  "old": "        if transcripts.terminal_uuid(world.cfg, stored)[0] == uuid:\n            return n",
+  "new": "",
+  "tests": [
+    "test/test_chain.py::test_chain_08_resuming_a_conversation_live_elsewhere_refuses_with_a_fork_route",
+    "test/test_chain.py::test_chain_12_adopting_a_conversation_live_elsewhere_refuses_with_a_fork_route"
+  ],
+  "note": "The near-miss mechanism exactly: a stored-only ownership test reports a live rolled file as unowned and licenses an adopt of it.",
+  "after": ""
+}

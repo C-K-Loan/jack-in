@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "review-3f9a1c",
+  "kind": "review",
+  "from": "demo-dash",
+  "identifier": "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
+  "fleet": "demo-app",
+  "host": "host-a",
+  "hostname": "host-a.local",
+  "text": "profile wall v2 — the IG column renders; look at the demo site gap",
+  "artifacts": ["/home/user/Agent/demo/shots/wall-v2.png", "/home/user/Agent/demo/NOTES.md"],
+  "on": "human",
+  "status": "open",
+  "answer": "",
+  "ts": "2026-11-04T09:12:00Z",
+  "closed_ts": ""
+}

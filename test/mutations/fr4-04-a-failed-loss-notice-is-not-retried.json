@@ -1,0 +1,13 @@
+{
+  "id": "fr4-04-a-failed-loss-notice-is-not-retried",
+  "unit": "FR4",
+  "kind": "widening",
+  "file": "cct/queuewatch.py",
+  "old": "                restore_residue(cfg, fname, {**rec, \"retried\": True})\n",
+  "new": "                pass\n",
+  "tests": [
+    "test/test_fr3.py::test_fr3_06h_a_failed_loss_notice_is_retried_once_then_said_on_stderr"
+  ],
+  "note": "a loss notice whose delivery failed was lost (Fable 4 #6).",
+  "after": "        elif verdict == \"ran\":"
+}

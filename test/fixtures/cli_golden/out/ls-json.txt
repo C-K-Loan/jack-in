@@ -1,0 +1,2 @@
+{"schema": 1, "live": [], "dormant": [{"name": "{P}alpha-dev", "cwd": "{ROOT}", "uuid": "{UUID}", "engine": "claude"}, {"name": "{P}bravo-dev", "cwd": "{ROOT}", "uuid": "{UUID}", "engine": "claude"}], "adoptable": [{"engine": "claude", "uuid": "{UUID}", "cwd": "{ROOT}", "mtime": {EPOCH}, "title": "{P}charlie-adopt"}], "broken": [], "paneless": [], "runs": []}
+[exit 0]

@@ -1,0 +1,13 @@
+{
+  "id": "pds-06-held-release-dropped",
+  "unit": "PDS",
+  "kind": "removal",
+  "file": "cct/ptydraft.py",
+  "old": "        self.mark = self.face.to_engine.queue(held)\n",
+  "new": "        self.mark = self.face.to_engine.written\n",
+  "after": "        self.face.to_engine.paused = True",
+  "tests": [
+    "test/test_pds.py::test_pds_02_holds_new_keys_until_byte_exact_restore_is_verified"
+  ],
+  "note": "Release every held byte in order after restoration."
+}

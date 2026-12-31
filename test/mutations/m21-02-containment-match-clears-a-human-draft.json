@@ -1,0 +1,13 @@
+{
+  "id": "m21-02-containment-match-clears-a-human-draft",
+  "unit": "M21",
+  "kind": "widening",
+  "file": "cct/queuewatch.py",
+  "old": "        if rec and rec[\"target\"] == target and \"\".join(str(rec[\"payload\"]).split()) == box:",
+  "new": "        if rec and rec[\"target\"] == target and \"\".join(str(rec[\"payload\"]).split()) in box:",
+  "tests": [
+    "test/test_cov_snd.py::test_unit_inject_keeps_text_that_is_not_provably_a_journaled_payload"
+  ],
+  "note": "only a text EQUAL to a journaled payload is ours to clear; a human draft containing it is not.",
+  "after": ""
+}

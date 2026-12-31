@@ -1,0 +1,13 @@
+{
+  "id": "age-01-the-picker-ages-rows-off-started-at-again",
+  "unit": "AGE",
+  "kind": "removal",
+  "file": "cct/picker.py",
+  "old": "        age=_age(rec),\n        recency=rec,",
+  "new": "        age=_age(m.get(\"started_at\")),\n        recency=rec,",
+  "tests": [
+    "test/test_age.py::test_age_01_a_mapped_row_ages_off_last_activity_not_started_at"
+  ],
+  "note": "REMOVAL: the shipped defect. `started_at` is the SPAWN time, so a long-running agent reports its own birthday as its age while `cct ls`, activity-keyed since LA, reports the truth. 69 of 485 comparable claude rows disagreed with the dashboard's own last-message truth. The arm leaves `recency` correct on purpose, so only the RENDERED age reverts: that is the half USER reads.",
+  "after": ""
+}

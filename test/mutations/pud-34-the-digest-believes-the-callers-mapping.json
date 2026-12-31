@@ -1,0 +1,13 @@
+{
+  "id": "pud-34-the-digest-believes-the-callers-mapping",
+  "unit": "PUD",
+  "kind": "removal",
+  "file": "cct/digest.py",
+  "old": "privacy.is_private(cfg, name)",
+  "new": "privacy.is_private_fleet(cfg, fleet)",
+  "tests": [
+    "test/test_privacy_sources.py::test_ps_54_the_corpus_and_the_digest_ask_every_view"
+  ],
+  "note": "A planted mapping would print a private agent's task.",
+  "after": ""
+}

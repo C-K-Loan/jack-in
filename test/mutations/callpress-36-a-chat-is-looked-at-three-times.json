@@ -1,0 +1,13 @@
+{
+  "id": "callpress-36-a-chat-is-looked-at-three-times",
+  "unit": "CALLPRESS",
+  "kind": "removal",
+  "file": "etc/calls/cct-call-press",
+  "old": "TRIES if bare(screen, title) else 1",
+  "new": "TRIES",
+  "tests": [
+    "test/test_call_press.py::test_a_page_with_a_name_is_looked_at_once_before_new_chat"
+  ],
+  "note": "Every call from a named chat would lose a second of its deadline.",
+  "after": ""
+}
