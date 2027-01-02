@@ -1,0 +1,23 @@
+flowchart TD
+    SPAWN["SPAWN"]
+    BOOTING["BOOTING"]
+    DRAFTING["DRAFTING<br/>human text in the box"]
+    READY["READY"]
+    SETTLING["SETTLING<br/>quiet timer, then prompt"]
+    THINKING["THINKING<br/>network open"]
+    TOOLING["TOOLING<br/>child at work"]
+    DIALOG["DIALOG"]
+    LOGIN["NEEDS_LOGIN"]
+    CAPPED["CAPPED"]
+    EXITED["EXITED"]
+    DEAD["DEAD"]
+    UNKNOWN["UNKNOWN<br/>never a guess"]
+    SPAWN --> BOOTING
+    BOOTING -->|"prompt"| READY
+    READY <-->|"draft"| DRAFTING
+    SETTLING -->|"quiet 1.5 s"| READY
+    BOOTING -->|"2 busy ticks"| THINKING
+    READY -->|"net"| THINKING
+    READY -->|"work only"| TOOLING
+    THINKING <--> TOOLING
+    TOOLING -->|"2 idle ticks"| SETTLING

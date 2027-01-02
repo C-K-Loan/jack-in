@@ -1,0 +1,13 @@
+{
+  "id": "hbf-05-the-notice-repeats",
+  "kind": "removal",
+  "file": "cct/heartbeat.py",
+  "old": "or not _claim(os.path.join(folder, f\"{rand}.{state}.sent\")):",
+  "new": "or False:",
+  "tests": [
+    "test/test_heartbeat_stale.py::test_a_dead_beater_notifies_its_owner_once"
+  ],
+  "note": "monitor and parked tick both deliver",
+  "unit": "HBF",
+  "after": ""
+}

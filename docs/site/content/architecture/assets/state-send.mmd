@@ -1,0 +1,35 @@
+flowchart TD
+    queued["queued<br/>accepted"]
+    open["open<br/>journaled, fsync"]
+    entered["entered<br/>payload pasted"]
+    closed["closed<br/>outcome known"]
+    done["done<br/>archived"]
+    r0["confirmed<br/>rc 0"]
+    r1["queued <br/>rc 0, runs next"]
+    r2["held<br/>rc 8, target's gate"]
+    r3["popped / unknown<br/>rc 5, never resend"]
+    r4["removed<br/>back to open, retype once"]
+    queued --> open
+    open --> entered
+    entered --> closed
+    closed --> done
+    entered -.-> r0
+    entered -.-> r1
+    entered -.->|"verify"| r2
+    entered -.-> r3
+    entered -.-> r4
+
+flowchart TD
+    pcapture["capture"]
+    pclearing["clearing"]
+    psending["sending"]
+    prestoring["restoring"]
+    preleasing["releasing"]
+    recover["recover"]
+    pcapture --> pclearing
+    pclearing --> psending
+    psending --> prestoring
+    prestoring --> preleasing
+    pclearing -.-> recover
+    psending -.->|"failure"| recover
+    recover -.-> prestoring

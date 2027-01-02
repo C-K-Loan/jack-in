@@ -7,18 +7,21 @@ under the isolated HOME, CCT_DIR and tmux socket of `iso`.
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import os
 import re
 import subprocess
 import sys
 import zipfile
+import zipimport
 from pathlib import Path
 
 import pytest
-from conftest import DUMMY, REPO
+from conftest import DUMMY, REPO, wait_for
 
-from cct import __version__, engines, killguard, mcp, outboxtimer, ptyhost, version
+from cct import __version__, engines, killguard, mcp, outboxtimer, ptyhost, roles, version
+from cct.config import Config
 
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 import build_pyz
@@ -127,12 +130,126 @@ def test_entry_of_a_checkout_and_of_a_zipapp(tmp_path, monkeypatch):
     assert ptyhost.stable_entry() == [sys.executable, str(pyz)]
 
 
-def test_zipapp_drops_the_flags_that_name_files_it_does_not_carry(monkeypatch):
+def _role_cfg(tmp_path):
+    home = tmp_path / "rolehome"
+    home.mkdir(exist_ok=True)
+    return Config.from_env({"HOME": str(home), "CCT_DIR": str(home / ".cct")})
+
+
+def test_zipapp_points_vibe_at_the_written_role_folder(tmp_path, monkeypatch):
+    cfg = _role_cfg(tmp_path)
     vibe = engines.ENGINES["vibe"]
-    assert "--add-dir" in vibe._flags()
+    assert vibe._flags(cfg) == ["--add-dir", os.path.join(REPO, "etc/roles")]
     monkeypatch.setattr(engines, "is_zipapp", lambda: True)
-    assert vibe._flags() == []
-    assert engines.ENGINES["claude"]._flags() == list(engines.ENGINES["claude"].launch_flags)
+    monkeypatch.setattr(roles, "is_zipapp", lambda: True)
+    here = os.path.join(cfg.cct_dir, "roles", f"shipped-{__version__}")
+    assert vibe._flags(cfg) == ["--add-dir", here]
+    monkeypatch.setattr(type(vibe), "session_file", lambda *_: "a session")
+    resumed = vibe.resume_argv(cfg, session_id="11111111-2222-3333-4444-999999999999")
+    assert resumed[resumed.index("--add-dir") + 1] == here
+    assert os.path.isfile(os.path.join(here, "cct-agent.md"))
+    # any other file under the code root is not in the archive: the flags are dropped
+    other = dataclasses.replace(vibe, launch_flags=("--x", "{root}/etc/engines/x.json"))
+    assert other._flags(cfg) == []
+    assert engines.ENGINES["claude"]._flags(cfg) == list(engines.ENGINES["claude"].launch_flags)
+
+
+def test_a_checkout_reads_the_role_docs_in_place(tmp_path):
+    cfg = _role_cfg(tmp_path)
+    assert roles.profiles(cfg)["orchestrator"][-1] == os.path.join(
+        REPO, "etc", "roles", "orchestrator.md"
+    )
+    assert roles.shipped_dir(cfg) == os.path.join(REPO, "etc", "roles")
+    assert not os.path.exists(os.path.join(cfg.cct_dir, "roles"))
+    assert roles._shipped("no-such-doc.md") is None
+
+
+def test_role_docs_are_written_once_and_repaired_when_they_differ(tmp_path, monkeypatch):
+    cfg = _role_cfg(tmp_path)
+    monkeypatch.setattr(roles, "is_zipapp", lambda: True)
+    doc = Path(roles.profiles(cfg)["orchestrator"][-1])
+    assert doc.parent == Path(cfg.cct_dir, "roles", f"shipped-{__version__}")
+    shipped = Path(REPO, "etc", "roles", "orchestrator.md").read_bytes()
+    assert doc.read_bytes() == shipped
+    os.utime(doc, ns=(1, 1))
+    roles.shipped_dir(cfg)
+    assert doc.stat().st_mtime_ns == 1  # unchanged: not rewritten
+    doc.write_text("edited")
+    roles.shipped_dir(cfg)
+    assert doc.read_bytes() == shipped
+
+
+def test_an_update_that_replaces_the_archive_does_not_fail_a_profile(tmp_path, monkeypatch):
+    cfg = _role_cfg(tmp_path)
+    monkeypatch.setattr(roles, "is_zipapp", lambda: True)
+
+    def replaced(*_):
+        raise zipimport.ZipImportError("bad local file header")
+
+    monkeypatch.setattr(roles.__spec__.loader, "get_data", replaced)
+    with pytest.raises(ImportError):  # what reading the archive again would now do
+        roles._shipped("cct-agent.md")
+    doc = Path(roles.profiles(cfg)["orchestrator"][-1])
+    assert doc.read_bytes() == Path(REPO, "etc", "roles", "orchestrator.md").read_bytes()
+
+
+def test_an_unwritable_role_folder_warns_once_and_never_fails(tmp_path, monkeypatch, capsys):
+    cfg = _role_cfg(tmp_path)
+    os.makedirs(cfg.cct_dir)
+    Path(cfg.cct_dir, "roles").write_text("a file where the folder goes")
+    monkeypatch.setattr(roles, "is_zipapp", lambda: True)
+    monkeypatch.setattr(roles, "_WARNED", [])
+    assert roles.kickoff(cfg, "orchestrator") == ""
+    err = capsys.readouterr().err
+    assert err.count("role docs were not written to") == 1 and "is missing here" in err
+    assert os.path.join(cfg.cct_dir, "roles", f"shipped-{__version__}") in err
+    roles.shipped_dir(cfg)
+    assert capsys.readouterr().err == ""
+
+
+@pytest.mark.parametrize("step", ["open", "replace"])
+def test_a_failed_role_doc_write_leaves_no_tmp_file(tmp_path, monkeypatch, step):
+    def full(*_, **__):
+        raise OSError(28, "No space left on device")
+
+    real_open = open
+    if step == "replace":  # the tmp file exists and is removed
+        monkeypatch.setattr(roles.os, "replace", full)
+    else:  # there is no tmp file to remove
+        monkeypatch.setattr(
+            "builtins.open", lambda p, m="r", *a, **k: full() if m == "wb" else real_open(p, m)
+        )
+    with pytest.raises(OSError, match="No space"):
+        roles._write_out(str(tmp_path / "d" / "x.md"), b"text")
+    assert os.listdir(tmp_path / "d") == []
+
+
+TASK_ROLES = (*roles.RECIPES, "research", "orchestrator")
+
+
+def test_pyz_loads_the_shipped_roles(iso, tmp_path):
+    pyz = build_pyz.build(Path(REPO) / "cct", tmp_path / "cct.pyz")
+    Path(iso.env["CCT_DIR"], "roles.json").write_text("{}")  # a blank install's profiles
+    listed = _ok(_pyz_run(iso, pyz, "roles")).stdout
+    assert "MISSING" not in listed and "(no docs)" in listed  # only `empty` has none
+    here = Path(iso.env["CCT_DIR"], "roles", f"shipped-{__version__}")
+    for role in ("dev", "master", *TASK_ROLES):
+        block = listed.split(f"\n{role}:\n", 1)[1]
+        assert block.startswith(f"  ok      {here / 'cct-agent.md'}\n")
+    for role in TASK_ROLES:
+        doc = here / f"{role}.md"
+        assert f"  ok      {doc}\n" in listed
+        assert doc.read_bytes() == Path(REPO, "etc", "roles", f"{role}.md").read_bytes()
+        name = iso.name(role)
+        _ok(_pyz_run(iso, pyz, name, "--new", "--detach", "--engine", "dummy", "--role", role))
+        sid = iso.read_mapping(name)["uuid"]
+        wanted = f"Read these first (your role: {role}): {here / 'cct-agent.md'}, {doc}"
+        wait_for(
+            lambda w=wanted, s=sid: any(w in r["text"] for r in iso.dummy_received(s)),
+            timeout=30,
+            desc=f"the {role} kickoff",
+        )
+        _ok(_pyz_run(iso, pyz, "kill", name))
 
 
 def test_zipapp_mcp_registration_runs_the_zip(iso, tmp_path, monkeypatch):
@@ -171,7 +288,7 @@ def _tree(tmp_path):
     pkg.mkdir(parents=True)
     (pkg / "__init__.py").write_text('__version__ = "9.9.9"\n')
     (pkg / "cli.py").write_text("x = 1\n")
-    (pkg / "version.py").write_text('_EMBEDDED_COMMIT = ""\n')
+    (pkg / "version.py").write_text('_EMBEDDED_COMMIT = ""\n_EMBEDDED_COMMIT_ID = ""\n')
     plugin = tmp_path / "src" / "plugins" / "demo"
     plugin.mkdir(parents=True)
     (plugin / "__init__.py").write_text("")
@@ -194,7 +311,12 @@ def test_build_takes_tracked_files_and_names_its_commit(tmp_path, capsys):
     pyz = build_pyz.build(pkg, tmp_path / "a.pyz")
     archive = build_pyz.build_plugin(src / "plugins", "demo", tmp_path / "demo.zip")
     sha = build_pyz.head_commit(src)
-    assert sha and f'_EMBEDDED_COMMIT = "{sha}"' in _member(pyz, "cct/version.py")
+    stamped = _member(pyz, "cct/version.py")
+    assert sha and f'_EMBEDDED_COMMIT = "{sha}"' in stamped
+    head = subprocess.run(
+        ["git", "-C", str(src), "rev-parse", "HEAD"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    assert len(head) == 40 and f'_EMBEDDED_COMMIT_ID = "{head}"' in stamped
     assert _member(archive, "demo/VERSION") == f"9.9.9 {sha}\n"
     with zipfile.ZipFile(pyz) as zf:
         assert "cct/scratch.py" not in zf.namelist()

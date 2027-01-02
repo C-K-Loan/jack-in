@@ -1,0 +1,13 @@
+{
+  "id": "hbf-03-anyone-may-expire-a-row",
+  "kind": "removal",
+  "file": "cct/heartbeat.py",
+  "old": "    if pid != os.getppid() or not token",
+  "new": "    if not token",
+  "tests": [
+    "test/test_heartbeat_stale.py::test_only_the_beater_itself_may_expire_its_row"
+  ],
+  "note": "a pid read off the row would pass",
+  "unit": "HBF",
+  "after": " or not isinstance(st, dict) or st.get(\"hb_token\") != token:"
+}

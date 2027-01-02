@@ -102,7 +102,7 @@ Guide: [Doctor](/doctor).
 A live view of resource use by managed sessions.
 
 ```
-cct top [interval]
+cct top [--interval <s>]
 ```
 
 Who: anyone. Guide: [Picker and top](/picker-top#cct-top).

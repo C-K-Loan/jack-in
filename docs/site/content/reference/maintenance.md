@@ -128,7 +128,7 @@ cct transcripts purge --fleet <org>/<fleet> [--apply]
 cct transcripts backfill-tags [--apply]
 ```
 
-`restore` here restores a backup file; it is not [`cct restore`](/reference/lifecycle#cct-restore). `backfill-tags` fills in the owner tag on older index rows. `purge` previews by default; `--apply` is **human only** and only works on a private fleet.
+`restore` here restores a backup file; it is not [`cct restore`](/reference/lifecycle#cct-restore). `backfill-tags` fills in the owner tag on older index rows. `purge` is a dry run: it lists the existing backup copies of a fleet whose backup is off. `--apply` is switched off in this version, so the command removes nothing.
 
 Guide: [Branching and backup](/branch-backup#backup), [Privacy](/privacy).
 

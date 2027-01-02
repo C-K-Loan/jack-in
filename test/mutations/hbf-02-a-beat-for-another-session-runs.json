@@ -1,0 +1,13 @@
+{
+  "id": "hbf-02-a-beat-for-another-session-runs",
+  "kind": "removal",
+  "file": "cct/heartbeat.py",
+  "old": "    if real and real != names.slug(cur):\n        raise usage(f\"cct _hb-beat",
+  "new": "    if False:\n        raise usage(f\"cct _hb-beat",
+  "tests": [
+    "test/test_heartbeat_stale.py::test_a_beat_for_another_session_is_refused_before_anything_happens"
+  ],
+  "note": "A counts B's ticks",
+  "unit": "HBF",
+  "after": ": refused: this process runs in '{real}', not '{cur}'\")"
+}

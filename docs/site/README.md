@@ -35,16 +35,25 @@ told to read, plain Markdown, served without the `.md`) and `llms.txt`.
 Each page is `content/<slug>.md`, present-tense and user-facing (the frozen machine contract lives
 in `docs/INTEGRATION.md`; the gating cases in `TEST_SPEC.md`). Sidebar groups, in order:
 
-- **Start**: `index`, `install`, `quickstart`.
-- **Use**: `spawn-resolve`, `resume-identity`, `send`, `monitor-reap`, `heartbeat`, `fleets-tags`,
-  `accounts`, `remote`, `branch-backup`, `picker-top`.
+- **Start**: `index`, `install`, `install-manual`, `quickstart`.
+- **Core**: `core`, `spawn-resolve`, `send`, `message-log`, `adopting`.
+- **Hubs**: `hub/index`, `hub/plugins`, `hub/skills`, `hub/agents`.
+- **Skills and agents**: `agent-roles`, `harness-infra-roles`, `agent-hierarchy`, `agent-naming`,
+  `skills`, `skill-hub`, `skill-hill-climb`.
+- **Use**: `resume-identity`, `monitor-reap`, `heartbeat`, `fleets-tags`, `accounts`, `remote`,
+  `branch-backup`, `picker-top`, `how-to-voice-mode`, `input-modes`, `cite-the-human`, `hyperspace`,
+  `swarm-on-the-go`.
+- **Security**: `security`, `security/sandbox`, `privacy`, `model/human-gate`, `model/killguard`,
+  `plugins/cells`.
+- **Architecture**: `architecture/index`, `architecture/structure`, `architecture/communication`,
+  `architecture/state-machines`, `architecture/data`, `architecture/network`,
+  `architecture/reliability`, `architecture/for-contributors-and-agents`.
 - **Engines**: `engines/index`, `engines/claude`, `engines/codex`, `engines/opencode`,
   `engines/dummy`.
 - **Plugins**: `plugins/index`, `plugins/home`, `plugins/sbie`, `plugins/fetch`, `plugins/cellclaude`,
-  `plugins/cells`, `plugins/devices`, `plugins/coming`.
+  `plugins/devices`, `plugins/coming`.
 - **Distributed and fault model**: `model/index`, `model/cross-host-fleets`,
-  `model/verified-delivery`, `model/sleeping-host-queue`, `model/recover`, `model/handoff`,
-  `model/killguard`, `model/human-gate`.
+  `model/verified-delivery`, `model/sleeping-host-queue`, `model/recover`, `model/handoff`.
 - **Reference**: `config`, `db`, `versioning`, `doctor`.
 
 ## The product name

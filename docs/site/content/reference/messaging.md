@@ -94,7 +94,7 @@ cct paste --file <path> <name|host:name> ["caption"]
 cct paste --install
 ```
 
-The image is saved and the agent gets its path in a normal send. `--install` installs the clipboard shims. Who: anyone. Guide: [Remote](/remote).
+The image is saved and the agent gets its path in a normal send. `--install` installs the clipboard shims. Who: anyone.
 
 ## cct model
 
@@ -190,7 +190,7 @@ Writes a one-page summary of the day: done, in flight, and what needs you.
 cct digest [--hours N] [--post] [--quiet] [--timer on|off]
 ```
 
-`--hours` is 1 to 720, default 24. `--post` adds an Inbox item. `--timer on` installs a daily user timer (13:30 Europe/Berlin). Who: anyone. Guide: [Dashboard](/dashboard).
+`--hours` is 1 to 720, default 24. `--post` adds an Inbox item. `--timer on` installs a daily user timer (13:30 Europe/Berlin). Who: anyone.
 
 ## cct fleet-report
 
@@ -215,7 +215,7 @@ Item flags of `set` (all repeatable):
 
 `set` merges; `--fresh` replaces the card. `--needs-human` and the other `--needs-*` flags manage items waiting on the human. `view` draws the card, `split` opens it beside a pane, `tmux-keys` prints or installs key bindings, and `import` loads card files into the [central DB](/db).
 
-Who: `set` is for the fleet's manager; another role is refused unless `--force`. `show` is refused for a private fleet.
+Who: `set` is for the fleet's manager; another role is refused unless `--force`. `show` and `view` are refused for a private fleet.
 
 ```sh
 cct fleet-report set --cooking "release checks" --lane tests:tester

@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant P0 as Sender / agent or human
+    participant P1 as cct send / messaging
+    participant P2 as Outbox + ledger / files
+    participant P3 as Carrier / PTY face or tmux
+    participant P4 as Target engine
+    participant P5 as Transcript / JSONL
+    P0->>P1: cct send name "msg"
+    P1->>P1: gate body, resolve name, add [from] prefix
+    P1->>P2: open row (fsync) + ledger record
+    P1->>P3: settle: classify pane state
+    Note over P1,P3: dialog, cap, login, dead pane: refuse now (rc 2, 4, 3)
+    P1->>P1: FIFO ticket, replay older rows first
+    P1->>P3: inject: paste the payload
+    Note over P3,P4: human draft in the box: stash it (PTY) or refuse (rc 6)
+    P3->>P4: bytes into the input box
+    P1->>P2: mark entered
+    P1->>P3: check the input line, then Enter
+    P3-->>P1: receipt: written, echo, submitted
+    P4->>P5: turn starts: user row appended
+    P1->>P5: verify: did the payload run?
+    P1->>P2: close row + bus row
+    P1-->>P0: rc 0 delivered · 5 unconfirmed · 3 not delivered

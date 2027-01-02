@@ -1,0 +1,9 @@
+{
+  "demo": true,
+  "workspaces": [
+    {"name": "Swarm ops", "slides": ["swarm-report", "agent-heartbeat", "token-flow", "thought-streams"]},
+    {"name": "Reviews", "slides": ["pr-review", "human-digest"]},
+    {"name": "Missions", "slides": ["mission-progress", "mission-stats"]},
+    {"name": "Home", "slides": ["home-services", "my-apps", "bundled-skills"]}
+  ]
+}

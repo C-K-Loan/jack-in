@@ -93,7 +93,7 @@ Cuts a Claude conversation back some turns into a new session.
 cct rollback <name> [--turns N | --to <msg-uuid>] [--why TEXT] [--dry-run | --apply] [--wait-idle] [--json]
 ```
 
-It only reports unless `--apply` is given. The old transcript is kept. Files written and messages sent in the cut turns are not undone. Claude only; refused for a private fleet. Who: anyone. Guide: [Resume and identity](/resume-identity).
+It only reports unless `--apply` is given. The old transcript is kept. Files written and messages sent in the cut turns are not undone. Claude only; refused for a private fleet. Who: anyone.
 
 ## cct switch
 
@@ -199,7 +199,7 @@ cct heartbeat --list
 cct heartbeat status [name]
 ```
 
-Run it inside the session to be kicked. Times are `Ns`, `Nm`, `Nh` or seconds. `status` exits 0 live, 1 stale or expired, 2 never armed. Who: the agent itself, or you inside its session.
+Run it inside the session to be kicked. Times are `Ns`, `Nm`, `Nh` or seconds. `status` exits 0 live, 1 stale, late or expired, 2 never armed. `--stop` touches only your own row; rows are archived, never deleted. Who: the agent itself, or you inside its session.
 
 ```sh
 cct heartbeat "check CI" 30m 8h

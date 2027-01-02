@@ -364,6 +364,12 @@ COMMANDS: tuple[Command, ...] = (
         "start, message and stop a fake agent in a throwaway folder: GREEN or RED",
     ),
     Command(
+        "plugin",
+        "INSPECT",
+        "list | info <name> [--json]",
+        "what each plugin and bundle declares it needs (read-only; runs no plugin code)",
+    ),
+    Command(
         "plugins",
         "INSPECT",
         "[check <name> [--json]]",

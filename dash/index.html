@@ -1754,7 +1754,8 @@ function updateLive(c,j){
   const tl=L.tail||[],hid=c.liveAll?0:Math.max(0,tl.length-LIVE_LINES);   // newest LIVE_LINES lines; the older ones sit behind "+N more"
   c.liveEl.innerHTML=`<div><span class="dot"></span>${lsSpan(c,L.spinner,tl.length?tl[tl.length-1]:"")}</div>`+(tl.length?`<div class="lt">${tl.map((x,i)=>`<div class="ln" title="${esc(x)}"${i<hid?" hidden":""}>${esc(x)}</div>`).join("")}${tl.length>LIVE_LINES?`<button class="cwmorel" type="button">${c.liveAll?"less":"+"+(tl.length-LIVE_LINES)+" more"}</button>`:""}</div>`:"");
 }
-function loadOlder(name){const c=CH.get(name);if(!c||c.loadingOlder||(c.loading&&!c.holding)||!c.more||c.anchored)return;   // a HELD long-poll is not a load in progress: loadChat(older) cuts it short (an idle chat is held ~25 s of every 25, so "load older" did nothing there)
+function loadOlder(name){const c=CH.get(name);if(!c||c.loadingOlder||!c.more||c.anchored)return;if(c.loading&&!c.holding){c.wantOlder=true;return}c.wantOlder=false;   // pressed while a refresh runs: remembered, done when it ends
+    // a HELD long-poll is not a load in progress: loadChat(older) cuts it short (an idle chat is held ~25 s of every 25, so "load older" did nothing there)
   
   c.loadingOlder=true;c.restore={h:c.log.scrollHeight,t:c.log.scrollTop};c.limit=(c.limit||150)+200;c.token="";renderLog(c);loadChat(name,true)}
 function jumpLive(c,name){c.anchor=0;c.anchored=false;c.anc.hidden=true;c.follow=true;c.rev="";c.token="";c.seen=false;loadChat(name)}
@@ -1864,6 +1865,7 @@ async function loadChat(name,older,pre){
       fix();requestAnimationFrame(()=>{fix();requestAnimationFrame(fix)});c.restore=null}   // keep the reader on the message they were looking at
     else if(c.follow||!c.seen){pin(c);c.seen=true}
   }catch(e){}finally{if(CH.has(name)){const k=CH.get(name);if(k.gen===my){k.loading=false;k.holding=false;k.ac=null;if(older){k.loadingOlder=false;k.restore=null}
+    if(k.wantOlder){k.wantOlder=false;setTimeout(()=>{if(CH.get(name)===k)loadOlder(name)},0)}
     if(k.chain&&vis()&&!$("sessions").hidden&&!k.busy){k.chain=false;setTimeout(()=>{if(CH.get(name)===k)loadChat(name)},30)}}}}   // a held answer: the next poll goes out at once (the 1 s timer below only restarts loops that died)
 }
 let LASTCHAT=null;
@@ -2568,13 +2570,15 @@ const unsub=p=>!!(p.draft&&p.draft.text&&nws(p.draft.text).includes(nws(p.text).
 function pendHtml(p,dq){
   let st,acts="";
   if(p.fail){
-    st=`<span class="bad">✗ not sent: ${esc(p.fail)}</span>`+(p.draft&&p.draft.text?`<div class="dr">text sitting in the agent's input line: “${esc(p.draft.text.slice(0,200))}”</div>`:"");
-    acts=`<div class="pacts"><button data-pa="retry" data-p="${p.id}">retry</button><button data-pa="edit" data-p="${p.id}">edit</button>`
+    st=`<span class="bad">${p.maybe?"? may have arrived":"✗ not sent"}: ${esc(p.fail)}${p.gone?" (another tab has the text)":""}</span>`+(p.draft&&p.draft.text?`<div class="dr">text sitting in the agent's input line: “${esc(p.draft.text.slice(0,200))}”</div>`:"");
+    const dis=`<button data-pa="dismiss" data-p="${p.id}">dismiss</button></div>`;
+    acts=p.gone||p.put||p.sup?`<div class="pacts">`+dis:p.restored||p.maybe?`<div class="pacts"><button data-pa="put" data-p="${p.id}">put into the box</button>`+dis   // no retry: it may have arrived, or another copy may already be on its way
+      :`<div class="pacts"><button data-pa="retry" data-p="${p.id}">retry</button><button data-pa="edit" data-p="${p.id}">edit</button>`
       +(p.park?"":`<button data-pa="park" data-p="${p.id}" title="cct holds the message and delivers it when the agent next wakes, without typing into its terminal now">send when it wakes</button>`)
       +`<button data-pa="dismiss" data-p="${p.id}">dismiss</button></div>`}
   else if(p.done&&p.rec&&p.rec.state==="confirmed")st=`<span class="ok" title="found in the agent's transcript as a user message">✓ confirmed by transcript ${p.rec.at?esc(new Date(p.rec.at*1000).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false})):""}</span>`;
   else if(p.done)st=p.park?"✓ parked: delivered when the agent next wakes":p.warn&&p.recPending&&!unsub(p)?`<span class="sub" title="typed and Enter pressed; the dashboard is looking for it in the agent's transcript (up to 3 min). It turns into a warning only if it is not found.">${dq?"queued: the agent has a question open":"sent, waiting for the agent to pick it up"}</span>`:p.warn?(unsub(p)?`<span class="bad" title="the input line of the agent still holds this text after cct pressed Enter">typed but NOT submitted: may be lost if the host/pane dies</span>`:`<span class="warn" title="typed and Enter pressed, nothing proves a turn started: check the screen, do not resend">${dq?"queued: the agent has a question open":"✓ delivered, unconfirmed"}</span>`):"✓ delivered";
-  else if(p.retry)st=`<span class="warn">queued: NOT delivered yet, the dashboard retries it for up to 10 min (do not resend)</span>`;
+  else if(p.retry)st=`<span class="warn">retrying: NOT delivered yet, the dashboard retries it for up to 10 min (do not resend)</span>`;
   else if(p.waitHost)st=`<span class="warn" title="${esc(p.waitHost)} is asleep or not answering: this message stays in the dashboard and goes the moment it does. Nothing is typed until then.">waits for ${esc(p.waitHost)}</span>`,acts=`<div class="pacts"><button data-pa="cancel" data-p="${p.id}">cancel</button></div>`;
   else if(p.held)st=`<span class="warn" title="you stopped this agent: the message stays in the dashboard and is not typed until you wake it (or message it while it runs)">held: stopped</span>`,acts=`<div class="pacts"><button data-pa="cancel" data-p="${p.id}">cancel</button></div>`;
   else if(p.vstate)st=esc(p.vstate);
@@ -2584,29 +2588,56 @@ function pendHtml(p,dq){
 function pendAction(name,c,id,act){
   const p=(c.pend||[]).find(x=>x.id===id);if(!p)return;
   if(act==="cancel"){fetch("/api/send-cancel",{method:"POST",headers:{"Content-Type":"application/json","X-Dash":DASH_TOKEN},body:JSON.stringify({id:p.sid})}).then(r=>r.json()).then(j=>{if(j.ok){attDrop(p.atts);c.pend=c.pend.filter(x=>x!==p);if(!$("sessions").hidden||CH.get(name)===c)renderLog(c)}else toast(j.error||"could not cancel",true)}).catch(()=>toast("could not cancel",true));return}
-  if(act==="dismiss"){attDrop(p.atts);c.pend=c.pend.filter(x=>x!==p)}
+  if(act==="put"){if(rqBox(name,c,p)){attDrop(p.atts);c.pend=c.pend.filter(x=>x!==p);c.ta.focus()}else toast(p.gone?"another tab has this message":"the message box has words in it: send or clear them first",true)}
+  else if(p.kept&&!p.sup&&act!=="dismiss"&&!rqClaim(name,p.rid)){p.gone=true;toast("another tab has this message",true)}
+  else if(act==="dismiss"){if(p.rid)rqDrop(name,p.rid);attDrop(p.atts);c.pend=c.pend.filter(x=>x!==p)}
   else if(act==="edit"){c.pend=c.pend.filter(x=>x!==p);if(p.atts){c.atts=c.atts.concat(p.atts);chipsRender(c)}c.ta.value=(p.disp!=null?p.disp:p.text)+(c.ta.value?"\n"+c.ta.value:"");c.ta.style.height="auto";c.ta.style.height=Math.min(120,c.ta.scrollHeight)+"px";c.ta.focus()}
-  else{if(act==="park")p.park=true;p.fail="";p.draft=null;p.done=false;p.slow=false;p.t0=Date.now();(c.outq=c.outq||[]).push(p);if(!c.pumping)pumpSend(name,c)}
-  renderLog(c);
+  else{if(act==="park")p.park=true;p.back=false;p.kept=false;p.maybe=false;p.fail="";p.draft=null;p.done=false;p.slow=false;p.t0=Date.now();(c.outq=c.outq||[]).push(p);if(!c.pumping)pumpSend(name,c)}
+  drSync(name);renderLog(c);   // at once: what left the retry store is in the draft again before a reload can happen
 }
 // ---- drafts: what is typed in a chat input is kept per agent (localStorage, this browser) as you type, on pagehide, and restored when that agent's chat opens again. ONE draft per agent (the full chat's box). It is cleared only when the SERVER accepted the send; a text already on its way (or failed) stays part of the draft ----
 const DRK="dashDraft:",DR={seen:new WeakMap(),t:{}};
 const drGet=n=>{try{const j=JSON.parse(localStorage.getItem(DRK+n)||"null");return j&&typeof j.t==="string"&&j.t.trim()?j:null}catch(e){return null}};
 const drPut=(n,t)=>{try{if(t&&t.trim())localStorage.setItem(DRK+n,JSON.stringify({t,ts:Date.now()}));else localStorage.removeItem(DRK+n);return true}catch(e){return false}};   // private mode / quota full: the feature quietly degrades to "no draft kept"
 const drEl=n=>{const c=CH.get(n);return c&&c.ta};
-const drPend=n=>{const o=CH.get(n);return((o&&o.pend)||[]).filter(p=>!p.done&&p.text).map(p=>p.text)};
+// a message the server is retrying (refused, nothing typed) is NOT part of the draft: after a reload the box must not offer it again while the server still sends it. It is kept here ({id, text, shown text, times}) and comes back as its own row.
+const RQK="dashRetry:";
+const rqGet=n=>{try{const a=JSON.parse(localStorage.getItem(RQK+n)||"[]");return Array.isArray(a)?a.filter(x=>x&&typeof x.id==="string"&&typeof x.t==="string"):[]}catch(e){return[]}};
+const rqPut=(n,a)=>{try{if(a.length)localStorage.setItem(RQK+n,JSON.stringify(a));else localStorage.removeItem(RQK+n);return true}catch(e){return false}};   // false = not kept: the text then stays part of the draft
+const rqDrop=(n,id)=>rqPut(n,rqGet(n).filter(x=>x.id!==id));
+const rqAdd=(n,p)=>{const a=rqGet(n).filter(x=>x.id!==p.rid);return a.length<20&&rqPut(n,[...a,{id:p.rid,t:p.text,d:p.disp,at:p.t0,r:p.retryT0}])};   // full (20): as if not kept
+const rqHas=(n,id)=>rqGet(n).some(x=>x.id===id);
+const rqClaim=(n,id)=>rqHas(n,id)&&rqDrop(n,id);   // out of the store FIRST: of two tabs only the one that got it uses the text
+function rqBox(n,c,p){   // the text of a kept row goes into an EMPTY box, never over or beside other words
+  if(CH.get(n)!==c||c.liveBox||c.ta.value.trim())return false;   // never into the box of a chat that is gone
+  if(p.kept&&!rqClaim(n,p.rid)){p.gone=true;return false}
+  p.back=true;c.ta.value=p.text;c.ta.dispatchEvent(new Event("input"));
+  if(!drSync(n)&&p.kept)rqAdd(n,p);   // not stored: keep the other copy
+  return true}
+const drCut=(s,t)=>("\n\n"+s+"\n\n").split("\n\n"+t+"\n\n").join("\n\n").replace(/^\n+|\n+$/g,"");   // take one whole block out of a draft
+function rqTake(n,c,p){   // the send became a retry: out of the draft, also when its chat was closed or reopened meanwhile
+  if(!(p.kept=rqAdd(n,p)))return;
+  const o=CH.get(n);if(o===c)return drSync(n);
+  const d=drGet(n);if(d)drPut(n,drCut(d.t,p.text));
+  if(o&&o.ta){o.ta.value=drCut(o.ta.value,p.text);rqRestore(n)}}
+function rqRestore(n){const c=CH.get(n),have=new Set(((c&&c.pend)||[]).map(p=>p.rid));
+  const add=rqGet(n).filter(x=>!have.has(x.id));if(!c||!add.length)return;
+  for(const x of add)(c.pend=c.pend||[]).push({id:++PEND_ID,text:x.t,disp:typeof x.d==="string"?x.d:undefined,now:false,park:false,t0:x.at||Date.now(),rid:x.id,retry:x.id,retryT0:x.r||Date.now(),kept:true,restored:true,done:false,fail:"",draft:null,slow:false});
+  fsWatch()}
+const drPend=n=>{const o=CH.get(n);return((o&&o.pend)||[]).filter(p=>!p.done&&p.text&&!p.back&&!(p.retry&&p.kept)).map(p=>p.text)};
 const drDedupe=t=>{const seen=new Set();return String(t||"").split(/\n{2,}/).filter(b=>{const k=b.trim();if(!k||seen.has(k))return false;seen.add(k);return true}).join("\n\n")};   // the same block twice is one block: a failed/pending message that was typed again must not come back doubled (one sentence arrived 3 times)
 const drText=n=>{const e=drEl(n),box=e?e.value:"";return drDedupe([...drPend(n).filter(t=>!box.includes(t.trim())),box].filter(t=>t&&t.trim()).join("\n\n"))};
 function drSync(n){   // save this agent's draft (the full chat's box + its unsent messages)
-  {const lc=CH.get(n);if(lc&&lc.liveBox)return}   // live text from a running recording is in the box: it is not a draft (it is about to be replaced) and must never come back after a reload
+  {const lc=CH.get(n);if(lc&&lc.liveBox)return false}   // live text from a running recording is in the box: it is not a draft (it is about to be replaced) and must never come back after a reload
   const e=drEl(n);
-  if(!e&&!drPend(n).length)return;   // the chat is gone (the 300 ms debounce fired after it was put away): there is nothing to read, and "empty" must not wipe the draft leaveFull just saved
+  if(!e&&!drPend(n).length)return false;   // the chat is gone (the 300 ms debounce fired after it was put away): there is nothing to read, and "empty" must not wipe the draft leaveFull just saved
   if(e)DR.seen.set(e,e.value);
-  drPut(n,drText(n));
+  return drPut(n,drText(n));
 }
 function drWire(n,el){   // restore into an empty input when the chat opens, then follow what is typed (debounced 300 ms)
   const d=drGet(n);if(d&&!el.value){d.t=drDedupe(d.t);el.value=d.t;DR.seen.set(el,d.t);el.dispatchEvent(new Event("input"))}else DR.seen.set(el,el.value);
   el.addEventListener("input",()=>{clearTimeout(DR.t[n]);DR.t[n]=setTimeout(()=>drSync(n),300)});
+  rqRestore(n);
 }
 function drFlush(){CH.forEach((c,n)=>{if(c.ta&&c.ta.isConnected)drSync(n)})}
 addEventListener("pagehide",drFlush);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")drFlush()});
@@ -2677,7 +2708,7 @@ function finishSend(name,c,p,j,status){
   const label=j.label||j.error||("HTTP "+status);
   if(j.ok){p.done=true;drSync(name);p.warn=j.kind==="warn";p.draft=j.draft||null;p.doneAt=Date.now();c.res.className="cwres "+(j.kind||"ok");c.res.textContent="✓ "+label+(j.sent_as?` · sent as ${j.sent_as}`:"");if(j.reconcile){if(j.reconcile.state==="pending"&&p.sid){p.recPending=true;if(j.rc===5){c.res.className="cwres ok";c.res.textContent="✓ sent, waiting for the agent to pick it up"+(j.sent_as?` · sent as ${j.sent_as}`:"")}trackRec(name,c,p)}else p.rec=j.reconcile}}
   else if(j.dup){attDrop(p.atts);c.pend=c.pend.filter(x=>x!==p);warn=label}
-  else if(j.retry_queued){p.retry=j.fs_id;p.retryT0=Date.now();p.draft=j.draft||null;c.res.className="cwres warn";c.res.textContent="… "+label;fsWatch()}   // refused with nothing typed (rc 2/3/6): the dashboard keeps it and retries; watch the outcome
+  else if(j.retry_queued){p.retry=j.fs_id;p.retryT0=Date.now();p.draft=j.draft||null;p.rid=j.fs_id;p.back=false;c.res.className="cwres warn";c.res.textContent="… "+label;rqTake(name,c,p);fsWatch()}   // refused with nothing typed (rc 2/3/6): the dashboard keeps it and retries; watch the outcome
   else{fail=label;p.draft=j.draft||null}
   if(warn){c.res.className="cwres warn";c.res.textContent="✗ "+warn}
   if(fail){   // the message stays in the log, red, with what to do about it: nothing is lost and nothing is typed into the box behind your back
@@ -4832,12 +4863,22 @@ let FSW=0;
 function fsWatch(){if(FSW)return;FSW=setInterval(async()=>{if(!vis())return;   // a hidden tab polls nothing (the retry job runs on the server; the row catches up when the tab is visible again)
   const all=[];CH.forEach((c,n)=>(c.pend||[]).forEach(p=>{if(p.retry)all.push({p,c,n})}));
   if(!all.length){clearInterval(FSW);FSW=0;return}
-  let j;try{j=await (await fetch("/api/failed-sends",{cache:"no-store"})).json()}catch(e){return}
-  const by=new Map((j.items||[]).map(r=>[r.id,r]));
-  for(const x of all){const r=by.get(x.p.retry),lost=Date.now()-(x.p.retryT0||0)>780000;if(r&&r.state==="retrying"&&!lost)continue;
-    const st=r?r.state:"failed";x.p.retry="";
-    if(st==="delivered"){x.p.fail="";x.p.draft=null;x.p.done=true;x.p.doneAt=Date.now();drSync(x.n)}   // a stale refusal/draft line must not outrank the delivery (one send, two contradicting statuses)
-    else{x.p.fail=(st==="superseded"?"replaced by a newer send of the same text":(r&&r.label||"not delivered")+" (the dashboard gave up after retrying; the text is saved on the server)");if(x.c){x.c.res.className="cwres bad";x.c.res.textContent="✗ not sent: "+x.p.fail}}
+  let j;try{const q=await fetch("/api/failed-sends",{cache:"no-store"});if(!q.ok)return;j=await q.json()}catch(e){return}
+  if(!j||!Array.isArray(j.items))return;   // no answer is not an answer: the rows stay "retrying" and it is asked again
+  const by=new Map(j.items.map(r=>[r.id,r]));
+  for(const x of all){if(CH.get(x.n)!==x.c)continue;   // closed or reopened while asking: the new chat has its own row and asks again
+    const r=by.get(x.p.retry),lost=Date.now()-(x.p.retryT0||0)>780000,old=x.p.restored;if(!x.p.retry||r&&r.state==="retrying"&&(old||!lost))continue;
+    const st=r?r.state:"gone",id=x.p.retry,no=st==="failed"&&!r.stale&&[2,3,6].includes(r.rc);   // only these say that nothing was typed
+    if(no&&old&&x.c.liveBox)continue;   // a recording owns the box: decided when it is done
+    x.p.retry="";
+    if(st==="delivered"){x.p.fail="";x.p.draft=null;x.p.done=true;x.p.doneAt=Date.now();drSync(x.n);rqDrop(x.n,id)}   // a stale refusal/draft line must not outrank the delivery (one send, two contradicting statuses)
+    else{const p=x.p,why=(r&&r.label||"").replace("NOT delivered: ","");
+      if(st==="superseded"){p.sup=p.back=true;p.fail="replaced by a newer send of the same text";rqDrop(x.n,id)}
+      else{p.maybe=!no;p.back=!!p.kept;p.gone=p.kept&&!rqHas(x.n,id);
+        p.fail=(no?why+" (the dashboard gave up after retrying)":"the dashboard cannot tell")+". Look at the chat before you send it again";
+        if(no&&old&&!p.gone&&!drGet(x.n)&&rqBox(x.n,x.c,p)){p.put=true;p.fail+=" (your text is back in the message box)"}
+        if(!p.kept)drSync(x.n)}
+      x.c.res.className="cwres bad";x.c.res.textContent=(p.maybe?"? may have arrived: ":"✗ not sent: ")+p.fail}
     if(CH.get(x.n)===x.c)renderLog(x.c)}
 },1000)}
 // the visible area above the on-screen keyboard (iOS leaves the layout viewport alone and overlays the keyboard): full-screen boxes use --vvh/--vvt

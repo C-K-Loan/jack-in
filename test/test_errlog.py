@@ -311,11 +311,9 @@ def test_err_50_a_failing_heartbeat_send_is_on_record_once_an_hour(tmp_path, mon
         {"pid": os.getpid(), "hb_token": "sess:5:feed", "interval_s": 0, "duration_s": 0},
     )
     calls = []
-    real_time = H.time.time
-    monkeypatch.setattr(H.time, "sleep", lambda s: None)
-    monkeypatch.setattr(H.time, "time", lambda: real_time() + (10_000 if len(calls) >= 3 else 0))
     monkeypatch.setattr(H, "_current_name", lambda *a: "agent-a")
     monkeypatch.setattr(H, "count_tick", lambda *a: "")
+    monkeypatch.setattr("cct.provenance.tree_name", lambda *a: "")
     rcs = iter([3, 3, 5, 3])  # 5 (typed, unproven) is not an error; the repeats are throttled
 
     def fake_run(argv, **kw):
@@ -323,8 +321,9 @@ def test_err_50_a_failing_heartbeat_send_is_on_record_once_an_hour(tmp_path, mon
         return SimpleNamespace(returncode=next(rcs))
 
     monkeypatch.setattr(H.subprocess, "run", fake_run)
-    assert H.hb_loop(cfg, None, "s", 0, int(real_time()) + 5000, "m") == 0
-    assert len(calls) == 3
+    for _ in range(4):
+        H.beat(cfg, None, "s", "m")
+    assert len(calls) == 4
     (row,) = _rows(cfg, component="heartbeat")
     assert row["signature"] == "beat send failed" and "rc 3 to agent-a" in row["detail"]
 

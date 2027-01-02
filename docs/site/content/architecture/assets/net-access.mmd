@@ -1,0 +1,19 @@
+flowchart TD
+    phone["Phone<br/>browser"]
+    lap["Laptop<br/>browser, terminal"]
+    tv["Tablet or TV<br/>browser"]
+    desk["Desk screens<br/>browser, terminal"]
+    ts["Tailscale: your private network<br/>encrypted, device to device · each device has an identity<br/>same address at home and away · nothing is opened to the internet"]
+    p["your machine 1<br/>always on · dashboard · central database · private names + proxy"]
+    w["your machine 2<br/>dashboard · database replica"]
+    agents["Agents (named sessions)<br/>reached only through cct send, never by an open port"]
+    local["Local only<br/>unix sockets: daemon, PTY host · files: stores and queues"]
+    phone -->|"HTTP"| ts
+    lap -->|"HTTP + ssh"| ts
+    tv -->|"HTTP"| ts
+    desk -->|"HTTP"| ts
+    ts --> p
+    ts --> w
+    p <-->|"ssh"| w
+    p -->|"cct send"| agents
+    w -->|"cct send"| agents

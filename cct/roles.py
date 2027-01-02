@@ -12,6 +12,10 @@ The bundled task recipes (`RECIPES`, e.g. `--role fix-a-bug`) are profiles too: 
 `CCT_RESEARCH_GUIDE_CMD` names a site's research guide command; a `research` kickoff tells the
 agent to run it (cct never runs it). Unset: no such line.
 
+The shipped docs are `etc/roles/*.md` beside the package. The single-file build carries them inside
+the `.pyz`, where an agent cannot read them, so there they are written out on first use to
+`<cct_dir>/roles/shipped-<version>/` and the profiles name those files (`shipped_dir`).
+
 With no `--role`, the name picks the profile (`name_role`): `master` for a manager name, `research`
 for a research or scout name, else `dev`.
 
@@ -28,13 +32,16 @@ dash, never a permission: any agent may tag.
 
 from __future__ import annotations
 
+import contextlib
 import os
 import sys
+import threading
 import time
 from typing import TYPE_CHECKING, Any
 
-from . import jsonio, names
+from . import __version__, jsonio, names, privdirs
 from .errors import EXIT_BLOCKED, EXIT_OK, EXIT_QUEUED, EXIT_UNCONFIRMED, CctError, failed, usage
+from .version import is_zipapp
 
 if TYPE_CHECKING:
     from typing import TextIO
@@ -54,28 +61,52 @@ __all__ = [
     "name_role",
     "profiles",
     "prompt_extra",
+    "shipped_dir",
     "show",
     "validate",
 ]
 
 DEFAULT_ROLE = "dev"
 RESEARCH_ROLE = "research"
+ORCHESTRATOR_ROLE = "orchestrator"
 EMPTY_ROLE = "empty"
-# The neutral doc ships beside the package (`etc/roles/cct-agent.md`); a single-file build has no
-# such file, and then the profile is simply empty. A site's own docs go in `<cct_dir>/roles.json`.
-_SHIPPED = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "etc", "roles", "cct-agent.md"
-)
-_DEV = [_SHIPPED] if os.path.exists(_SHIPPED) else []
-# Starter recipes: one short task doc each, shipped beside the cheat sheet (same single-file rule:
-# no file, no profile).
+# The shipped docs, `etc/roles/` beside the package: a folder of the checkout, or members of the
+# single-file build.
+_DOCS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "etc", "roles")
+
+
+def _shipped(name: str) -> bytes | None:
+    """The text of shipped doc `name`, None when this build has none.
+
+    The module's own loader reads it, so a checkout and the single file work alike.
+    """
+    loader: Any = __spec__.loader
+    root = os.path.dirname(os.path.dirname(__file__))  # as the loader spells it, maybe relative
+    try:
+        return bytes(loader.get_data(os.path.join(root, "etc", "roles", name)))
+    except OSError:  # no such file; zipimport raises a bare OSError for a missing member
+        return None
+
+
+# Starter recipes: one short task doc each, shipped beside the cheat sheet (no file, no profile).
 RECIPES = ("fix-a-bug", "review-a-pr", "write-tests-for-a-file", "refactor-safely")
-# Every profile that is the `dev` docs plus one shipped doc: the recipes and `research`.
-_TASK_DOCS = {
-    n: p
-    for n in (*RECIPES, RESEARCH_ROLE)
-    if os.path.exists(p := os.path.join(os.path.dirname(_SHIPPED), f"{n}.md"))
+# Read once, at import: an update may replace the `.pyz` under a running process, and reading the
+# archive again then raises.
+_TEXTS = {
+    f"{n}.md": data
+    for n in ("cct-agent", *RECIPES, RESEARCH_ROLE, ORCHESTRATOR_ROLE)
+    if (data := _shipped(f"{n}.md")) is not None
 }
+# The neutral doc. A site's own docs go in `<cct_dir>/roles.json`.
+_SHIPPED = os.path.join(_DOCS, "cct-agent.md")
+_DEV = [_SHIPPED] if "cct-agent.md" in _TEXTS else []
+# Every profile that is the `dev` docs plus one shipped doc: recipes, `research`, `orchestrator`.
+_TASK_DOCS = {
+    n: os.path.join(_DOCS, f"{n}.md")
+    for n in (*RECIPES, RESEARCH_ROLE, ORCHESTRATOR_ROLE)
+    if f"{n}.md" in _TEXTS
+}
+_WARNED: list[str] = []  # the folders this process has already warned about
 DEFAULTS: dict[str, list[str]] = {
     "dev": _DEV,
     "master": list(_DEV),
@@ -89,6 +120,44 @@ def enabled(cfg: Config) -> bool:
     return (cfg.env.get("CCT_ROLE_PROFILES") or "").strip().lower() != "off"
 
 
+def _write_out(path: str, data: bytes) -> None:
+    """Make `path` hold `data`: atomic, and untouched when it already does."""
+    try:
+        with open(path, "rb") as fh:
+            if fh.read() == data:
+                return
+    except FileNotFoundError:
+        pass
+    privdirs.makedirs(os.path.dirname(path))
+    tmp = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp"
+    try:
+        with open(tmp, "wb") as fh:
+            fh.write(data)
+        os.replace(tmp, path)
+    except BaseException:  # a full disk: leave no half-written file behind
+        with contextlib.suppress(OSError):
+            os.unlink(tmp)
+        raise
+
+
+def shipped_dir(cfg: Config) -> str:
+    """The folder an agent reads the shipped docs from; the single file writes them out first.
+
+    A doc that cannot be written only warns: a profile never fails a spawn.
+    """
+    if not is_zipapp():
+        return _DOCS
+    here = os.path.join(cfg.cct_dir, "roles", f"shipped-{__version__}")
+    for name, data in _TEXTS.items():
+        try:
+            _write_out(os.path.join(here, name), data)
+        except OSError as e:  # noqa: PERF203 -- the other docs are still tried
+            if not _WARNED:
+                _WARNED.append(here)
+                print(f"cct: WARN — role docs were not written to {here}: {e}", file=sys.stderr)
+    return here
+
+
 def profiles(cfg: Config) -> dict[str, list[str]]:
     """The shipped profiles, overlaid by `<cct_dir>/roles.json` (a bad or absent file adds none)."""
     out = {k: list(v) for k, v in DEFAULTS.items()}
@@ -100,7 +169,14 @@ def profiles(cfg: Config) -> dict[str, list[str]]:
     for name, doc in _TASK_DOCS.items():
         if not (isinstance(user, dict) and isinstance(user.get(name), list)):
             out[name] = [*out["dev"], doc]  # a site's dev docs apply to these too
-    return out
+    here = shipped_dir(cfg)  # `_DOCS` itself in a checkout
+    return {
+        name: [
+            os.path.join(here, os.path.basename(d)) if os.path.dirname(d) == _DOCS else d
+            for d in docs
+        ]
+        for name, docs in out.items()
+    }
 
 
 def _path(cfg: Config, doc: str) -> str:

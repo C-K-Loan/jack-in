@@ -1,0 +1,11 @@
+flowchart TD
+    p["your machine 1<br/>always on<br/>central DB (writable)<br/>transcript backup store<br/>agents in tmux + PTY host<br/>dashboard on loopback<br/>unix sockets only"]
+    w["your machine 2<br/>may sleep or reboot<br/>DB replica + write queue<br/>net outbox per peer<br/>agents in tmux + PTY host<br/>dashboard on loopback<br/>unix sockets only"]
+    l["your laptop<br/>often offline<br/>DB replica + write queue<br/>net outbox per peer<br/>agents in tmux + PTY host<br/>dashboard on loopback<br/>unix sockets only"]
+    clients["Phone · tablet · browser<br/>HTTP to a dashboard, private network only"]
+    llm["Model providers<br/>reached by the engines on every host; isolation cells only through the egress broker"]
+    p <-->|"ssh"| w
+    w <-->|"ssh"| l
+    p <-->|"ssh, shared connection kept 10 min"| l
+    clients -->|"private address only"| w
+    l -.->|"HTTPS, from every host"| llm

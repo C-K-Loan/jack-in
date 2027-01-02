@@ -258,17 +258,6 @@ def test_unregister_none_is_noop():
     H._unregister_hb_token(None, "/nonexistent/path.tok")  # fh None -> return, no raise
 
 
-def test_sweep_stale_skips_tok_gc_when_no_pid(tmp_path):
-    # a STALE row whose state has NO valid pid (pid 0 -> _classify 'stale', pid "dead"):
-    # _sweep_stale takes the FALSE arm of the .tok-GC guard (nothing to unlink) and still
-    # removes the state file. Covers the 371->374 skip branch deterministically.
-    cfg = _cfg(tmp_path)
-    H.write_json_atomic(H._state(cfg, "s0"), {"pid": 0, "message": "m"})
-    assert H.stale_heartbeats(cfg) == ["s0"]  # pid 0 == dead -> classified stale
-    assert H._sweep_stale(cfg) == ["s0"]
-    assert not os.path.isfile(H._state(cfg, "s0"))  # state swept, no .tok touched / no crash
-
-
 def test_hb_loop_registers_and_cleans_up(tmp_path, monkeypatch):
     # in-process beater body: end_ts already past -> the loop breaks before any beat, so no
     # real `cct send` fires; covers _register at entry + the finally-unregister + tombstone.
@@ -282,6 +271,9 @@ def test_hb_loop_registers_and_cleans_up(tmp_path, monkeypatch):
         H._state(cfg, "s"),
         {"pid": os.getpid(), "hb_token": "sess:5:feed", "interval_s": 0, "duration_s": 0},
     )
+    # the expiry runs in a fresh process: run its body here, as that child would
+    monkeypatch.setattr(H.os, "getppid", os.getpid)
+    monkeypatch.setattr(H, "_step", lambda c, verb, name, pid: H.expire(c, name, int(pid)))
     rc = H.hb_loop(cfg, None, "s", 0, int(time.time()) - 1, "m")
     assert rc == 0
     assert not os.path.exists(H._tok_path(cfg, os.getpid()))  # our .tok cleaned up

@@ -65,8 +65,10 @@ __all__ = [
     "disabled_verb_hint",
     "doctor_rows",
     "load",
+    "placed",
     "read_manifest",
     "require",
+    "settings_env",
 ]
 
 # Sub-checks plugins register for `cct doctor <name>` (the devices plugin's hid-lockdown is
@@ -319,9 +321,11 @@ def read_manifest(plugin_dir: Path) -> dict[str, Any]:
     DISABLED plugins can skip a half-written one.
     """
     try:
-        tree = ast.parse((plugin_dir / "__init__.py").read_text(encoding="utf-8"))
+        raw = pluginmanifest._read(str(plugin_dir / "__init__.py"))  # noqa: SLF001 -- the bounded reader
+        tree = ast.parse(raw.decode("utf-8"))
     except (OSError, SyntaxError, ValueError, RecursionError, MemoryError) as e:
-        # ValueError: not UTF-8, or a NUL byte; the last two: nested too deep for the parser
+        # ValueError: not UTF-8, a NUL byte, too big, not a regular file; the last two: nested
+        # too deep for the parser
         raise CctError(
             f"cct: plugin at '{plugin_dir.name}': __init__.py cannot be read as Python: {e}",
             EXIT_USAGE,
@@ -477,7 +481,12 @@ def require(cfg: Config, name: str, why: str) -> Any:
 
 def _manifest(plugin_dir: Path) -> dict[str, Any]:
     """plugin.json, validated and in agreement with the in-code PLUGIN (name, version)."""
-    man = pluginmanifest.load(plugin_dir)
+    return manifest_digest(plugin_dir)[0]
+
+
+def manifest_digest(plugin_dir: Path) -> tuple[dict[str, Any], str]:
+    """`_manifest`, plus the sha256 of the plugin.json it was read from."""
+    man, digest = pluginmanifest.load_digest(plugin_dir)
     code = read_manifest(plugin_dir)
     for field in ("name", "version"):
         if code[field] != man[field]:
@@ -485,17 +494,23 @@ def _manifest(plugin_dir: Path) -> dict[str, Any]:
                 f"plugin manifest {plugin_dir / pluginmanifest.FILE}: field {field}: does not"
                 f" match PLUGIN in __init__.py"
             )
-    return man
+    return man, digest
 
 
-def _rows(cfg: Config, man: dict[str, Any]) -> list[pluginmanifest.Row]:
+def settings_env(cfg: Config, keys: Iterable[str]) -> dict[str, str]:
+    """The environment with those `keys` filled in from the profile (it reads nothing else)."""
     env = dict(cfg.env)
     # cfg.env holds only the profile keys core knows; a plugin's own are not registered yet
     path = env.get("CCT_PROFILE") or os.path.join(cfg.home, ".cct", "config")
     profile = config_mod._load_profile(path)  # noqa: SLF001 -- the profile's one reader
-    for key in pluginmanifest.keys(man):
+    for key in keys:
         if key in profile:
             env.setdefault(key, profile[key])
+    return env
+
+
+def _rows(cfg: Config, man: dict[str, Any]) -> list[pluginmanifest.Row]:
+    env = settings_env(cfg, pluginmanifest.keys(man))
     return pluginmanifest.check(man, env, str(cfg.cct_dir), enabled_names(cfg))
 
 
@@ -534,32 +549,67 @@ def _admit(cfg: Config, name: str, plugin_dir: Path) -> bool:
     return False
 
 
-def _found(cfg: Config) -> dict[str, Path | None]:
-    """Every plugin in the allowlisted dirs (first dir wins) plus enabled-but-absent names."""
-    out: dict[str, Path | None] = {}
+def _present(cfg: Config) -> set[str]:
+    """Every plain name with a plugin entry in the allowlisted dirs, usable or not.
+
+    `_plugin_dirs` drops an escaping link without a word; here it stays, so that it can be shown
+    as refused. A name that is not plain gets one warning, escaped, and is left out.
+    """
+    out: set[str] = set()
     for base in allowlist(cfg):
-        for d in _plugin_dirs(base):
-            out.setdefault(d.name, d)
-    for name in enabled_names(cfg):
-        out.setdefault(name, None)
+        try:
+            entries = os.listdir(base)
+        except OSError:
+            continue  # no such dir: the ordinary case
+        for name in entries:
+            d = base / name
+            closed = not os.path.isfile(d) and not os.access(d, os.X_OK)  # or a dangling link
+            if not closed and not os.path.lexists(d / "__init__.py"):
+                continue
+            if _NAME_RE.fullmatch(name):
+                out.add(name)
+            else:
+                _say(f"odd/{name}", f"a plugin in {base} has a bad name, not listed: {name!a}")
     return out
 
 
-def _verdict(cfg: Config, plugin_dir: Path | None) -> tuple[str, str, list[pluginmanifest.Row]]:
+def placed(cfg: Config) -> dict[str, Path | str | None]:
+    """Each present or enabled plugin: the dir it WOULD load from, why it is refused, or None.
+
+    Asked per name through ``_find_dir``, so it is never another copy than the one `load` takes.
+    None is an enabled name that is nowhere.
+    """
+    out: dict[str, Path | str | None] = {}
+    present = _present(cfg)
+    for name in sorted(present | set(enabled_names(cfg))):
+        try:
+            out[name] = _find_dir(name, allowlist(cfg))
+        except (CctError, OSError) as e:
+            out[name] = pluginmanifest.escape(str(e)).removeprefix("cct: ")
+        if out[name] is None and name in present:
+            out[name] = "its folder or its __init__.py cannot be read"
+    return out
+
+
+def _verdict(
+    cfg: Config, plugin_dir: Path | str | None
+) -> tuple[str, str, list[pluginmanifest.Row]]:
     """(version, one line, rows) of one found plugin; rows are empty when it cannot be read."""
     if plugin_dir is None:
         return "-", "NOT FOUND in " + _searched(cfg), []
+    if isinstance(plugin_dir, str):
+        return "-", f"REFUSED: {plugin_dir}", []
     try:
         man = _manifest(plugin_dir)
     except (pluginmanifest.ManifestError, CctError) as e:
-        return "-", f"BROKEN: {e}", []
+        return "-", f"BROKEN: {pluginmanifest.escape(str(e))}", []
     return man["version"], man["description"], _rows(cfg, man)
 
 
 def doctor_rows(cfg: Config) -> list[tuple[str, bool, str, bool]]:
     """One `cct doctor` check per ENABLED plugin: (label, ok, detail, required)."""
     out: list[tuple[str, bool, str, bool]] = []
-    found = _found(cfg)
+    found = placed(cfg)
     for name in dict.fromkeys(enabled_names(cfg)):
         version, line, rows = _verdict(cfg, found[name])
         missing = [r for r in rows if r.status == pluginmanifest.MISSING]
@@ -575,10 +625,10 @@ def doctor_rows(cfg: Config) -> list[tuple[str, bool, str, bool]]:
 
 def command(cfg: Config, argv: list[str]) -> int:
     """`cct plugins [check <name> [--json]]`: list the plugins, or one's requirements."""
-    found = _found(cfg)
+    found = placed(cfg)
     enabled = enabled_names(cfg)
     if not argv:
-        for name, plugin_dir in sorted(found.items()):
+        for name, plugin_dir in found.items():
             version, line, _ = _verdict(cfg, plugin_dir)
             state = "enabled" if name in enabled else "disabled"
             print(f"{name:<12} {state:<8} {version:<6} {line}")

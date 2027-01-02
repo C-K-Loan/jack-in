@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant P0 as Master / or architect
+    participant P1 as Dev / own worktree
+    participant P2 as Reviewer / independent
+    participant P3 as Gate / frozen commit
+    participant P4 as Production / every host
+    P0->>P1: brief: one unit, scope, who reviews
+    P1->>P1: build, pre-push check stamps the commit
+    P1->>P2: ping: review this (pointer to the diff)
+    P2-->>P1: pong: findings, as a verdict file
+    P1->>P2: ping: fix + delta diff only
+    P2-->>P1: pong: GO, bound to the head commit
+    Note over P1,P2: rounds repeat until GO, one send per round, never a chat
+    P1->>P3: queue the reviewed commit
+    P3->>P3: freeze the commit, run the full check
+    Note over P0,P4: branch: red
+    P3-->>P1: verdict + log, back to the ping-pong
+    Note over P0,P4: branch: green
+    P3-->>P0: commit is ready to ship
+    P0->>P4: deploy, reload idle panes one at a time
+    P0->>P1: train landed

@@ -1,14 +1,14 @@
 ---
-title: Sandbox cells
+title: Sandbox settings
 description: "Sandbox cells: an isolated Linux user and container with no network of its own and one allowlisted way out."
 ---
 
-# Cells
+# Sandbox settings
 
 An isolated agent runs inside a **cell**: its own Linux user and container, no network of its own,
-and one way out, an egress broker that passes only what the cell's allowlist names. Cells are part
-of the core today; parts have moved into the [fetch](/plugins/fetch)
-plugins. They need Linux, podman and a one-time root provisioning step.
+and one way out, an egress broker that passes only what the cell's allowlist names. The sandbox is
+optional: nothing is sandboxed until you set it up. In plain words: [The sandbox](/security/sandbox).
+It needs Linux, podman and a one-time root provisioning step.
 
 ```
 cct org set-isolation <org> [--fleet F] [on|off|clear] [model=<mode>] [fetch=on|off] [allow=host:port,...] ...

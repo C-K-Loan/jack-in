@@ -1,0 +1,33 @@
+flowchart TD
+    web["Clients<br/>any browser"]
+    dash["Dashboard server<br/>stdlib HTTP, API, SSE"]
+    cli["cct CLI<br/>Python, stdlib only"]
+    mcp["MCP server<br/>stdio, one per agent"]
+    mon["Monitor + timers<br/>30 s sweep, reaper, backups"]
+    daemon["cct daemon<br/>unix socket, 5 s revive pump"]
+    core["Engine core (library)<br/>messaging · lifecycle · resolve · status · items"]
+    tmux["tmux server<br/>one pane per agent"]
+    files["File stores<br/>JSON + JSONL"]
+    replica["DB replica<br/>SQLite, read-only"]
+    queues["Queues<br/>outbox, net outbox, db queue"]
+    pty["PTY host<br/>face + holder"]
+    engine["Agent engine<br/>claude, codex, ..."]
+    tx["Transcripts<br/>JSONL, engine-owned"]
+    primary["Central DB<br/>SQLite WAL + backup"]
+    apply["cct db apply<br/>the only writer"]
+    web --> dash
+    dash --> cli
+    mcp --> cli
+    cli --> core
+    mon --> daemon
+    daemon --> core
+    core -->|"hosts"| tmux
+    core --> files
+    core --> replica
+    core --> queues
+    tmux -->|"pane"| pty
+    pty --> engine
+    engine --> tx
+    queues -->|"ssh"| apply
+    apply --> primary
+    primary -.->|"pull"| replica

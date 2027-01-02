@@ -1830,12 +1830,10 @@ class Face:
         if self.holder is None and self.engine_pid and not _alive(self.engine_pid):
             _send_json(conn, {"ok": False, "reason": "holder-lost-no-engine"})
             return False
-        if (
-            self.stash.active
-            and req.get("draft_token") != self.args.launch
-            and not self.stash._park_stale()  # noqa: SLF001 a stale RELEASED stash over an empty box is parked, never deleted
-        ):
-            return self.stash.refuse(conn, "draft recovery pending")
+        if self.stash.active and req.get("draft_token") != self.args.launch:
+            why = self.stash._park_stale()  # noqa: SLF001 a stale RELEASED stash is set aside, never deleted
+            if why:
+                return self.stash.refuse(conn, why)
         kind = self.stash._form_open(str(req.get("engine") or "claude"))  # noqa: SLF001
         if kind:  # an open question: ONE choke for every typing path, nothing goes into a form
             self.record_draft("draft-form", f"inject held: a '{kind}' form is open")

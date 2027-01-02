@@ -71,6 +71,7 @@ INSPECT
   cct uninstall [--apply]                     take cct off this account, your data kept (lists only without --apply)
   cct doctor [tmux-cgroup | --json]           read-only host checks; tmux-cgroup: rc 1 if tmux sits in a service cgroup
   cct selfcheck                               start, message and stop a fake agent in a throwaway folder: GREEN or RED
+  cct plugin list | info <name> [--json]      what each plugin and bundle declares it needs (read-only; runs no plugin code)
   cct plugins [check <name> [--json]]         list plugins, or check one's declared requirements
   cct engines [engine] [--json]               is each engine installed and signed in, and why a spawn would fail (local, read-only)
   cct roles                                   list the spawn role profiles (`cct <name> --role r`)

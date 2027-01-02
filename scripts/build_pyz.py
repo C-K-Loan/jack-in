@@ -16,7 +16,8 @@ line also runs what it built before it replaces the destination, and exits non-z
 Importable (build()/main()) so test_qa exercises it in-process under the 100%
 coverage gate.
 
-The core artifact holds `cct/` only. Each optional plugin is built on its own with
+The core artifact holds `cct/` and the role docs `etc/roles/*.md`. Each optional plugin is
+built on its own with
 `--plugin NAME|all` into `NAME.zip` (members `NAME/...`, extract into `<CCT_DIR>/plugins/`;
 docs/INSTALL.md "Plugins").
 """
@@ -43,6 +44,7 @@ __all__ = [
     "build_plugin",
     "head_commit",
     "iter_plugin_files",
+    "iter_role_docs",
     "iter_sources",
     "main",
     "plugin_names",
@@ -276,9 +278,25 @@ def build_plugin(plugins_root: Path, name: str, dest: Path) -> Path:
     return dest
 
 
+def _stamp(source: bytes, values: dict[str, str]) -> bytes:
+    """version.py with each empty `NAME = ""` line of `values` filled in."""
+    for name, value in values.items():
+        source = source.replace(f'{name} = ""'.encode(), f'{name} = "{value}"'.encode())
+    return source
+
+
+def iter_role_docs(pkg_root: Path) -> list[tuple[str, bytes]]:
+    """(arcname, bytes) for the shipped role docs, `etc/roles/*.md` beside the package."""
+    roles = pkg_root.resolve().parent / "etc" / "roles"
+    if not roles.is_dir():
+        return []
+    return [(f"etc/roles/{rel}", data) for rel, data in _files(roles, ".md")]
+
+
 def build(pkg_root: Path, dest: Path, *, interpreter: str = DEFAULT_INTERPRETER) -> Path:
     """Write a reproducible cct.pyz to dest; return dest."""
     members = [("__main__.py", _MAIN_PY.encode("utf-8")), *iter_sources(pkg_root)]
+    members += iter_role_docs(pkg_root)
     names = {name for name, _ in members}
     missing = [
         n for n in (f"{pkg_root.name}/__init__.py", f"{pkg_root.name}/cli.py") if n not in names
@@ -287,10 +305,9 @@ def build(pkg_root: Path, dest: Path, *, interpreter: str = DEFAULT_INTERPRETER)
         raise ValueError(f"{pkg_root} is not the cct package: no {', '.join(missing)}")
     sha = head_commit(pkg_root)
     if sha:
-        empty, set_ = b'_EMBEDDED_COMMIT = ""', f'_EMBEDDED_COMMIT = "{sha}"'.encode()
+        stamps = {"_EMBEDDED_COMMIT": sha, "_EMBEDDED_COMMIT_ID": _commit(pkg_root)}
         members = [
-            (n, d.replace(empty, set_) if n == f"{pkg_root.name}/version.py" else d)
-            for n, d in members
+            (n, _stamp(d, stamps) if n == f"{pkg_root.name}/version.py" else d) for n, d in members
         ]
     shebang = f"#!{interpreter}\n".encode()
     dest.write_bytes(shebang + _zip_bytes(members))

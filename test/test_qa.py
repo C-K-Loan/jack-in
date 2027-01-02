@@ -228,7 +228,9 @@ def _names(path):
 
 def test_core_pyz_holds_no_plugin(tmp_path):
     names = _names(build_pyz.build(REPO / "cct", tmp_path / "core.pyz"))
-    assert not [n for n in names if n != "__main__.py" and not n.startswith("cct/")]
+    # besides cct/ only the role docs ship, which an agent reads (roles.shipped_dir); no plugin
+    extra = sorted(n for n in names if n != "__main__.py" and not n.startswith("cct/"))
+    assert extra == sorted(f"etc/roles/{p.name}" for p in (REPO / "etc" / "roles").glob("*.md"))
 
 
 def test_every_shipped_plugin_builds_alone_and_reproducibly(tmp_path):

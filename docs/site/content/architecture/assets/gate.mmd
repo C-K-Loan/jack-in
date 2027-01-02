@@ -1,0 +1,16 @@
+flowchart TD
+    dev["Dev unit<br/>own worktree, one branch"]
+    pre["Pre-push<br/>lint, types, privacy; stamps the commit"]
+    rev["Review<br/>independent reader, coverage, mutation"]
+    gate["Gate<br/>frozen commit, full check"]
+    dep["Deploy<br/>fast-forward prod, bundle to hosts"]
+    roll["Rollout<br/>reload idle panes one at a time"]
+    red["red verdict: back to the owner, with the log"]
+    dev --> pre
+    pre --> rev
+    rev --> gate
+    gate --> dep
+    dep --> roll
+    gate -.-> red
+    red -.-> dev
+    roll -.->|"first failure stops it"| red

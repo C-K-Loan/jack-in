@@ -283,7 +283,7 @@ Tiers: **profile** = may be set in `~/.cct/config`; **internal** = environment o
 | `CCT_PROFILE` | path of the profile file to read instead of ~/.cct/config |
 | `CCT_PROMPTS_DOWN_S` | seconds an ssh-failed host is skipped by `cct prompts` before one retry (default 300) |
 | `CCT_PTY_DRAFT_IDLE` | s a human draft over an unreadable box must sit idle before a send goes around it |
-| `CCT_PTY_STASH_STALE` | s a released stash may sit before an empty box parks it |
+| `CCT_PTY_STASH_STALE` | s after its failure before a released draft stash is set aside |
 | `CCT_PTY_TERMIOS` | cct-37: the cooked termios an exec'd face must restore at exit |
 | `CCT_RECONNECT_WAIT` | seconds `cct <name>` waits for a vanished session to come back and reattaches before giving up (default 600; 0 = old exec attach) |
 | `CCT_REMOTE_PROBE_TTL` | seconds a reachability probe of a remote host is cached (default 600) |

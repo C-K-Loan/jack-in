@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant P0 as Sender / cct send
+    participant P1 as Net outbox / sender host
+    participant P2 as ssh link
+    participant P3 as Receiver / cct send
+    participant P4 as Claim + seen / receiver host
+    participant P5 as Target agent
+    P0->>P0: route: name to host (a local name always wins)
+    P0->>P1: queue row (fsync) with a send id
+    P0->>P1: drain older rows for this target first
+    P0->>P3: ssh <host> cct send, carrying the send id
+    P3->>P4: claim the id
+    P3->>P5: local send path (previous diagram)
+    P3-->>P0: exit code back over ssh
+    P0->>P1: close row
+    Note over P0,P5: branch: link down
+    P0->>P2: ssh fails to connect
+    P0->>P1: row stays pending, caller gets rc 9 queued
+    P1->>P3: retry with backoff, drain in order when the link is back
+    P4-->>P3: duplicate id: answered from seen, never retyped
+    Note over P0,P5: branch: receiver died mid-delivery
+    P3-->>P0: rc 5 unconfirmed, not retyped (at most once)
+    Note over P0,P1: after 24 h a pending row fails and the sender is told

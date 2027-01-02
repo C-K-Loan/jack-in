@@ -3,11 +3,18 @@ title: "Skills: how an agent uses cct"
 description: "Instructions for a coding agent: send messages, report status, spawn helpers and ask the human with cct."
 ---
 
-An agent inside {{product}} uses four things: `cct send` to talk to other agents, `cct agent-status` to say what it is doing, `cct <name> --brief` to start helpers, and `cct inbox` to ask the human. A Claude Code skill pack for this ships in the repository.
+An agent inside {{product}} uses four things: `cct send` to talk to other agents, `cct agent-status` to say what it is doing, `cct <name> --brief` to start helpers, and `cct inbox` to ask the human. The repository also ships these instructions as a Claude Code skill pack.
 
 ## Claude Code skill pack
 
-The repository holds four [Claude Code skills](https://code.claude.com/docs/en/skills), `cct-send`, `cct-agent-status`, `cct-spawn` and `cct-inbox`, and an install script, `etc/skills/install-skills`. The "Claude Code skills" section of `docs/INSTALL.md` in the repository is the reference. Nothing installs them for you.
+The `skills/` folder holds four [Claude Code skills](https://code.claude.com/docs/en/skills) for an agent that runs under cct: `cct-send`, `cct-agent-status`, `cct-spawn` and `cct-inbox`. Nothing installs them for you. From a checkout:
+
+```sh
+etc/skills/install-skills           # copy into ~/.claude/skills/
+etc/skills/install-skills --link    # or link them, so a `git pull` updates them
+```
+
+`--dest <dir>` picks another skills folder. The script never overwrites or removes anything: a skill file that differs is reported and left as it is (exit code 1).
 
 ## The basics, for any agent
 
@@ -63,7 +70,7 @@ cct send reviewer "please review the open diff"
 
 ### Does cct ship agent skills?
 
-Yes: four Claude Code skills are in `skills/`. Install them with `etc/skills/install-skills`.
+Yes, for Claude Code: see [Claude Code skill pack](#claude-code-skill-pack). They are opt-in.
 
 ## Related
 

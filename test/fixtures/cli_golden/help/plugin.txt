@@ -1,0 +1,3 @@
+cct plugin list | info <name> [--json]
+  what each plugin and bundle declares it needs (read-only; runs no plugin code)
+[exit 0]

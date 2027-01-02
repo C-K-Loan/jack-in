@@ -2305,6 +2305,8 @@ def cmd_draft(cfg: Config, argv: list[str]) -> int:
         return drafts.restore(cfg, world, name)
 
     if not do_recover:  # SHOW: read-only, types nothing, creates nothing
+        for kept in drafts.set_aside(cfg, name):
+            print(f"cct draft: an earlier stash of '{name}' is kept at {kept}", file=sys.stderr)
         state, text = drafts.classify(world, name, eng)
         if state is drafts.EMPTY:
             print(f"cct draft: '{name}' input line is empty", file=sys.stderr)
@@ -3360,6 +3362,13 @@ def cmd_plugins(cfg: Config, argv: list[str]) -> int:
     return plugins.command(cfg, argv)
 
 
+def cmd_plugin(cfg: Config, argv: list[str]) -> int:
+    """Dispatch `cct plugin list|info`: what plugins and bundles declare (read-only)."""
+    from . import pluginhub
+
+    return pluginhub.command(cfg, argv)
+
+
 def cmd_doctor(cfg: Config, argv: list[str]) -> int:
     """Dispatch `cct doctor`: the read-only host checks."""
     from cct import initcmd
@@ -4340,6 +4349,22 @@ def _hb_loop(cfg: Config, argv: list[str]) -> int:
     )
 
 
+def _hb_beat(cfg: Config, argv: list[str]) -> int:
+    if len(argv) != 2:
+        raise usage("cct: _hb-beat <name> <msg>")
+    from cct import heartbeat
+
+    return heartbeat.beat(cfg, World(cfg), argv[0], argv[1])
+
+
+def _hb_expire(cfg: Config, argv: list[str]) -> int:
+    if len(argv) != 2:
+        raise usage("cct: _hb-expire <name> <pid>")
+    from cct import heartbeat
+
+    return heartbeat.expire(cfg, argv[0], _int_arg("_hb-expire", "<pid>", argv[1]))
+
+
 def _hb_status(cfg: Config, argv: list[str]) -> int:
     from cct import heartbeat
 
@@ -4503,6 +4528,7 @@ _DISPATCH = {
     "uninstall": "cmd_uninstall",
     "doctor": "cmd_doctor",
     "selfcheck": "cmd_selfcheck",
+    "plugin": "cmd_plugin",
     "plugins": "cmd_plugins",
     "mcp": "cmd_mcp",
     "agent-status": "cmd_agent_status",
@@ -4535,6 +4561,8 @@ _DISPATCH = {
     "heartbeat": "cmd_heartbeat",
     "adopt": "cmd_adopt",
     "_hb-loop": "_hb_loop",
+    "_hb-beat": "_hb_beat",
+    "_hb-expire": "_hb_expire",
     "_hb-status": "_hb_status",
     "_batch-recv": "_batch_recv",
     "_daemon": "_daemon_cmd",
@@ -4554,6 +4582,8 @@ _PINNED = (
     "_rename-when-ready",
     "_relaunch",
     "_hb-loop",
+    "_hb-beat",
+    "_hb-expire",
     "_kill-exec",
     "_pty-holder",
     "_dbq-drain",  # #122: the detached write-queue drainer
@@ -4625,6 +4655,21 @@ def _revive_outbox(cfg: Config, argv: list[str]) -> None:
         remote.revive_retriers(cfg)
 
 
+def _before_dispatch(cfg: Config, argv: list[str]) -> None:
+    """What every command starts with, except `cct plugin`: it only SHOWS plugins.
+
+    So it runs no plugin code and starts nothing, and it still answers when a broken plugin makes
+    every other command refuse.
+    """
+    if argv[0] == "plugin":
+        return
+    _revive_outbox(cfg, argv)
+    from . import plugins, userhooks
+
+    plugins.load(cfg)  # PLG-01: CCT_PLUGINS (default empty) — no plugins, no change
+    userhooks.install(cfg)  # CCT_HOOK_STATE (default unset): subscribes nothing
+
+
 def _quiet_stdout() -> None:
     """After a closed pipe: send stdout (and its pending buffer) to /dev/null, never raise."""
     with contextlib.suppress(Exception):
@@ -4691,11 +4736,7 @@ def main(argv: list[str] | None = None) -> int:  # noqa: PLR0911 one early retur
             from . import picker  # PICK-01: bare cct -> picker (TTY) / usage (non-TTY)
 
             return picker.bare_cct(cfg)
-        _revive_outbox(cfg, argv)
-        from . import plugins, userhooks
-
-        plugins.load(cfg)  # PLG-01: CCT_PLUGINS (default empty) — no plugins, no change
-        userhooks.install(cfg)  # CCT_HOOK_STATE (default unset): subscribes nothing
+        _before_dispatch(cfg, argv)
         return _dispatch(cfg, argv)
     except CctError as e:
         print(e, file=sys.stderr)

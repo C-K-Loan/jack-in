@@ -1114,6 +1114,51 @@ def item_action_text(action, quoted, fleet, answer):
     )
 
 
+def _asktimes():
+    """(cct.asktimes, its Config), or None: when the human was shown and answered an ask is logged, the dash never fails over it."""
+    try:
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # the repo root: dash/ sits beside cct/
+        if root not in sys.path:
+            sys.path.insert(0, root)
+        from cct import asktimes
+        from cct.config import Config
+
+        return asktimes, Config.from_env(dict(os.environ))
+    except Exception as e:  # no cct beside the dash, or a broken config: no log, the page is served
+        dasherr.record_exception("dash", e, where="ask times unavailable", throttle_s=3600)
+        return None
+
+
+def _need_answered(fleet, item):
+    """The human answered or closed a needs_human row."""
+    if log := _asktimes():
+        log[0].answered(log[1], log[0].need_key(fleet, item), "human")
+
+
+def _asks_tried(headers, st):
+    """Before /api/state is written: log a `try` for every ask IN THIS BODY not yet sent. Only for a page's own poll (a browser UA and the
+    page's X-Viewer-Idle); that is a metric filter, not proof: any local process can copy the headers. -> (module, cfg, keys) or None."""
+    if not (str(headers.get("User-Agent") or "").startswith("Mozilla/") and headers.get("X-Viewer-Idle") is not None):
+        return None
+    log = _asktimes()
+    if not log:
+        return None
+    keys = [
+        x["item_id"]
+        for x in (st.get("inbox") or {}).get("items") or []
+        if x.get("item_id") and x.get("status") == "open"
+    ]
+    for fleet, rep in (st.get("fleet_reports") or {}).items():
+        keys += [log[0].need_key(fleet, it["item"]) for it in (rep or {}).get("needs_human") or [] if it.get("item")]
+    keys = log[0].tried(log[1], keys)
+    return (log[0], log[1], keys) if keys else None
+
+
+def _asks_sent(asked, ok):
+    if asked:
+        asked[0].sent(asked[1], asked[2], ok)
+
+
 def report_item_action(req, human, device=None):
     """A click on a fleet-report row: YES/NO for an item that declares answer_type yn, or MORE CONTEXT for any row. The item text is read from the CURRENT report
     (never trusted from the browser); the message goes to the owning agent via the same send path as the Inbox, and the click is recorded only if cct took it."""
@@ -1158,6 +1203,8 @@ def report_item_action(req, human, device=None):
     text = item_action_text(action, quoted, fleet, answer)
     code, res = send_message(owner, text, human=human, device=device)
     if res.get("ok"):
+        if human and kind == "needs" and action in ("yn", "reply"):
+            _need_answered(fleet, item)
         with _ANS_LOCK:
             cur = load_acts()
             fa = cur.setdefault(fleet, {})
@@ -5412,7 +5459,7 @@ def failed_sends_view(name=None, now=None):
     out = [r for r in reversed(_fs_read()) if now - (r.get("ts") or 0) < FAILED_KEEP_S and (not name or r.get("name") == name)]
     for r in out:
         if r.get("state") == "retrying" and r.get("boot") != _FS_BOOT:
-            r["state"] = "failed"
+            r["state"], r["stale"] = "failed", True  # its job died with that process, perhaps mid-send: the page must not call it "not sent"
     return out
 
 
@@ -7786,6 +7833,10 @@ class H(BaseHTTPRequestHandler):
                 code, res = cellroutes.ticket(self, req, peer_check_mode())
             elif self.path == "/api/needs-archive":
                 code, res = set_needs_archive(req.get("mode"), req.get("items"))
+                if code == 200 and req.get("mode") == "archive" and browser_like(self.headers):
+                    for it in req.get("items"):
+                        if isinstance(it, dict):  # only a logged ask gets a row
+                            _need_answered(str(it.get("fleet") or ""), str(it.get("item") or ""))
             elif self.path == "/api/org-assign":
                 code, res = set_org_assign(req.get("fleet"), req.get("org"))
             elif self.path == "/api/afk":
@@ -7843,6 +7894,7 @@ class H(BaseHTTPRequestHandler):
             ok, why = self._guard(False)
             if not ok:
                 return self._deny(403, why)
+        asked = None  # the asks this answer puts in front of the human (/api/state only)
         if path in ("/widget.js", "/embed", "/api/widget-apps") or path.startswith("/embed/"):
             return embed.get(self, sys.modules[__name__], path)
         if path == "/api/cellview/cell":
@@ -8059,6 +8111,7 @@ class H(BaseHTTPRequestHandler):
             st, extra, pre = _state_body(cold_payload() if self.headers.get("X-State-Cold") == "1" else state_payload())
             self._extra = dict(extra, **{"Server-Timing": server_timing_header()})  # the poller's own tick and the payload's generation time change every poll: they ride in headers, outside the body, so it never breaks an ETag match
             body, ctype = self._maybe_delta(st, _SB, state_delta, pre), "application/json"
+            asked = _asks_tried(self.headers, st)
         elif path == "/api/img":  # a chat thumbnail / lightbox image (an upload named in a message). Wants the page's token (the page fetches it as a blob), like the voice notes
             q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             if not hmac.compare_digest(self.headers.get("X-Dash", ""), DASH_TOKEN):
@@ -8165,15 +8218,20 @@ class H(BaseHTTPRequestHandler):
         else:
             self.send_error(404)
             return
-        self._emit(
-            200,
-            ctype,
-            body,
-            "public, max-age=604800" if ctype.startswith("font/") else "public, max-age=3600" if ctype == "image/svg+xml" else "no-store",
-            etag=path in ("/api/state", "/api/sessions", "/api/prompts", "/api/dock", "/api/favs", "/api/disk"),
-            extra=getattr(self, "_extra", None),
-            etag_over=getattr(self, "_etag_over", None),
-        )
+        try:
+            self._emit(
+                200,
+                ctype,
+                body,
+                "public, max-age=604800" if ctype.startswith("font/") else "public, max-age=3600" if ctype == "image/svg+xml" else "no-store",
+                etag=path in ("/api/state", "/api/sessions", "/api/prompts", "/api/dock", "/api/favs", "/api/disk"),
+                extra=getattr(self, "_extra", None),
+                etag_over=getattr(self, "_etag_over", None),
+            )
+        except OSError:  # the page went away: not sent, the next poll tries again
+            _asks_sent(asked, False)
+            raise
+        _asks_sent(asked, True)
 
     def _review_file(self):
         q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)

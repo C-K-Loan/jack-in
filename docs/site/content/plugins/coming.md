@@ -25,7 +25,7 @@ Planned. Today [`cct heartbeat`](/heartbeat) re-prompts an agent on a cadence.
 
 ### How do I review an agent's changes today?
 
-Run `git diff` in its working folder, then [send](/send) your remarks to the agent.
+Turn on the `diffreview` [plugin](/plugins) (`CCT_PLUGINS=diffreview`, then restart the dashboard). Its "Diff" tab shows a local agent's changes and sends your line comments to the agent as one message. Or run `git diff` in its working folder and [send](/send) your remarks.
 
 ### How do I run something on a schedule today?
 

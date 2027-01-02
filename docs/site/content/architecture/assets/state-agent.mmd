@@ -1,0 +1,24 @@
+flowchart TD
+    arch["archived"]
+    dormant["dormant<br/>no process, id kept"]
+    dead["dead-pane<br/>process gone"]
+    booting["booting"]
+    idle["idle<br/>at the prompt"]
+    draft["input_busy<br/>human is typing"]
+    cooking["cooking<br/>turn in progress"]
+    blocked["blocked<br/>dialog or form"]
+    capped["usage_capped<br/>or rate_limited"]
+    login["needs_login"]
+    wedged["wedged<br/>modal + pending mail"]
+    dormant <-->|"archive"| arch
+    dormant -->|"cct <name> · send · recover"| booting
+    dead -->|"restart"| booting
+    booting -->|"prompt seen"| idle
+    idle <--> draft
+    idle <-->|"message in ↓ turn ends ↑"| cooking
+    idle -->|"kill · exit · reaper"| dormant
+    cooking -->|"crash"| dead
+    cooking -->|"limit"| capped
+    cooking <-->|"asks ↓ answered ↑"| blocked
+    cooking -->|"auth lost"| login
+    blocked -.->|"> 10 min"| wedged

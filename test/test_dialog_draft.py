@@ -7,9 +7,10 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from test_cov_snd import _PoppedBox, _world_with
 from test_pds import connection, flush, reply, tx  # noqa: F401  (the `tx` face fixture)
 
-from cct import boxstuck, engines, messaging, prompts, ptydraft
+from cct import boxstuck, cli, drafts, engines, messaging, prompts, ptydraft, ptyhost
 
 DIALOG = "\n".join(
     [
@@ -55,6 +56,10 @@ def _age(path, seconds):
     os.utime(path, (t, t))
 
 
+def _parked(s):
+    return ptydraft.parked_stashes(s.path)
+
+
 def _failed_stash(f, s):
     a, b = connection()
     assert s.start(a, {"text": "message"})
@@ -63,40 +68,38 @@ def _failed_stash(f, s):
     assert s.active and not s.holding
 
 
-def test_dd_03_a_stale_stash_over_an_empty_box_is_parked_and_the_send_goes_through(tx):  # noqa: F811
+def test_dd_03_a_released_stash_is_set_aside_60_s_after_it_failed_whatever_the_box_holds(tx):  # noqa: F811
     f, s = tx, tx.stash
     _failed_stash(f, s)
-    s.current = ""
+    s.current = "half a sentence"  # the box is under the send's own checks, not the park's
+    s.saved["failed_at"] = time.time() - 59
     a, b = connection()
-    assert not s.start(a, {"text": "fresh"})  # young: still "draft recovery pending"
-    assert not reply(b)["ok"]
-    _age(s.path, 700)
-    a, b = connection()
-    assert s.start(a, {"text": "fresh"})  # >10 min old, empty box: parked, the send proceeds
-    assert s.holding  # a new transaction owns the cache now
-    parked = [n for n in os.listdir(os.path.dirname(s.path)) if ".parked-" in n]
-    assert parked and any(r[0] == "draft-park" for r in s.audit_rows)
-
-
-def test_dd_04_a_stale_stash_is_kept_when_the_box_is_not_provably_empty(tx, monkeypatch):  # noqa: F811
-    f, s = tx, tx.stash
-    _failed_stash(f, s)
-    _age(s.path, 700)
-    for seen in ("typing", None):
-        s.current = seen
-        a, b = connection()
-        assert not s.start(a, {"text": "fresh"})
-        assert reply(b)["reason"] == "draft recovery pending"
-    s.current = ""
-    f.cfg.env["CCT_PTY_STASH_STALE"] = "nonsense"  # a bad knob keeps the old behaviour
+    assert not s.start(a, {"text": "fresh"})
+    assert reply(b)["reason"] == "draft recovery pending" and not _parked(s)
+    _age(s.path, 700)  # the file's age is not the clock: the record's stamp is
     a, b = connection()
     assert not s.start(a, {"text": "fresh"})
     reply(b)
-    f.cfg.env["CCT_PTY_STASH_STALE"] = "600"
-    os.unlink(s.path)  # the cache file vanished under us
+    s.saved["failed_at"] = time.time() - 61
+    kept = Path(s.path).read_text()
+    a, b = connection()
+    assert s.start(a, {"text": "fresh"})
+    assert s.holding and [Path(p).read_text() for p in _parked(s)] == [kept]
+    assert any(r[0] == "draft-park" and "file=present" in r[1] for r in s.audit_rows)
+
+
+def test_dd_04_the_60_s_are_the_default_for_a_bad_value_and_an_old_record_starts_its_clock(tx):  # noqa: F811
+    f, s = tx, tx.stash
+    _failed_stash(f, s)
+    f.cfg.env["CCT_PTY_STASH_STALE"] = "nonsense"
+    del s.saved["failed_at"]  # a record from before the stamp
     a, b = connection()
     assert not s.start(a, {"text": "fresh"})
     reply(b)
+    assert time.time() - s.saved["failed_at"] < 5
+    s.saved["failed_at"] -= 61
+    a, b = connection()
+    assert s.start(a, {"text": "fresh"})
 
 
 def test_dd_05_dialog_then_close_then_the_queued_send_is_delivered(tx):  # noqa: F811
@@ -167,7 +170,7 @@ def test_dd_07_the_owner_alert_falls_back_to_the_alert_target_for_a_dormant_mana
     assert len(sent) == 1
 
 
-# ── URGENT fix-forward of #1076: an OPEN FORM holds every send (cct-master rolled prod back) ──────
+# ── URGENT fix-forward of #1076: an OPEN FORM holds every send (the operator rolled prod back) ────
 # USER's 2 queued sends were typed into home-project-manager's open multi-tab AskUserQuestion. "Not
 # a draft" must mean "a question is open", never "free to type".
 from test_prm import pane as form_pane  # noqa: E402
@@ -294,32 +297,20 @@ def test_dd_14_the_faces_inject_choke_refuses_while_a_form_is_open(tx, monkeypat
 
 
 def test_dd_17_a_stale_released_stash_cannot_block_a_plain_send(tx):  # noqa: F811
-    """cct-master: a Dec-10 failed+released stash refused every PLAIN send (the park only ran on
-    the draft-send path). The plain inject path parks it (never deletes) and goes ahead."""
+    """The operator: a failed+released stash refused every PLAIN send. The plain inject path sets it
+    aside too (never deletes) and goes ahead."""
     f, s = tx, tx.stash
     _failed_stash(f, s)
     f.tracker.reset()  # (the fixture preloads a draft)
-    s.current = ""  # the box is provably empty
+    s.current = ""
     a, b = connection()
     assert not f._start_inject(a, {"text": "queued message"})  # young: still pending
     assert reply(b)["reason"] == "draft recovery pending" and os.path.exists(s.path)
-    _age(s.path, 700)
+    s.saved["failed_at"] -= 61
     a, b = connection()
-    assert f._start_inject(a, {"text": "queued message"})  # old + empty box: parked, typed
+    assert f._start_inject(a, {"text": "queued message"})
     assert b"queued message" in bytes(f.to_engine.buf)
-    parked = [n for n in os.listdir(os.path.dirname(s.path)) if ".parked-" in n]
-    assert parked and not os.path.exists(s.path)  # renamed, not deleted
-
-
-def test_dd_18_a_stale_stash_over_a_real_draft_still_refuses_the_plain_send(tx):  # noqa: F811
-    f, s = tx, tx.stash
-    _failed_stash(f, s)
-    _age(s.path, 700)
-    s.current = "half a sentence the human typed"  # not provably empty
-    a, b = connection()
-    assert not f._start_inject(a, {"text": "queued message"})
-    assert reply(b)["reason"] == "draft recovery pending"
-    assert os.path.exists(s.path) and bytes(f.to_engine.buf) == b""
+    assert _parked(s) and not os.path.exists(s.path)  # renamed, not deleted
 
 
 def _unreadable_exact(f, s, idle):
@@ -708,3 +699,271 @@ def test_dd_34_claude_and_aider_generic_choice_detection_is_unchanged():
     # and the engine-level frame is False for them, so nothing else moved
     assert engines.composer_below("aider", ["› 1. a", "  ? for shortcuts"], 0) is False
     assert engines.composer_below("codex", ["› 1. a", "  ? for shortcuts"], 0) is True
+
+
+def test_dd_19_a_stash_whose_file_is_gone_is_written_out_and_blocks_nothing(tx):  # noqa: F811
+    """The operator: the face remembered a stash with no file; nothing could ever retire it."""
+    f, s = tx, tx.stash
+    f.tracker.reset()
+    f.tracker.feed(b"zebra crossing")
+    _failed_stash(f, s)
+    memory = dict(s.saved)
+    os.unlink(s.path)
+    a, b = connection()
+    assert s.start(a, {"text": "fresh"})  # at once, no 60 s
+    (parked,) = _parked(s)
+    assert ptydraft.read_json(parked) == memory
+    assert any(r[0] == "draft-park" and "file=missing" in r[1] for r in s.audit_rows)
+    logged = " ".join(r[1] for r in s.audit_rows)
+    assert memory["draft"] not in logged and "zebra" not in logged
+
+
+def test_dd_20_a_stash_with_nothing_to_restore_goes_at_once(tx):  # noqa: F811
+    f, s = tx, tx.stash
+    _failed_stash(f, s)
+    s.saved.update(draft="", held="", dropped="")
+    s.persist("failed")
+    a, b = connection()
+    assert s.start(a, {"text": "fresh"}) and _parked(s)
+
+
+def test_dd_21_only_a_missing_file_is_missing_and_a_failed_write_keeps_the_memory(tx, monkeypatch):  # noqa: F811
+    f, s = tx, tx.stash
+    _failed_stash(f, s)
+    s.saved["failed_at"] -= 61
+    memory = dict(s.saved)
+
+    def denied(*_a, **_k):
+        raise PermissionError(13, "Permission denied")
+
+    with monkeypatch.context() as m:
+        m.setattr(ptydraft.os, "stat", denied)
+        a, b = connection()
+        assert not s.start(a, {"text": "fresh"})
+        assert (
+            reply(b)["reason"] == "draft recovery pending: cache cannot be read (Permission denied)"
+        )
+    with monkeypatch.context() as m:
+        m.setattr(ptydraft.os, "replace", denied)
+        a, b = connection()
+        assert not s.start(a, {"text": "fresh"})
+        assert "cannot be set aside" in reply(b)["reason"]
+    os.unlink(s.path)
+    with monkeypatch.context() as m:
+        m.setattr(ptydraft, "write_json_atomic", denied)
+        a, b = connection()
+        assert not s.start(a, {"text": "fresh"})
+        assert "cannot be set aside" in reply(b)["reason"]
+    assert s.saved == memory and not _parked(s)  # the reserved empty name is not a stash
+
+
+def test_dd_22_a_live_or_holding_transaction_is_input_busy_and_untouched(tx):  # noqa: F811
+    f, s = tx, tx.stash
+    a, b = connection()
+    assert s.start(a, {"text": "message"})
+    os.unlink(s.path)
+    assert s._park_stale() == "input-busy"
+    s.conn = None  # an orphaned hold is still a hold
+    assert s.holding and s._park_stale() == "input-busy" and not _parked(s)
+
+
+def test_dd_23_parked_names_never_collide_and_every_draft_file_is_0600(tx, monkeypatch):  # noqa: F811
+    f, s = tx, tx.stash
+    monkeypatch.setattr(ptydraft.time, "time", lambda: 1_800_000_000.0)
+    old = os.umask(0)
+    try:
+        for _ in range(3):
+            _failed_stash(f, s)
+            assert os.stat(s.path).st_mode & 0o777 == 0o600
+            s.saved["failed_at"] -= 61
+            assert s._park_stale() == ""
+    finally:
+        os.umask(old)
+    names = [os.path.basename(p).rpartition(".parked-")[2] for p in _parked(s)]
+    assert names == ["1800000000-3", "1800000000-2", "1800000000"]
+    assert {os.stat(p).st_mode & 0o777 for p in _parked(s)} == {0o600}
+
+
+def test_dd_24_a_second_face_parks_the_first_one_s_file_and_the_first_still_takes_sends(tx):  # noqa: F811
+    f, s = tx, tx.stash
+    _failed_stash(f, s)
+    args = SimpleNamespace(**{**vars(f.args), "launch": "another-launch"})
+    other = ptydraft.Stash(SimpleNamespace(args=args, cfg=f.cfg, session=f.session))
+    assert not other.active and s.active and not os.path.exists(s.path)
+    a, b = connection()
+    assert s.start(a, {"text": "fresh"})
+    assert len(_parked(s)) == 2  # the other face's copy and the first one's memory
+
+
+def test_dd_25_restore_takes_back_the_newest_set_aside_draft_of_this_launch(tx, monkeypatch):  # noqa: F811
+    f, s = tx, tx.stash
+
+    def park(stamp, **rec):
+        ptydraft._write_private(f"{s.path}.parked-{stamp}", {"phase": "failed", **rec})
+
+    os.makedirs(os.path.dirname(s.path), exist_ok=True)
+    a, b = connection()
+    assert not s.start(a, {}, restore=True)  # nothing set aside
+    assert "no matching" in reply(b)["reason"]
+    mine = {"launch": f.args.launch, "name": f.session, "engine": "claude", "held": ""}
+    park("100", draft=b"old".hex(), **mine)
+    park("200", draft=b"newest".hex(), **mine)
+    park("300", draft="", **mine)  # nothing in it
+    park("400", draft=b"x".hex(), **{**mine, "launch": "another-launch"})
+    a, b = connection()
+    assert s.start(a, {}, restore=True)
+    assert bytes.fromhex(s.saved["draft"]) == b"newest" and os.path.exists(s.path)
+    assert os.path.exists(f"{s.path}.parked-200.taken")  # kept, not listed again
+    assert f"{s.path}.parked-200" not in _parked(s)
+
+
+def test_dd_26_restore_refuses_an_interrupted_write_and_says_why_it_cannot_take(tx, monkeypatch):  # noqa: F811
+    f, s = tx, tx.stash
+    os.makedirs(os.path.dirname(s.path), exist_ok=True)
+    rec = {"launch": f.args.launch, "draft": "61", "held": "", "phase": "restoring"}
+    ptydraft._write_private(f"{s.path}.parked-100", rec)
+    a, b = connection()
+    assert not s.start(a, {}, restore=True)
+    assert "interrupted write" in reply(b)["reason"] and not s.active
+    ptydraft._write_private(f"{s.path}.parked-200", {**rec, "phase": "failed"})
+
+    def denied(*_a, **_k):
+        raise PermissionError(13, "Permission denied")
+
+    monkeypatch.setattr(ptydraft.os, "replace", denied)
+    a, b = connection()
+    assert not s.start(a, {}, restore=True)
+    assert "cannot be taken back" in reply(b)["reason"] and not s.active
+
+
+def test_dd_27_draft_names_the_set_aside_files_and_never_their_content(tx):  # noqa: F811
+    f, s = tx, tx.stash
+    assert ptydraft.parked_stashes("/nonexistent/x.draft.json") == []
+    cfg = dataclasses.replace(f.cfg)
+    ident_path = os.path.join(cfg.pty_dir, "nobody.draft.json")
+    os.makedirs(cfg.pty_dir, exist_ok=True)
+    ptydraft._write_private(ident_path + ".parked-5", {"draft": "61"})
+    assert drafts.set_aside(cfg, "nobody") == [ident_path + ".parked-5"]
+
+
+def test_dd_28_restore_then_a_send_that_fails_over_an_empty_box_leaves_no_stale_stash(tx):  # noqa: F811
+    """Seen live: `--restore` cleared it, the next send timed out, and the stash was back."""
+    f, s = tx, tx.stash
+    s.current = ""
+    s.saved = {
+        "launch": f.args.launch,
+        "name": f.session,
+        "engine": "claude",
+        "draft": "",
+        "held": "",
+        "phase": "failed",
+        "released": True,
+    }  # memory only, no file
+    f.tracker.reset()
+    a, b = connection()
+    assert s.start(a, {}, restore=True)
+    for _ in range(6):
+        flush(f)
+        s.tick()
+    assert reply(b)["draft_restored"] and not s.active
+    a, b = connection()
+    assert s.start(a, {"text": "next message"})
+    s.finish("sending did not verify; draft and held input remain cached")
+    assert not reply(b)["draft_restored"]
+    assert not s.active and not os.path.exists(s.path) and s.info() == {}
+    a, b = connection()
+    assert s.start(a, {"text": "and the one after"})
+
+
+def test_dd_29_a_cache_removed_during_a_send_does_not_wedge_the_transaction(tx):  # noqa: F811
+    f, s = tx, tx.stash
+    a, b = connection()
+    assert s.start(a, {"text": "message"})
+    os.unlink(s.path)
+    s.finish()
+    assert reply(b)["draft_restored"] and not s.active and s.conn is None
+
+
+def test_dd_30_a_parked_name_that_cannot_be_looked_at_is_skipped(tx):  # noqa: F811
+    s = tx.stash
+    os.makedirs(os.path.dirname(s.path), exist_ok=True)
+    os.symlink(s.path + ".nowhere", s.path + ".parked-9")
+    ptydraft._write_private(s.path + ".parked-5", {"draft": "61"})
+    assert ptydraft.parked_stashes(s.path) == [s.path + ".parked-5"]
+
+
+def test_dd_31_a_park_that_fails_leaves_no_file_behind(tx, monkeypatch):  # noqa: F811
+    f, s = tx, tx.stash
+    _failed_stash(f, s)
+    s.saved["failed_at"] -= 61
+    folder = os.path.dirname(s.path)
+    before = sorted(os.listdir(folder))
+
+    def full(*_a, **_k):
+        raise OSError(28, "No space left on device")
+
+    with monkeypatch.context() as m:
+        m.setattr(ptydraft.os, "replace", full)
+        for _ in range(3):
+            assert "cannot be set aside" in s._park_stale()
+        args = SimpleNamespace(**{**vars(f.args), "launch": "another-launch"})
+        face = SimpleNamespace(args=args, cfg=f.cfg, session=f.session)
+        with pytest.raises(OSError, match="No space"):
+            ptydraft.Stash(face)
+    assert sorted(os.listdir(folder)) == before
+
+
+@pytest.mark.parametrize("setting", ["inf", "nan", "-inf"])
+def test_dd_32_a_setting_that_is_not_finite_is_60_s(tx, setting):  # noqa: F811
+    f, s = tx, tx.stash
+    _failed_stash(f, s)
+    f.cfg.env["CCT_PTY_STASH_STALE"] = setting
+    s.saved["failed_at"] -= 59
+    assert s._park_stale() == "draft recovery pending"
+    s.saved["failed_at"] -= 2
+    assert s._park_stale() == ""
+
+
+def test_dd_33_a_failure_stamped_in_the_future_counts_from_now(tx):  # noqa: F811
+    f, s = tx, tx.stash
+    _failed_stash(f, s)
+    s.saved["failed_at"] = time.time() + 3600  # the clock was set back
+    assert s._park_stale() == "draft recovery pending"
+    assert s.saved["failed_at"] <= time.time()
+    assert ptydraft.read_json(s.path)["failed_at"] == s.saved["failed_at"]
+
+
+def test_dd_34_foreign_text_nobody_stashed_is_not_typed_over(iso, monkeypatch):
+    """A stash was parked, a human's text is in the box, nobody is attached and the tracker is
+    empty: the sender refuses with no keystroke."""
+    name = iso.name("x")
+    typed = []
+    monkeypatch.setattr(ptyhost, "probe", lambda path: {"human_pending": 0})
+    monkeypatch.setattr(ptyhost, "typed", lambda path, text: typed.append(text) or {"ok": 1})
+    box = _PoppedBox("half a sentence the human typed")
+    with pytest.raises(CctError) as e:
+        messaging._pty_inject(_world_with(box), name, "/s", "next", cfg=iso.cfg)
+    assert e.value.exit_code == 3 and e.value.bounce_reason == "human-draft"
+    assert typed == [] and box.typed == [] and box.box == "half a sentence the human typed"
+
+
+def test_dd_35_only_an_empty_reserved_name_is_removed_and_none_when_none_was(tx, monkeypatch):  # noqa: F811
+    f, s = tx, tx.stash
+    _failed_stash(f, s)
+    ptydraft._drop_reserved(s.path)  # it holds bytes: stays
+    assert os.path.getsize(s.path)
+
+    def full(*_a, **_k):
+        raise OSError(28, "No space left on device")
+
+    s.saved["failed_at"] -= 61
+    monkeypatch.setattr(ptydraft, "_new_park_path", full)  # nothing was reserved
+    assert "cannot be set aside" in s._park_stale() and os.path.exists(s.path)
+
+
+def test_dd_36_the_draft_verb_names_the_kept_files(iso, monkeypatch, capsys):
+    monkeypatch.setattr(cli, "_draft_world", lambda *_a: None)
+    monkeypatch.setattr(drafts, "set_aside", lambda cfg, name: ["/kept/x.parked-1"])
+    monkeypatch.setattr(drafts, "classify", lambda *_a: (drafts.EMPTY, ""))
+    assert cli.cmd_draft(iso.cfg, ["x"]) == 0
+    assert "is kept at /kept/x.parked-1" in capsys.readouterr().err

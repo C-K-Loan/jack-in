@@ -9,6 +9,7 @@ cct), so the two loaders cannot drift apart.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -18,12 +19,26 @@ import sys
 import unicodedata
 from typing import Any, NamedTuple
 
-__all__ = ["FILE", "ManifestError", "Row", "blockers", "check", "keys", "load", "validate"]
+__all__ = [
+    "FILE",
+    "ManifestError",
+    "Row",
+    "blockers",
+    "check",
+    "escape",
+    "keys",
+    "load",
+    "load_digest",
+    "validate",
+]
 
 FILE = "plugin.json"
 MAX_BYTES = 256 * 1024
-# control characters (terminal escape codes, newlines, NUL), surrogates, line separators
-_UNPRINTABLE = frozenset({"Cc", "Cs", "Zl", "Zp"})
+# control characters (terminal escape codes, newlines, NUL), invisible format characters (zero
+# width, right-to-left override), surrogates, line separators
+_UNPRINTABLE = frozenset({"Cc", "Cf", "Cs", "Zl", "Zp"})
+# a field name shown in an error: a typo reads as itself, but nothing shaped like a token does
+_PLAIN_KEY = re.compile(r"[A-Za-z_$]{1,30}")
 PASS, MISSING, UNKNOWN = "PASS", "MISSING", "UNKNOWN"
 _OS = {"linux": "linux", "darwin": "macos", "win32": "windows"}
 _TYPES: dict[str, type] = {
@@ -87,7 +102,7 @@ def _validate_object(value: dict[str, Any], schema: dict[str, Any], where: str) 
             return f"field {dot}{key}: missing"
     for key, item in value.items():
         if key not in props:
-            shown = key if _clean(key) else ascii(key)
+            shown = key if _PLAIN_KEY.fullmatch(key) else "(an odd name)"  # never quoted
             return f"field {dot}{shown}: unknown field"
         bad = validate(item, props[key], f"{dot}{key}")
         if bad:
@@ -99,10 +114,19 @@ def _clean(text: str) -> bool:
     return not any(unicodedata.category(c) in _UNPRINTABLE for c in text)
 
 
+def escape(text: str) -> str:
+    """`text` on one line, with every character `_clean` refuses written as its escape code."""
+    return "".join(c if _clean(c) else ascii(c)[1:-1] for c in text)
+
+
 def _unclean(value: Any, where: str = "") -> str:
     """The first field of a VALIDATED manifest (so: shallow, known keys) with a bad character."""
     if isinstance(value, str):
-        return "" if _clean(value) else f"field {where}: has a control character or a surrogate"
+        return (
+            ""
+            if _clean(value)
+            else f"field {where}: has a control character, an invisible character or a surrogate"
+        )
     items: Any = ()
     if isinstance(value, dict):
         items = ((f"{where}.{k}" if where else k, v) for k, v in value.items())
@@ -125,6 +149,11 @@ def _read(path: str) -> bytes:
 
 def load(plugin_dir: str | os.PathLike[str]) -> dict[str, Any]:
     """The validated manifest of one plugin directory; raises `ManifestError`."""
+    return load_digest(plugin_dir)[0]
+
+
+def load_digest(plugin_dir: str | os.PathLike[str]) -> tuple[dict[str, Any], str]:
+    """`load`, plus the sha256 of the very bytes that were validated (one read)."""
     path = os.path.join(plugin_dir, FILE)
 
     def bad(why: str) -> ManifestError:
@@ -133,7 +162,8 @@ def load(plugin_dir: str | os.PathLike[str]) -> dict[str, Any]:
     if not os.path.realpath(path).startswith(os.path.realpath(plugin_dir) + os.sep):
         raise bad("resolves outside the plugin dir")
     try:
-        data = json.loads(_read(path).decode("utf-8"))
+        raw = _read(path)
+        data = json.loads(raw.decode("utf-8"))
     except FileNotFoundError:
         raise bad("missing (docs/PLUGINS.md, 'The manifest')") from None
     except (OSError, ValueError, RecursionError) as e:
@@ -150,7 +180,7 @@ def load(plugin_dir: str | os.PathLike[str]) -> dict[str, Any]:
             why = f"field requires.credentials[{i}].name: a file is relative to HOME, without .."
     if why:
         raise bad(why)
-    return dict(data)
+    return dict(data), hashlib.sha256(raw).hexdigest()
 
 
 def keys(manifest: dict[str, Any]) -> set[str]:

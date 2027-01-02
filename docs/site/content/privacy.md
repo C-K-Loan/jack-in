@@ -22,7 +22,7 @@ Sending to the agent, the monitor and `cct <name>` (attach) work as before. Only
 
 ## Transcript backup
 
-Each fleet has a backup flag. It is **off** for a private fleet and on for any other. Turning a private fleet's backup on, or turning any backup off, asks for the human. `cct transcripts purge` removes existing copies; only the human can apply it, and only for a private fleet.
+Each fleet has a backup flag. It is **off** for a private fleet and on for any other. Turning a private fleet's backup on, or turning any backup off, asks for the human. `cct transcripts purge` is a dry run: it lists the existing backup copies of a fleet whose backup is off. `--apply` is switched off in this version, so the command removes nothing.
 
 The backup follows no link an agent planted, copies opencode's `tool-output` files before opencode deletes them, and limits how long a damaged database can hold it up. The store itself is opt-in ([Branch and backup](/branch-backup)).
 

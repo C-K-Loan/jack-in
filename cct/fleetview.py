@@ -24,10 +24,10 @@ import time
 import urllib.request
 from typing import TYPE_CHECKING, Any, TextIO
 
-from . import errlog, fleetreport, humanlog, privdirs
+from . import callview, errlog, fleetreport, humanlog, privacy, privdirs
 from . import fvwviewer as viewer
 from . import mapping as mapping_mod
-from .errors import usage
+from .errors import EXIT_FAILED, usage
 from .jsonio import read_json, write_json_atomic
 
 if TYPE_CHECKING:
@@ -177,7 +177,10 @@ def warm(cfg: Config, fleet: str, *, force: bool = False) -> int:
 
     Debounced by a marker touched at the START (once a minute per fleet; 5 s when forced), so a
     burst of focus events starts one build. Runs at the lowest CPU priority.
+    A private fleet gets no cache.
     """
+    if privacy.is_private_fleet(cfg, fleet):
+        return 0
     now = time.time()
     marker = cache_path(cfg, fleet) + ".warm"
     try:
@@ -354,10 +357,43 @@ def _bench(cfg: Config, fleet: str, out: TextIO) -> int:
     return 0
 
 
+def _heard(cfg: Config, data: dict[str, Any]) -> dict[str, Any]:
+    """`data` as it may be drawn: on a call a private agent is left out.
+
+    The card goes through `callview.card`, as in `show`, and its last messages are dropped.
+    """
+    if not callview.on_call(cfg):
+        return data
+    out = dict(data)
+    for key, value in data.items():
+        if isinstance(value, list):  # the last messages, the one list the view data holds
+            out[key] = [r for r in value if not callview.hidden_name(cfg, r.get("agent"))]
+    if data.get("report"):
+        out["report"] = callview.card(cfg, data["report"])
+    return out
+
+
+def _refusal(cfg: Config, fleet: str) -> tuple[str, int] | None:
+    """(what to say, exit code) when `view` shows nothing of `fleet`; `show` answers the same.
+
+    On a call a private fleet and a fleet without a report must not be told apart.
+    """
+    hushed = privacy.is_private_fleet(cfg, fleet)
+    if callview.on_call(cfg):
+        if hushed or fleetreport.show(cfg, fleet)[0] is None:
+            return f"cct fleet-report: no report for fleet '{fleet}'", EXIT_FAILED
+    elif hushed:
+        return f"cct fleet-report: fleet {fleet}: {privacy.STUB}", privacy.EXIT_PRIVATE
+    return None
+
+
 def _source(cfg: Config, fleet: str, color: bool) -> Source:
     """The viewer's feed: cached data at once (cold: one build), a detached warm-up behind it."""
 
     def source(width: int, force: bool) -> tuple[str, str]:
+        refused = _refusal(cfg, fleet)  # an open view outlives `org set-private`
+        if refused:
+            return "Fleet report", refused[0]
         now = time.time()
         data = None if force else read_cache(cfg, fleet)
         if data is None:
@@ -370,7 +406,7 @@ def _source(cfg: Config, fleet: str, color: bool) -> Source:
         stamp = age((data.get("report") or {}).get("ts"), now)
         title = f"Fleet report \u00b7 {fleet}" + (f" \u00b7 updated {stamp} ago" if stamp else "")
         title += f" \u00b7 refreshed {int(now - float(data['at']))}s ago"
-        return title, render(data, width, color=color, now=now)
+        return title, render(_heard(cfg, data), width, color=color, now=now)
 
     return source
 
@@ -388,14 +424,21 @@ def run(cfg: Config, tmux: Tmux, argv: list[str], out: TextIO | None = None) -> 
             print(_NO_FLEET, file=out)
         return 0
     if "--warm" in argv:
-        return warm(cfg, fleet, force="--force" in argv)
+        return warm(cfg, fleet, force="--force" in argv)  # silent for a private fleet
+    refused = _refusal(cfg, fleet)  # before the bench, the pager and the cache
+    if refused:
+        said, code = refused
+        if not (pager and viewer.run(lambda _w, _f: ("Fleet report", said))):
+            print(said, file=sys.stderr)
+        return code
     if "--bench" in argv:
         return _bench(cfg, fleet, out)
     color = "--no-color" not in argv and (out.isatty() or "--color" in argv)
     stamp = functools.partial(_mtime, cache_path(cfg, fleet))
     if not (pager and viewer.run(_source(cfg, fleet, color), stamp=stamp)):
         width = int(_flag(argv, "--width") or shutil.get_terminal_size((100, 24)).columns)
-        print(render(build(cfg, fleet, time.time()), width, color=color), file=out)
+        data = _heard(cfg, build(cfg, fleet, time.time()))
+        print(render(data, width, color=color), file=out)
     return 0
 
 

@@ -258,21 +258,26 @@ def test_av_blocked_read_mid_copy_is_a_clean_refusal_and_removes_the_half_staged
     tmp_path, monkeypatch
 ):
     # RC7 log 5/FAIL: Defender blocked the read of eicar-test.zip; the reply was empty (rpc_failed)
-    files = {"setup.exe": SETUP, "eicar-test.zip": b"X5O!P%@AP"}
+    # in a subfolder: a walk lists a folder's own files before it goes down, so setup.exe is
+    # always copied first, whatever order the file system lists names in (tmpfs differs)
+    files = {"setup.exe": SETUP, "extras/eicar-test.zip": b"X5O!P%@AP"}
     inst, p = mk(tmp_path, files)
     real_open = open
+    passed = []
 
     def av_open(path, *a, **k):
         if str(path).endswith("eicar-test.zip"):
             raise OSError(
                 22, "Invalid argument", str(path)
             )  # RC12 log 5: no virus text, the full path
+        passed.append(os.path.basename(path))
         return real_open(path, *a, **k)
 
     monkeypatch.setattr(sbieitems, "open", av_open, raising=False)
     got = inst.install(ITEM, "Cell_01", "auto")
     assert got["ok"] is False and got["error"] == "stage_av_blocked"
-    assert got["detail"] == "blocked by antivirus while staging eicar-test.zip"
+    assert got["detail"] == "blocked by antivirus while staging extras/eicar-test.zip"
+    assert "setup.exe" in passed  # MID copy: a file before it was staged
     assert not (tmp_path / "stage" / IID).exists()  # nothing half-staged is left behind
     assert p["first_contact"].calls == [] and p["runner"].calls == []
     monkeypatch.undo()

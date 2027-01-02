@@ -1,0 +1,13 @@
+{
+  "id": "callsim-01-any-name-will-do",
+  "unit": "CALLSIM",
+  "kind": "widening",
+  "file": "plugins/calls/simcall.py",
+  "old": " or words[1] not in AGENTS",
+  "new": "",
+  "tests": [
+    "test/test_calls_simcall.py::test_everything_else_is_refused_and_nothing_is_looked_up"
+  ],
+  "note": "The name in the app's command is not compared with the two dummies.",
+  "after": ":"
+}

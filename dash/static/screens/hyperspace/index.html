@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyperspace</title>
+<link rel="stylesheet" href="hyperspace.css">
+</head>
+<body>
+<div id="stage"></div>
+<header id="hud">
+<div id="where"></div>
+<div>
+<h1 id="workspace"></h1>
+<div id="slide"></div>
+</div>
+<span class="badge" id="badge">Demo</span>
+</header>
+<footer id="foot">
+<ul id="legend" aria-label="Controller and keyboard">
+<li><b>D-pad / stick</b> move (arrows)</li>
+<li><b>A</b> open (Enter)</li>
+<li><b>B</b> back (Esc, Backspace)</li>
+<li><b>X</b> type an answer (T)</li>
+<li><b>Menu</b> leave or enter demo (Alt+Esc; Esc leaves)</li>
+</ul>
+<button type="button" id="type">Type answer</button>
+<button type="button" id="mode">Leave demo</button>
+</footer>
+<div id="modal" role="dialog" aria-label="Type an answer" hidden>
+<div class="panel">
+<h2>Type your answer</h2>
+<textarea id="answer" rows="4"></textarea>
+<div>
+<button type="button" id="cancel">Cancel</button>
+<button type="button" id="send">Send</button>
+</div>
+</div>
+</div>
+<div id="toast" role="status"></div>
+<script src="hyperspace.js"></script>
+</body>
+</html>

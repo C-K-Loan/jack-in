@@ -1,0 +1,14 @@
+flowchart TD
+    pane["tmux pane<br/>outer PTY, what you see"]
+    send["cct send<br/>inject + receipt"]
+    face["FACE<br/>byte proxy both ways · control socket · draft tracker"]
+    holder["HOLDER<br/>detached, own session<br/>keeps the PTY open<br/>parent of the engine"]
+    master["inner PTY master<br/>held by both"]
+    engine["ENGINE<br/>claude, codex, ...<br/>unaware of all this"]
+    pane -->|"stdin / stdout"| face
+    send -->|"unix socket, JSON lines"| face
+    holder -.-> face
+    face -->|"dup"| master
+    holder -->|"owns"| master
+    master -->|"controlling tty"| engine
+    holder -->|"fork + wait"| engine

@@ -332,7 +332,11 @@ _HOSTILE = {
     "NUL in a secret name": (_cred(name="a\0b"), "requires.credentials[0].name: has a control"),
     "escape codes": ({**_manifest(), "description": "x\x1b[2J\nplugin evil"}, "description: has a"),
     "lone surrogate": ({**_manifest(), "description": "\ud800"}, "description: has a control"),
-    "bad unknown key": ({**_manifest(), "x\x1b[2J": 1}, "field 'x\\x1b[2J': unknown field"),
+    "right-to-left override": ({**_manifest(), "description": "a\u202eb"}, "description: has a"),
+    "zero width": ({**_manifest(), "description": "a\u200bb"}, "an invisible character"),
+    "token as a key": ({**_manifest(), "A1b2" * 10: 1}, "field (an odd name): unknown field"),
+    "typo": ({**_manifest(), "descripton": "x"}, "field descripton: unknown field"),
+    "bad unknown key": ({**_manifest(), "x\x1b[2J": 1}, "field (an odd name): unknown field"),
     "absolute file": (_cred(name="/etc/hostname", **{"from": "file"}), "relative to HOME"),
     "dotdot file": (_cred(name="a/../../b", **{"from": "file"}), "relative to HOME"),
     "fifo": (None, "not a regular file"),
@@ -356,6 +360,18 @@ def test_a_hostile_manifest_is_one_line_and_a_skipped_plugin(tmp_path, capsys, c
     out, err = capsys.readouterr()
     assert len(err.splitlines()) == 1 and why in err
     assert why in out and "\x1b" not in out + err
+
+
+@pytest.mark.parametrize("case", ["fifo", "too big"])
+def test_an_init_that_is_no_small_regular_file_is_refused_without_blocking(tmp_path, case):
+    d = _install(tmp_path)
+    (d / "__init__.py").unlink()
+    if case == "fifo":
+        os.mkfifo(d / "__init__.py")
+    else:
+        (d / "__init__.py").write_text(" " * (pluginmanifest.MAX_BYTES + 1))
+    with pytest.raises(CctError, match=r"not a regular file|larger than"):
+        plugins.read_manifest(d)
 
 
 # ── the loader ─────────────────────────────────────────────────────────────

@@ -89,6 +89,7 @@ clonefile = _sibling("clonefile")  # the one writer of a voice clone's folder
 feed = _sibling("feed")  # one line per tool call, for the call bar and the call agent's chat
 ears = _sibling("ears")  # the call's spoken words, by our own speech-to-text
 smoketicket = _sibling("smoketicket")  # who may start a test call
+simcall = _sibling("simcall")  # a test call that may act on two dummy agents
 into = _sibling("into")  # a call into a desktop session on another computer
 oldhost = _sibling("oldhost")  # a call host that was not migrated: the audio service holds the kill switch too
 
@@ -160,9 +161,10 @@ def _offer_problem(body):
 class Call:
     """One call: the helper child, its lease, and the reader thread that watches it."""
 
-    def __init__(self, call_id, proc, lease_s, smoke=False):
+    def __init__(self, call_id, proc, lease_s, smoke=False, sim=False):
         self.id, self.proc, self.lease_s = call_id, proc, lease_s
         self.smoke, self.words, self.t_up = smoke, [], None  # a test call: its transcript stays in `words`; when it was answered
+        self.sim = sim  # a test call that may act on two dummy agents: fixed here, for the whole call
         self.smoke_ls = ()  # what `cct ls` runs in a test call
         self.t0 = self.last_ping = time.monotonic()
         self.lines = queue.Queue()
@@ -323,7 +325,9 @@ class Call:
             self.no_tools = f"no fleet tools in this call: {e.filename}: {e.strerror}"
             return self.tools_error()
         if self.smoke:  # no notes and no style: nothing is read from an earlier call or written for a later one
-            tools = toolsock.ToolServer(app_uid, app._cct, self.over, self.log_tool, native.Native(app.AGENT_ROOT, app.CALL_AGENT, extra={"CCT_CALL_TEST": "1"}), smoke=self.smoke_ls)
+            runs = native.Native(app.AGENT_ROOT, simcall.CALLER if self.sim else app.CALL_AGENT, extra={"CCT_CALL_TEST": "1"})
+            acts = simcall.Acts(runs, app._cct) if self.sim else None
+            tools = toolsock.ToolServer(app_uid, app._cct, self.over, self.log_tool, runs, smoke=self.smoke_ls, sim=acts)
             return self._serve(tools)
         styler = style.Style(os.path.dirname(_call_log()), feed.mask)
         name = self.clone["name"] if self.clone else app.CALL_AGENT
@@ -357,7 +361,7 @@ class Call:
 
     def log_tool(self, **row):
         """A row of the tool socket: into the call log, and its line into the feed. -> log_call's answer."""
-        written = log_call(id=self.id, **row)
+        written = log_call(id=self.id, **row, **_marked(False, self.sim))
         if written or row.get("result") != "started":  # unwritten = the command will not run
             self.feed.add(row)
         return written
@@ -366,7 +370,7 @@ class Call:
         """{"tools_error": why} for the call bar when the app's questions do not reach this dash. Once taken over it stays said, also when the file is put back."""
         if not self.no_tools and self.tools and self.tools.taken():
             self.no_tools = toolsock.TAKEN
-            log_call(ev="tool", id=self.id, tool="", target="", result=self.no_tools)
+            log_call(ev="tool", id=self.id, tool="", target="", result=self.no_tools, **_marked(False, self.sim))
         why = self.no_tools or (toolsock.SECOND if self.tools and self.tools.second else "")
         return {"tools_error": why} if why else {}
 
@@ -406,7 +410,7 @@ class Call:
 
     def mark(self):
         """What the call log has more about a test call."""
-        return {"smoke": True} if self.smoke else {}
+        return _marked(self.smoke, self.sim)
 
     def app_error(self):
         """{"app_error": why} when the app's own call may still be running. On another computer that is so until its service has said the end: a helper that was
@@ -485,9 +489,16 @@ def _clone_of(app, h, master):
     return {"name": name, **{k: got[k] for k in ("master", "id", "fleet", "folder")}}, ""
 
 
-def _smoke_ls(app):
+def _marked(smoke, sim):
+    """What every row of the call log says about a test call."""
+    return {**({"smoke": True} if smoke else {}), **({"mode": simcall.MODE} if sim else {})}
+
+
+def _smoke_ls(app, sim=False):
     """What `cct ls` runs in a test call: this computer's agents of the calls fleet and nobody else's, since the whole list names private agents.
     -> (the arguments, "", False) or ((), why not, whether that says nothing about the calls)."""
+    if sim:  # who may be acted on is asked before each command; here only names are shown
+        return simcall.ls(app._profile_value("CCT_HOST").strip() or socket.gethostname()), "", False
     fleet = app._profile_value("CCT_PLUGIN_CALLS_FLEET").strip()
     if not fleet:
         return (), "CCT_PLUGIN_CALLS_FLEET is not set", True
@@ -639,7 +650,9 @@ def offer(app, h, body):
     bad = _offer_problem(body)
     if bad:
         return 400, {"ok": False, "error": bad}
-    smoke = "smoke" in body
+    smoke, sim = "smoke" in body, "mode" in body
+    if sim and not (smoke and body["mode"] == simcall.MODE):  # only a test call has a mode, and there is one
+        return 400, {"ok": False, "error": "unknown mode"}
     if smoke and "target" in body:
         return 400, {"ok": False, "error": "a test call calls nobody: no target"}
     target = body.get("target")  # whom the page's button calls: no fallback
@@ -675,13 +688,13 @@ def offer(app, h, body):
             return 409, {"ok": False, "error": "a call is already up (hang it up first)"}
         why = smoketicket.take(body["smoke"]) if smoke else ""
         if why:
-            log_call(ev="refused", peer=_peer(h), why="test call: " + why, smoke=True)
+            log_call(ev="refused", peer=_peer(h), why="test call: " + why, **_marked(smoke, sim))
             return 403, {"ok": False, "error": why}
         try:
             proc = _spawn(app, place)
         except OSError as e:
             return 503, {"ok": False, "error": f"cannot start the call helper: {e.strerror or e}"}
-        call = Call(os.urandom(8).hex(), proc, LEASE_S, smoke)
+        call = Call(os.urandom(8).hex(), proc, LEASE_S, smoke, sim)
         if clone:
             call.clone, call.history = clone, _clone_history(clone)
         if place:
@@ -693,13 +706,13 @@ def offer(app, h, body):
     if smoke and not call.stt:  # before the offer reaches the helper: nothing in the app was pressed
         call.hangup("no transcript")
         why = call.voice_error or "no transcript: the dash has no speech service"
-        log_call(ev="refused", id=call.id, peer=_peer(h), why=why, smoke=True)
+        log_call(ev="refused", id=call.id, peer=_peer(h), why=why, **call.mark())
         return 503, {"ok": False, "error": why, "not_run": True}
     if smoke:
-        call.smoke_ls, why, not_run = _smoke_ls(app)
+        call.smoke_ls, why, not_run = _smoke_ls(app, sim)
         if why:
             call.hangup("no fleet tools")
-            log_call(ev="refused", id=call.id, peer=_peer(h), why=why, smoke=True)
+            log_call(ev="refused", id=call.id, peer=_peer(h), why=why, **call.mark())
             return 503, {"ok": False, "error": why, **({"not_run": True} if not_run else {})}
     res = call.answer({"type": body["type"], "sdp": body["sdp"]})
     if res.get("ok") is not True or res.get("type") != "answer" or not isinstance(res.get("sdp"), str):
@@ -725,7 +738,7 @@ def offer(app, h, body):
     if smoke:
         call.t_up = time.monotonic()
         call.listening = True  # its lines go to call.words, never to a chat
-        more.update(smoke=True, limit_s=SMOKE_S, **call.open_tools(app))
+        more.update(limit_s=SMOKE_S, **call.mark(), **call.open_tools(app))
     elif place:  # the session has tools and a transcript of its own: ours stay out of it
         more = {"target": target, **more}
     else:

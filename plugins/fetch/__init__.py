@@ -1,5 +1,6 @@
-"""The `fetch` plugin: a sandbox cell's download-queue helper for legal files
-(plugins/fetch/DOWNLOAD-AGENT.md).
+"""The `fetch` plugin: a sandbox cell's download-queue helper for legal files.
+
+See plugins/fetch/DOWNLOAD-AGENT.md.
 
 Core keeps the ASK (`CCT_SANDBOX_FETCH`, the `fetch=` isolation field and its human gate) and
 refuses a cell that asks while this plugin is not loaded. This plugin serves it: the proxy's

@@ -102,8 +102,20 @@ warns once and the plugin loads. A plugin installed in `<CCT_DIR>/plugins/` need
 **Checking.** `cct plugins` lists every plugin found (enabled or not, version, one line).
 `cct plugins check <name> [--json]` prints each requirement as PASS, MISSING or UNKNOWN with a
 fix; rc 1 when a hard one is missing or the manifest is bad. It opens no socket, starts no process
-and never reads a secret: with `CCT_SECRET_CMD` set, a secret is UNKNOWN. Every enabled plugin loads (its code runs) before any `cct` command, `plugins check` and `doctor` included; a disabled one is never run. `plugin.json` must be a regular file of at most 256 KB with no control characters in its strings, and a credential's `config` may not name a `CCT_SECRET_*` variable. `cct doctor` shows one
+and never reads a secret: with `CCT_SECRET_CMD` set, a secret is UNKNOWN. Every enabled plugin loads (its code runs) before any `cct` command, `plugins check` and `doctor` included; a disabled one is never run. `plugin.json` must be a regular file of at most 256 KB with no control or invisible characters in its strings, and a credential's `config` may not name a `CCT_SECRET_*` variable. `cct doctor` shows one
 row per enabled plugin.
+
+**Looking.** `cct plugin list` and `cct plugin info <name>` (both with `--json`) show what a plugin
+declares: tier (`security` when core's own list names it, else `optional`), version, enabled or not,
+settings as set or not set (never the value), credentials by name, network, units, privileges, and
+the sha256 of its `plugin.json` (which does not cover its code). They run before any plugin loads:
+no plugin code runs, no secret is looked up, no process starts, nothing is written. They also work
+when a broken plugin makes every other command refuse. A plugin cct would not load is listed as
+REFUSED with its folder name and the reason, nothing else from its files.
+
+**Bundles.** `bundles/<name>.json` in this checkout is a named, public list of plugins: `bundle`
+(equals the file name), `version`, `description`, `visibility` (must be `public`) and `items`
+(`{"plugin": "<name>", "optional": true}`). `cct plugin` shows them; it installs and enables nothing.
 
 **In a PR.** Paste the output of `python3 scripts/plugin_deploy_note.py <base-ref>` (committed
 changes) into the PR body: the `CCT_PLUGINS` addition first, then new requirements, secrets,

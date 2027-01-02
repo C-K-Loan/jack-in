@@ -630,7 +630,10 @@ KNOWN_KEYS: dict[str, tuple[str, str]] = {
         "profile",
         "s of human silence after which an empty box beats a stuck tracker",
     ),
-    "CCT_PTY_STASH_STALE": ("internal", "s a released stash may sit before an empty box parks it"),
+    "CCT_PTY_STASH_STALE": (
+        "internal",
+        "s after its failure before a released draft stash is set aside",
+    ),
     "CCT_PTY_TERMIOS": (
         "internal",
         "cct-37: the cooked termios an exec'd face must restore at exit",

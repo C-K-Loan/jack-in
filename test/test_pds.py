@@ -465,14 +465,12 @@ def test_pds_10_empty_draft_still_holds_the_input_stream_and_partial_send_is_unc
     s.deadline = 0
     s.tick()
     rep = reply(b)
-    assert rep["ok"] and not rep["draft_restored"] and s.active
-    assert json.load(open(s.path))["entered"]
+    assert rep["ok"] and not rep["draft_restored"]
+    # Nothing to restore: the record is kept aside at once, so it blocks no later send.
+    assert not s.active and not os.path.exists(s.path)
+    (kept,) = ptydraft.parked_stashes(s.path)
+    assert json.load(open(kept))["entered"]
     flush(f)
-    a, b = connection()
-    assert s.start(a, {}, restore=True)
-    s.tick()
-    s.tick()
-    assert reply(b)["draft_restored"]
     # Successful empty-draft sends restore by verification, without typing a paste.
     a, b = connection()
     assert s.start(a, {"text": "message"})

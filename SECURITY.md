@@ -71,7 +71,8 @@ What to expect: an acknowledgement, a fix or a written decision, and credit in t
 
 | Version | Supported |
 |---|---|
-| v0.0.1 | yes |
+| v0.0.2 | yes |
+| v0.0.1 | no, please update |
 
 Only the latest release gets fixes; the table changes with each release.
 

@@ -24,6 +24,7 @@ from . import (
     codexid,
     codexstart,
     engines,
+    errlog,
     panegone,
     privdirs,
     reaper,
@@ -421,6 +422,7 @@ def parked_tick(cfg: Config, world: World, out: TextIO | None = None) -> int:
     out = sys.stderr if out is None else out
     from . import outbox
 
+    _heartbeat_notices(cfg, world)  # before the early return: a dead beater parks no mail
     names = sorted(set(outbox.targets(cfg)) | set(boxstuck.flagged_names(cfg)))
     if not names:
         return 0
@@ -432,6 +434,14 @@ def parked_tick(cfg: Config, world: World, out: TextIO | None = None) -> int:
         visited += 1
         _visit_parked(cfg, world, name, engine_of(cfg, name), classify(cfg, world, name), out)
     return visited
+
+
+def _heartbeat_notices(cfg: Config, world: World) -> None:
+    """Tell owners about dead or stuck heartbeats; a failure never stops the pass it rides on."""
+    with errlog.swallow(cfg, "monitor", "heartbeat notice pass failed"):
+        from . import heartbeat
+
+        heartbeat.notice_dead(cfg, world)
 
 
 def _net_replay(cfg: Config, out: TextIO) -> None:
@@ -754,6 +764,7 @@ def monitor_pass(  # noqa: C901, PLR0912, PLR0915 one sequential sweep; splittin
     live_names = world.tmux.list_session_names()
     if not preview:
         panegone.sweep(cfg, world, live_names, now)  # an unexpected pane exit leaves a record
+        _heartbeat_notices(cfg, world)
     sweep = shadow.begin(cfg)  # #77: the state graph beside the glyph classifier (default OFF)
     for name in live_names:
         if is_grid(name):  # MON-10

@@ -14,8 +14,14 @@ cct heartbeat --list
 ```
 
 Run from *inside* the session you want to kick. A detached child re-runs `cct send <self>
-"[heartbeat] <message>"` every `<interval>` until `<duration>` elapses, then exits and removes its
-state. Intervals and durations accept `Ns` / `Nm` / `Nh` or a bare number of seconds.
+"[heartbeat] <message>"` every `<interval>` until `<duration>` elapses, then exits and leaves an
+"expired" row. The beater only sleeps: each beat is a fresh `cct` process, so an update of cct
+between two beats does not break it.
+
+No row is deleted: a stopped, replaced or expired one is first copied to `heartbeats/archive/`.
+`--stop` touches only the heartbeat of the session you run it in. A heartbeat whose beater is gone
+(`○stale`), or whose beats do not get through (`●late`), shows in `--list` and `status`, and the
+session that owns it is told once (by `cct monitor` or the outbox timer). Intervals and durations accept `Ns` / `Nm` / `Nh` or a bare number of seconds.
 
 ## Safety
 

@@ -1,0 +1,18 @@
+flowchart TD
+    verb["A verb that writes<br/>checks on the replica first"]
+    drain["Drainer<br/>one per host, batches of 256"]
+    readers["Readers<br/>verbs and the dashboard"]
+    dbq["DB write queue<br/>open (fsync), sent, close"]
+    replica["Replica<br/>read-only copy + exported mirror files"]
+    ops["ops log<br/>unique op id, sequence number"]
+    apply["cct db apply<br/>writer guard, one transaction per batch"]
+    ls["Stream backup<br/>about 1 s behind, point in time restore"]
+    primary["Central DB<br/>WAL, full sync"]
+    verb -->|"journal the op"| dbq
+    drain -->|"ships pending rows"| dbq
+    readers -->|"local read"| replica
+    dbq <-->|"ssh: ops out, verdict back"| apply
+    apply --> ops
+    apply --> primary
+    primary --> ls
+    primary -.->|"pull: changed rows or a snapshot"| replica

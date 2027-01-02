@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant P0 as Human
+    participant P1 as Voice relay
+    participant P2 as Master
+    participant P3 as Comms assistant
+    participant P4 as Worker agent
+    participant P5 as Inbox / items
+    P0->>P1: speaks an order
+    P1->>P2: verbatim relay, with its message index
+    P2->>P4: brief: a pointer plus the index
+    P4->>P1: fetch the exact words by index
+    Note over P2,P4: the worker reads the human's own words, not a summary of them
+    P4->>P3: status lines: done, no action, FYI
+    P3-->>P2: digest: only what needs a decision
+    P4->>P2: direct: decisions, deploys, blockers, security
+    Note over P0,P5: branch: a decision is needed
+    P4->>P5: item: what, why, what yes does, what no does
+    P0->>P5: one press: yes or no
+    P5-->>P4: answer, as a normal message
+    Note over P0,P5: branch: result
+    P4->>P1: one short line
+    P1-->>P0: speaks it and lists it

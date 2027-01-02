@@ -1,5 +1,13 @@
 """cct heartbeat: a detached child re-runs `cct send <self> "[heartbeat] <msg>"` every interval.
 
+The long-lived beater only sleeps and spawns: every beat (`_hb-beat`) and the expiry
+(`_hb-expire`) is a FRESH cct process, so a deploy between two beats cannot break the next one
+with an ImportError against the modules the beater loaded days ago.
+
+No row is ever lost: before one is removed or replaced its bytes are copied to
+`<hb_dir>/archive/`, and only its owner stops it. A beater that died, or whose beats do not get
+through, shows in `--list`/`status` and its owner gets one notice (`notice_dead`).
+
 It stops when the duration elapses (HB). HB-06: the message is NEVER interpolated into a
 shell string. The child gets an ARGV vector, so `$(...)`, backticks, `;` and quotes arrive as
 one literal token. Beats go through normal `cct send` (throttle and [heartbeat] prefix,
@@ -10,6 +18,7 @@ from __future__ import annotations
 
 import contextlib
 import fcntl
+import json
 import os
 import re
 import subprocess
@@ -17,8 +26,8 @@ import sys
 import time
 from typing import TYPE_CHECKING, Any
 
-from . import errlog, mapping, privdirs
-from .errors import EXIT_FAILED, EXIT_UNCONFIRMED, CctError, usage
+from . import errlog, mapping, names, privdirs
+from .errors import EXIT_FAILED, EXIT_UNCONFIRMED, CctError, failed, usage
 from .jsonio import read_json, write_json_atomic
 from .lifecycle import _spawn_detached, helper_argv, self_session_name
 from .procutil import pid_alive as _pid_alive
@@ -31,11 +40,13 @@ if TYPE_CHECKING:
     from .resolve import World
 
 __all__ = [
+    "beat",
+    "expire",
     "hb_loop",
     "hb_status",
     "list_all",
+    "notice_dead",
     "parse_dur",
-    "stale_heartbeats",
     "start",
     "status_report",
     "stop",
@@ -294,14 +305,46 @@ def _tok_is_ours(cfg: Config, pid: int, st: object) -> bool:
         return False  # already gone (the beater's own cleanup won the race) -> nothing to do
 
 
+def _archive(cfg: Config, path: str, name: str) -> None:
+    """Copy `path` (a row or orphan record) into `<hb_dir>/archive/` before it loses its bytes.
+
+    A missing file is nothing to keep. Any other failure RAISES: the caller has not yet stopped,
+    removed or replaced anything, and must not.
+    """
+    try:
+        try:
+            with open(path, "rb") as fh:
+                data = fh.read()
+        except FileNotFoundError:
+            return  # only the SOURCE may be missing: a vanished destination is a failed copy
+        try:
+            started = int(json.loads(data)["started_at"])
+        except (ValueError, KeyError, TypeError):
+            started = 0  # a damaged or foreign file is still kept, byte for byte
+        folder = os.path.join(cfg.hb_dir, "archive")
+        privdirs.makedirs(folder)
+        dest = os.path.join(folder, f"{name}-{started}-{os.urandom(4).hex()}.json")
+        fd = os.open(dest, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with open(fd, "wb") as out:
+            out.write(data)
+            out.flush()
+            os.fsync(out.fileno())
+    except OSError as e:
+        raise failed(
+            f"cct heartbeat: could not archive {path} ({e}); nothing was stopped or replaced"
+        ) from None
+
+
 def _kill_existing(cfg: Config, name: str) -> tuple[str, int | None]:
     """Stop this session's beater. Returns (outcome, unmanaged_pid).
 
     The state row is unlinked ONLY when its owner is provably gone. A live pid we cannot
     attribute (UNMANAGED, see ``_identity_undecidable``) keeps its row and gets an orphan
     marker: wiping the row would erase the only evidence that something is still running. A
-    row whose token DISPROVES our beater is clearable (ALREADY_DEAD).
+    row whose token DISPROVES our beater is clearable (ALREADY_DEAD). The row is archived FIRST:
+    a failed copy raises with the old beater still running.
     """
+    _archive(cfg, _state(cfg, name), name)
     st = _read_state(_state(cfg, name))
     pid = _hb_kill_target(cfg, st)
     recorded = st.get("pid") if isinstance(st, dict) else None
@@ -326,6 +369,7 @@ def _kill_existing(cfg: Config, name: str) -> tuple[str, int | None]:
     if outcome is UNMANAGED:
         # A SEPARATE marker: start() overwrites the state row for its new beater moments later.
         privdirs.makedirs(os.path.dirname(_orphan_path(cfg, name)))
+        _archive(cfg, _orphan_path(cfg, name), f"orphan-{name}")
         with contextlib.suppress(OSError):
             write_json_atomic(
                 _orphan_path(cfg, name),
@@ -413,7 +457,8 @@ def start(cfg: Config, world: World, msg: str, interval_raw: str, duration_raw: 
     # R4: the beater outlives renames, so it is addressed by identity. Empty when the session
     # has no record: the loop then falls back to the argv name.
     hb_map = mapping.load_listing(cfg, self_nm) or {}
-    child_env["CCT_HB_IDENT"] = str(hb_map.get("cct_uuid") or "")
+    ident = str(hb_map.get("cct_uuid") or "")
+    child_env["CCT_HB_IDENT"] = ident
     # ARGV-vector child (HB-06): the message is a positional arg, never a shell
     # token. start_new_session -> survives the caller (HB-05).
     child = _spawn_detached(
@@ -452,6 +497,8 @@ def start(cfg: Config, world: World, msg: str, interval_raw: str, duration_raw: 
                 "interval_s": interval,
                 "duration_s": duration,
                 "started_at": start_ts,
+                "beats": 1,  # its beater stamps the .tok on each good beat
+                "cct_uuid": ident,  # a new agent under this name is not told about this one
             },
             "heartbeat",  # VER-02: no-op at baseline (byte-identical state file)
         ),
@@ -515,6 +562,21 @@ def _current_name(cfg: Config, ident: str, fallback: str) -> str:
     return str((rec or {}).get("name") or "") or fallback
 
 
+def _step(cfg: Config, verb: str, *args: str) -> int | None:
+    """One hidden verb in a FRESH cct process; its rc, or None when it could not be started."""
+    try:
+        return subprocess.run(
+            [*helper_argv(), verb, "--cct-dir", cfg.cct_dir, *args],
+            check=False,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            env=cfg.child_env(),
+        ).returncode
+    except OSError:
+        return None  # a deploy is moving the launcher: the next beat tries again
+
+
 def hb_loop(
     cfg: Config,
     world: World,  # noqa: ARG001 — CLI handler signature symmetry (cfg, world, …)
@@ -523,56 +585,71 @@ def hb_loop(
     end_ts: int,
     msg: str,
 ) -> int:
-    """Hidden `_hb-loop` body: the detached beater. Delivers via `cct send` (subprocess argv)."""
+    """Hidden `_hb-loop` body: the detached beater. It only sleeps and spawns.
+
+    NO IMPORT may happen here after the first sleep: the checkout changes under this process.
+    """
     interval, end_ts = int(interval), int(end_ts)
-    prefixed = f"[heartbeat] {msg}"
-    ident = os.environ.get("CCT_HB_IDENT", "")  # R4: address by identity, not by name
     tok_fh = _register_hb_token(cfg)  # M1: file+flock identity, replaces the environ read
     try:
         while True:
             time.sleep(interval)
             if time.time() >= end_ts:
                 break
-            cur = _current_name(cfg, ident, name)
-            nudge = count_tick(cfg, cur)
-            # argv vector — body never touches a shell
-            beat = subprocess.run(
-                # --_no-attribution (PST/F-HB): the beat carries its OWN "[heartbeat]"
-                # prefix, and a second "[from <beater>]" in front of it is both noise on
-                # every tick forever and an attribution lie -- the beater did not send it,
-                # this loop did. This used to work by accident, via a skip on any leading
-                # bracket; the flag makes it a NAMED caller instead of a text pattern.
-                [
-                    *helper_argv(),
-                    "send",
-                    "--_no-attribution",
-                    cur,
-                    f"{prefixed} {nudge}" if nudge else prefixed,
-                ],
-                check=False,
-                stdin=subprocess.DEVNULL,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                env=cfg.child_env(),
-            )
-            if beat.returncode not in (
-                0,
-                EXIT_UNCONFIRMED,
-            ):  # 5 = typed, unproven: not an error here
-                errlog.note(
-                    cfg, "heartbeat", "beat send failed", f"rc {beat.returncode} to {cur}",
-                    throttle_s=3600, key=cur,
-                )  # fmt: skip
-        # HB-STATUS: mark expiry, don't vanish silently — under the name the
-        # session answers to NOW, or the tombstone resurrects the dead one.
-        _write_tombstone(
-            cfg,
-            _current_name(cfg, ident, name),
-            pid=os.getpid(),
-            token=os.environ.get("CCT_HB_TOKEN", ""),
-        )
+            rc = _step(cfg, "_hb-beat", name, msg)
+            if rc in (0, EXIT_UNCONFIRMED) and tok_fh is not None:
+                with contextlib.suppress(OSError):
+                    os.utime(tok_fh.fileno())  # the last good beat; never a row rewrite
+        _step(cfg, "_hb-expire", name, str(os.getpid()))
     finally:
         _unregister_hb_token(tok_fh, _tok_path(cfg, os.getpid()))
+    return 0
+
+
+def beat(cfg: Config, world: World, name: str, msg: str) -> int:
+    """Hidden `_hb-beat`: ONE tick. rc is `cct send`'s.
+
+    The send goes through `cmd_send --_no-attribution`, which types only into the caller's own
+    session; a caller the tree places elsewhere is refused before its tick is counted.
+    """
+    from . import provenance
+
+    # R4: address by identity, not by name. --_no-attribution (PST/F-HB): the beat carries its
+    # own "[heartbeat]" prefix, and "[from <beater>]" in front of it would be noise and a lie.
+    cur = _current_name(cfg, os.environ.get("CCT_HB_IDENT", ""), name)
+    real = provenance.tree_name(cfg, world)
+    if real and real != names.slug(cur):
+        raise usage(f"cct _hb-beat: refused: this process runs in '{real}', not '{cur}'")
+    nudge = count_tick(cfg, cur)
+    body = f"[heartbeat] {msg}"
+    rc = subprocess.run(  # argv vector — body never touches a shell
+        [*helper_argv(), "send", "--_no-attribution", cur, f"{body} {nudge}" if nudge else body],
+        check=False,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        env=cfg.child_env(),
+    ).returncode
+    if rc not in (0, EXIT_UNCONFIRMED):  # 5 = typed, unproven: not an error here
+        errlog.note(
+            cfg, "heartbeat", "beat send failed", f"rc {rc} to {cur}", throttle_s=3600, key=cur
+        )
+    return rc
+
+
+def expire(cfg: Config, name: str, pid: int) -> int:
+    """Hidden `_hb-expire`: the beater's clean end. Only for the beater itself.
+
+    A pid in argv proves nothing (every row shows it), so the caller must BE that process's child
+    and hold the row's token.
+    """
+    token = os.environ.get("CCT_HB_TOKEN", "")
+    # HB-STATUS: under the name the session answers to NOW, or the tombstone resurrects the dead one
+    cur = _current_name(cfg, os.environ.get("CCT_HB_IDENT", ""), name)
+    st = read_json(_state(cfg, cur))
+    if pid != os.getppid() or not token or not isinstance(st, dict) or st.get("hb_token") != token:
+        raise usage("cct _hb-expire: refused: only a heartbeat's own beater may expire it")
+    _write_tombstone(cfg, cur, pid=pid, token=token)
     return 0
 
 
@@ -608,6 +685,11 @@ def _write_tombstone(cfg: Config, name: str, pid: int = 0, token: str = "") -> N
     base = base if isinstance(base, dict) else {}
     if not _row_is_ours(base, pid, token):
         return  # someone else's row (or none): never clobber what we do not own
+    try:
+        _archive(cfg, _state(cfg, name), name)  # the tombstone drops pid and token
+    except CctError as e:
+        errlog.note(cfg, "heartbeat", "expired row not archived, left as it is", str(e))
+        return
     tomb = {
         "message": base.get("message", ""),
         "interval_s": base.get("interval_s"),
@@ -619,39 +701,112 @@ def _write_tombstone(cfg: Config, name: str, pid: int = 0, token: str = "") -> N
         write_json_atomic(_state(cfg, name), schema.stamp(tomb, "heartbeat"))
 
 
-def stale_heartbeats(cfg: Config) -> list[str]:
-    """Names of STALE rows: dead beater, leftover state, no tombstone (`--stop` clears them)."""
-    return [n for n in _row_names(cfg) if _classify(cfg, n)[0] == "stale"]
-
-
-def _sweep_stale(cfg: Config) -> list[str]:
-    """Unlink every STALE heartbeat state file (+ its dead beater's .tok); swept names."""
-    swept = []
-    for name in stale_heartbeats(cfg):
-        st = _read_state(_state(cfg, name))  # M1: GC the crash-orphaned identity file too
-        if isinstance(st, dict) and isinstance(st.get("pid"), int) and st["pid"] > 0:
-            with contextlib.suppress(OSError):
-                os.unlink(_tok_path(cfg, st["pid"]))
+def _last_beat(cfg: Config, st: dict[str, Any]) -> int:
+    """Epoch of the last good beat: the mtime of OUR .tok, never older than the start."""
+    started = int(st.get("started_at", 0) or 0)
+    pid = _row_pid(st)
+    if pid and _tok_is_ours(cfg, pid, st):
         with contextlib.suppress(OSError):
-            os.unlink(_state(cfg, name))
-        swept.append(name)
-    return swept
+            return max(started, int(os.stat(_tok_path(cfg, pid)).st_mtime))
+    return started
+
+
+def _health(cfg: Config, kind: str, st: dict[str, Any], now: float) -> str:
+    """'gone' (no beater), 'late' (beater runs, beats do not get through) or ''.
+
+    A display and notice verdict only: the reaper and `_hb-status` stay on the pid.
+    """
+    if kind == "stale" or (kind == "live" and _row_verdict(cfg, st) == HB_GONE):
+        return "gone"
+    if kind != "live" or st.get("beats") != 1:  # an older beater stamps nothing
+        return ""
+    end = int(st.get("started_at", 0) or 0) + int(st.get("duration_s", 0) or 0)
+    # one beat may itself wait the whole settle timeout inside `cct send`
+    limit = max(2 * int(st.get("interval_s", 0) or 0), 60) + cfg.send_settle_timeout
+    return "late" if now < end and now - _last_beat(cfg, st) > limit else ""
+
+
+def _claim(path: str, text: str = "") -> bool:
+    """Create `path` exclusively; False when another pass already has."""
+    try:
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    except FileExistsError:
+        return False
+    with open(fd, "w") as fh:
+        fh.write(text)
+    return True
+
+
+def _seen_twice(mark: str, last: int, gap: int) -> bool:
+    """True once the SAME stall (same last good beat) was already seen `gap` seconds ago.
+
+    A laptop that just woke has old beats on every row until each beater's sleep ends.
+    """
+    try:
+        with open(mark) as fh:
+            same = fh.read().strip() == str(last)
+        age = time.time() - os.stat(mark).st_mtime
+    except OSError:
+        same, age = False, 0.0
+    if not same:
+        write_json_atomic(mark, last)
+    return same and age >= gap
+
+
+def _notice_one(cfg: Config, world: World, name: str) -> None:
+    """Tell the OWNER of one dead or stuck beater: once per beater and state."""
+    from . import alerts
+
+    kind, st = _classify(cfg, name)
+    if st is None or kind not in ("live", "stale") or st.get("beats") != 1:
+        return
+    now = time.time()
+    interval = int(st.get("interval_s", 0) or 0)
+    state = _health(cfg, kind, st, now)
+    rand = str(st.get("hb_token") or "").rsplit(":", 1)[-1]
+    over = now >= int(st.get("started_at", 0) or 0) + int(st.get("duration_s", 0) or 0)
+    if not state or over or not re.fullmatch(r"[0-9a-f]+", rand):
+        return
+    # a row's name is only a file name, and a host part would relay (which can wake a remote
+    # agent): validate_name refuses it
+    names.validate_name(name, what="heartbeat owner")
+    owner = str((mapping.load_listing(cfg, name) or {}).get("cct_uuid") or "")
+    if owner != str(st.get("cct_uuid") or ""):
+        return  # a new agent under an old name
+    folder = os.path.join(cfg.hb_dir, "notices")
+    privdirs.makedirs(folder)
+    last = _last_beat(cfg, st)
+    mark = os.path.join(folder, f"{rand}.late")
+    if state == "late" and not _seen_twice(mark, last, max(interval, 60)):
+        return
+    route = alerts._route(cfg, world, name)  # noqa: SLF001 — one route table
+    if route not in ("live", "park") or not _claim(os.path.join(folder, f"{rand}.{state}.sent")):
+        return
+    what = "its beater is gone" if state == "gone" else "its beats do not get through"
+    text = (
+        f"Your heartbeat (every {_hb_fmt(interval)}) is not running: {what}; last good beat "
+        f"{_fmt_ts(last)}. Check `cct heartbeat status`, then arm it again (`cct heartbeat "
+        f"<message> <interval> <duration>`) or remove it (`cct heartbeat --stop`)."
+    )
+    rc = alerts._deliver(cfg, world, name, route, text)  # noqa: SLF001
+    if rc not in (0, EXIT_UNCONFIRMED):
+        errlog.note(cfg, "heartbeat", "stale notice not delivered", f"rc {rc} to {name}")
+
+
+def notice_dead(cfg: Config, world: World) -> None:
+    """One sweep over the rows (monitor pass and the parked tick): notify, never change a row."""
+    for name in _row_names(cfg):
+        with errlog.swallow(cfg, "heartbeat", "checking a heartbeat for a notice failed"):
+            _notice_one(cfg, world, name)
 
 
 def stop(cfg: Config, world: World) -> int:
-    """Stop the active heartbeat on THIS session; also sweep stale orphans (HB-STATUS)."""
+    """Stop the heartbeat of THIS session, proven by its process tree. No other row is touched."""
     self_nm = self_session_name(cfg, world)
-    swept = _sweep_stale(cfg)  # HB-STATUS part 4: --stop clears dead orphan rows
-    tail = f"; cleaned {len(swept)} stale row(s)" if swept else ""
     if not self_nm:
-        # allow --stop from outside tmux purely to sweep stale rows
-        if swept:
-            print(f"cct heartbeat: cleaned {len(swept)} stale row(s)", file=sys.stderr)
-            return 0
         raise usage("cct heartbeat --stop: not inside tmux (no self target)")
-    st = _state(cfg, self_nm)
-    if not os.path.isfile(st):
-        print(f"cct heartbeat: no active heartbeat on '{self_nm}'{tail}", file=sys.stderr)
+    if not os.path.isfile(_state(cfg, self_nm)):
+        print(f"cct heartbeat: no active heartbeat on '{self_nm}'", file=sys.stderr)
         return 0
     outcome, orphan_pid = _kill_existing(cfg, self_nm)
     if outcome is UNMANAGED:
@@ -662,21 +817,21 @@ def stop(cfg: Config, world: World) -> int:
             f"OR an unrelated process the OS recycled that pid onto. NOT killed, and the row was "
             f"NOT cleared. VERIFY BEFORE "
             f"KILLING (`ps -p {orphan_pid} -o pid,etime,args`): cct cannot attribute this pid, so "
-            f"do not kill it on cct's word. Recorded in {_orphan_path(cfg, self_nm)}{tail}",
+            f"do not kill it on cct's word. Recorded in {_orphan_path(cfg, self_nm)}",
             file=sys.stderr,
         )
         return EXIT_FAILED
-    print(f"cct heartbeat: stopped on '{self_nm}'{tail}", file=sys.stderr)
+    print(f"cct heartbeat: stopped on '{self_nm}'", file=sys.stderr)
     return 0
 
 
-def _list_row(name: str, kind: str, st: dict[str, Any], ticks: int = 0) -> str:
-    """One `--list` row (HB-STATUS): live/expired/stale tag + config + REMAINING."""
+def _list_row(name: str, kind: str, st: dict[str, Any], ticks: int = 0, health: str = "") -> str:
+    """One `--list` row (HB-STATUS): live/late/expired/stale tag + config + REMAINING."""
     iv, dur = st.get("interval_s", "?"), st.get("duration_s", "?")
-    if kind == "live":
+    if kind == "live" and health != "gone":
         started = int(st.get("started_at", 0) or 0)
         rem = max(0, started + int(st.get("duration_s", 0) or 0) - int(time.time()))
-        tag, remaining = "●live ", _hb_fmt(rem)
+        tag, remaining = "●late " if health == "late" else "●live ", _hb_fmt(rem)
     elif kind == "expired":
         tag, remaining = "○exprd", "expired"
     else:  # stale
@@ -704,7 +859,8 @@ def list_all(
         if kind == "none":
             continue
         found = True
-        print(_list_row(name, kind, st or {}, read_ticks(cfg, name)), file=out)
+        health = _health(cfg, kind, st or {}, time.time())
+        print(_list_row(name, kind, st or {}, read_ticks(cfg, name), health), file=out)
     if not found:
         print("cct heartbeat: no active heartbeats", file=sys.stderr)
     return 0
@@ -718,7 +874,7 @@ def status_report(
 ) -> int:
     """`cct heartbeat status [name]` (HB-STATUS): a human STATE line plus a scriptable rc.
 
-    Default target = this session. rc 0 live, rc 1 stale or expired (the text says which),
+    Default target = this session. rc 0 live, rc 1 stale, late or expired (the text says which),
     rc 2 none (never armed). Distinct from the internal ``_hb-status`` tmux byte-contract.
     """
     out = sys.stdout if out is None else out
@@ -742,10 +898,18 @@ def status_report(
             file=out,
         )
         return 1
-    if kind == "stale":
+    health = _health(cfg, kind, st, time.time())
+    if health == "gone":
         print(
-            f"○ {target}  STALE — beater pid {st.get('pid')} dead, no clean expiry; "
-            f"`cct heartbeat --stop` cleans it",
+            f"○ {target}  STALE — beater gone (pid {st.get('pid')}), no clean expiry; the row "
+            f"stays until its own session re-arms or stops it",
+            file=out,
+        )
+        return 1
+    if health == "late":
+        print(
+            f"● {target}  LATE — beats do not get through; last good beat "
+            f"{_fmt_ts(_last_beat(cfg, st))}",
             file=out,
         )
         return 1

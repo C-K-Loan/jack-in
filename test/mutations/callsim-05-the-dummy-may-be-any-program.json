@@ -1,0 +1,13 @@
+{
+  "id": "callsim-05-the-dummy-may-be-any-program",
+  "unit": "CALLSIM",
+  "kind": "widening",
+  "file": "plugins/calls/simcall.py",
+  "old": "if cfg.env.get(\"CCT_ENGINE_CMD_DUMMY\"):",
+  "new": "if False:",
+  "tests": [
+    "test/test_calls_simcall.py::test_a_dummy_that_may_be_any_program_is_refused"
+  ],
+  "note": "A restart starts the program that the setting names.",
+  "after": ""
+}

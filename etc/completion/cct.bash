@@ -14,7 +14,7 @@ _cct() {
     local cur prev
     cur="${COMP_WORDS[COMP_CWORD]}"
     prev="${COMP_WORDS[COMP_CWORD-1]}"
-    local subcmds="account adopt agent-status answer archive ask autorevive backup branch broadcast budget bus compact db digest doctor draft engine-args engines errors fleet-report gate-route grid handoff heartbeat hosts human-log idle inbox init journal kill log ls mcp migrate-cwds migrate-ids model monitor move org outbox paste peek plugins pr project prompts push recover refresh-env register relocate rename rename-fleet repoint restart restore role roles rollback rollout run sandbox-model selfcheck send send-human set-fleet set-task settings sweep switch tag task teleport top transcripts unarchive uninstall up verify wait who widget worktree-clean yolo"
+    local subcmds="account adopt agent-status answer archive ask autorevive backup branch broadcast budget bus compact db digest doctor draft engine-args engines errors fleet-report gate-route grid handoff heartbeat hosts human-log idle inbox init journal kill log ls mcp migrate-cwds migrate-ids model monitor move org outbox paste peek plugin plugins pr project prompts push recover refresh-env register relocate rename rename-fleet repoint restart restore role roles rollback rollout run sandbox-model selfcheck send send-human set-fleet set-task settings sweep switch tag task teleport top transcripts unarchive uninstall up verify wait who widget worktree-clean yolo"
     # CCT_MAP_DIR / CCT_DIR normally live in ~/.cct/config (not the shell env), so read them from
     # there when unset; hosts differ (host-a: ~/.claude/tmux-sessions, host-b: ~/.cct/sessions).
     local map_dir="${CCT_MAP_DIR:-}" cct_dir="${CCT_DIR:-}"

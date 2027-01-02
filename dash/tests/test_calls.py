@@ -907,6 +907,23 @@ os.environ["CCT_PLUGIN_CALLS_PYTHON"] = script("unpressed.sh", "shift\nread x\ne
 st, err = smoke(media=False)
 check("a call nobody pressed the app's button for is no test call", (st, err["error"], C.current()), (503, "test calls need the press helper", None))
 os.environ["CCT_PLUGIN_CALLS_PYTHON"] = WRAP
+# a sim call: a test call that may act on two dummy agents (plugins/calls/simcall.py)
+n = len(rows())
+for label, body in (("a mode without a ticket", {"mode": "sim"}), ("an unknown mode", {"smoke": "x", "mode": "all"}), ("a mode that is no text", {"smoke": "x", "mode": True})):
+    st, err = req("POST", "/api/calls/offer", {"type": "offer", "sdp": OFFER["sdp"], **body})
+    check(f"{label}: 400, nothing started", (st, err["error"], C.current(), len(rows())), (400, "unknown mode", None, n))
+st, err = req("POST", "/api/calls/offer", {"type": "offer", "sdp": OFFER["sdp"], "smoke": "ab" * 32, "mode": "sim"})
+check("a sim call needs root's ticket too, and its refusal says the mode", (st, C.current(), rows()[-1]["ev"], rows()[-1]["smoke"], rows()[-1]["mode"]), (403, None, "refused", True, "sim"))
+pressed()
+open(os.path.join(WORK, "mode"), "w").write("hold")
+st, ans = req("POST", "/api/calls/offer", {"type": "offer", "sdp": OFFER["sdp"], "smoke": ticket(), "mode": "sim"})
+open(LOG).read()
+call = C.current()
+check("a sim call: pressed, marked in the answer and in the log", (st, ans["app"], ans["smoke"], ans["mode"], rows()[-1]["ev"], rows()[-1]["mode"]), (200, "pressed", True, "sim", "start", "sim"))
+check("... it speaks as the third dummy and lists only the fleet jsim", (call.tools.name, call.tools.smoke), ("jsim-caller", ("ls", "--plain", "--host", "h1", "--no-subfleets", "--fleet", "jsim")))
+check("... it has the allow list, and its rows say the mode", (tool(), rows()[-1]["result"], rows()[-1]["mode"]), ({"error": T.NOT_FOR_SMOKE}, T.NOT_FOR_SMOKE, "sim"))
+req("POST", "/api/calls/hangup", {"call_id": call.id})
+check("... its end too", (C.current(), rows()[-1]["ev"], rows()[-1]["mode"]), (None, "end", "sim"))
 check("no test call left a line in the call agent's chat", chat() == before, True)
 C._adopt, app._cct = real_adopt, fake_cct
 app.voiceclient.config, app.voiceclient.transcribe = real_voice

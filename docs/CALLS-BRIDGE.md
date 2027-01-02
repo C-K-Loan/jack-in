@@ -137,7 +137,7 @@ The move leaves calls **off**. In this order; stop at the first that fails.
 
 ### A host that was not migrated yet
 While the calls still run as a user of their own (`/run/cct-call/host` and `/run/cct-call/dash` have different owners), this cct works with the old `etc/calls` files: `cct calls` and the page show the switch that the old service holds, `cct calls on` prints the root step that is left, `cct calls check` asks that user's check unit, and `cct calls smoke` expects the dashboard's user. The migration ends this by itself.
-`cct-call-press` and `cct-call-recal` MAY be installed there on their own (they look for the display's cookie in both places). **Install no other single file of `etc/calls` there.**
+`cct-call-press` MAY be installed there on its own, and `cct-call-recal` together with it, the presser first (recal loads it; both look for the display's cookie in both places). **Install no other single file of `etc/calls` there.**
 
 ### The way back
 In this order. `<date>` is the one the migration printed (it prints these lines also when it stopped halfway), and `$D` its folder of root:
@@ -233,6 +233,14 @@ about 90 s after the answer, plus the end presses, whatever the caller does. It 
 It goes to no private, project or cloud chat, once the check of `empty.ppm` below was done.
 
 **The remaining risk: the app's own shell and connectors.** The allow list limits our tools, not those: the app has a normal shell as the human's user, also at 04:40, which the human accepted with that setup. In a test call it is limited by what it is asked: it hears only our fixed clip and gets only our filtered answers, with no text an agent wrote except agent and fleet names, one word each. So no new key in `SMOKE_KEYS` and no new tool in `_as_smoke` without a security review.
+
+**A "sim" call.** The jank sim, a program that plays the human to find what feels bad in a call, makes test calls with other clips. Its offer has `"mode": "sim"` beside the ticket (any other mode, or a mode without a ticket, is refused with 400). The mode is fixed at the offer and stands in every row of the call log. Such a call may also run `cct send <name> <text>`, `cct kill <name>` and `cct restart <name>`, and has no `shell` (`plugins/calls/simcall.py`):
+
+- `<name>` is exactly `jsim-one` or `jsim-two`. Right before each command cct looks at the records of this computer: that agent and the caller `jsim-caller` must be of the fleet `jsim`, with the engine `dummy`, not archived and not private. While `CCT_ENGINE_CMD_DUMMY` is set nothing runs, since the engine may then be any program.
+- The text is one line of at most 200 letters, digits, spaces and `.,?!'-`. The commands speak as `jsim-caller`, an agent, never as the human or the call agent.
+- The app gets fixed words back (`sent`, `stopped`, `restarted`, `refused: ...`), never cct's output. `cct ls` lists the fleet `jsim` only. Four commands that act per call, then it refuses.
+
+**Its risk is larger than that of a smoke call.** The app has a shell of its own, as the human's user, and a sim call asks it to stop and restart agents. When our tool refuses or the app misheard, it could try that shell, where every agent is in reach. Its rules forbid that, but nothing in cct prevents it. So whoever makes sim calls looks at cct's log after each one, and makes no more when anything reached another agent; and a clip never names a real agent or fleet.
 
 **What it does not test:** the page's JavaScript, a phone's microphone, https, the tailnet's UDP path, the other tools.
 

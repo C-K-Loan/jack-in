@@ -1,4 +1,4 @@
-"""The read-only /screens/<name>/<file> route of the dash: serves the shipped screen files and nothing else."""
+"""The read-only /screens/<name>/<file> route of the dash: the shipped screen files, no other."""
 
 import http.client
 import importlib.util
@@ -40,9 +40,13 @@ def dash(monkeypatch, tmp_path):
 
 
 @pytest.mark.parametrize(
-    "name,ctype",
-    [("index.html", "text/html; charset=utf-8"), ("app.js", "text/javascript; charset=utf-8"),
-     ("style.css", "text/css; charset=utf-8"), ("demo.json", "application/json")],
+    ("name", "ctype"),
+    [
+        ("index.html", "text/html; charset=utf-8"),
+        ("app.js", "text/javascript; charset=utf-8"),
+        ("style.css", "text/css; charset=utf-8"),
+        ("demo.json", "application/json"),
+    ],
 )
 def test_serves_a_screen_file(dash, name, ctype):
     root, get = dash
@@ -59,8 +63,14 @@ def test_refuses_everything_else(dash, tmp_path):
     for path in ("/screens/demo/missing.js", "/screens/demo/link.js"):
         status, _, body = get(path)
         assert status == 404 and b"no such screen file" in body, path
-    for path in ("/screens/demo/App.js", "/screens/demo/note.txt", "/screens/../outside.js",
-                 "/screens/demo/../../outside.js", "/screens/%2e%2e/outside.js", "/screens/demo/%2e%2e"):
+    for path in (
+        "/screens/demo/App.js",
+        "/screens/demo/note.txt",
+        "/screens/../outside.js",
+        "/screens/demo/../../outside.js",
+        "/screens/%2e%2e/outside.js",
+        "/screens/demo/%2e%2e",
+    ):
         status, _, body = get(path)
         assert status == 404 and b"secret" not in body, path
 

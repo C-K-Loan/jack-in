@@ -13,7 +13,8 @@ test_cli_version_line_exact_format is the only enforcement of the format. remote
 the first line to match ^cct [0-9]+\.[0-9]+ (RMT-06), and remote._probe's banner fallback takes the
 token after "cct " as the peer version, with contract BASELINE_CONTRACT. version_json():
 json.dumps(version_info(), indent=2), keys in this order: name "cct", version __version__, commit
-(the <sha> above), python platform.python_version(), contract CONTRACT. remote._probe accepts it iff
+(the <sha> above), commit_id (all 40 digits of the packed commit, "" unless built),
+python platform.python_version(), contract CONTRACT. remote._probe accepts it iff
 rc 0, a dict, name == "cct" and version non-empty; a missing contract reads as BASELINE_CONTRACT.
 CONTRACT = BASELINE_CONTRACT = "v1"; version_handshake refuses (rc 3) a peer whose contract !=
 CONTRACT. The refusal is permanent (a v2 peer means upgrade), yet errors.py row 3 defines rc 3 as
@@ -48,6 +49,7 @@ BASELINE_CONTRACT = "v1"
 RELAY_SEND_FEATURE = "relay-send"
 _SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
 _EMBEDDED_COMMIT = ""  # a non-empty sha here wins over git; scripts/build_pyz.py writes it
+_EMBEDDED_COMMIT_ID = ""  # all 40 digits of it, "" in a checkout; the install page compares these
 
 
 def is_semver(v: str) -> bool:
@@ -128,6 +130,7 @@ def version_info() -> dict[str, Any]:
         "name": "cct",
         "version": __version__,
         "commit": _commit(),
+        "commit_id": _EMBEDDED_COMMIT_ID,
         "python": platform.python_version(),
         "contract": CONTRACT,
         "features": [

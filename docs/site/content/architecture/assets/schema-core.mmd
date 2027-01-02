@@ -1,0 +1,91 @@
+erDiagram
+    %% column types are left out on purpose; see the schema in the code
+    ops {
+        col seq PK "autoincrement"
+        col op_id UK
+        col store
+        col op
+        col args "JSON"
+        col writer
+        col host
+        col writer_t
+        col applied_at
+        col outcome
+        col detail
+    }
+    mappings {
+        col cct_uuid PK
+        col name UK "when active"
+        col host
+        col fleet
+        col engine
+        col engine_uuid UK "per host"
+        col archived
+        col body "JSON"
+        col seq FK
+        col journal_op
+    }
+    agent_status {
+        col ident PK
+        col identifier
+        col session_name
+        col state
+        col writer_host
+        col writer_t
+        col applied_at
+        col deleted
+        col body "JSON"
+        col seq FK
+    }
+    bus {
+        col seq PK "FK ops"
+        col host
+        col source
+        col offset
+        col sender
+        col recipient
+        col kind
+        col project
+        col body "JSON"
+    }
+    transcripts {
+        col host PK
+        col engine PK
+        col local_path PK
+        col engine_uuid
+        col owner
+        col body "JSON"
+        col seq FK
+    }
+    meta {
+        col key PK
+        col value
+    }
+    org_fleets {
+        col fleet PK
+        col org FK
+        col pos
+        col parent
+        col kind
+    }
+    orgs {
+        col org PK
+        col org_key UK
+        col mission
+        col folder
+        col pos
+    }
+    org_agent_prefixes {
+        col prefix PK
+        col org FK
+        col pos
+    }
+    hidden {
+        col kind PK
+        col pattern PK
+        col pos
+    }
+    mappings }o--|| ops : "seq"
+    bus }o--|| ops : "seq"
+    org_fleets }o--|| orgs : "org"
+    org_agent_prefixes }o--|| orgs : "org"

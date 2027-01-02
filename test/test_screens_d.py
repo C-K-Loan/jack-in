@@ -29,5 +29,5 @@ def test_page_stays_local():
 @pytest.mark.parametrize("path", ADDED, ids=lambda p: p.name)
 def test_nothing_of_a_real_network(path):
     text = path.read_text()
-    for bad in (r"https?:" "//", r"\b\d{1,3}(\.\d{1,3}){3}\b", "/ho" "me/", "(?i)ck" "l"):
+    for bad in (r"https?:" "//", r"\b\d{1,3}(\.\d{1,3}){3}\b", "/" + "home/", "(?i)c" + "kl"):
         assert not re.search(bad, text), bad

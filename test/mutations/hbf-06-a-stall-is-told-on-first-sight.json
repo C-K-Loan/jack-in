@@ -1,0 +1,13 @@
+{
+  "id": "hbf-06-a-stall-is-told-on-first-sight",
+  "kind": "removal",
+  "file": "cct/heartbeat.py",
+  "old": "    if state == \"late\" and not _seen_twice(",
+  "new": "    if False and not _seen_twice(",
+  "tests": [
+    "test/test_heartbeat_stale.py::test_a_late_beater_must_be_seen_twice_before_it_is_told"
+  ],
+  "note": "every laptop wake-up sends one",
+  "unit": "HBF",
+  "after": "mark, last, max(interval, 60)):"
+}

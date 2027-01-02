@@ -53,9 +53,7 @@ def test_frq_01_the_flag_is_off_unless_set(cfg):
 
 def test_frq_02_derive_uses_the_cwd_org_then_the_longest_name_prefix_then_a_sole_fleet(cfg):
     assert fleetreq.derive_fleet(cfg, "delta-master", cwd(cfg, "delta/p"))[0] == "delta"
-    assert (
-        fleetreq.derive_fleet(cfg, "delta-bench-mgr", cwd(cfg, "delta/p"))[0] == "delta-bench"
-    )
+    assert fleetreq.derive_fleet(cfg, "delta-bench-mgr", cwd(cfg, "delta/p"))[0] == "delta-bench"
     assert fleetreq.derive_fleet(cfg, "delta", cwd(cfg, "delta/p"))[0] == "delta"
     assert (
         fleetreq.derive_fleet(cfg, "anything", cwd(cfg, "solo/p"))[0] == "solo"

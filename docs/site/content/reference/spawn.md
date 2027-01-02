@@ -30,7 +30,7 @@ Who: anyone. Without a terminal on stdin, `--detach` is implied. A first word th
 | `--allow-topdir` | human override for a `--cwd` at a top-level directory that is not an org |
 | `--fleet <f>` | fleet to join |
 | `--tag <t>` | add a tag (repeatable) |
-| `--role <r>` | role documents a new agent reads first: `dev` (default), `master`, `empty` |
+| `--role <r>` | role documents a new agent reads first: `dev` (default), `master`, `research`, `empty` |
 | `-a`, `--account <x>` | engine [account](/accounts) |
 | `--new`, `--fresh` | new session even if a dormant one exists |
 | `--force-new-identity` | `--new`, also on an archived name |

@@ -10,6 +10,7 @@ from __future__ import annotations
 import contextlib
 import dataclasses
 import functools
+import math
 import os
 import re
 import sys
@@ -138,6 +139,70 @@ def _stale_quiet(cfg: Any) -> float:
         return 0.0
 
 
+def _new_park_path(path: str) -> str:
+    """A parked name nothing holds yet, reserved 0600: an earlier stash is never overwritten."""
+    base = f"{path}.parked-{int(time.time())}"
+    dest, n = base, 1
+    while not _reserve(dest):
+        n += 1
+        dest = f"{base}-{n}"
+    return dest
+
+
+def _reserve(path: str) -> bool:
+    """Create `path` empty and 0600; False when something holds the name already."""
+    try:
+        os.close(os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
+    except FileExistsError:
+        return False
+    return True
+
+
+def _drop_reserved(path: str) -> None:
+    """Remove a name just reserved and never written: it held nothing, so no history goes."""
+    with contextlib.suppress(OSError):
+        if not os.path.getsize(path):
+            os.unlink(path)
+
+
+def _write_private(path: str, obj: dict[str, Any]) -> None:
+    """A draft record on disk is 0600 whatever the umask says."""
+    write_json_atomic(path, obj)
+    os.chmod(path, 0o600)
+
+
+def _park_order(path: str) -> tuple[int, int]:
+    """(seconds, counter) out of a parked name."""
+    seconds, _, n = path.rpartition(".parked-")[2].partition("-")
+    return int(seconds), int(n or 1)
+
+
+def parked_stashes(path: str) -> list[str]:
+    """The set-aside stashes of the cache at `path`, newest first.
+
+    Ones already taken back are not listed.
+    """
+    folder, head = os.path.dirname(path), os.path.basename(path) + ".parked-"
+    try:
+        names = os.listdir(folder)
+    except OSError:
+        return []
+    found = [
+        os.path.join(folder, n)
+        for n in names
+        if n.startswith(head) and re.fullmatch(r"\d+(-\d+)?", n[len(head) :])
+    ]
+    return sorted((p for p in found if _holds_bytes(p)), key=_park_order, reverse=True)
+
+
+def _holds_bytes(path: str) -> bool:
+    """False for an empty name, a dangling link, or a file gone since the listing."""
+    try:
+        return os.path.getsize(path) > 0
+    except OSError:
+        return False
+
+
 class Stash:
     """One face-owned transaction; all engine writes still go through its bounded lane."""
 
@@ -153,7 +218,12 @@ class Stash:
         self.hold_until = time.monotonic()
         if self.saved and self.saved.get("launch") != face.args.launch:
             # cct-26: a cache from another launch must never re-arm a hold. Park it.
-            os.replace(self.path, f"{self.path}.parked-{int(time.time())}")
+            dest = _new_park_path(self.path)
+            try:
+                os.replace(self.path, dest)
+            except OSError:
+                _drop_reserved(dest)
+                raise
             self.saved = {}
         self.conn: Any = None
         self.message = ""
@@ -187,7 +257,7 @@ class Stash:
     def persist(self, phase: str) -> None:
         """Fsync the saved draft and held keys before changing the engine."""
         self.saved["phase"] = phase
-        write_json_atomic(self.path, self.saved)
+        _write_private(self.path, self.saved)
 
     def hold(self, lane: Any, data: bytes) -> None:
         """Intercept bytes BEFORE the next pump write; persist, then remove from lane."""
@@ -224,6 +294,10 @@ class Stash:
         if self.conn is not None or f.inject is not None or lane.buf:
             return self.refuse(conn, "input-busy")
         if restore:
+            if not self.active:
+                why = self._take_back()
+                if why:
+                    return self.refuse(conn, why)
             if not self.active or self.saved.get("launch") != f.args.launch:
                 return self.refuse(conn, "no matching draft cache")
             if self.saved.get("failure_phase", self.saved["phase"]) in ("releasing", "restoring"):
@@ -233,8 +307,9 @@ class Stash:
             if kind:  # a question is open: nothing is typed, parked over, or delivered into it
                 self.face.record_draft("draft-form", f"send held: a '{kind}' form is open")
                 return self.refuse(conn, "form-open:" + kind)
-            if self.active and not self._park_stale():
-                return self.refuse(conn, "draft recovery pending")
+            why = self._park_stale() if self.active else ""
+            if why:
+                return self.refuse(conn, why)
             if not isinstance(req.get("text"), str) or not req["text"]:
                 return self.refuse(conn, "no-text")
             self.saved = {
@@ -273,26 +348,81 @@ class Stash:
             return "unreadable"
         return engines.form_open(engine, pane)
 
-    def _park_stale(self) -> bool:
-        """Park a released stash older than CCT_PTY_STASH_STALE (600 s) over an EMPTY input line.
+    def _park_stale(self) -> str:
+        """Set the old stash aside so it blocks no send; '' when done, else why it still stands.
 
-        Nothing in the box needs the cache any more, and a stash that nobody restores must not
-        hold every later send for ever (cct-master: 10 h). The bytes are kept beside it, parked,
-        never deleted. An unreadable or non-empty box keeps the old refusal.
+        Nothing is deleted. A stash with nothing to restore, or whose file is gone (only the
+        memory of it is left: nothing could ever retire that one), goes at once. One that still
+        holds bytes goes CCT_PTY_STASH_STALE (60 s) after its failure; `draft` names it and
+        `draft --restore` takes it back. A transaction that is running or holding is never touched.
         """
+        if self.conn is not None or self.holding:
+            return "input-busy"
+        sizes = [len(self.saved.get(k, "")) // 2 for k in ("draft", "held", "dropped")]
         try:
-            limit = float(
-                self.face.cfg.env.get("CCT_PTY_STASH_STALE", "600")
-            )  # s a released stash may sit before an empty box parks it
-            age = time.time() - os.path.getmtime(self.path)
-        except (ValueError, OSError):
-            return False
-        if self.holding or age < limit or self._read() != "":
-            return False
-        os.replace(self.path, f"{self.path}.parked-{int(time.time())}")
+            os.stat(self.path)
+            missing = False
+        except FileNotFoundError:
+            missing = True
+        except OSError as e:
+            return f"draft recovery pending: cache cannot be read ({e.strerror})"
+        dest = ""
+        try:
+            if not missing and any(sizes):
+                failed = self.saved.get("failed_at")
+                # none yet, or ahead of a clock that was set back: the clock starts now
+                if not isinstance(failed, (int, float)) or failed > time.time():
+                    failed = self.saved["failed_at"] = time.time()
+                    self.persist(self.saved["phase"])
+                if time.time() - failed < self._stale_after():
+                    return "draft recovery pending"
+            dest = _new_park_path(self.path)
+            if missing:  # written first, forgotten after
+                _write_private(dest, self.saved)
+            else:
+                os.chmod(self.path, 0o600)
+                os.replace(self.path, dest)
+        except OSError as e:
+            if dest:
+                _drop_reserved(dest)
+            return f"draft recovery pending: cache cannot be set aside ({e.strerror})"
         self.saved = {}
-        self.face.record_draft("draft-park", f"stale stash parked: age={int(age)}s, box empty")
-        return True
+        self.face.record_draft(
+            "draft-park",
+            f"stale stash parked: bytes={sizes[0]} held={sizes[1]} dropped={sizes[2]} "
+            f"file={'missing' if missing else 'present'}",
+        )
+        return ""
+
+    def _stale_after(self) -> float:
+        """CCT_PTY_STASH_STALE; default 60, and a bad value is the default (never "for ever")."""
+        try:
+            after = float(self.face.cfg.env.get("CCT_PTY_STASH_STALE", "60"))
+        except ValueError:
+            return 60.0
+        return max(0.0, after) if math.isfinite(after) else 60.0
+
+    def _take_back(self) -> str:
+        """Make the newest set-aside draft of THIS launch the active stash again, for --restore.
+
+        '' when there is none or it was taken, else why it may not be. The parked file is kept.
+        """
+        for path in parked_stashes(self.path):
+            rec = read_json(path)
+            if not isinstance(rec, dict) or rec.get("launch") != self.face.args.launch:
+                continue
+            if not rec.get("draft"):
+                continue
+            if rec.get("failure_phase", rec.get("phase")) in ("releasing", "restoring"):
+                return "interrupted write; inspect cached bytes before recovery"
+            try:
+                _write_private(self.path, rec)
+                os.replace(path, path + ".taken")
+            except OSError as e:
+                return f"set-aside draft cannot be taken back ({e.strerror})"
+            self.saved = rec
+            return ""
+        return ""
 
     def refuse(self, conn: Any, reason: str) -> bool:
         """Return an explicit pre-injection refusal."""
@@ -336,12 +466,15 @@ class Stash:
         else:
             rep = {**rep, "draft_restored": True}
             self.face.to_engine.paused = False
-            os.unlink(self.path)
+            with contextlib.suppress(FileNotFoundError):  # gone already: the stash ends anyway
+                os.unlink(self.path)
             self.saved = {}
         if not answered:
             _send_json(self.conn, rep)
         self.conn.close()
         self.conn = None
+        if error and not any(self.saved.get(k) for k in ("draft", "held", "dropped")):
+            self._park_stale()  # a failure over an empty box leaves nothing that may block
 
     def abandon(self) -> None:
         """Release the keyboard after a failed transaction; NEVER auto-submit held keys.
@@ -361,6 +494,7 @@ class Stash:
         if dropped:
             self.saved["dropped"] = dropped.hex()
         self.saved["released"] = True
+        self.saved["failed_at"] = time.time()
         self.persist(self.saved["phase"])
         self.notify(
             "cct: keyboard released; message did not verify. Your draft is cached: "

@@ -18,7 +18,7 @@ A plugin is **trusted code with the same access as the core**. It sees every sen
 |---|---|---|---|
 | [home](/plugins/home) | your recent messages and the replies, in the fleet report | no | no |
 | [kanban](/plugins/kanban) | a task board tab in the dashboard | no | no |
-| [calls](/plugins/calls) | the server side of a dashboard audio bridge (no call button yet) | no | yes |
+| [calls](/plugins/calls) | voice calls from the dashboard to a Claude desktop app on the dashboard's host | no | yes |
 | preview | a dashboard tab that shows a local dev server in desktop, tablet and phone sizes; only the ports in `CCT_PLUGIN_PREVIEW_PORTS` are relayed | no | no |
 | diffreview | a "Diff" tab in the dashboard: read an agent's changes, comment on lines, send the comments back as one message | no | no |
 | [cellclaude](/plugins/cellclaude) | the host side of a claude in a cell, its key kept on the host (not in use yet) | no | yes |
@@ -26,7 +26,7 @@ A plugin is **trusted code with the same access as the core**. It sees every sen
 | [fetch](/plugins/fetch) | a download helper for a sandbox cell: search and download legal files (for example public-domain and openly licensed media, Linux ISOs) | no | yes |
 | [devices](/plugins/devices) | a USB device for one sandbox cell | no | yes |
 
-[Cells](/plugins/cells) are part of the core, not a plugin. Work that is not merged is listed under [Coming](/plugins/coming).
+The [sandbox](/security/sandbox) is a setting, not a plugin. Work that is not merged is listed under [Coming](/plugins/coming).
 
 ## Where a plugin loads from
 

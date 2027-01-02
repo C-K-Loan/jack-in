@@ -45,6 +45,8 @@ RETIRED = (
     "tile",
     "_finalize-title",
     "_hb-status",
+    "_hb-beat",
+    "_hb-expire",
     "_rename-when-ready",
 )
 # Dispatch subcommands, never session names: reserved words never fall through to the

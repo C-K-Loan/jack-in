@@ -25,8 +25,8 @@ import time
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any
 
+from . import asktimes, privdirs
 from . import mapping as mapping_mod
-from . import privdirs
 from .errors import EXIT_BLOCKED, CctError, usage
 from .jsonio import read_json, write_json_atomic
 from .lifecycle import agent_runtime_env
@@ -144,6 +144,8 @@ def post(
     if claimed:
         rec["claimed"] = claimed  # additive: only when the poster asked for another name
     _create(cfg, rec)
+    if kind in asktimes.ASKS:
+        asktimes.raised(cfg, rec["id"], kind, (who, ident), rec["fleet"])
     if kind == "hard":
         import io
 
@@ -264,6 +266,7 @@ def done(cfg: Config, item_id: str, *, answer: str = "", by: str = HUMAN) -> dic
     rec["answer"] = answer
     rec["closed_ts"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     write_json_atomic(_path(cfg, item_id), rec, indent=2)
+    asktimes.answered(cfg, item_id, "human" if by == HUMAN else "owner")
     return rec
 
 

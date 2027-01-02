@@ -1,0 +1,13 @@
+{
+  "id": "hbf-04-old-rows-get-notices",
+  "kind": "removal",
+  "file": "cct/heartbeat.py",
+  "old": "or st.get(\"beats\") != 1:\n        return\n    now",
+  "new": "or False:\n        return\n    now",
+  "tests": [
+    "test/test_heartbeat_stale.py::test_these_rows_get_no_notice"
+  ],
+  "note": "a deploy would write to the owner of every old stale row",
+  "unit": "HBF",
+  "after": " = time.time()"
+}

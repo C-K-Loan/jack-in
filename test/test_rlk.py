@@ -98,9 +98,7 @@ def test_rlk_02_the_org_folder_is_a_mapping_not_a_slug(iso):
     assert orgs.folder_of(cfg, "Delta") == "delta"
     # and a slug that is not an org directory can never invent one
     assert orgs.folder_of(cfg, "No-Such-Org") is None
-    assert orgs.folders(cfg) == frozenset(
-        {"cct", "acme", "alpha", "beta", "gamma", "delta"}
-    )
+    assert orgs.folders(cfg) == frozenset({"cct", "acme", "alpha", "beta", "gamma", "delta"})
 
 
 def test_rlk_03_an_unknown_org_refuses_instead_of_using_the_locked_root(iso):
@@ -671,7 +669,9 @@ def test_rlk_20_one_location_is_resolved_once_and_a_write_refuses_where_a_read_d
         # fleet, which does not end this refusal. `docs` is a directory in TWO org folders here,
         # so the fix is a human choosing one, and no command can make that choice.
         assert "more than one org folder holds a directory named 'docs'" in str(e.value)
-        assert "acme, cct" in str(e.value)  # and it NAMES them, since picking is the operator's job
+        # it NAMES them, sorted, since picking is the operator's job (the export renames an org,
+        # so the expected order is sorted here too, not written out)
+        assert ", ".join(sorted(("cct", "acme"))) in str(e.value)
         assert "add-fleet" not in str(e.value)
     finally:
         os.chmod(cfg.agent_root, 0o755)
@@ -773,7 +773,7 @@ def test_rlk_23_the_two_hardcoded_refusals_now_read_the_single_source(iso):
             assert "more than one org folder holds a directory named 'p23-two-homes'" in str(
                 e.value
             )
-            assert "acme, cct" in str(e.value)
+            assert ", ".join(sorted(("cct", "acme"))) in str(e.value)
             assert "add-fleet" not in str(e.value)
 
         # NO SIDE EFFECT BEFORE THE REFUSAL. Only the pure `path()` runs ahead of the guard, so

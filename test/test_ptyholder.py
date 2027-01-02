@@ -221,14 +221,15 @@ def test_sbh_08_the_two_start_time_readers_agree():
 
 def test_sbh_09_a_loud_shutdown_loads_the_bus_only_then_and_writes_its_row(tmp_path):
     cct_dir = tmp_path / "cct"
-    env = {"HOME": str(tmp_path), "CCT_DIR": str(cct_dir), "PATH": os.environ["PATH"]}
+    own = {"HOME": str(tmp_path), "CCT_PROFILE": str(tmp_path / "profile")}  # never the machine's
+    env = {**own, "CCT_DIR": str(cct_dir), "PATH": os.environ["PATH"]}
     facts = ptyholder.HolderFacts(str(tmp_path / "pty"), str(cct_dir), env)
     h = ptyholder.Holder(facts, "h9")
     h.session = "agent-9"
     h._record("respawn-failed", "pty-host holder for 'agent-9' shut down: respawn-failed")
     rows = [json.loads(ln) for ln in open(cct_dir / "messages.jsonl") if ln.strip()]
     assert rows and rows[-1]["kind"] == "pty-host" and "agent-9" in rows[-1]["text"]
-    broken = ptyholder.HolderFacts(str(tmp_path / "pty"), str(cct_dir), {"CCT_DIR": "\0"})
+    broken = ptyholder.HolderFacts(str(tmp_path / "pty"), str(cct_dir), {**own, "CCT_DIR": "\0"})
     ptyholder.Holder(broken, "h8")._record("x", "never raises")  # a loud record cannot kill it
 
 

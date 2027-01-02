@@ -52,6 +52,14 @@ def drafts_dir(cfg: Config) -> str:
     return os.path.join(cfg.cct_dir, "drafts")
 
 
+def set_aside(cfg: Config, name: str) -> list[str]:
+    """The draft stashes of `name`'s face that were set aside, newest first (paths only)."""
+    from .ptydraft import parked_stashes
+
+    ident = mapping_mod.session_ident(mapping_mod.load(cfg, name), name)
+    return parked_stashes(os.path.join(cfg.pty_dir, ident + ".draft.json"))
+
+
 def classify(world: World, name: str, engine_name: str) -> tuple[str, str]:
     """``(state, visible_text)`` for the target's input line: read-only, types nothing.
 

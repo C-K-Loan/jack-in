@@ -1,0 +1,62 @@
+erDiagram
+    %% column types are left out on purpose; see the schema in the code
+    fleet_reports {
+        col fleet PK
+        col manager
+        col host
+        col ts
+        col body "JSON"
+        col seq FK
+    }
+    tasks {
+        col id PK
+        col project_num UK
+        col org
+        col fleet
+        col body "JSON"
+        col seq FK
+    }
+    projects {
+        col name PK
+        col org
+        col fleet
+        col body "JSON"
+        col seq FK
+    }
+    fleet_report_history {
+        col seq PK "FK ops"
+        col fleet
+        col manager
+        col host
+        col ts
+        col body "JSON"
+    }
+    task_documents {
+        col project PK
+        col next
+        col body "JSON"
+        col seq FK
+    }
+    projects_document {
+        col singleton PK
+        col body "JSON"
+        col seq FK
+    }
+    settings {
+        col scope_kind PK
+        col scope PK
+        col key PK
+        col body "JSON"
+        col seq FK
+    }
+    settings_document {
+        col singleton PK
+        col body "JSON"
+        col seq FK
+    }
+    small_receipts {
+        col seq PK "FK ops"
+        col body "JSON"
+    }
+    fleet_report_history }o--|| fleet_reports : "history of"
+    task_documents }o--|| tasks : "numbering for"

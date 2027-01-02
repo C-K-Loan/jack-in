@@ -1,0 +1,13 @@
+{
+  "id": "callsim-03-the-fleet-is-not-looked-at",
+  "unit": "CALLSIM",
+  "kind": "widening",
+  "file": "plugins/calls/simcall.py",
+  "old": "m.get(\"fleet\") != FLEET or ",
+  "new": "",
+  "tests": [
+    "test/test_calls_simcall.py::test_a_record_that_does_not_fit_is_refused"
+  ],
+  "note": "An agent of that name in another fleet is acted on.",
+  "after": "m.get(\"engine\") != ENGINE:"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "callsim-07-a-mode-without-a-ticket",
+  "unit": "CALLSIM",
+  "kind": "widening",
+  "file": "plugins/calls/dash.py",
+  "old": "if sim and not (smoke and body[\"mode\"] == simcall.MODE):",
+  "new": "if sim and body[\"mode\"] != simcall.MODE:",
+  "tests": [
+    "test/test_calls_simcall.py::test_a_mode_needs_a_ticket_and_there_is_one_mode"
+  ],
+  "note": "The mode is taken from an offer that has no ticket of root.",
+  "after": "  # only a test call has a mode, and there is one"
+}

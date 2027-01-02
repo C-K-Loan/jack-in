@@ -65,11 +65,13 @@ with sync_playwright() as p:
     MODE["fail"] = True
     pg.fill(F, "do not lose me"); pg.press(F, "Enter")
     pg.wait_for_function("(document.querySelector('.cw.full .cwlog')||{textContent:''}).textContent.includes('retries it')", timeout=20000)
-    check("a refused send (rc 3, nothing typed) is QUEUED for retry by the dashboard, the row says so", stored(), "do not lose me")
+    kept = lambda: pg.evaluate("JSON.parse(localStorage.getItem('dashRetry:benchbot')||'[]').map(x=>x.t)")
+    check("a refused send (rc 3, nothing typed) is QUEUED for retry by the dashboard: kept apart from the draft, so a reload cannot offer it as unsent", (kept(), stored()), (["do not lose me"], None))
     pg.wait_for_function("document.querySelector('.cw.full .cwres.bad')", timeout=30000)   # the retries are used up: now it is a refusal
-    check("a send that failed keeps its text in the draft (the box itself was emptied by the send)", (stored(), pg.input_value(F)), ("do not lose me", ""))
+    check("a send that failed is still kept (the box itself was emptied by the send)", (kept(), stored(), pg.input_value(F)), (["do not lose me"], None, ""))
     pg.reload(); pg.wait_for_selector("tr.row[data-n=benchbot]", timeout=30000); openc()
-    check("... and a reload gives it back in the box", pg.input_value(F), "do not lose me")
+    pg.wait_for_function("document.querySelector('.cw.full .cwin textarea').value!==''", timeout=10000)
+    check("... and a reload gives it back in the box, marked not sent", (pg.input_value(F), kept(), "not sent" in pg.inner_text(".cw.full .cwlog")), ("do not lose me", [], True))
     MODE["fail"] = False
     pg.fill(F, ""); pg.wait_for_timeout(600)
     check("emptying the box removes the draft", stored(), None)
@@ -86,9 +88,9 @@ with sync_playwright() as p:
     MODE["fail"] = True
     pg.fill(F, "full chat, will fail"); pg.press(F, "Enter")
     pg.wait_for_function("document.querySelector('.cw.full .cwres.bad')", timeout=30000)   # (queued for retry first, then the refusal)
-    check("a failed send keeps the draft", stored(), "full chat, will fail")
+    check("a failed send stays kept", pg.evaluate("JSON.parse(localStorage.getItem('dashRetry:benchbot')||'[]').map(x=>x.t)"), ["full chat, will fail"])
     MODE["fail"] = False
-    leave(); openc(); pg.fill(F, ""); pg.wait_for_timeout(500)   # (the kept draft comes back in the box: empty it)
+    pg.evaluate("localStorage.removeItem('dashRetry:benchbot')"); leave(); openc(); pg.fill(F, ""); pg.wait_for_timeout(500)
     MODE["slow"] = 2.0
     pg.fill(F, "full chat, will go through"); pg.wait_for_timeout(500); pg.press(F, "Enter"); pg.wait_for_timeout(700)
     check("still in the draft while the send is in flight", stored(), "full chat, will go through")

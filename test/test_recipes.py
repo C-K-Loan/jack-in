@@ -51,7 +51,7 @@ def test_rcp_04_the_mcp_spawn_tool_accepts_them():
 
 
 @pytest.mark.integration
-@pytest.mark.parametrize("recipe", roles.RECIPES)
+@pytest.mark.parametrize("recipe", [*roles.RECIPES, roles.ORCHESTRATOR_ROLE])
 def test_rcp_05_every_recipe_spawns_and_reaches_the_dummy_engine(iso, recipe):
     name = iso.name(recipe)
     iso.run(name, "--detach", "--new", "--role", recipe, "--brief", "the task", check=0)

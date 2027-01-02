@@ -1,0 +1,16 @@
+flowchart TD
+    human["You (human operator)<br/>decides, reviews, answers"]
+    apps["Apps on contracts<br/>usage, boards, rosters<br/>read published schemas only"]
+    ui["Human surfaces<br/>terminal · web dashboard in any browser"]
+    cct["This is jack-in  (command: cct)<br/>names, hosts, messages and supervises coding agents"]
+    eng["Agent engines<br/>Claude Code, Codex, opencode and eight more"]
+    os["Operating system<br/>tmux · PTYs · systemd · ssh · files"]
+    peer["Other hosts<br/>the same cct on each one"]
+    llm["Model providers<br/>called by the engines, never by cct"]
+    human -->|"reads and answers"| ui
+    ui -->|"CLI · HTTP API · SSE"| cct
+    apps -.->|"read contracts"| cct
+    cct <-->|"in: typed messages out: MCP tools + CLI"| eng
+    cct -->|"panes, sockets, files"| os
+    cct <-->|"plain ssh: cct <same args>"| peer
+    eng -->|"HTTPS"| llm

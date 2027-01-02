@@ -254,6 +254,7 @@ class ToolServer:
         clone: str = "",
         call: str = "",
         smoke: tuple[str, ...] | None = None,
+        sim: Any = None,
         halted: Callable[[], bool] | None = None,
     ) -> None:
         """Serve only the user `app_uid`; `run(args, seconds)` runs `cct <args>`.
@@ -262,6 +263,7 @@ class ToolServer:
         one its tools are not there. `log` returns False when it could not write. `clone` is the
         master a voice clone's call is for, "" on a call of the call agent; `call` the call's id.
         `smoke` makes it a test call: what its `cct ls` runs (the whole list names private agents).
+        `sim` (a simcall.Acts, only with `smoke`) lets a test call act on two dummy agents.
         `halted` says that a send which runs must stop too, also after the call; without it the end
         of the call stops it.
         """
@@ -276,7 +278,7 @@ class ToolServer:
         self.late: list[str] = []  # orders that failed after `on its way`, not told yet
         self.name = native.caller if native else ""  # this call's agent
         self.clone, self.call = clone, call
-        self.smoke = smoke
+        self.smoke, self.sim = smoke, sim
         self.counted = False
         self.known = bool(clone)  # a clone is checked before every tool
         self.code = secrets.token_hex(CODE_BYTES)
@@ -392,6 +394,9 @@ class ToolServer:
             return {"args": list(self.smoke or ())}
         if tool == "cct" and args == {"args": ["calls", "off"]}:
             return {"args": ["calls", "off"]}
+        if self.sim:  # it acts on its two dummies, and has no shell
+            words = self.sim.action(args) if tool == "cct" else None
+            return {"args": words} if words else {}
         if tool == "shell" and isinstance(args, dict) and set(args) <= {"command", "timeout_s"}:
             return {"command": SMOKE_SHELL} if args.get("command") == SMOKE_SHELL else {}
         return {}
@@ -575,7 +580,8 @@ class ToolServer:
 
     def _own_brief(self) -> dict[str, Any]:
         if self.smoke is not None:  # no name: hearing it must prove that `cct ls` gave it
-            return self._briefed(BRIEF_RULES + SMOKE_RULES, "On this call you are the tester.", {})
+            rules = BRIEF_RULES + (self.sim.rules if self.sim else SMOKE_RULES)
+            return self._briefed(rules, "On this call you are the tester.", {})
         try:
             data = self.memory.run("call_memory", {}) if self.memory else {}
         except Exception as e:  # noqa: BLE001 -- this thread serves every tool of the call
@@ -656,8 +662,12 @@ class ToolServer:
         with conn:
             try:
                 answer = self._unknown_caller()
+                words = self.sim.action(args) if self.sim else None
                 if not answer:
-                    answer, row = self.native.run(tool, args, self._over)
+                    if words:
+                        answer, row = self.sim.run(words, self._over)
+                    else:
+                        answer, row = self.native.run(tool, args, self._over)
             finally:
                 self.free.release()
             result = str(answer.get("error", "ok"))

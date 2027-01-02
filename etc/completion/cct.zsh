@@ -9,7 +9,7 @@
 
 _cct_subcmds=(account adopt agent-status answer archive ask autorevive backup branch broadcast budget bus compact db digest
   doctor draft engine-args engines errors fleet-report grid handoff heartbeat hosts human-log idle inbox init journal kill log ls mcp
-  migrate-cwds migrate-ids model monitor move org outbox paste peek plugins pr project prompts
+  migrate-cwds migrate-ids model monitor move org outbox paste peek plugin plugins pr project prompts
   push recover refresh-env register relocate rename rename-fleet repoint restart restore role roles rollback rollout run sandbox-model
   selfcheck send send-human set-fleet set-task settings sweep switch tag task teleport top transcripts unarchive uninstall up
   verify wait who widget worktree-clean yolo gate-route)

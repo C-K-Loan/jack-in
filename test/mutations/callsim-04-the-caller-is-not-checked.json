@@ -1,0 +1,13 @@
+{
+  "id": "callsim-04-the-caller-is-not-checked",
+  "unit": "CALLSIM",
+  "kind": "widening",
+  "file": "plugins/calls/simcall.py",
+  "old": "for who in (name, CALLER):",
+  "new": "for who in (name,):",
+  "tests": [
+    "test/test_calls_simcall.py::test_a_record_that_does_not_fit_is_refused"
+  ],
+  "note": "The commands speak as an agent that is not a dummy of the fleet.",
+  "after": ""
+}

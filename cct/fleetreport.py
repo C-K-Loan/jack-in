@@ -22,7 +22,7 @@ import re
 import time
 from typing import TYPE_CHECKING, Any
 
-from . import db, legacy, names, privdirs, registry
+from . import asktimes, db, legacy, names, privdirs, registry
 from . import mapping as mapping_mod
 from .errors import CctError, usage
 from .jsonio import locked, read_json, write_json_atomic
@@ -674,8 +674,9 @@ def set_report(
             if not member:  # an unread card is not a new one: an outsider would take it
                 raise
             card = {}
+        had = _need_items(card)
         manager, host, extra = _stamps(cfg, card, fleet, who, member)
-        return dbreports.set_report(
+        done = dbreports.set_report(
             cfg,
             fleet,
             manager,
@@ -700,10 +701,13 @@ def set_report(
                 **({"roadmap_check": roadmap_check} if roadmap_check else {}),
             },
         )
+        _log_asks(cfg, fleet, had, done[1])
+        return done
     privdirs.makedirs(cfg.fleet_report_dir)
     with locked(path):
         prev = read_json(path)
         prev = legacy.read_report(prev) if isinstance(prev, dict) else {}
+        had = _need_items(prev)  # before compose: it edits the old rows in place
         manager, host, extra = _stamps(cfg, prev, fleet, who, member)
         rep, warnings = compose(
             prev,
@@ -728,7 +732,27 @@ def set_report(
             **extra,
         )
         write_json_atomic(path, rep, indent=2)
+        _log_asks(cfg, fleet, had, rep)
     return path, rep, warnings
+
+
+def _need_items(rep: dict[str, Any]) -> set[str]:
+    """The words of every `needs_human` row of a card (a legacy plain-string row included)."""
+    card = rep.get("needs_human")
+    rows = card if isinstance(card, list) else []
+    items = [e.get("item") if isinstance(e, dict) else e for e in rows]
+    return {i for i in items if isinstance(i, str) and i}
+
+
+def _log_asks(cfg: Config, fleet: str, had: set[str], rep: dict[str, Any]) -> None:
+    """Log each new ask of the human as raised, each removed one as withdrawn (no words)."""
+    rows = {e["item"]: e for e in rep.get("needs_human") or [] if isinstance(e, dict)}
+    for item, e in rows.items():
+        if item not in had:
+            names = (str(e.get("agent") or rep.get("manager") or ""), str(rep.get("manager") or ""))
+            asktimes.raised(cfg, asktimes.need_key(fleet, item), "needs", names, fleet)
+    for item in had - set(rows):
+        asktimes.answered(cfg, asktimes.need_key(fleet, item), "owner")
 
 
 def _read_card(cfg: Config, fleet: str) -> tuple[dict[str, Any] | None, list[str]]:

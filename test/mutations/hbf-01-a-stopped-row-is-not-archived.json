@@ -1,0 +1,13 @@
+{
+  "id": "hbf-01-a-stopped-row-is-not-archived",
+  "kind": "removal",
+  "file": "cct/heartbeat.py",
+  "old": "    _archive(cfg, _state(cfg, name), name)\n    st = _read_state",
+  "new": "    st = _read_state",
+  "tests": [
+    "test/test_heartbeat_stale.py::test_stop_touches_only_the_callers_row_and_keeps_its_text"
+  ],
+  "note": "the row's text is gone after --stop",
+  "unit": "HBF",
+  "after": "(_state(cfg, name))"
+}

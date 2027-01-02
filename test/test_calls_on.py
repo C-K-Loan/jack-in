@@ -97,7 +97,13 @@ def test_the_tools_serve_the_owner_of_the_audio_folder(lab, monkeypatch):
     monkeypatch.setattr(lab.mod.toolsock, "ToolServer", lambda uid, *_a, **_k: uid)
     monkeypatch.setattr(lab.mod.native, "Native", lambda *_a, **_k: None)
     call = types.SimpleNamespace(
-        smoke=True, smoke_ls=(), clone=None, over=None, log_tool=None, _serve=lambda tools: tools
+        smoke=True,
+        smoke_ls=(),
+        sim=False,
+        clone=None,
+        over=None,
+        log_tool=None,
+        _serve=lambda tools: tools,
     )
     app = types.SimpleNamespace(CALL_AGENT="call-master", AGENT_ROOT="/x", _cct=None)
     assert lab.mod.Call.open_tools(call, app) == 7001

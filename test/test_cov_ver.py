@@ -60,7 +60,7 @@ def test_commit_embedded_git_and_unknown(monkeypatch):
 
 def test_version_info_and_line():
     info = version.version_info()
-    assert set(info) == {"name", "version", "commit", "python", "contract", "features"}
+    assert set(info) == {"name", "version", "commit", "commit_id", "python", "contract", "features"}
     assert info["name"] == "cct" and info["contract"] == "v1"
     assert version.is_semver(info["version"])
     line = version.version_line()
@@ -196,7 +196,8 @@ def test_cli_version_json_exact_keys_and_bytes(iso):
 
     r = iso.run("--version", "--json", check=0)
     d = json.loads(r.stdout)
-    assert list(d) == ["name", "version", "commit", "python", "contract", "features", "host"]
+    keys = ["name", "version", "commit", "commit_id", "python", "contract", "features", "host"]
+    assert list(d) == keys
     py = subprocess.run(
         [
             shutil.which("python3", path=iso.env["PATH"]),
@@ -211,6 +212,7 @@ def test_cli_version_json_exact_keys_and_bytes(iso):
         "name": "cct",
         "version": __version__,
         "commit": _checkout_sha(),
+        "commit_id": "",
         "python": py,
         "contract": "v1",
         "features": [

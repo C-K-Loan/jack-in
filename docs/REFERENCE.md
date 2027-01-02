@@ -199,7 +199,9 @@ The dashboard's Open tasks view uses fleet report roadmaps.
 `cct settings get|set|ls` stores JSON values by scope and key. Get and set default to
 global; pass `--fleet NAME`, `--org NAME`, `--account NAME`, or `--global` to choose a
 scope. List shows all scopes unless filtered. Values are strings unless you pass
-`--json` to set. Settings do not change agent behavior on their own.
+`--json` to set. Some rows in this store change how agents run: the per-org and per-fleet isolation,
+limits and private rows, for example. Their own `cct org` verbs write them, and `cct settings set`
+refuses the sandbox cell keys.
 
 ```bash
 cct settings set notification_window 10 --fleet web --json

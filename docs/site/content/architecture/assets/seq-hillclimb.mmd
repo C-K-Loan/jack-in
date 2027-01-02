@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant P0 as Owner
+    participant P1 as Sub-manager / runs the loop
+    participant P2 as Optimizer
+    participant P3 as Bench worker / frozen bench
+    participant P4 as Fresh detector / no shared context
+    participant P5 as Ledger / scoreboard
+    P0->>P1: schedule, budget, rulings
+    P1->>P5: baseline row, the bench is frozen from here
+    P1->>P2: brief + ledger + charter
+    P2-->>P1: lettered changes, handoff file
+    P1->>P3: screen run: one seed, base and candidate interleaved
+    P1->>P4: diff ranges + logs only, never the optimizer's reasoning
+    P4-->>P1: one verdict per change: pass, keep with disclosure, revert
+    P3-->>P1: screen scorecard
+    P1->>P5: write the adoption rule before the confirmation run
+    P1->>P3: confirmation run
+    P3-->>P1: pooled scorecard
+    P1->>P0: summary: gate result, detector verdict, disclosures
+    P0-->>P1: ruling
+    Note over P2,P4: optimizer and detector never talk to each other
+    P1->>P2: next target, or undo with the detector's evidence

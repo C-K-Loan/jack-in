@@ -101,7 +101,7 @@ app.fs_update(add=old)
 app.fs_update(add={"id": "orph", "ts": int(time.time()), "name": "agent-a", "text": "orphan", "state": "retrying", "boot": "other-process"})
 view = app.failed_sends_view("agent-a")
 check("a record past 24 h leaves the live file and is kept in its archive", ("ancient" in open(t + "/failed.jsonl").read(), "ancient" in open(t + "/failed.jsonl.archive").read()), (False, True))
-check("older than 24 h is out of the view; a 'retrying' record of another dash process reads as failed (its job died)", ("ancient" in [r["text"] for r in view], [r["state"] for r in view if r["id"] == "orph"]), (False, ["failed"]))
+check("older than 24 h is out of the view; a 'retrying' record of another dash process reads as failed (its job died)", ("ancient" in [r["text"] for r in view], [(r["state"], r.get("stale")) for r in view if r["id"] == "orph"]), (False, [("failed", True)]))
 # endpoint
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), app.H); threading.Thread(target=srv.serve_forever, daemon=True).start()
 j = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{srv.server_address[1]}/api/failed-sends?name=agent-b", timeout=20).read())

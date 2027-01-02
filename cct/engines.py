@@ -287,7 +287,7 @@ class Engine:
         mcp_config: str = "",
     ) -> list[str]:
         """Full fresh-launch argv for this engine and spawn options."""
-        argv = [*self.command(cfg), *self._flags()]
+        argv = [*self.command(cfg), *self._flags(cfg)]
         self._require_effort_support(effort)
         self._require_mcp_support(mcp_config)
         self._require_model_support(model)
@@ -314,11 +314,17 @@ class Engine:
             return mcp_mod.codex_argv(cfg)
         return ["--mcp-config", mcp_config]
 
-    def _flags(self) -> list[str]:
+    def _flags(self, cfg: Config) -> list[str]:
         """`launch_flags`, with `{root}` (the directory cct runs from) filled in."""
-        if is_zipapp() and any("{root}" in f for f in self.launch_flags):
-            return []  # they name files under `etc/`, which the single-file build does not carry
-        return [f.replace("{root}", code_root()) for f in self.launch_flags]
+        flags = list(self.launch_flags)
+        if is_zipapp() and any("{root}" in f for f in flags):
+            from . import roles  # lazy: only the single file asks
+
+            here = roles.shipped_dir(cfg)  # the role docs, written out of the archive
+            flags = [f.replace("{root}/etc/roles", here) for f in flags]
+            if any("{root}" in f for f in flags):
+                return []  # the other files under `etc/` are not in the single-file build
+        return [f.replace("{root}", code_root()) for f in flags]
 
     def _pin_argv(self, cfg: Config, session_id: str) -> list[str]:
         """The args that name the session on a fresh launch: its template, else `--session-id`."""
@@ -484,7 +490,7 @@ class Engine:
             if self.resume_args
             else [self.resume_flag, session_id]
         )
-        argv = [*self.command(cfg), *self._flags(), *ids]
+        argv = [*self.command(cfg), *self._flags(cfg), *ids]
         if model and self.model_on_resume:  # RESUME-MODEL: a refusal (--model) is worse than a drop
             argv += [self.model_flag, model]
         return argv + list(self.yolo_flags if yolo else ())

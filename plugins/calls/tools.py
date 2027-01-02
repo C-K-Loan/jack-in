@@ -36,7 +36,7 @@ from cct.errors import CctError, usage
 from cct.resolve import World
 from cct.selfstate import STAMP_HOLDS
 
-from . import brief, clones, observe, orders, summary, toolsock
+from . import brief, clones, observe, orders, simcall, summary, toolsock
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Sequence
@@ -616,6 +616,10 @@ def _clone(cfg: Config, clone: str, tool: str, args: dict[str, Any]) -> dict[str
 def command(cfg: Config, argv: list[str]) -> int:
     """`cct calls tool [--as <clone>] <tool> <json>`, as the call agent or as a voice clone."""
     who = ""
+    if argv[:1] == ["--sim"] and len(argv) == 2:
+        refused = simcall.why_not(cfg, argv[1])
+        print(_dump({"error": refused} if refused else {"ok": True, "agent": argv[1]}))
+        return 0
     if argv[:1] == ["--as"] and len(argv) > 1:
         who, argv = argv[1], argv[2:]
     late: list[str] = []

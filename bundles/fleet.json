@@ -1,0 +1,10 @@
+{
+  "bundle": "fleet",
+  "version": "1",
+  "description": "See and steer many agents at once.",
+  "visibility": "public",
+  "items": [
+    {"plugin": "kanban"},
+    {"plugin": "preview", "optional": true}
+  ]
+}

@@ -179,5 +179,5 @@ if __name__ == "__main__":
     signal.signal(signal.SIGTERM, stop_on)
     base, _, _ = serve(a.port, a.rows, not a.no_freeze)
     print(f"cct-dash FIXTURE on {base} (frozen clock {NOW}); Ctrl-C to stop", flush=True)
-    while True:
-        time.sleep(3600)
+    while True:   # short naps: a SIGTERM that lands just before a sleep, or on another thread, wakes nothing; the handler runs when this one does
+        time.sleep(0.1)

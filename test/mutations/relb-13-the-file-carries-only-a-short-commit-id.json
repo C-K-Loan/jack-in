@@ -1,0 +1,13 @@
+{
+  "id": "relb-13-the-file-carries-only-a-short-commit-id",
+  "unit": "REL",
+  "kind": "removal",
+  "file": "scripts/build_pyz.py",
+  "old": "\"_EMBEDDED_COMMIT_ID\": _commit(pkg_root)}",
+  "new": "\"_EMBEDDED_COMMIT_ID\": sha}",
+  "after": "",
+  "tests": [
+    "test/test_pyz.py::test_build_takes_tracked_files_and_names_its_commit"
+  ],
+  "note": "the install page compares all 40 digits: 8 could be matched by a forged commit"
+}

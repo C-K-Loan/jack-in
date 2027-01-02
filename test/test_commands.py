@@ -22,6 +22,8 @@ pytestmark = pytest.mark.srcscan  # source-scanning test: runs in `make prepush`
 # user-facing: excluded from --help + the typo-guard, so excluded from the diff.
 _INTERNAL = (
     "_hb-loop",
+    "_hb-beat",
+    "_hb-expire",
     "_hb-status",
     "_batch-recv",  # M24f: a relayed batch of sends in one process
     "_daemon",  # cct-46: the per-host poll helper (systemd user unit)

@@ -291,40 +291,29 @@ def test_hb_10_list_remaining_and_expired(iso):
     assert "remaining=expired" in out  # tombstone labeled, not vanished
 
 
-def test_hb_11_stop_sweeps_stale(iso):
-    """HB-STATUS part 4: a stale orphan (dead pid, no tombstone) is cleaned by
-    `cct heartbeat --stop`; an expired tombstone is KEPT."""
+def test_hb_11_stop_leaves_every_other_row(iso):
+    """`--stop` by one session clears (archives) its own row only; outside a session it refuses."""
     now = int(time.time())
-    orphan, tomb = iso.name("hb-orphan"), iso.name("hb-tomb")
-    _write_hb(
-        iso,
-        orphan,
-        pid=2_000_000_000,
-        message="m",
-        interval_s=30,
-        duration_s=600,
-        started_at=now - 10,
-    )
-    _write_hb(
-        iso,
-        tomb,
-        message="m",
-        interval_s=30,
-        duration_s=600,
-        started_at=now - 1000,
-        expired_at=now - 100,
-    )
-    r = iso.run("heartbeat", "--stop", check=0)  # outside a session -> sweep-only
-    assert "cleaned 1 stale" in (r.stdout + r.stderr)
-    assert not os.path.isfile(hb_state(iso, orphan))  # stale swept
-    assert os.path.isfile(hb_state(iso, tomb))  # tombstone kept (informational)
+    mine, _uuid = spawn(iso, "hbmine")
+    other, tomb = iso.name("hb-orphan"), iso.name("hb-tomb")
+    dead = {"pid": 2_000_000_000, "message": "m", "interval_s": 30, "duration_s": 600}
+    _write_hb(iso, mine, started_at=now - 10, **dead)
+    _write_hb(iso, other, started_at=now - 10, **dead)
+    _write_hb(iso, tomb, message="m", interval_s=30, duration_s=600, expired_at=now - 100)
+    assert iso.run("heartbeat", "--stop", check=None).returncode != 0  # nobody's session
+    assert os.path.isfile(hb_state(iso, other)) and os.path.isfile(hb_state(iso, mine))
+    iso.run_in(mine, "heartbeat", "--stop", check=0)
+    assert not os.path.isfile(hb_state(iso, mine))
+    assert os.path.isfile(hb_state(iso, other)) and os.path.isfile(hb_state(iso, tomb))
+    (kept,) = os.listdir(os.path.join(iso.cfg.hb_dir, "archive"))
+    assert kept.startswith(f"{mine}-{now - 10}-")
 
 
 def test_hb_12_status_arms_in_process(iso):
     """HB-STATUS coverage (in-process, deterministic): newer-schema skip in
     _classify/status/list, _write_tombstone with no prior file, _fmt_ts(0), a
     live row with duration/interval 0 (expires 'never', nxt 0), status with no
-    self-target, and --stop outside a session with nothing stale."""
+    self-target, and --stop outside a session."""
     import io
 
     from cct import heartbeat as hb
@@ -365,7 +354,7 @@ def test_hb_12_status_arms_in_process(iso):
     # no self-target (not in tmux) + no <name> -> usage
     with pytest.raises(CctError, match="heartbeat status: not inside tmux"):
         hb.status_report(iso.cfg, world, None)
-    # --stop outside a session with nothing stale -> usage (nothing to sweep/stop)
+    # --stop outside a session -> usage (there is no own row to stop)
     with pytest.raises(CctError, match=r"heartbeat --stop: not inside tmux"):
         hb.stop(iso.cfg, world)
 
@@ -579,7 +568,7 @@ def test_hb_18_the_orphan_marker_is_not_a_heartbeat_row(iso):
     """The marker must OUTLIVE the row — so it cannot live in the row namespace.
 
     hb_dir is enumerated as listdir + .endswith(".json") by BOTH the `--list` view and
-    stale_heartbeats (which drives doctor AND the `--stop` sweep). The first cut wrote
+    the `--stop` path. The first cut wrote
     `{hb_dir}/<name>.orphan.json`, a sibling — so it read as a heartbeat named
     "<name>.orphan": a phantom row in --list, and, once the recorded pid finally exited,
     "stale" — which the sweep DELETES. The evidence would have been destroyed at exactly
@@ -607,7 +596,7 @@ def test_hb_18_the_orphan_marker_is_not_a_heartbeat_row(iso):
         victim.wait(timeout=5)
 
 
-def test_hb_19_the_orphan_record_survives_the_sweep_that_follows(iso):
+def test_hb_19_the_orphan_record_survives_the_stop_that_follows(iso):
     """The record must outlive the ROW — including the sweep that clears the row.
 
     Once the unattributable pid finally exits, the preserved row IS stale and `--stop` sweeps
@@ -648,8 +637,8 @@ def test_hb_19_the_orphan_record_survives_the_sweep_that_follows(iso):
         victim.kill()
         victim.wait(timeout=5)
     # the pid is gone: the preserved row is NOW stale, and this sweep legitimately clears it...
-    iso.run("heartbeat", "--stop", check=0)  # outside a session -> sweep-only
-    assert not os.path.isfile(hb_state(iso, name))  # ...the row is indeed swept
+    iso.run_in(name, "heartbeat", "--stop", check=0)
+    assert not os.path.isfile(hb_state(iso, name))  # ...the row is indeed cleared
     assert _orphan_records(iso, name)  # ...and the record explaining it is STILL THERE
 
 

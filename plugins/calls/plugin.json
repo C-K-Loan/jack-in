@@ -72,6 +72,11 @@
         "key": "CCT_CALL_TEST",
         "default": null,
         "what": "internal: set by the calls plugin itself for a test call's commands (no notes, no style); never set by hand"
+      },
+      {
+        "key": "CCT_ENGINE_CMD_DUMMY",
+        "default": null,
+        "what": "read only: when set, the simulated call refuses to start (the dummy engine may then be any program)"
       }
     ],
     "network": [

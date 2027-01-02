@@ -13,9 +13,9 @@ import os
 import pytest
 from test_callview import views  # noqa: F401 -- a fixture
 
-from cct import callview, cli, fleetreport, items, ledger, peek, privacy, tasks
+from cct import callview, cli, fleetreport, fleetview, items, ledger, peek, privacy, tasks
 from cct import mapping as mapping_mod
-from cct.errors import CctError
+from cct.errors import EXIT_FAILED, CctError
 from cct.jsonio import write_json_atomic
 from cct.resolve import World
 
@@ -292,3 +292,105 @@ def test_a_private_fleet_s_card_on_a_call_answers_like_no_card(views, capsys, fl
     assert private == (empty[0], empty[1], empty[2].replace("nocard", "hush"))
     assert "private" not in private[2] and "no report for fleet" in private[2]
     assert privacy.STUB in _run(normal, capsys, *argv, "hush", *flags)[2]  # off a call as before
+
+
+def _fleet_card(cfg, fleet):
+    write_json_atomic(
+        fleetreport.report_path(cfg, fleet),
+        {
+            "v": 1,
+            "fleet": fleet,
+            "manager": "hush-agent",
+            "ts": "2026-12-29T00:00:00Z",
+            "cooking": "SECRET-COOKING",
+            "needs_human": [{"item": "SECRET-ASK", "agent": "hush-agent"}],
+        },
+    )
+
+
+@pytest.mark.parametrize("flags", [[], ["--warm"], ["--warm", "--force"], ["--bench"]])
+def test_view_shows_and_caches_nothing_of_a_private_fleet(views, capsys, monkeypatch, flags):
+    monkeypatch.setattr(fleetview, "dash_user", lambda cfg, fleet: [])
+    for cfg in views:
+        _fleet_card(cfg, "hush")
+        old = {"fleet": "hush", "report": {"cooking": "SECRET-CACHED"}}
+        fleetview.write_cache(cfg, "hush", old, 1.0)
+        folder = os.path.dirname(fleetview.cache_path(cfg, "hush"))
+        before = sorted(os.listdir(folder))
+        rc, out, err = _run(cfg, capsys, "fleet-report", "view", "--fleet", "hush", *flags)
+        assert "SECRET" not in out + err
+        assert sorted(os.listdir(folder)) == before
+        assert fleetview.read_cache(cfg, "hush")["at"] == 1.0
+        if "--warm" in flags:
+            assert (rc, out, err) == (0, "", "")
+    if "--warm" not in flags:
+        normal, call = views
+        argv = ["fleet-report", "view", "--fleet"]
+        rc, _out, err = _run(normal, capsys, *argv, "hush", *flags)
+        assert rc == privacy.EXIT_PRIVATE and privacy.STUB in err
+        private = _run(call, capsys, *argv, "hush", *flags)
+        empty = _run(call, capsys, *argv, "nocard", *flags)
+        assert private == (empty[0], empty[1], empty[2].replace("nocard", "hush"))
+        assert private[0] == EXIT_FAILED and "no report for fleet" in private[2]
+
+
+def test_view_s_pager_shows_the_stub_for_a_private_fleet(views, capsys, monkeypatch):
+    normal = views[0]
+    _fleet_card(normal, "hush")
+    drawn = []
+    monkeypatch.setattr(fleetview.viewer, "run", lambda source: not drawn.append(source(80, False)))
+    out = io.StringIO()
+    out.isatty = lambda: True
+    rc = fleetview.run(normal, None, ["--fleet", "hush", "--pager"], out)
+    assert rc == privacy.EXIT_PRIVATE and out.getvalue() == "" == capsys.readouterr().err
+    assert privacy.STUB in drawn[0][1] and "SECRET" not in drawn[0][1]
+
+
+def test_view_of_an_ordinary_card_names_no_private_agent_on_a_call(views, capsys, monkeypatch):
+    monkeypatch.setattr(fleetview, "dash_user", lambda cfg, fleet: [])
+    normal, call = views
+    for cfg in views:
+        _fleet_card(cfg, "web")
+    argv = ["fleet-report", "view", "--fleet", "web", "--no-color"]
+    rc, out, _err = _run(normal, capsys, *argv)
+    assert rc == 0 and "SECRET-ASK" in out and "hush-agent" in out
+    rc, out, err = _run(call, capsys, *argv)
+    assert rc == 0 and "SECRET-ASK" in out and callview.NOT_SHOWN in out
+    _clean(out, err)
+    # the pager's feed too, also from a cache an ordinary caller filled
+    fleetview.write_cache(call, "web", fleetview.build(normal, "web", 1.0), 1e12)
+    body = fleetview._source(call, "web", False)(80, False)[1]
+    assert callview.NOT_SHOWN in body and "hush-agent" not in body
+    assert fleetview.read_cache(call, "web")["report"]["manager"] == "hush-agent"
+
+
+def test_an_open_view_goes_dark_when_its_fleet_turns_private(views, monkeypatch):
+    monkeypatch.setattr(fleetview, "dash_user", lambda cfg, fleet: [])
+    normal = views[0]
+    _fleet_card(normal, "web")
+    source = fleetview._source(normal, "web", False)
+    assert "SECRET-ASK" in source(80, False)[1]
+    cached = fleetview.read_cache(normal, "web")
+    assert privacy.command(normal, ["Org", "on"], "web") == 0
+    privacy.reset()
+    for force in (False, True):
+        body = source(80, force)[1]
+        assert privacy.STUB in body and "SECRET" not in body
+    assert fleetview.read_cache(normal, "web") == cached
+
+
+@pytest.mark.parametrize("report", [True, False])
+def test_view_on_a_call_leaves_out_a_private_agent_s_last_messages(views, monkeypatch, report):
+    rows = [
+        {"agent": name, "text": f"said-{name}", "reply": f"back-{name}", "ts": ""}
+        for name in ("hush-agent", "web-dev")
+    ]
+    normal, call = views
+    monkeypatch.setattr(fleetview, "dash_user", lambda cfg, fleet: rows)
+    if report:
+        _fleet_card(normal, "web")
+    data = fleetview.build(normal, "web", 1.0)
+    assert fleetview._heard(normal, data) == data and "said-hush-agent" in json.dumps(data)
+    heard = json.dumps(fleetview._heard(call, data))
+    assert "said-web-dev" in heard and "back-web-dev" in heard
+    _clean(heard, fleetview.render(fleetview._heard(call, data), 80, color=False))

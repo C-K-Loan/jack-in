@@ -1,0 +1,33 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:#05010d;color:#e8f7ff;font:2.2vmin "Courier New",monospace}
+#hud{position:fixed;top:0;left:0;right:0;z-index:2;background:#05010d;display:flex;align-items:center;gap:3vmin;padding:1.5vmin 3vmin}
+#where{font-size:10vmin;font-weight:bold;color:#00f0ff;text-shadow:0 0 12px #00f0ff}
+h1{font-size:5vmin;letter-spacing:.3vmin}
+#slide{font-size:3.4vmin;color:#a89dc4}
+.badge{margin-left:auto;border:2px solid #ffe600;color:#ffe600;font-size:2.8vmin;font-weight:bold;padding:.4vmin 1.6vmin}
+#foot{position:fixed;bottom:0;left:0;right:0;z-index:2;background:#05010d;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:1.5vmin;padding:1vmin 2vmin}
+#legend{flex:1 1 60vmin;display:flex;flex-wrap:wrap;gap:.4vmin 2.4vmin;list-style:none;font-size:2.2vmin;color:#a89dc4}
+#legend b{color:#fff}
+button{background:#0d0519;color:#e8f7ff;border:.3vmin solid #00f0ff;font:bold 2.8vmin "Courier New",monospace;padding:.8vmin 2vmin;cursor:pointer}
+button:focus{outline:.4vmin solid #ffe600}
+.own{position:absolute;width:1920px;height:1080px;transform-origin:0 0;padding:80px 100px;font-size:56px}
+.own h2{font-size:84px;color:#00f0ff;margin-bottom:60px}
+.own p{color:#a89dc4;margin-bottom:60px}
+.own ol{padding-left:80px;line-height:1.9}
+.own.empty{display:flex;align-items:center;justify-content:center;border:6px dashed #2a1a4a;color:#5c4f7a;font-size:90px}
+#modal{position:fixed;top:0;left:0;right:0;bottom:0;z-index:5;background:rgba(5,1,13,.85);display:flex;align-items:center;justify-content:center}
+#modal[hidden]{display:none}
+.panel{width:80vmin;border:.6vmin solid #00f0ff;background:#0d0519;padding:3vmin}
+.panel h2{font-size:4vmin;margin-bottom:2vmin}
+.panel textarea{width:100%;background:#05010d;color:#e8f7ff;border:.3vmin solid #2a1a4a;font:3.4vmin "Courier New",monospace;padding:1vmin}
+.panel div{display:flex;justify-content:flex-end;gap:2vmin;margin-top:2vmin}
+#toast{position:fixed;top:45%;left:0;right:0;z-index:6;text-align:center;font-size:6vmin;color:#ffe600;text-shadow:0 0 2vmin #05010d;pointer-events:none}
+/* fixed, not absolute: a framed screen may call scrollIntoView, which must find nothing to scroll out here */
+.card{position:fixed;border:.6vmin solid #2a1a4a;background:#0d0519;overflow:hidden;opacity:.45;cursor:pointer;transition:left .2s,top .2s,opacity .2s}
+.card iframe{position:absolute;width:1920px;height:1080px;border:0;transform-origin:0 0;pointer-events:none}
+.card.on{border-color:#00f0ff;box-shadow:0 0 3vmin #00f0ff;opacity:1}
+body.full #hud,body.full #foot,body.own .badge{display:none}
+body.full .card{visibility:hidden}
+body.full .card.on{visibility:visible;z-index:3;border:0;box-shadow:none;background:#05010d;transition:none;cursor:default}
+body.full .card.on iframe{pointer-events:auto}

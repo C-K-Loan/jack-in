@@ -1,0 +1,13 @@
+{
+  "id": "jankfa-01-a-dead-retry-job-reads-as-nothing-typed",
+  "unit": "JANKFA",
+  "kind": "removal",
+  "file": "dash/app.py",
+  "old": "r[\"state\"], r[\"stale\"] = \"failed\", True",
+  "new": "r[\"state\"] = \"failed\"",
+  "tests": [
+    "test/test_dash_failed_sends_stale.py::test_a_record_of_a_dead_retry_job_is_marked_stale"
+  ],
+  "note": "Without the mark the page reads a retry that died with the dash as 'nothing was typed' and puts a text that may have arrived back into the box.",
+  "after": "  # its job died with that process, perhaps mid-send: the page must not call it \"not sent\""
+}
